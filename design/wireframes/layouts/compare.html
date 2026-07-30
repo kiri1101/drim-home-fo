@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Layout orientations · DrymHome wireframe</title>
+<link rel="stylesheet" href="../assets/wf.css">
+<style>
+  .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+  @media(max-width:860px){.opts{grid-template-columns:1fr}}
+  .opt{border:1px solid var(--line);border-radius:var(--r);background:var(--paper);padding:16px;text-decoration:none;color:var(--ink);display:block}
+  .opt:hover{border-color:var(--ink)}
+  .opt h3{display:flex;align-items:center;gap:8px}
+  .opt .tagk{font-size:11px;border:1px solid var(--ink);border-radius:4px;padding:1px 6px;letter-spacing:.05em}
+  .opt .desc{font-size:13px;color:var(--ink-soft);margin:8px 0 12px}
+  .sketch{font-family:ui-monospace,Consolas,monospace;font-size:11px;line-height:1.25;white-space:pre;
+    background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:10px;color:var(--ink-soft);overflow:auto}
+  .pros{font-size:12.5px;margin-top:10px}
+  .pros b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wf-bar">
+  <span><span class="tag">DECIDE</span> &nbsp;Layout orientations — pick the template</span>
+  <span class="crumbs"><a href="../index.html">← all screens</a></span>
+</div>
+
+<div class="wrap section">
+  <div class="eyebrow">Same screen, four shells</div>
+  <h1 style="margin-top:6px">Choose a layout orientation</h1>
+  <p class="muted" style="max-width:680px">All four use the same grayscale kit and the same Search-results content — only the <b>structural orientation</b> differs. Whichever you pick becomes the shell template for all 25 screens. Open each in a new tab and resize to test mobile.</p>
+
+  <div class="opts">
+    <a class="opt" href="../public/search.html" target="_blank">
+      <h3><span class="tagk">A</span> Classic split — list + sticky map</h3>
+      <div class="desc">Horizontal top nav, results list on the left, map pinned on the right (50/50). The familiar Zillow / Property24 model.</div>
+      <div class="sketch">┌───────────────── top nav ─────────────────┐
+├──── filters ───────────────────────────────┤
+│ ▢ photo  120k Verified │   ◹ MAP            │
+│ ▢ photo  85k  Studio   │    • • pins        │
+│ ▢ photo  200k House    │   •   (sticky)     │
+└────────── list ────────┴────── map ─────────┘</div>
+      <div class="pros"><b>Best when</b> map context matters on every result, desktop-first. <b>Trade-off:</b> map eats half the width; cards stay small.</div>
+    </a>
+
+    <a class="opt" href="search-b-map-first.html" target="_blank">
+      <h3><span class="tagk">B</span> Map-first — immersive canvas</h3>
+      <div class="desc">Full-bleed map as the backdrop; a floating results tray + pill filters sit over it. Airbnb-style.</div>
+      <div class="sketch">┌───────────────── top nav ─────────────────┐
+│███ ┌── tray ──┐  •120k   [Type][Price] ████│
+│███ │▢ 120k    │      •85k              █████│
+│███ │▢ 85k     │   •200k                █████│
+│███ └──────────┘        •60k    MAP CANVAS ██│
+└─────────────────────────────────────────────┘</div>
+      <div class="pros"><b>Best when</b> neighborhood/location leads the decision (very true in Douala). <b>Trade-off:</b> heavier, map-tile dependent, less photo space.</div>
+    </a>
+
+    <a class="opt" href="search-c-grid.html" target="_blank">
+      <h3><span class="tagk">C</span> Content grid — Etsy-style</h3>
+      <div class="desc">Top nav + filter bar, then a wide photo-forward card grid. Map lives behind a floating "Map view" button.</div>
+      <div class="sketch">┌───────────────── top nav ─────────────────┐
+├──── filters ───────────────────────────────┤
+│ ▢▢▢▢   ▢▢▢▢   ▢▢▢▢   ▢▢▢▢                    │
+│ 120k   85k    200k   60k                     │
+│ ▢▢▢▢   ▢▢▢▢   ▢▢▢▢   ▢▢▢▢          [🗺 Map]  │
+└─────────────── card grid ───────────────────┘</div>
+      <div class="pros"><b>Best when</b> photos sell and density matters; matches the brief's Etsy reference; most mobile-friendly. <b>Trade-off:</b> map is secondary.</div>
+    </a>
+
+    <a class="opt" href="search-d-sidebar.html" target="_blank">
+      <h3><span class="tagk">D</span> Sidebar app shell</h3>
+      <div class="desc">Left vertical icon nav + persistent filter rail + results column. Feels like a web app, one frame for public AND every authed screen.</div>
+      <div class="sketch">┌──┬──────────── search bar ─────────────────┐
+│◇ │ FILTERS  │ ▢ 120k  Verified  ★4.8        │
+│⌕ │ ▢ type   │ ▢ 85k   Studio                │
+│♡ │ ▢ price  │ ▢ 200k  House                 │
+│✉ │ ▢ rooms  │   (list / grid)               │
+└──┴──────────┴────────────────────────────────┘</div>
+      <div class="pros"><b>Best when</b> the product is dashboard-heavy (renter + agent have many authed screens) and you want one consistent shell. <b>Trade-off:</b> more "app" than "marketplace site," less marketing-friendly for the public funnel.</div>
+    </a>
+  </div>
+
+  <div class="note" style="margin-top:18px">These aren't mutually exclusive forever — e.g. you can ship grid (C) for public search and a sidebar shell (D) for authed areas. But picking one <b>primary</b> orientation now keeps the 25 screens coherent.</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search results · DrymHome wireframe</title>
+<link rel="stylesheet" href="../assets/wf.css">
+<style>
+  .results-layout{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:calc(100vh - 180px)}
+  .results-col{padding:18px 20px;overflow:auto}
+  /* map sticks just under the pinned filter bar (chrome height + filter height) */
+  .map-col{position:sticky;top:calc(var(--wf-bar-h) + 51px);height:calc(100vh - var(--wf-bar-h) - 70px);padding:18px 20px 18px 0}
+
+  /* sticky filter bar: pinned flush under the wf chrome (no gap), semi-transparent
+     so list content scrolls visibly behind it */
+  .filterbar{position:sticky;top:var(--wf-bar-h);z-index:40;padding:12px 0;
+    background:rgba(255,255,255,.72);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    border-bottom:1px solid rgba(210,214,217,.55)}
+
+  /* search relocated below the nav — only shown < sm */
+  .sub-search{display:none;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 0}
+  /* the 🗺 map toggle is only useful when the map column is hidden (< lg) */
+  .map-toggle{display:none}
+
+  .res-card{display:grid;grid-template-columns:170px 1fr;gap:14px;border:1px solid var(--line);
+    border-radius:var(--r);background:var(--paper);overflow:hidden;text-decoration:none;color:var(--ink)}
+  .res-card:hover{border-color:var(--ink)}
+  .res-card .ph.img{aspect-ratio:auto;height:100%;min-height:130px}
+
+  /* < lg (1024): drop the map column, list goes full width, expose the map toggle */
+  @media (max-width:1023.98px){
+    .results-layout{grid-template-columns:1fr}
+    .map-col{display:none}
+    .map-toggle{display:inline-flex}
+  }
+  /* < sm (640): move the nav search bar into its own row below the nav, stack cards */
+  @media (max-width:639.98px){
+    .nav-search{display:none}
+    .sub-search{display:block}
+    .res-card{grid-template-columns:1fr}
+    .res-card .ph.img{min-height:150px}
+
+    /* filter chips: single-row horizontal scroll — content that overflows the
+       screen width scrolls sideways instead of wrapping, so every filter stays
+       reachable. Scrollbar hidden; the clipped trailing chip hints scrollability.
+       NB: selector must out-specify the kit's `.row.wrap-row` (2 classes), so we
+       scope under `.filterbar`. */
+    .filterbar .filter-chips{
+      flex-wrap:nowrap;
+      overflow-x:auto;
+      overflow-y:hidden;
+      gap:10px;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;                  /* Firefox */
+    }
+    .filterbar .filter-chips::-webkit-scrollbar{display:none}   /* WebKit */
+    .filterbar .filter-chips .chip{flex:0 0 auto}              /* natural width, never shrink */
+  }
+</style>
+</head>
+<body>
+
+<div class="wf-bar">
+  <span><span class="tag">PUBLIC</span> &nbsp;Search results (list ⇄ map)</span>
+  <span class="crumbs"><a href="../index.html">← all screens</a> &nbsp;·&nbsp; <a href="landing.html">Landing</a></span>
+</div>
+
+<!-- top nav -->
+<div class="topnav">
+  <div class="wrap">
+    <a class="logo" href="landing.html" style="text-decoration:none">◇ DrymHome</a>
+    <div class="col nav-search" style="max-width:380px"><div class="input block">📍 Douala, Makepe</div></div>
+    <span class="navspacer"></span>
+    <a class="btn sm hide-md">Log in</a>
+    <a class="btn sm primary">Sign up</a>
+  </div>
+</div>
+
+<!-- search relocated below nav (< sm only) -->
+<div class="sub-search">
+  <div class="wrap"><div class="input block">📍 Douala, Makepe</div></div>
+</div>
+
+<!-- filter bar -->
+<div class="filterbar">
+  <div class="wrap filter-chips row wrap-row center">
+    <span class="chip on">All types ▾</span>
+    <span class="chip">Price ▾</span>
+    <span class="chip">Rooms ▾</span>
+    <span class="chip">Amenities ▾</span>
+    <span class="chip">✓ Verified only</span>
+    <span class="navspacer hide-md"></span>
+    <span class="chip hide-md">Sort: Relevance ▾</span>
+    <span class="chip map-toggle">🗺 Map</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="row between center" style="padding:14px 0 4px">
+    <div><b>48 homes</b> <span class="muted small">in Makepe & nearby</span></div>
+    <a class="small muted hide-mobile">Save this search 🔔</a>
+  </div>
+  <div class="note" style="margin-bottom:6px">Saving a search seeds alerts (a built backend feature). For guests, "Save search" routes through sign-up first.</div>
+</div>
+
+<!-- split: results list + sticky map -->
+<div class="wrap">
+  <div class="results-layout">
+    <!-- LIST -->
+    <div class="results-col stack">
+      <a class="res-card" href="#">
+        <div class="ph img">Photo</div>
+        <div class="body lines" style="padding:13px">
+          <div class="row between center"><b>120,000 FCFA<span class="muted small">/mo</span></b><span class="badge">Verified</span></div>
+          <div class="small">2 rooms · 60m² · Makepe Rond-point</div>
+          <div class="row center" style="gap:8px"><span class="avatar" style="width:24px;height:24px;background:var(--ph-2);border:1px solid var(--line)"></span><span class="small muted">Agent · ★ 4.8 · Trust 92</span></div>
+          <div class="row" style="gap:6px"><span class="badge">Water ✓</span><span class="badge">Prepaid ⚡</span></div>
+        </div>
+      </a>
+      <a class="res-card" href="#"><div class="ph img">Photo</div><div class="body lines" style="padding:13px"><div class="row between center"><b>85,000 FCFA<span class="muted small">/mo</span></b><span class="badge">Verified</span></div><div class="small">Studio · 30m² · Bonamoussadi</div><div class="row center" style="gap:8px"><span class="avatar" style="width:24px;height:24px;background:var(--ph-2);border:1px solid var(--line)"></span><span class="small muted">Agent · ★ 4.5 · Trust 80</span></div><div class="row" style="gap:6px"><span class="badge">Water ~</span></div></div></a>
+      <a class="res-card" href="#"><div class="ph img">Photo</div><div class="body lines" style="padding:13px"><div class="row between center"><b>200,000 FCFA<span class="muted small">/mo</span></b><span class="badge">Verified</span></div><div class="small">House · 4 rooms · Bonapriso</div><div class="row center" style="gap:8px"><span class="avatar" style="width:24px;height:24px;background:var(--ph-2);border:1px solid var(--line)"></span><span class="small muted">Agent · ★ 4.9 · Trust 96</span></div></div></a>
+      <a class="res-card" href="#"><div class="ph img">Photo</div><div class="body lines" style="padding:13px"><div class="row between center"><b>60,000 FCFA<span class="muted small">/mo</span></b><span class="badge" style="border-style:dashed">Unverified</span></div><div class="small">Room · Ndokotti</div><div class="row center" style="gap:8px"><span class="avatar" style="width:24px;height:24px;background:var(--ph-2);border:1px solid var(--line)"></span><span class="small muted">Agent · unverified</span></div></div></a>
+      <div class="note">Unverified-agent listings rank lower — verified agents get search priority and the badge renters trust. Anti-scam is reputation-based; DrymHome never handles visit payments.</div>
+      <div class="row center" style="justify-content:center;padding:8px"><a class="btn">Load more</a></div>
+    </div>
+
+    <!-- MAP -->
+    <div class="map-col hide-mobile">
+      <div class="map" style="height:100%">
+        <span class="pin" style="left:30%;top:28%">120k</span>
+        <span class="pin" style="left:58%;top:40%">85k</span>
+        <span class="pin" style="left:44%;top:62%">200k</span>
+        <span class="pin" style="left:72%;top:70%">60k</span>
+        <div class="note" style="position:absolute;left:12px;bottom:12px;max-width:240px">Leaflet + OSM. Free tier = pins (location + price). Heatmaps/neighborhood scores are gated behind paid tiers.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

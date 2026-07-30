@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renter dashboard · DrymHome wireframe</title>
+<link rel="stylesheet" href="../assets/wf.css">
+</head>
+<body>
+
+<div class="wf-bar">
+  <span><span class="tag">RENTER</span> &nbsp;Dashboard <span style="opacity:.6">— authed shell template</span></span>
+  <span class="crumbs"><a href="../index.html">← all screens</a> &nbsp;·&nbsp; <a href="../public/search.html">Search</a></span>
+</div>
+
+<!-- ===== GLOBAL TOP BAR ===== -->
+<header class="appbar">
+  <span class="logo">◇ DrymHome</span>
+  <div class="col hide-md" style="max-width:360px"><div class="input block">🔎 Search neighborhoods, listings…</div></div>
+  <span class="navspacer"></span>
+  <a class="bell" title="Notifications">🔔<span class="dot">3</span></a>
+  <a class="me"><span class="avatar" style="width:32px;height:32px"></span><span class="small hide-md">Awa N. ▾</span></a>
+</header>
+
+<!-- ===== SHELL: sidebar + main ===== -->
+<div class="appshell">
+
+  <!-- SIDEBAR (lg full · md icon-rail · hidden <md) -->
+  <aside class="appside">
+    <div class="role-chip"><span>🏠 Renter</span><span class="muted">▾</span></div>
+    <a class="navitem on"><span class="ic">⌂</span><span class="label">Dashboard</span></a>
+    <a class="navitem" href="../public/search.html"><span class="ic">⌕</span><span class="label">Search</span></a>
+    <a class="navitem"><span class="ic">♡</span><span class="label">Saved</span></a>
+    <a class="navitem"><span class="ic">◷</span><span class="label">Visits</span></a>
+    <a class="navitem"><span class="ic">✉</span><span class="label">Messages</span></a>
+    <a class="navitem"><span class="ic">★</span><span class="label">Reviews</span></a>
+    <span class="navfill"></span>
+    <a class="navitem"><span class="ic">◆</span><span class="label">Upgrade</span></a>
+    <a class="navitem"><span class="ic">⚙</span><span class="label">Settings</span></a>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="appmain stack-lg">
+
+    <!-- verification nudge (unverified renters) -->
+    <div class="note">⚠ <b>Verify your identity</b> to unlock reviews, the map insights, and visit booking. <a style="text-decoration:underline">Verify now →</a></div>
+
+    <div class="lines"><h1>Welcome back, Awa</h1><span class="muted">Here's what's happening with your search.</span></div>
+
+    <!-- quick stats -->
+    <div class="grid cols-4">
+      <div class="box lines"><div class="eyebrow">Saved listings</div><b style="font-size:22px">12</b></div>
+      <div class="box lines"><div class="eyebrow">Upcoming visits</div><b style="font-size:22px">2</b></div>
+      <div class="box lines"><div class="eyebrow">Unread messages</div><b style="font-size:22px">3</b></div>
+      <div class="box lines"><div class="eyebrow">Saved searches</div><b style="font-size:22px">4</b></div>
+    </div>
+
+    <!-- saved searches / alerts -->
+    <div class="lines">
+      <div class="row between center"><h2>Saved searches</h2><a class="small muted">Manage</a></div>
+      <div class="box row between center"><div class="small"><b>Makepe · 2 rooms · ≤120k</b><div class="muted">8 new since last week</div></div><span class="chip on">🔔 Alerts on</span></div>
+      <div class="box row between center"><div class="small"><b>Bonamoussadi · studio · ≤90k</b><div class="muted">3 new</div></div><span class="chip">🔕 Alerts off</span></div>
+      <div class="note">Saved searches feed the alert system (a built backend feature) — new matching listings notify the renter.</div>
+    </div>
+
+    <!-- recently saved -->
+    <div class="lines">
+      <div class="row between center"><h2>Recently saved</h2><a class="small muted">View all →</a></div>
+      <div class="grid cols-3">
+        <a class="card" href="../public/listing-detail.html" style="text-decoration:none"><div class="ph img">Photo</div><div class="body lines"><div class="row between center"><b>120k</b><span class="badge">Verified</span></div><div class="small muted">2rm · Makepe</div></div></a>
+        <a class="card" href="../public/listing-detail.html" style="text-decoration:none"><div class="ph img">Photo</div><div class="body lines"><div class="row between center"><b>85k</b><span class="badge">Verified</span></div><div class="small muted">Studio · Bonamoussadi</div></div></a>
+        <a class="card" href="../public/listing-detail.html" style="text-decoration:none"><div class="ph img">Photo</div><div class="body lines"><div class="row between center"><b>95k</b><span class="badge">Verified</span></div><div class="small muted">Studio · Logpom</div></div></a>
+      </div>
+    </div>
+
+    <!-- upcoming visits -->
+    <div class="lines">
+      <div class="row between center"><h2>Upcoming visits</h2><a class="small muted">All visits →</a></div>
+      <div class="box row between center">
+        <div class="row center" style="gap:12px"><span class="avatar"></span><div class="small"><b>2-room · Makepe</b><div class="muted">Sat 28 May, 10:00 · with Jean M.</div></div></div>
+        <span class="badge">Confirmed</span>
+      </div>
+      <div class="box row between center">
+        <div class="row center" style="gap:12px"><span class="avatar"></span><div class="small"><b>Studio · Bonamoussadi</b><div class="muted">Mon 30 May, 15:00 · with Paul T.</div></div></div>
+        <span class="badge">Pending</span>
+      </div>
+      <div class="note">Visits are tracked on-platform for accountability (no-shows hit trust scores) — but DrymHome holds no money; the visit fee is arranged directly with the agent.</div>
+    </div>
+  </main>
+</div>
+
+<!-- ===== BOTTOM TAB BAR (mobile <md) ===== -->
+<nav class="apptabs">
+  <a class="on"><span class="ic">⌂</span>Home</a>
+  <a><span class="ic">♡</span>Saved</a>
+  <a><span class="ic">◷</span>Visits</a>
+  <a><span class="ic">✉</span>Chat</a>
+  <a><span class="ic">⚙</span>More</a>
+</nav>
+
+</body>
+</html>

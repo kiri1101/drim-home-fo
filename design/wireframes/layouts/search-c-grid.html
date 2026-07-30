@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Variant C · Content grid · DrymHome wireframe</title>
+<link rel="stylesheet" href="../assets/wf.css">
+<style>
+  .gridcards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:1080px){.gridcards{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:760px){.gridcards{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.gridcards{grid-template-columns:1fr}}
+  .maptoggle{position:fixed;right:20px;bottom:20px;z-index:50;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+</style>
+</head>
+<body>
+<div class="wf-bar">
+  <span><span class="tag">VARIANT C</span> &nbsp;Content grid (Etsy-style, photo-forward)</span>
+  <span class="crumbs"><a href="compare.html">← compare all 4</a></span>
+</div>
+
+<div class="topnav">
+  <div class="wrap">
+    <span class="logo">◇ DrymHome</span>
+    <div class="col" style="max-width:440px"><div class="input block">📍 Search a neighborhood…</div></div>
+    <span class="navspacer"></span>
+    <a class="btn sm hide-mobile">Log in</a>
+    <a class="btn sm primary">Sign up</a>
+  </div>
+</div>
+
+<!-- filter bar -->
+<div class="filterbar" style="position:sticky;top:62px;z-index:40;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0">
+  <div class="wrap row wrap-row center">
+    <span class="chip on">All types ▾</span><span class="chip">Price ▾</span>
+    <span class="chip">Rooms ▾</span><span class="chip">Amenities ▾</span><span class="chip">✓ Verified</span>
+    <span class="navspacer hide-mobile"></span>
+    <span class="chip hide-mobile">Sort ▾</span>
+  </div>
+</div>
+
+<div class="wrap section">
+  <div class="row between center" style="margin-bottom:14px">
+    <div><b>48 homes</b> <span class="muted small">in Makepe & nearby</span></div>
+    <a class="small muted hide-mobile">Save this search 🔔</a>
+  </div>
+
+  <div class="gridcards">
+    <a class="card" href="#" style="text-decoration:none"><div class="ph img">Photo</div><div class="body lines"><div class="row between center"><b>120k</b><span class="badge">Verified</span></div><div class="small muted">2rm · Makepe</div><div class="small muted">★4.8 · Trust 92</div></div></a>
+    <a class="card" href="#" style="text-decoration:none"><div class="ph img">Photo</div><div class="body lines"><div class="row between center"><b>85k</b><span class="badge">Verified</span></div><div class="small muted">Studio · Bonamoussadi</div><div class="small muted">★4.5 · Trust 80</div></div></a>
+    <a class="card" href="#" style="text-decoration:none"><div class="ph img">Photo</div><div class="body lines"><div class="row between center"><b>200k</b><span class="badge">Verified</span></div><div class="small muted">House · Bonapriso</div><div class="small muted">★4.9 · Trust 96</div></div></a>
+    <a class="card" href="#" style="text-decoration:none"><div class="ph img">Photo</div><div class="body lines"><div class="row between center"><b>60k</b><span class="badge" style="border-style:dashed">Unverified</span></div><div class="small muted">Room · Ndokotti</div><div class="small muted">unverified agent</div></div></a>
+    <a class="card" href="#" style="text-decoration:none"><div class="ph img">Photo</div><div class="body lines"><div class="row between center"><b>150k</b><span class="badge">Verified</span></div><div class="small muted">2rm · Logpom</div></div></a>
+    <a class="card" href="#" style="text-decoration:none"><div class="ph img">Photo</div><div class="body lines"><div class="row between center"><b>95k</b><span class="badge">Verified</span></div><div class="small muted">Studio · Akwa</div></div></a>
+    <a class="card" href="#" style="text-decoration:none"><div class="ph img">Photo</div><div class="body lines"><div class="row between center"><b>300k</b><span class="badge">Verified</span></div><div class="small muted">House · Bonapriso</div></div></a>
+    <a class="card" href="#" style="text-decoration:none"><div class="ph img">Photo</div><div class="body lines"><div class="row between center"><b>70k</b><span class="badge">Verified</span></div><div class="small muted">Room · Deido</div></div></a>
+  </div>
+
+  <div class="note" style="margin-top:18px">Photo-forward grid maximizes listing density — mirrors the Etsy inspiration in the brief. Map is one tap away via the floating button, not always on screen.</div>
+</div>
+
+<a class="btn primary maptoggle">🗺 Map view</a>
+</body>
+</html>

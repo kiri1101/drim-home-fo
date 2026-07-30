@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DrymHome · Client App Wireframes</title>
+<link rel="stylesheet" href="assets/wf.css">
+<style>
+  .hub-head{padding:40px 0 10px}
+  .legend{display:flex;gap:16px;font-size:13px;color:var(--ink-soft);margin-top:6px}
+  .legend .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  .group{margin-top:26px}
+  .group h2{display:flex;align-items:center;gap:10px}
+  .group .count{font-size:12px;color:var(--ink-soft);font-weight:400}
+  .screens{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+  .scr{display:block;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);
+    padding:13px 14px;text-decoration:none;color:var(--ink)}
+  .scr:hover{border-color:var(--ink)}
+  .scr .name{font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .scr .desc{font-size:12px;color:var(--ink-soft);margin-top:4px;line-height:1.4}
+  .scr.todo{opacity:.55;cursor:default;border-style:dashed}
+  .pill{font-size:10px;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;padding:2px 6px;border:1px solid}
+  .pill.done{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .pill.next{background:var(--note);color:var(--note-ink);border-color:var(--note-line)}
+  .pill.todo{color:var(--ink-soft);border-color:var(--line-strong)}
+  @media(max-width:860px){.screens{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="wf-bar">
+  <span><span class="tag">WIREFRAMES</span> &nbsp;DrymHome — Client App (drim-home-fo)</span>
+  <span class="crumbs">low-fidelity · grayscale · responsive (resize to ~375px for mobile)</span>
+</div>
+
+<div class="wrap">
+  <div class="hub-head">
+    <div class="eyebrow">Sitemap &amp; Progress Hub</div>
+    <h1 style="font-size:30px;margin-top:6px">DrymHome client app — wireframes</h1>
+    <p class="muted" style="max-width:640px">Every screen maps to a real backend endpoint. Built screens are clickable; greyed screens are queued. The whole visual convention lives in <code>assets/wf.css</code>.</p>
+    <div class="legend">
+      <span><span class="pill done">Built</span> ready to review</span>
+      <span><span class="pill next">Next</span> building now</span>
+      <span><span class="pill todo">Queued</span> not started</span>
+    </div>
+  </div>
+
+  <!-- PUBLIC -->
+  <div class="group">
+    <h2>🌐 Public <span class="count">unauthenticated · the discovery funnel</span></h2>
+    <div class="screens">
+      <a class="scr" href="public/landing.html">
+        <div class="name">Landing / Home <span class="pill done">Built</span></div>
+        <div class="desc">Value prop, search entry, "trust the search" framing.</div>
+      </a>
+      <a class="scr" href="public/search.html">
+        <div class="name">Search results <span class="pill done">Built</span></div>
+        <div class="desc">List ⇄ map, filters (location, price, rooms, type).</div>
+      </a>
+      <a class="scr" href="public/listing-detail.html">
+        <div class="name">Listing detail <span class="pill done">Built</span></div>
+        <div class="desc">Photos, property info, agent card, trust badges, book-visit CTA.</div>
+      </a>
+      <a class="scr" href="public/agent-profile.html">
+        <div class="name">Agent public profile <span class="pill done">Built</span></div>
+        <div class="desc">Verified badge, portfolio, ratings, zone coverage.</div>
+      </a>
+      <a class="scr" href="public/auth.html">
+        <div class="name">Auth (social + role) <span class="pill done">Built</span></div>
+        <div class="desc">Google / Facebook / Apple login, renter vs agent choice.</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ONBOARDING -->
+  <div class="group">
+    <h2>🚪 Onboarding <span class="count">post-signup</span></h2>
+    <div class="screens">
+      <div class="scr todo"><div class="name">Renter — situation branch <span class="pill todo">Queued</span></div><div class="desc">Renting now / first rental / rented before / for someone else.</div></div>
+      <div class="scr todo"><div class="name">Renter — search prefs <span class="pill todo">Queued</span></div><div class="desc">Type, budget, neighborhoods, move timeline (soft-gated).</div></div>
+      <div class="scr todo"><div class="name">Agent — profile setup <span class="pill todo">Queued</span></div><div class="desc">Agency, zones, experience.</div></div>
+      <div class="scr todo"><div class="name">Agent — first listing <span class="pill todo">Queued</span></div><div class="desc">Guided create-first-listing flow.</div></div>
+      <div class="scr todo"><div class="name">Identity verification <span class="pill todo">Queued</span></div><div class="desc">CNI/passport upload + live selfie.</div></div>
+    </div>
+  </div>
+
+  <!-- RENTER -->
+  <div class="group">
+    <h2>🏠 Renter <span class="count">authenticated</span></h2>
+    <div class="screens">
+      <a class="scr" href="renter/dashboard.html"><div class="name">Dashboard / saved <span class="pill done">Built</span></div><div class="desc">Saved listings + saved searches & alerts. <b>Authed shell template.</b></div></a>
+      <div class="scr todo"><div class="name">Visit bookings list <span class="pill todo">Queued</span></div><div class="desc">All visits + status (upcoming · completed · no-show).</div></div>
+      <div class="scr todo"><div class="name">Visit detail <span class="pill todo">Queued</span></div><div class="desc">Confirm attendance · no-show / dispute (reputation, no money held).</div></div>
+      <div class="scr todo"><div class="name">Billing &amp; receipts <span class="pill todo">Queued</span></div><div class="desc">Subscription payments &amp; receipts via CinetPay. No wallet/balance — money only flows to us for our service.</div></div>
+      <div class="scr todo"><div class="name">Leave review <span class="pill todo">Queued</span></div><div class="desc">Property + agent + environment ratings.</div></div>
+      <div class="scr todo"><div class="name">Subscription / upgrade <span class="pill todo">Queued</span></div><div class="desc">Free / Explorer / Premium + map insights.</div></div>
+    </div>
+  </div>
+
+  <!-- AGENT -->
+  <div class="group">
+    <h2>🧑‍💼 Agent <span class="count">authenticated</span></h2>
+    <div class="screens">
+      <div class="scr todo"><div class="name">Agent dashboard <span class="pill todo">Queued</span></div><div class="desc">Listings, incoming visit requests, messages, reviews.</div></div>
+      <div class="scr todo"><div class="name">Listing management <span class="pill todo">Queued</span></div><div class="desc">Create/edit, media, status lifecycle.</div></div>
+      <div class="scr todo"><div class="name">Visit requests <span class="pill todo">Queued</span></div><div class="desc">Accept / confirm · no-show tracking.</div></div>
+      <div class="scr todo"><div class="name">Subscription <span class="pill todo">Queued</span></div><div class="desc">Free / Pro / Premium (analytics, featured, CRM).</div></div>
+    </div>
+  </div>
+
+  <!-- SHARED -->
+  <div class="group">
+    <h2>🔗 Shared / system</h2>
+    <div class="screens">
+      <div class="scr todo"><div class="name">Chat / messages <span class="pill todo">Queued</span></div><div class="desc">Real-time: text, voice notes, files, receipts, typing.</div></div>
+      <div class="scr todo"><div class="name">Notifications <span class="pill todo">Queued</span></div><div class="desc">In-app center.</div></div>
+      <div class="scr todo"><div class="name">Settings <span class="pill todo">Queued</span></div><div class="desc">Account, verification, notif prefs, timezone.</div></div>
+      <div class="scr todo"><div class="name">Report + dispute <span class="pill todo">Queued</span></div><div class="desc">Contextual flows.</div></div>
+    </div>
+  </div>
+
+  <div style="height:50px"></div>
+</div>
+</body>
+</html>

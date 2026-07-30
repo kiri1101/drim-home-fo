@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent profile · DrymHome wireframe</title>
+<link rel="stylesheet" href="../assets/wf.css">
+<style>
+  /* profile header: avatar + info + CTA; stacks under md */
+  .agent-head{display:flex;gap:20px;align-items:flex-start}
+  .agent-head .cta{margin-left:auto;display:flex;flex-direction:column;gap:8px;min-width:200px}
+  .portfolio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+  @media (max-width:1023.98px){ .portfolio{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:767.98px){
+    .agent-head{flex-direction:column}
+    .agent-head .cta{margin-left:0;min-width:0;width:100%}
+  }
+  @media (max-width:639.98px){ .portfolio{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div class="wf-bar">
+  <span><span class="tag">PUBLIC</span> &nbsp;Agent public profile</span>
+  <span class="crumbs"><a href="../index.html">← all screens</a> &nbsp;·&nbsp; <a href="search.html">Search</a> &nbsp;·&nbsp; <a href="listing-detail.html">Listing</a></span>
+</div>
+
+<!-- top nav -->
+<div class="topnav">
+  <div class="wrap">
+    <a class="logo" href="landing.html" style="text-decoration:none">◇ DrymHome</a>
+    <div class="col hide-md" style="max-width:340px"><div class="input block">📍 Douala, Makepe</div></div>
+    <span class="navspacer"></span>
+    <a class="btn sm hide-md">Log in</a>
+    <a class="btn sm primary">Sign up</a>
+  </div>
+</div>
+
+<div class="wrap section">
+  <!-- header -->
+  <div class="box">
+    <div class="agent-head">
+      <span class="avatar lg"></span>
+      <div class="col lines">
+        <div class="row center" style="gap:10px"><h1>Jean Mballa</h1><span class="badge solid">✓ Verified agent</span></div>
+        <div class="muted">Independent agent · Member since 2024</div>
+        <div class="row wrap-row" style="gap:8px">
+          <span class="chip">★ 4.8 (37)</span><span class="chip">Trust 92</span><span class="chip">Replies in ~2h</span>
+        </div>
+        <div class="small muted">Zones: Makepe · Bonamoussadi · Logpom · Ndokotti</div>
+      </div>
+      <div class="cta">
+        <a class="btn primary block">💬 Contact agent</a>
+        <a class="btn block">♡ Follow</a>
+        <a class="small muted" style="text-align:center">⚑ Report agent</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- stats -->
+  <div class="grid cols-4" style="margin-top:18px">
+    <div class="box lines"><div class="eyebrow">Active listings</div><b style="font-size:22px">14</b></div>
+    <div class="box lines"><div class="eyebrow">Deals closed</div><b style="font-size:22px">58</b></div>
+    <div class="box lines"><div class="eyebrow">Avg rating</div><b style="font-size:22px">4.8</b></div>
+    <div class="box lines"><div class="eyebrow">Response time</div><b style="font-size:22px">~2h</b></div>
+  </div>
+
+  <!-- tabs -->
+  <div class="tabs" style="margin-top:24px">
+    <div class="tab on">Listings (14)</div>
+    <div class="tab">Reviews (37)</div>
+    <div class="tab">About</div>
+  </div>
+
+  <!-- portfolio -->
+  <div class="portfolio" style="margin-top:18px">
+    <a class="card" href="listing-detail.html" style="text-decoration:none"><div class="ph img">Photo</div><div class="body lines"><div class="row between center"><b>120k</b><span class="badge">Verified</span></div><div class="small muted">2rm · Makepe</div></div></a>
+    <a class="card" href="listing-detail.html" style="text-decoration:none"><div class="ph img">Photo</div><div class="body lines"><div class="row between center"><b>85k</b><span class="badge">Verified</span></div><div class="small muted">Studio · Bonamoussadi</div></div></a>
+    <a class="card" href="listing-detail.html" style="text-decoration:none"><div class="ph img">Photo</div><div class="body lines"><div class="row between center"><b>200k</b><span class="badge">Verified</span></div><div class="small muted">House · Logpom</div></div></a>
+    <a class="card" href="listing-detail.html" style="text-decoration:none"><div class="ph img">Photo</div><div class="body lines"><div class="row between center"><b>95k</b><span class="badge">Verified</span></div><div class="small muted">Studio · Ndokotti</div></div></a>
+    <a class="card" href="listing-detail.html" style="text-decoration:none"><div class="ph img">Photo</div><div class="body lines"><div class="row between center"><b>150k</b><span class="badge">Verified</span></div><div class="small muted">2rm · Makepe</div></div></a>
+    <a class="card" href="listing-detail.html" style="text-decoration:none"><div class="ph img">Photo</div><div class="body lines"><div class="row between center"><b>70k</b><span class="badge">Verified</span></div><div class="small muted">Room · Bonamoussadi</div></div></a>
+  </div>
+
+  <div class="note" style="margin-top:18px">Verified badge + trust score + response-time come from the backend's trust/verification system. Only verified agents rank high and earn the badge renters trust. DrymHome never handles money — protection is reputation-based (trust scores, reviews, no-show penalties, reports).</div>
+</div>
+
+</body>
+</html>

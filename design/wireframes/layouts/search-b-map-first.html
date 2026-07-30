@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Variant B · Map-first · DrymHome wireframe</title>
+<link rel="stylesheet" href="../assets/wf.css">
+<style>
+  .canvas{position:relative;height:calc(100vh - 110px)}
+  .canvas .map{position:absolute;inset:0;border:0;border-radius:0;min-height:0}
+  .tray{position:absolute;top:16px;left:16px;width:360px;max-height:calc(100% - 32px);overflow:auto;
+    background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:var(--r);padding:14px;
+    box-shadow:0 6px 22px rgba(0,0,0,.12)}
+  .floatfilters{position:absolute;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;
+    background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 8px;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+  .mini-card{display:grid;grid-template-columns:84px 1fr;gap:10px;border:1px solid var(--line);
+    border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink)}
+  .mini-card .ph.img{aspect-ratio:auto;height:100%;min-height:74px}
+  .mini-card .body{padding:9px}
+  @media(max-width:860px){
+    .tray{position:static;width:auto;max-height:none;box-shadow:none;margin:12px;border-radius:var(--r)}
+    .canvas{height:auto}
+    .canvas .map{position:relative;height:260px;border-radius:var(--r);margin:12px}
+    .floatfilters{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wf-bar">
+  <span><span class="tag">VARIANT B</span> &nbsp;Map-first / immersive (Airbnb-style)</span>
+  <span class="crumbs"><a href="compare.html">← compare all 4</a></span>
+</div>
+
+<div class="topnav">
+  <div class="wrap">
+    <span class="logo">◇ DrymHome</span>
+    <div class="col" style="max-width:340px"><div class="input block">📍 Douala, Makepe</div></div>
+    <span class="navspacer"></span>
+    <a class="btn sm primary">Sign up</a>
+  </div>
+</div>
+
+<div class="canvas">
+  <div class="map"></div>
+  <span class="pin" style="left:40%;top:30%">120k</span>
+  <span class="pin" style="left:62%;top:46%">85k</span>
+  <span class="pin" style="left:50%;top:66%">200k</span>
+  <span class="pin" style="left:75%;top:72%">60k</span>
+
+  <div class="floatfilters hide-mobile">
+    <span class="chip on">Type ▾</span><span class="chip">Price ▾</span>
+    <span class="chip">Rooms ▾</span><span class="chip">✓ Verified</span>
+  </div>
+
+  <div class="tray stack">
+    <div class="row between center"><b>48 homes</b><span class="chip sm">🗺 List view</span></div>
+    <a class="mini-card" href="#"><div class="ph img">Photo</div><div class="body lines"><b class="small">120,000 FCFA</b><div class="small muted">2rm · Makepe · ★4.8</div></div></a>
+    <a class="mini-card" href="#"><div class="ph img">Photo</div><div class="body lines"><b class="small">85,000 FCFA</b><div class="small muted">Studio · Bonamoussadi</div></div></a>
+    <a class="mini-card" href="#"><div class="ph img">Photo</div><div class="body lines"><b class="small">200,000 FCFA</b><div class="small muted">House · Bonapriso · ★4.9</div></div></a>
+    <a class="mini-card" href="#"><div class="ph img">Photo</div><div class="body lines"><b class="small">60,000 FCFA</b><div class="small muted">Room · Ndokotti</div></div></a>
+    <div class="note">Map is the canvas; results float over it. Best for location-led search (neighborhood matters in Douala). Map insights still tier-gated.</div>
+  </div>
+</div>
+</body>
+</html>

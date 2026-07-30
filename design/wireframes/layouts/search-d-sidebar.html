@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Variant D · Sidebar app shell · DrymHome wireframe</title>
+<link rel="stylesheet" href="../assets/wf.css">
+<style>
+  .app{display:grid;grid-template-columns:74px 1fr;min-height:calc(100vh - 34px)}
+  .rail{background:var(--paper);border-right:1px solid var(--line);padding:16px 0;display:flex;
+    flex-direction:column;align-items:center;gap:6px;position:sticky;top:34px;height:calc(100vh - 34px)}
+  .rail .ic{width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    color:var(--ink-soft);font-size:18px;text-decoration:none}
+  .rail .ic.on{background:var(--ink);color:#fff}
+  .rail .ic:hover{background:var(--ph)}
+  .rail .logo{font-size:20px;margin-bottom:8px}
+  .main{display:flex;flex-direction:column;min-width:0}
+  .mainbar{background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px;display:flex;gap:16px;align-items:center;position:sticky;top:34px;z-index:30}
+  .content{display:grid;grid-template-columns:240px 1fr;gap:0;flex:1;min-height:0}
+  .filters{border-right:1px solid var(--line);padding:18px;background:var(--paper)}
+  .results{padding:18px 22px;overflow:auto}
+  .res-card{display:grid;grid-template-columns:150px 1fr;gap:14px;border:1px solid var(--line);
+    border-radius:var(--r);background:var(--paper);overflow:hidden;text-decoration:none;color:var(--ink)}
+  .res-card .ph.img{aspect-ratio:auto;height:100%;min-height:118px}
+  .filter-grp{margin-bottom:18px}
+  .check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-soft);margin:7px 0}
+  .check .bx{width:15px;height:15px;border:1px solid var(--line-strong);border-radius:3px}
+  @media(max-width:860px){
+    .app{grid-template-columns:1fr}
+    .rail{flex-direction:row;height:auto;position:static;width:100%;justify-content:space-around;border-right:0;border-bottom:1px solid var(--line)}
+    .rail .logo{display:none}
+    .content{grid-template-columns:1fr}
+    .filters{display:none}
+    .res-card{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wf-bar">
+  <span><span class="tag">VARIANT D</span> &nbsp;Sidebar app shell (vertical nav + filter rail)</span>
+  <span class="crumbs"><a href="compare.html">← compare all 4</a></span>
+</div>
+
+<div class="app">
+  <!-- left icon rail -->
+  <nav class="rail">
+    <span class="logo">◇</span>
+    <a class="ic on" title="Search">⌕</a>
+    <a class="ic" title="Saved">♡</a>
+    <a class="ic" title="Visits">◷</a>
+    <a class="ic" title="Messages">✉</a>
+    <a class="ic" title="Wallet">▤</a>
+    <span style="flex:1"></span>
+    <a class="ic" title="Profile">◔</a>
+    <a class="ic" title="Settings">⚙</a>
+  </nav>
+
+  <div class="main">
+    <div class="mainbar">
+      <div class="col" style="max-width:420px"><div class="input block">📍 Douala, Makepe</div></div>
+      <span class="navspacer"></span>
+      <span class="chip hide-mobile">Sort ▾</span>
+      <a class="btn sm primary">Sign up</a>
+    </div>
+
+    <div class="content">
+      <!-- persistent filter panel -->
+      <aside class="filters">
+        <div class="eyebrow" style="margin-bottom:12px">Filters</div>
+        <div class="filter-grp"><b class="small">Type</b>
+          <div class="check"><span class="bx"></span>Studio</div>
+          <div class="check"><span class="bx"></span>Apartment</div>
+          <div class="check"><span class="bx"></span>House</div>
+          <div class="check"><span class="bx"></span>Room</div>
+        </div>
+        <div class="filter-grp"><b class="small">Price (FCFA/mo)</b>
+          <div class="row" style="gap:6px;margin-top:6px"><span class="input" style="flex:1">Min</span><span class="input" style="flex:1">Max</span></div>
+        </div>
+        <div class="filter-grp"><b class="small">Rooms</b>
+          <div class="row wrap-row" style="gap:6px;margin-top:6px"><span class="chip sm">1</span><span class="chip sm">2</span><span class="chip sm">3+</span></div>
+        </div>
+        <div class="check"><span class="bx"></span><b class="small">✓ Verified agents only</b></div>
+      </aside>
+
+      <!-- results -->
+      <div class="results stack">
+        <div class="row between center"><b>48 homes</b><a class="small muted">Save search 🔔</a></div>
+        <a class="res-card" href="#"><div class="ph img">Photo</div><div class="body lines" style="padding:13px"><div class="row between center"><b>120,000 FCFA</b><span class="badge">Verified</span></div><div class="small">2 rooms · Makepe · ★4.8 · Trust 92</div><div class="row" style="gap:6px"><span class="badge">Water ✓</span><span class="badge">Prepaid ⚡</span></div></div></a>
+        <a class="res-card" href="#"><div class="ph img">Photo</div><div class="body lines" style="padding:13px"><div class="row between center"><b>85,000 FCFA</b><span class="badge">Verified</span></div><div class="small">Studio · Bonamoussadi · ★4.5</div></div></a>
+        <a class="res-card" href="#"><div class="ph img">Photo</div><div class="body lines" style="padding:13px"><div class="row between center"><b>200,000 FCFA</b><span class="badge">Verified</span></div><div class="small">House · 4 rooms · Bonapriso · ★4.9</div></div></a>
+        <div class="note">An "app" shell: left nav rail + persistent filter panel. One consistent frame for public search AND every authed screen (saved, visits, chat, wallet). Map opens as a panel/toggle.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listing detail · DrymHome wireframe</title>
+<link rel="stylesheet" href="../assets/wf.css">
+<style>
+  /* main content + sticky booking aside (lg+); single column below lg */
+  .detail-layout{display:grid;grid-template-columns:1fr 340px;gap:26px;align-items:start}
+  .book-card{position:sticky;top:calc(var(--wf-bar-h) + 16px)}
+
+  /* photo gallery: hero + 3 thumbs (lg/md), stacks to hero + 3-col thumb row below md */
+  .gallery{display:grid;grid-template-columns:3fr 1fr;gap:8px;height:360px}
+  .gallery .main .ph{height:100%}
+  .gallery .thumbs{display:grid;grid-template-rows:repeat(3,1fr);gap:8px}
+  .gallery .thumbs .ph{height:100%;min-height:0}
+
+  @media (max-width:1023.98px){           /* < lg : aside drops below content */
+    .detail-layout{grid-template-columns:1fr}
+    .book-card{position:static}
+  }
+  @media (max-width:767.98px){            /* < md : gallery stacks */
+    .gallery{grid-template-columns:1fr;height:auto}
+    .gallery .main .ph{aspect-ratio:16/10;height:auto}
+    .gallery .thumbs{grid-template-rows:none;grid-template-columns:repeat(3,1fr);height:88px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wf-bar">
+  <span><span class="tag">PUBLIC</span> &nbsp;Listing detail</span>
+  <span class="crumbs"><a href="../index.html">← all screens</a> &nbsp;·&nbsp; <a href="search.html">Search</a> &nbsp;·&nbsp; <a href="agent-profile.html">Agent →</a></span>
+</div>
+
+<!-- top nav -->
+<div class="topnav">
+  <div class="wrap">
+    <a class="logo" href="landing.html" style="text-decoration:none">◇ DrymHome</a>
+    <div class="col hide-md" style="max-width:340px"><div class="input block">📍 Douala, Makepe</div></div>
+    <span class="navspacer"></span>
+    <a class="btn sm hide-md">Log in</a>
+    <a class="btn sm primary">Sign up</a>
+  </div>
+</div>
+
+<div class="wrap section">
+  <!-- breadcrumb -->
+  <div class="small muted" style="margin-bottom:12px"><a href="search.html" style="color:inherit">Search</a> › Makepe › <b>2-room apartment</b></div>
+
+  <!-- gallery -->
+  <div class="gallery">
+    <div class="main"><div class="ph">Main photo</div></div>
+    <div class="thumbs">
+      <div class="ph">Photo</div>
+      <div class="ph">Photo</div>
+      <div class="ph" style="position:relative">+9 photos</div>
+    </div>
+  </div>
+
+  <!-- title row -->
+  <div class="row between center" style="margin:20px 0 4px" >
+    <div class="lines">
+      <div class="row center" style="gap:10px"><h1>2-room apartment · Makepe</h1><span class="badge solid">✓ Verified</span></div>
+      <div class="muted">Makepe Rond-point, Douala · 60m²</div>
+    </div>
+    <div class="row center" style="gap:8px">
+      <span class="chip">♡ Save</span><span class="chip">⤴ Share</span>
+    </div>
+  </div>
+
+  <!-- two-column: content + booking aside -->
+  <div class="detail-layout" style="margin-top:18px">
+    <!-- CONTENT -->
+    <div class="stack-lg">
+      <!-- key facts -->
+      <div class="grid cols-4">
+        <div class="box lines"><div class="eyebrow">Rent</div><b>120,000<span class="muted small"> FCFA/mo</span></b></div>
+        <div class="box lines"><div class="eyebrow">Rooms</div><b>2</b></div>
+        <div class="box lines"><div class="eyebrow">Size</div><b>60 m²</b></div>
+        <div class="box lines"><div class="eyebrow">Type</div><b>Apartment</b></div>
+      </div>
+
+      <!-- description -->
+      <div class="lines">
+        <h2>About this place</h2>
+        <div class="bar w-90"></div><div class="bar w-90"></div><div class="bar w-75"></div><div class="bar w-50"></div>
+      </div>
+
+      <!-- resident-backed condition badges -->
+      <div class="lines">
+        <h2>Conditions <span class="muted small">— from resident reviews</span></h2>
+        <div class="grid cols-3">
+          <div class="box row center" style="gap:10px"><span class="ph" style="width:34px;height:34px;min-height:0">💧</span><div class="small"><b>Water</b><div class="muted">Intermittent · 4 reports</div></div></div>
+          <div class="box row center" style="gap:10px"><span class="ph" style="width:34px;height:34px;min-height:0">⚡</span><div class="small"><b>Electricity</b><div class="muted">Prepaid meter</div></div></div>
+          <div class="box row center" style="gap:10px"><span class="ph" style="width:34px;height:34px;min-height:0">🛣</span><div class="small"><b>Road</b><div class="muted">Paved · low flood risk</div></div></div>
+        </div>
+        <div class="note">Condition badges come from <b>resident</b> data, not the agent's claims — the trust loop. Free tier sees them; trend arrows + individual exit reviews are tier-gated.</div>
+      </div>
+
+      <!-- amenities -->
+      <div class="lines">
+        <h2>Amenities</h2>
+        <div class="row wrap-row" style="gap:8px">
+          <span class="chip">Parking</span><span class="chip">Water tank</span><span class="chip">Tiled</span>
+          <span class="chip">Gated</span><span class="chip">Balcony</span><span class="chip">Kitchen</span>
+        </div>
+      </div>
+
+      <!-- location map -->
+      <div class="lines">
+        <h2>Location</h2>
+        <div class="map" style="height:240px"><span class="pin" style="left:48%;top:50%">Here</span></div>
+      </div>
+
+      <!-- reviews -->
+      <div class="lines">
+        <div class="row between center"><h2>Reviews</h2><span class="small muted">★ 4.8 · 12 reviews</span></div>
+        <div class="box row" style="gap:12px"><span class="avatar"></span><div class="col lines"><div class="row between"><b class="small">Resident · ★★★★★</b><span class="small muted">2 weeks ago</span></div><div class="bar w-90"></div><div class="bar w-60"></div></div></div>
+        <div class="box row" style="gap:12px"><span class="avatar"></span><div class="col lines"><div class="row between"><b class="small">Resident · ★★★★☆</b><span class="small muted">1 month ago</span></div><div class="bar w-75"></div></div></div>
+      </div>
+
+      <a class="small muted" style="display:inline-block">⚑ Report this listing</a>
+    </div>
+
+    <!-- BOOKING ASIDE -->
+    <aside class="book-card">
+      <div class="box stack">
+        <!-- agent -->
+        <a href="agent-profile.html" class="row center" style="gap:12px;text-decoration:none;color:inherit">
+          <span class="avatar"></span>
+          <div class="col"><div class="row center" style="gap:6px"><b>Jean M.</b><span class="badge">✓</span></div><div class="small muted">★ 4.8 · Trust 92 · replies in ~2h</div></div>
+        </a>
+        <hr style="border:0;border-top:1px solid var(--line)">
+        <!-- visit booking — fee is off-platform/informational, never held by us -->
+        <div class="lines">
+          <div class="row between center"><span class="muted small">Agent's visit fee</span><b>3,000 FCFA</b></div>
+          <div class="note" style="margin:0">DrymHome never handles payments. You arrange the visit fee <b>directly with the agent</b> (mobile money / cash). Your safety comes from <b>verified IDs, trust scores, reviews &amp; no-show penalties</b> — not held funds.</div>
+        </div>
+        <a class="btn primary block">Book a visit</a>
+        <a class="btn block">💬 Message agent</a>
+        <div class="small muted" style="text-align:center">Verify your identity to book a visit</div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</body>
+</html>
