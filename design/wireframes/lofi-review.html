@@ -1,0 +1,1644 @@
+<title>DrymHome Lo-fi Wireframes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* ===================== Review shell ===================== */
+:root{
+  --ground:#E8EBE6; --panel:#F7F8F5; --panel-2:#EEF1EB; --ink:#192023; --muted:#566064; --faint:#7E878B;
+  --rule:#CFD5CD; --rule-strong:#A9B1A8;
+  --accent:#2B4CAD; --accent-ink:#FFFFFF; --accent-soft:#DDE3F5;
+  --ok:#2A7648; --ok-soft:#D6EBDC; --warn:#A04B14; --warn-soft:#F3DFCF; --gap:#7A5800; --gap-soft:#F4E8C2; --dec:#2B4CAD; --dec-soft:#DDE3F5;
+  --stage:#D7DCD5; --stage-dot:#C2C9C0;
+  --shadow:0 1px 2px rgba(20,28,30,.10),0 18px 40px -18px rgba(20,28,30,.40);
+  --ui:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#111416; --panel:#191D20; --panel-2:#20252A; --ink:#E2E6E3; --muted:#9AA4A7; --faint:#737D81;
+    --rule:#2A3034; --rule-strong:#3F484D;
+    --accent:#93AAF2; --accent-ink:#0D1431; --accent-soft:#232B45;
+    --ok:#78C597; --ok-soft:#18301F; --warn:#EA9D67; --warn-soft:#382417; --gap:#E2C15C; --gap-soft:#30280F; --dec:#93AAF2; --dec-soft:#232B45;
+    --stage:#0B0D0F; --stage-dot:#1E2327;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 18px 44px -16px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#111416; --panel:#191D20; --panel-2:#20252A; --ink:#E2E6E3; --muted:#9AA4A7; --faint:#737D81;
+  --rule:#2A3034; --rule-strong:#3F484D;
+  --accent:#93AAF2; --accent-ink:#0D1431; --accent-soft:#232B45;
+  --ok:#78C597; --ok-soft:#18301F; --warn:#EA9D67; --warn-soft:#382417; --gap:#E2C15C; --gap-soft:#30280F; --dec:#93AAF2; --dec-soft:#232B45;
+  --stage:#0B0D0F; --stage-dot:#1E2327;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 18px 44px -16px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--ui);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,textarea,select{font:inherit;color:inherit}
+code{font-family:var(--mono);font-size:.86em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.small{font-size:13px}.muted{color:var(--muted)}
+
+.rv-app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+.rv-rail{position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);border-right:1px solid var(--rule);padding:18px 12px 32px}
+.rv-brand{padding:0 8px 12px}
+.rv-brand b{display:block;font-size:15px;letter-spacing:-.01em}
+.rv-brand span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.rail-prog{padding:0 8px 12px;border-bottom:1px solid var(--rule);margin-bottom:8px;font-size:12px;color:var(--muted)}
+.rail-prog .track{height:4px;background:var(--rule);border-radius:2px;overflow:hidden;margin-bottom:6px}
+.rail-prog .track i{display:block;height:100%;background:var(--ok)}
+.rv-navbtn{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:6px 8px;cursor:pointer;font-size:13.5px;line-height:1.3}
+.rv-navbtn:hover{background:var(--panel-2)}
+.rv-navbtn[aria-current="page"]{background:var(--accent-soft);font-weight:600}
+.rv-navbtn .nm{flex:1;min-width:0}
+.rv-grp{margin-top:14px}
+.rv-grp h3{margin:0 0 4px;padding:0 8px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:600;display:flex;justify-content:space-between}
+.dot{width:10px;height:10px;flex:none;border-radius:50%;border:1.5px solid var(--rule-strong);display:inline-block}
+.dot.approved{background:var(--ok);border-color:var(--ok)}
+.dot.changes{background:var(--warn);border-color:var(--warn);border-radius:2px;transform:rotate(45deg) scale(.85)}
+.chg{font-family:var(--mono);font-size:10px;padding:1px 5px;border-radius:4px;border:1px solid var(--rule-strong);color:var(--muted);white-space:nowrap}
+.chg.new{border-color:var(--accent);color:var(--accent)}
+.rv-main{min-width:0;padding:22px 28px 64px}
+.rv-picker{display:none;position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--panel);border-bottom:1px solid var(--rule);padding:10px 16px;gap:10px;align-items:center}
+.rv-picker b{white-space:nowrap;font-size:13px}
+.rv-picker select{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--panel)}
+@media (max-width:1023.98px){.rv-app{grid-template-columns:1fr}.rv-rail{display:none}.rv-picker{display:flex}.rv-main{padding:14px 16px 56px}}
+
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0}
+.eyebrow button{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;letter-spacing:inherit;text-transform:inherit;font-weight:inherit;font-size:inherit}
+.rv-h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 0;text-wrap:balance;font-weight:650}
+.rv-h2{font-size:18px;letter-spacing:-.01em;margin:0 0 10px;font-weight:600;text-wrap:balance}
+.lede{max-width:66ch;color:var(--muted);font-size:15px;margin:10px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stat{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;min-width:150px}
+.stat b{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat span{display:block;font-size:12px;color:var(--muted)}
+.ov section{margin-top:36px}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0;margin:0;list-style:none;counter-reset:h}
+.howto li{counter-increment:h;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;font-size:13.5px}
+.howto li::before{content:counter(h);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--ground);font:600 11px/1 var(--mono);margin-right:8px}
+@media (max-width:767.98px){.howto{grid-template-columns:1fr}}
+.dgrid{display:grid;gap:14px}
+.dcard{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;scroll-margin-top:70px}
+.dcard header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.did{font-family:var(--mono);font-weight:600;font-size:13px;color:var(--accent)}
+.dcard h3{margin:0;font-size:17px;letter-spacing:-.01em;flex:1;min-width:200px;text-wrap:balance}
+.dtag{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--dec-soft);color:var(--dec);font-weight:600;white-space:nowrap}
+.dtag.warn{background:var(--warn-soft);color:var(--warn)}
+.dtag.gap{background:var(--gap-soft);color:var(--gap)}
+.dcard dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 16px;margin:14px 0 0}
+.dcard dt{font-size:12px;color:var(--muted);font-weight:600;padding-top:2px}
+.dcard dd{margin:0;max-width:74ch}
+.dcard dd.rec{font-weight:500}
+.dcard ol{margin:0;padding-left:18px;display:grid;gap:6px}
+@media (max-width:639.98px){.dcard{padding:16px}.dcard dl{grid-template-columns:1fr;gap:2px}.dcard dd{margin-bottom:10px}}
+.affects{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px;font-size:inherit}
+.dctl{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin-top:14px;padding-top:14px;border-top:1px dashed var(--rule)}
+.dctl textarea,.review textarea{flex:1 1 260px;min-height:42px;padding:9px 12px;border:1px solid var(--rule-strong);border-radius:9px;background:var(--ground);resize:vertical}
+.dctl .savestate{flex-basis:100%}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--panel-2);border:1px solid var(--rule);border-radius:9px;padding:2px;gap:2px}
+.seg button{border:0;background:none;padding:6px 10px;border-radius:7px;cursor:pointer;font-size:13px;color:var(--muted);white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button:disabled{cursor:not-allowed;opacity:.55}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14);font-weight:600}
+.seg button[data-review="approved"][aria-pressed="true"],.seg button[data-choice="accept"][aria-pressed="true"]{background:var(--ok-soft);color:var(--ok)}
+.seg button[data-review="changes"][aria-pressed="true"],.seg button[data-choice="discuss"][aria-pressed="true"]{background:var(--warn-soft);color:var(--warn)}
+.seg.bp small{font-family:var(--mono);font-size:10px;color:var(--faint);margin-left:4px}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+table.inv{border-collapse:collapse;width:100%;min-width:720px;font-size:13px}
+.inv th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:9px 12px;border-bottom:1px solid var(--rule);background:var(--panel-2)}
+.inv td{padding:8px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.inv tr:last-child td{border-bottom:0}
+.inv td code{color:var(--muted)}
+.inv td.st{white-space:nowrap}
+.inv .grp td{background:var(--panel-2);font-weight:600;font-size:12px;color:var(--muted)}
+.dtable{border-collapse:collapse;width:100%;min-width:560px;font-size:13px;margin-top:4px}
+.dtable th,.dtable td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.dtable th{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.call{font-weight:600;white-space:nowrap}.call.build{color:var(--ok)}.call.defer{color:var(--gap)}.call.drop{color:var(--warn)}
+.droplist{margin:0;padding-left:18px;display:grid;gap:6px;max-width:80ch}
+
+.sc-title{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.sc-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--muted);align-items:baseline}
+.sc-meta code{color:var(--ink);background:var(--panel-2);border:1px solid var(--rule);padding:1px 6px;border-radius:5px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin-top:16px;padding:10px 12px;background:var(--panel);border:1px solid var(--rule);border-radius:12px;position:sticky;top:0;z-index:20}
+@media (max-width:1023.98px){.toolbar{position:static}}
+.tbg{display:flex;flex-direction:column;gap:5px;min-width:0}
+.tbl{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.tbtn{display:inline-flex;align-items:center;border:1px solid var(--rule-strong);background:var(--panel);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}
+.tbtn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.tbrow{display:flex;flex-wrap:wrap;gap:6px}
+.only-comments{display:none!important}
+.has-comments .only-comments{display:inline-flex!important}
+p.only-comments{margin:8px 0 0}
+.has-comments p.only-comments{display:block!important}
+.stage{margin-top:14px;background-color:var(--stage);background-image:radial-gradient(var(--stage-dot) 1px,transparent 1.2px);background-size:18px 18px;border-radius:14px;padding:22px;overflow:hidden}
+.stage.actual{overflow-x:auto}
+.sizer{margin:0 auto;position:relative}
+.stage.actual .sizer{margin:0}
+.scaler{transform-origin:0 0;position:absolute;left:0;top:0}
+.stagecap{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:8px 2px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+@media (max-width:639.98px){.stage{padding:10px;border-radius:10px}}
+.below{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);gap:18px;margin-top:22px;align-items:start}
+@media (max-width:1023.98px){.below{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.nlist{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.nlist li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start}
+.nnum{display:grid;place-items:center;width:22px;height:22px;border-radius:11px;background:#2B4CAD;color:#fff;font:600 11px/1 var(--mono);margin-top:1px}
+.nkind{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.k-api{background:var(--panel-2);color:var(--muted);border:1px solid var(--rule)}
+.k-rule{background:var(--ok-soft);color:var(--ok)}
+.k-gap{background:var(--gap-soft);color:var(--gap)}
+.k-dec{background:var(--dec-soft);color:var(--dec)}
+.nlist p{margin:0;max-width:72ch}
+.review textarea{display:block;width:100%;min-height:110px;margin-top:10px}
+.savestate{font-size:12px;color:var(--muted);margin-top:6px;min-height:18px}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--ground);padding:8px 14px;border-radius:8px;font-size:13px;z-index:100;max-width:calc(100% - 32px)}
+
+/* ===================== Wireframe kit (grayscale, ported from design/wireframes/assets/wf.css) =====================
+   Breakpoints are CONTAINER queries on .device so the frame reflows at the chosen width:
+   <sm <640 · sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536 (same thresholds as Tailwind). */
+.device{container:dev/inline-size;position:relative;overflow:auto;border-radius:10px;box-shadow:var(--shadow);background:#f4f5f6;color-scheme:light;
+  --w-paper:#fff;--w-bg:#f4f5f6;--w-line:#d2d6d9;--w-line-strong:#9aa0a6;--w-ink:#2b2f33;--w-soft:#6b7177;--w-ph:#e6e9eb;--w-ph2:#d6dadd;--w-r:7px;
+  color:var(--w-ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-size:15px;line-height:1.45}
+.device *{box-sizing:border-box}
+.wf{min-height:100%;background:var(--w-bg);position:relative}
+.wf a{color:inherit;text-decoration:none}
+.wf h1,.wf h2,.wf h3,.wf h4{margin:0;font-weight:600;line-height:1.25;color:var(--w-ink)}
+.wf h1{font-size:26px}.wf h2{font-size:19px}.wf h3{font-size:16px}
+.wf p{margin:0}
+.wf code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.85em}
+.wf .muted{color:var(--w-soft)}.wf .small{font-size:13px}.wf .xs{font-size:12px}
+.wf .eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--w-soft);font-weight:600}
+.wf .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.wf .wrap.wide{max-width:1480px}
+.wf .stack>*+*{margin-top:14px}.wf .stack-lg>*+*{margin-top:26px}.wf .stack-sm>*+*{margin-top:7px}
+.wf .row{display:flex;gap:12px;align-items:center;min-width:0}
+.wf .row.top{align-items:flex-start}.wf .row.wrap{flex-wrap:wrap}.wf .between{justify-content:space-between}
+.wf .grow{flex:1;min-width:0}
+.wf .grid{display:grid;gap:14px}
+.wf .c2{grid-template-columns:repeat(2,minmax(0,1fr))}.wf .c3{grid-template-columns:repeat(3,minmax(0,1fr))}.wf .c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wf .box{background:var(--w-paper);border:1px solid var(--w-line);border-radius:var(--w-r);padding:16px}
+.wf .box.strong{border-color:var(--w-ink);border-width:1.5px}
+.wf .ph{background:repeating-linear-gradient(45deg,var(--w-ph) 0 11px,var(--w-ph2) 11px 22px);border:1px dashed var(--w-line-strong);border-radius:var(--w-r);display:flex;align-items:center;justify-content:center;color:var(--w-soft);font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;text-align:center;padding:6px;min-height:40px;position:relative}
+.wf .r43{aspect-ratio:4/3}.wf .r34{aspect-ratio:3/4}.wf .r169{aspect-ratio:16/9}.wf .r11{aspect-ratio:1/1}
+.wf .thumb{width:56px;min-height:48px;flex:none;font-size:8px}
+.wf .bar{height:10px;background:var(--w-ph2);border-radius:5px}
+.wf .lines>*+*{margin-top:8px}
+.wf .avatar{width:40px;height:40px;border-radius:50%;background:var(--w-ph2);border:1px solid var(--w-line);flex:none;display:inline-block}
+.wf .avatar.sm{width:30px;height:30px}.wf .avatar.lg{width:84px;height:84px}
+.wf .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--w-ink);background:var(--w-paper);border-radius:var(--w-r);padding:9px 15px;font-size:14px;white-space:nowrap;color:var(--w-ink)}
+.wf .btn.pri{background:var(--w-ink);color:#fff}
+.wf .btn.sm{padding:6px 11px;font-size:13px}
+.wf .btn.ghost{border-color:transparent;background:transparent;text-decoration:underline;padding-inline:4px}
+.wf .btn.block{display:flex;width:100%}
+.wf .btn.off{opacity:.4;border-style:dashed}
+.wf .pill{border-radius:999px}
+.wf .input{border:1px solid var(--w-line-strong);border-radius:var(--w-r);background:var(--w-paper);padding:9px 12px;color:var(--w-soft);font-size:14px;min-height:42px;display:flex;align-items:center;gap:8px;min-width:0}
+.wf .input.area{min-height:92px;align-items:flex-start}
+.wf .input.off{background:var(--w-bg);border-style:dashed}
+.wf .lbl{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:var(--w-ink)}
+.wf .hint{font-size:12px;color:var(--w-soft);margin-top:4px}
+.wf .chip{border:1px solid var(--w-line-strong);border-radius:999px;padding:5px 12px;font-size:13px;background:var(--w-paper);color:var(--w-soft);display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.wf .chip.on{background:var(--w-ink);color:#fff;border-color:var(--w-ink)}
+.wf .badge{border:1px solid var(--w-soft);border-radius:4px;padding:2px 7px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;display:inline-block}
+.wf .badge.solid{background:var(--w-ink);color:#fff;border-color:var(--w-ink)}
+.wf .badge.dash{border-style:dashed}
+.wf .tabs{display:flex;gap:2px;border-bottom:1px solid var(--w-line);overflow-x:auto;scrollbar-width:none}
+.wf .tab{padding:9px 13px;font-size:14px;border-bottom:2px solid transparent;color:var(--w-soft);white-space:nowrap}
+.wf .tab.on{color:var(--w-ink);border-bottom-color:var(--w-ink);font-weight:600}
+.wf .seg{display:inline-flex;border:1px solid var(--w-line-strong);border-radius:var(--w-r);overflow:hidden;background:var(--w-paper)}
+.wf .seg>span{padding:8px 13px;font-size:13px;color:var(--w-soft);text-align:center}
+.wf .seg>span.on{background:var(--w-ink);color:#fff}
+.wf .seg.full{display:flex}.wf .seg.full>span{flex:1}
+.wf .alert{border:1px solid var(--w-ink);border-left-width:5px;border-radius:6px;padding:12px 14px;background:var(--w-paper)}
+.wf .alert.soft{border-color:var(--w-line-strong)}
+.wf .ic{filter:grayscale(1);display:inline-block;min-width:1.1em;text-align:center}
+.wf hr{border:0;border-top:1px solid var(--w-line);margin:0}
+.wf .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.wf .check{display:flex;gap:9px;align-items:flex-start}
+.wf .box-ck{width:18px;height:18px;border:1.5px solid var(--w-ink);border-radius:4px;flex:none;display:grid;place-items:center;font-size:12px;line-height:1}
+.wf .radio{width:18px;height:18px;border:1.5px solid var(--w-ink);border-radius:50%;flex:none;display:inline-block}
+.wf .radio.on{background:var(--w-ink);box-shadow:inset 0 0 0 3px #fff}
+.wf .stars{letter-spacing:2px;font-size:20px;white-space:nowrap}
+.wf .meter{height:8px;border-radius:4px;background:var(--w-ph2);overflow:hidden}
+.wf .meter>i{display:block;height:100%;background:var(--w-ink)}
+.wf .steps{display:flex;gap:6px}.wf .steps>i{flex:1;height:4px;border-radius:2px;background:var(--w-ph2)}.wf .steps>i.on{background:var(--w-ink)}
+.wf .glyph{width:52px;height:52px;border-radius:50%;border:2px solid var(--w-ink);display:grid;place-items:center;font-size:22px}
+.wf .center-card{padding:28px}
+.wf .price{font-variant-numeric:tabular-nums}
+
+/* review markers: not part of the design */
+.wf .mk{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#2B4CAD;color:#fff;font:600 10.5px/1 "JetBrains Mono",ui-monospace,monospace;font-style:normal;vertical-align:middle;margin-inline:3px;box-shadow:0 0 0 2px #fff;letter-spacing:0;text-transform:none}
+.device.no-marks .mk{display:none}
+
+/* public nav */
+.wf .topnav{position:sticky;top:0;z-index:20;background:var(--w-paper);border-bottom:1px solid var(--w-line)}
+.wf .nav-in{display:flex;align-items:center;gap:18px;height:60px}
+.wf .logo{font-weight:700;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+.wf .nav-search{flex:0 1 340px;min-height:38px}
+.wf .navlinks{display:flex;gap:18px;font-size:14px;color:var(--w-soft)}
+
+/* authed shell */
+.wf .appbar{position:sticky;top:0;z-index:20;background:var(--w-paper);border-bottom:1px solid var(--w-line);height:56px;display:flex;align-items:center;gap:14px;padding:0 16px}
+.wf .appsearch{flex:0 1 340px;min-height:36px;padding:6px 12px}
+.wf .bell{position:relative;color:var(--w-soft)}
+.wf .bell b{position:absolute;top:-6px;right:-8px;background:var(--w-ink);color:#fff;font-size:9px;border-radius:8px;padding:1px 4px}
+.wf .appshell{display:grid;grid-template-columns:216px minmax(0,1fr)}
+.wf .appside{position:sticky;top:56px;align-self:start;height:calc(var(--vh) - 56px);overflow:auto;border-right:1px solid var(--w-line);background:var(--w-paper);padding:12px 10px;display:flex;flex-direction:column;gap:3px}
+.wf .appmain{padding:22px 24px 40px;min-width:0}
+.wf .appmain.flush{padding:0}
+.wf .navitem{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:8px;color:var(--w-soft);font-size:14px}
+.wf .navitem.on{background:var(--w-ink);color:#fff}
+.wf .navfill{flex:1}
+.wf .rolechip{display:flex;justify-content:space-between;border:1px solid var(--w-line);border-radius:8px;padding:7px 10px;font-size:13px;color:var(--w-soft);margin-bottom:8px}
+.wf .apptabs{display:none;position:sticky;bottom:0;z-index:20;background:var(--w-paper);border-top:1px solid var(--w-line);height:60px}
+.wf .apptabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;color:var(--w-soft)}
+.wf .apptabs a.on{color:var(--w-ink);font-weight:600}
+.wf .settings{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px}
+.wf .setnav{display:flex;flex-direction:column;gap:2px}
+.wf .setnav a{padding:8px 10px;border-radius:6px;color:var(--w-soft);font-size:14px;white-space:nowrap}
+.wf .setnav a.on{background:var(--w-ph);color:var(--w-ink);font-weight:600}
+
+/* feed + map */
+.wf .filterbar{position:sticky;top:60px;z-index:15;background:rgba(244,245,246,.94);border-bottom:1px solid var(--w-line)}
+.wf .filters{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-block:10px}
+.wf .feed-map{display:grid;grid-template-columns:minmax(0,1fr) 40%;gap:20px}
+.wf .mapcol{position:sticky;top:117px;align-self:start;height:calc(var(--vh) - 117px);padding-block:14px}
+.wf .stickymap{height:100%;min-height:0}
+.wf .masonry{column-count:3;column-gap:14px}
+.wf .tile{break-inside:avoid;display:block;margin-bottom:14px;background:var(--w-paper);border:1px solid var(--w-line);border-radius:10px;overflow:hidden}
+.wf .tile>.ph{border-radius:0;border:0;border-bottom:1px dashed var(--w-line-strong)}
+.wf .tile .tb{padding:10px 12px}
+.wf .tile .tb>*+*{margin-top:3px}
+.wf .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-bottom:1px dashed var(--w-line-strong)}
+.wf .strip .ph{min-height:0;aspect-ratio:1/1;border:0;border-radius:0;font-size:0;padding:0}
+.wf .count{position:absolute;right:8px;bottom:8px;background:rgba(43,47,51,.86);color:#fff;border-radius:10px;padding:2px 8px;font-size:11px;letter-spacing:0;text-transform:none}
+.wf .save{position:absolute;right:8px;top:8px;background:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:15px;color:var(--w-ink);letter-spacing:0}
+.wf .card{display:block;background:var(--w-paper);border:1px solid var(--w-line);border-radius:10px;overflow:hidden}
+.wf .card>.ph{border-radius:0;border:0;border-bottom:1px dashed var(--w-line-strong)}
+.wf .card .tb{padding:10px 12px}
+.wf .card .tb>*+*{margin-top:3px}
+.wf .map{background:linear-gradient(0deg,transparent 49.5%,var(--w-line) 50%,transparent 50.5%),linear-gradient(90deg,transparent 49.5%,var(--w-line) 50%,transparent 50.5%),var(--w-ph);background-size:46px 46px;border:1px dashed var(--w-line-strong);border-radius:var(--w-r);position:relative;min-height:200px;overflow:hidden}
+.wf .pin{position:absolute;background:var(--w-ink);color:#fff;font-size:11px;padding:3px 8px;border-radius:11px;transform:translate(-50%,-50%);white-space:nowrap}
+.wf .pin.hot{background:#fff;color:var(--w-ink);outline:2px solid var(--w-ink)}
+.wf .area{position:absolute;left:50%;top:50%;width:150px;height:150px;border-radius:50%;transform:translate(-50%,-50%);border:2px dashed var(--w-ink);background:rgba(43,47,51,.08)}
+.wf .fabwrap{position:sticky;bottom:0;display:flex;justify-content:center;pointer-events:none;padding-bottom:16px;margin-top:-60px}
+.wf .map-fab{display:none;pointer-events:auto}
+.wf .fullmap{height:calc(var(--vh) - 117px);border-radius:0;border:0;min-height:0}
+.wf .maptoggle{position:absolute;top:14px;left:50%;transform:translateX(-50%)}
+.wf .carousel{position:absolute;left:0;right:0;bottom:14px;display:flex;gap:10px;overflow-x:auto;padding:0 14px;scrollbar-width:none}
+.wf .mcard{flex:none;width:280px;display:flex;gap:10px;background:#fff;border:1px solid var(--w-line);border-radius:10px;padding:8px}
+
+/* listing detail */
+.wf .gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:170px 170px;gap:6px;position:relative}
+.wf .gallery .ph{min-height:0;height:100%}
+.wf .gallery .g-hero{grid-row:1/3}
+.wf .gallery .more{position:absolute;right:10px;bottom:10px}
+.wf .lsplit{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px}
+.wf .booking{position:sticky;top:76px}
+.wf .mobilebar{display:none;position:sticky;bottom:0;z-index:15;background:var(--w-paper);border-top:1px solid var(--w-line);padding:10px 16px;align-items:center;gap:12px;justify-content:space-between}
+.wf .split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+
+/* auth */
+.wf .authsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:var(--vh)}
+.wf .authform{display:flex;align-items:center;justify-content:center;padding:32px 20px;background:var(--w-paper)}
+.wf .authart .ph{height:100%;border:0;border-left:1px dashed var(--w-line-strong);border-radius:0}
+
+/* visits */
+.wf .tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wf .tl li{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--w-soft)}
+.wf .tl i{height:4px;border-radius:2px;background:var(--w-ph2)}
+.wf .tl li.done,.wf .tl li.cur{color:var(--w-ink)}
+.wf .tl li.done i{background:var(--w-ink)}
+.wf .tl li.cur i{background:repeating-linear-gradient(90deg,var(--w-ink) 0 6px,transparent 6px 10px)}
+.wf .ptag{position:absolute;left:6px;top:6px;background:#fff;border:1px solid var(--w-ink);border-radius:4px;padding:1px 6px;font-size:10px;letter-spacing:.02em;text-transform:none;color:var(--w-ink)}
+.wf .ptag.bad{background:var(--w-ink);color:#fff}
+
+/* chat */
+.wf .chat{display:grid;grid-template-columns:300px minmax(0,1fr);height:calc(var(--vh) - 56px)}
+.wf .clist{border-right:1px solid var(--w-line);background:var(--w-paper);overflow:auto}
+.wf .conv{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid var(--w-line);align-items:flex-start}
+.wf .conv.on{background:var(--w-ph)}
+.wf .thread{display:flex;flex-direction:column;min-width:0;min-height:0}
+.wf .th-head{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--w-line);background:var(--w-paper)}
+.wf .th-back{display:none}
+.wf .msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.wf .bub{max-width:72%;padding:9px 12px;border-radius:14px;background:var(--w-paper);border:1px solid var(--w-line);font-size:14px}
+.wf .bub.me{align-self:flex-end;background:var(--w-ink);color:#fff;border-color:var(--w-ink)}
+.wf .sys{align-self:center;font-size:12px;color:var(--w-soft);border:1px dashed var(--w-line-strong);border-radius:10px;padding:4px 10px;text-align:center}
+.wf .composer{display:flex;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--w-line);background:var(--w-paper)}
+
+/* dialog over a page */
+.wf.ghost{position:relative}
+.wf .overlay{position:absolute;inset:0;z-index:40;background:rgba(28,32,36,.55);display:flex;justify-content:center;align-items:flex-start;padding:48px 20px}
+.wf .dialog{position:sticky;top:40px;width:100%;max-width:520px;background:var(--w-paper);border-radius:12px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.wf .dialog .grab{display:none;width:40px;height:4px;border-radius:2px;background:var(--w-line-strong);margin:0 auto 12px}
+
+/* prefs table */
+.wf table.pref{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+.wf .pref th,.wf .pref td{padding:10px 8px;border-bottom:1px solid var(--w-line);text-align:center}
+.wf .pref th{font-size:12px;color:var(--w-soft);font-weight:600}
+.wf .pref th:first-child,.wf .pref td:first-child{text-align:left}
+.wf .tog{display:inline-block;width:34px;height:20px;border-radius:10px;border:1.5px solid var(--w-ink);position:relative;vertical-align:middle}
+.wf .tog::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--w-ink)}
+.wf .tog.on{background:var(--w-ink)}.wf .tog.on::after{left:auto;right:2px;background:#fff}
+.wf .tog.lock{opacity:.45;border-style:dashed}
+.wf .show-sm,.wf .show-lg{display:none}
+
+/* ---------- container breakpoints ---------- */
+@container dev (max-width:1535.98px){
+  .wf .feed-map .masonry{column-count:2}
+}
+@container dev (max-width:1279.98px){
+  .wf .feed-map{grid-template-columns:1fr}
+  .wf .feed-map .mapcol{display:none}
+  .wf .feed-map .masonry{column-count:3}
+  .wf .map-fab{display:inline-flex}
+}
+@container dev (max-width:1023.98px){
+  .wf .appshell{grid-template-columns:64px minmax(0,1fr)}
+  .wf .appside{padding:12px 8px;align-items:center}
+  .wf .navitem{justify-content:center;width:44px;padding:10px;gap:0}
+  .wf .navitem .lb,.wf .rolechip{display:none}
+  .wf .lsplit,.wf .split,.wf .authsplit{grid-template-columns:1fr}
+  .wf .c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wf .hide-lg{display:none!important}
+  .wf .show-lg{display:block}
+  .wf .mobilebar{display:flex}
+  .wf .chat{grid-template-columns:240px minmax(0,1fr)}
+}
+@container dev (max-width:767.98px){
+  .wf .navlinks{display:none}
+  .wf .c3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wf .appshell{grid-template-columns:1fr}
+  .wf .appside{display:none}
+  .wf .apptabs{display:flex}
+  .wf .appmain{padding:16px 16px 28px}
+  .wf .appmain.flush{padding:0}
+  .wf .hide-md{display:none!important}
+  .wf .masonry,.wf .feed-map .masonry{column-count:2}
+  .wf .gallery{grid-template-columns:1fr;grid-template-rows:260px}
+  .wf .gallery .g-t{display:none}
+  .wf .chat{grid-template-columns:1fr;height:calc(var(--vh) - 116px)}
+  .wf .clist{display:none}
+  .wf .th-back{display:inline}
+  .wf .settings{grid-template-columns:1fr;gap:16px}
+  .wf .setnav{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+  .wf .tl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container dev (max-width:639.98px){
+  .wf .c2,.wf .c3,.wf .c4{grid-template-columns:1fr}
+  .wf .hide-sm{display:none!important}
+  .wf .show-sm{display:block}
+  .wf .wrap{padding:0 14px}
+  .wf h1{font-size:22px}
+  .wf .center-card{padding:20px}
+  .wf .masonry,.wf .feed-map .masonry{column-gap:10px}
+  .wf .tile{margin-bottom:10px}
+  .wf .tile .tb{padding:8px 9px}
+  .wf .gallery{grid-template-rows:230px;margin-inline:-14px}
+  .wf .gallery .ph{border-radius:0}
+  .wf .overlay{align-items:flex-end;padding:0}
+  .wf .dialog{top:auto;bottom:0;max-width:none;border-radius:16px 16px 0 0;padding:14px 16px 22px}
+  .wf .dialog .grab{display:block}
+  .wf .authform{padding:24px 16px}
+  .wf .bub{max-width:86%}
+}
+</style>
+
+<div class="rv-picker"><b>DrymHome</b><label class="sr" for="picker">Go to screen</label><select id="picker"></select></div>
+<div class="rv-app">
+  <nav class="rv-rail" id="rail" aria-label="Screens"></nav>
+  <main class="rv-main" id="main"></main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+'use strict';
+
+/* =====================================================================
+   Wireframe helpers — every screen is built from these
+   ===================================================================== */
+const I = g => `<span class="ic">${g}</span>`;
+const mk = n => `<i class="mk">${n}</i>`;
+const ph = (t = '', c = '', st = '') => `<div class="ph ${c}"${st ? ` style="${st}"` : ''}>${t}</div>`;
+const bars = (...w) => `<div class="lines">${w.map(x => `<div class="bar" style="width:${x}%"></div>`).join('')}</div>`;
+const inp = (t, c = '') => `<div class="input ${c}">${t}</div>`;
+const field = (label, inner, hint = '') => `<div class="field"><span class="lbl">${label}</span>${inner}${hint ? `<p class="hint">${hint}</p>` : ''}</div>`;
+const chips = (arr, on = []) => `<div class="row wrap" style="gap:6px">${arr.map((a, i) => `<span class="chip ${on.includes(i) ? 'on' : ''}">${a}</span>`).join('')}</div>`;
+const ck = (state, t, sub = '') => `<div class="check"><span class="box-ck">${state === true ? '✓' : state === false ? '✕' : ''}</span><div class="small">${t}${sub ? `<div class="xs muted">${sub}</div>` : ''}</div></div>`;
+const radio = (on, t, sub = '') => `<div class="box row top" style="padding:12px 14px${on ? ';border-color:var(--w-ink);border-width:1.5px' : ''}"><span class="radio ${on ? 'on' : ''}"></span><div class="small"><b>${t}</b>${sub ? `<div class="muted">${sub}</div>` : ''}</div></div>`;
+const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+const seg = (arr, on = 0, full = false) => `<div class="seg ${full ? 'full' : ''}">${arr.map((a, i) => `<span class="${i === on ? 'on' : ''}">${a}</span>`).join('')}</div>`;
+
+const L = [
+  { p: '120,000', u: 'FCFA/mo', t: '2 bd · 60 m²', loc: 'Makepe', n: 8, tr: 92, tier: 'tall' },
+  { p: '85,000', u: 'FCFA/mo', t: 'Studio · 30 m²', loc: 'Bonamoussadi', n: 4, tr: 80, tier: 'std' },
+  { p: '250,000', u: 'FCFA/mo', t: '3 bd house', loc: 'Bonapriso', n: 12, tr: 96, tier: 'feat' },
+  { p: '60,000', u: 'FCFA/mo', t: 'Room · 16 m²', loc: 'Ndokotti', n: 3, tr: 71, tier: 'std' },
+  { p: '150,000', u: 'FCFA/mo', t: '2 bd · furnished', loc: 'Akwa', n: 7, tr: 88, tier: 'tall' },
+  { p: '95,000', u: 'FCFA/mo', t: 'Studio · 28 m²', loc: 'Logpom', n: 5, tr: 84, tier: 'std' },
+  { p: '180,000', u: 'FCFA/mo', t: '3 bd · 95 m²', loc: 'Kotto', n: 10, tr: 90, tier: 'feat' },
+  { p: '70,000', u: 'FCFA/mo', t: '1 bd · 35 m²', loc: 'PK14', n: 3, tr: 76, tier: 'std' },
+  { p: '45,000,000', u: 'FCFA', t: '4 bd villa', loc: 'Bonamoussadi', n: 9, tr: 93, tier: 'tall', sale: true },
+];
+const tile = l => `<a class="tile"><div class="ph ${l.tier === 'std' ? 'r43' : 'r34'}">Photo<span class="save">♡</span><span class="count">${l.n} photos</span></div>${l.tier === 'feat' ? `<div class="strip">${ph()}${ph()}${ph()}</div>` : ''}<div class="tb"><div class="row between" style="gap:6px"><b class="price">${l.p} <span class="xs muted">${l.u}</span></b>${l.sale ? '<span class="badge">Sale</span>' : ''}</div><div class="small">${l.t} · ${l.loc}</div><div class="xs muted">Trust ${l.tr}</div></div></a>`;
+const card = (l, extra = '') => `<a class="card"><div class="ph r43">Photo<span class="save">♥</span></div><div class="tb"><b class="price">${l.p} <span class="xs muted">${l.u}</span></b><div class="small muted">${l.t} · ${l.loc}</div>${extra}</div></a>`;
+const PINS = [[26, 22, '120k'], [56, 34, '85k'], [42, 56, '250k'], [72, 64, '60k'], [32, 76, '150k'], [80, 26, '95k'], [16, 48, '180k']];
+const pins = (hot = -1) => PINS.map(([x, y, t], i) => `<span class="pin ${i === hot ? 'hot' : ''}" style="left:${x}%;top:${y}%">${t}</span>`).join('');
+
+const topnav = (signed = false, wide = false) => `<header class="topnav"><div class="wrap ${wide ? 'wide' : ''} nav-in"><span class="logo">◇ DrymHome</span>${inp(`${I('📍')} Neighborhood or city`, 'nav-search hide-sm')}<nav class="navlinks hide-md"><a>Browse</a><a>For agents</a><a>Plans</a></nav><span class="grow"></span>${signed ? `<span class="bell">${I('🔔')}<b>3</b></span><span class="avatar sm"></span>` : `<a class="btn sm hide-sm">Log in</a><a class="btn sm pri">Sign up</a>`}</div></header>`;
+const miniHead = (right = '') => `<header class="topnav"><div class="wrap nav-in"><span class="logo">◇ DrymHome</span><span class="grow"></span>${right}</div></header>`;
+const centerCard = (inner, max = 460) => `<div class="wrap" style="padding-block:40px 56px"><div class="box stack center-card" style="max-width:${max}px;margin:0 auto">${inner}</div></div>`;
+const outcome = (glyph, h, p, actions) => `<div class="wf">${miniHead()}${centerCard(`<div class="glyph">${glyph}</div><h1>${h}</h1><p class="muted">${p}</p><div class="stack-sm">${actions}</div>`)}</div>`;
+
+const NAV = {
+  renter: {
+    side: [['home', '⌂', 'Home'], ['search', '⌕', 'Search'], ['saved', '♡', 'Saved'], ['visits', '◷', 'Visits'], ['messages', '✉', 'Messages'], ['plan', '◆', 'My plan']],
+    tabs: [['home', '⌂', 'Home'], ['search', '⌕', 'Search'], ['saved', '♡', 'Saved'], ['visits', '◷', 'Visits'], ['messages', '✉', 'Chat']],
+  },
+  agent: {
+    side: [['home', '⌂', 'Home'], ['listings', '▦', 'Listings'], ['properties', '▣', 'Properties'], ['visits', '◷', 'Visits'], ['messages', '✉', 'Messages'], ['plan', '◆', 'My plan']],
+    tabs: [['home', '⌂', 'Home'], ['listings', '▦', 'Listings'], ['visits', '◷', 'Visits'], ['messages', '✉', 'Chat'], ['more', '☰', 'More']],
+  },
+};
+const shell = (role, active, body, flush = false) => {
+  const n = NAV[role];
+  const who = role === 'agent' ? 'Jean M.' : 'Awa N.';
+  return `<div class="wf"><header class="appbar"><span class="logo">◇ DrymHome</span>${inp('⌕ Search neighborhoods, listings…', 'appsearch hide-md')}<span class="grow"></span><span class="bell">${I('🔔')}<b>3</b></span><span class="row" style="gap:8px"><span class="avatar sm"></span><span class="small hide-md">${who} ▾</span></span></header>`
+    + `<div class="appshell"><aside class="appside"><div class="rolechip"><span>${role === 'agent' ? 'Agent' : 'Renter'}</span><span class="muted">▾</span></div>${n.side.map(([id, g, l]) => `<a class="navitem ${id === active ? 'on' : ''}"><span class="ic">${g}</span><span class="lb">${l}</span></a>`).join('')}<span class="navfill"></span><a class="navitem ${active === 'settings' ? 'on' : ''}"><span class="ic">⚙</span><span class="lb">Settings</span></a></aside>`
+    + `<main class="appmain ${flush ? 'flush' : ''}">${body}</main></div>`
+    + `<nav class="apptabs">${n.tabs.map(([id, g, l]) => `<a class="${id === active || (id === 'more' && active === 'settings') ? 'on' : ''}"><span class="ic">${g}</span>${l}</a>`).join('')}</nav></div>`;
+};
+const settings = (role, active, body) => shell(role, 'settings', `<div class="settings"><nav class="setnav">${[['profile', 'Profile'], ['security', 'Sign-in & security'], ['notifs', 'Notifications'], ['identity', 'Identity'], ['plan', 'Plan']].map(([id, l]) => `<a class="${id === active ? 'on' : ''}">${l}</a>`).join('')}</nav><div class="stack-lg" style="min-width:0">${body}</div></div>`);
+const dialog = (under, inner) => `<div class="wf ghost">${under}<div class="overlay"><div class="dialog"><i class="grab"></i><div class="stack">${inner}</div></div></div></div>`;
+const dhead = h => `<div class="row between top"><h2>${h}</h2><span class="muted">✕</span></div>`;
+const visitRow = (title, when, who, pill, hint = '', actions = '') => `<div class="box row wrap between" style="gap:10px;padding:12px"><div class="row" style="min-width:0">${ph('Pic', 'thumb')}<div class="small" style="min-width:0"><b>${title}</b><div class="muted">${when} · ${who}</div>${hint ? `<div class="xs">${hint}</div>` : ''}</div></div><div class="row" style="gap:8px">${actions}<span class="badge ${pill.solid ? 'solid' : ''} ${pill.dash ? 'dash' : ''}">${pill.t}</span></div></div>`;
+const lrow = (title, sub, pill, actions = '') => `<div class="box row wrap between" style="gap:10px;padding:12px"><div class="row" style="min-width:0">${ph('Pic', 'thumb')}<div class="small" style="min-width:0"><b>${title}</b><div class="muted">${sub}</div></div></div><div class="row wrap" style="gap:8px"><span class="badge ${pill.solid ? 'solid' : ''} ${pill.dash ? 'dash' : ''}">${pill.t}</span>${actions}</div></div>`;
+const tl = cur => `<ol class="tl">${['Requested', 'Accepted', 'Visit day', 'Both confirmed'].map((t, i) => `<li class="${i < cur ? 'done' : i === cur ? 'cur' : ''}"><i></i><span>${t}</span></li>`).join('')}</ol>`;
+
+/* Screens are registered in the order they appear in the rail. */
+const S = [];
+const add = o => S.push(o);
+
+/* =========================== DISCOVER =========================== */
+add({
+  id: 'home', group: 'discover', name: 'Home', route: '/', change: 'changed', dec: ['D1', 'D5'],
+  summary: 'First visit for renters and agents. Scrubbed of money language; the teaser uses the same weighted tiles as search.',
+  api: ['GET /listings'],
+  states: [['guest', 'Guest']],
+  notes: [
+    ['api', 'Teaser is <code>GET /listings</code> sorted by <code>created_at</code>, geo-fenced to the visitor\'s IP country. Tile size follows photo count (D5).'],
+    ['rule', 'Don\'t print the free allowance in copy. <code>max_active_listings</code> is admin-editable (2 today) and has to come from the API, which needs a public plans endpoint (D3).'],
+    ['rule', 'Protection is reputation: ID checks, visits on record, reviews from real visits. No escrow, wallet, "secure payment" or "protected fee" wording anywhere.'],
+  ],
+  render: () => `<div class="wf">${topnav()}
+  <section class="wrap stack" style="padding-block:44px 34px">
+    <div class="eyebrow">Douala · Yaoundé</div>
+    <h1 style="font-size:34px;max-width:620px">Find a place without the runaround.</h1>
+    <p class="muted" style="max-width:560px">Every agent's identity is checked by a person. Every visit is on record. Reviews come only from people who actually visited.</p>
+    <div class="box row wrap" style="padding:10px;gap:8px;max-width:760px">${inp(`${I('📍')} Neighborhood or city`, 'grow')}<span class="hide-sm">${seg(['Rent', 'Buy'])}</span>${inp('Type ▾', 'hide-sm')}${inp('Budget ▾', 'hide-sm')}<a class="btn pri">Search</a></div>
+    ${chips(['Makepe', 'Bonamoussadi', 'Bonapriso', 'Akwa', 'Bastos', 'Logpom'])}
+  </section>
+  <section class="wrap stack" style="padding-block:6px 30px">
+    <div class="row between"><h2>New in Douala this week ${mk(1)}</h2><a class="small muted">See all →</a></div>
+    <div class="masonry">${L.slice(0, 6).map(tile).join('')}</div>
+  </section>
+  <section style="background:var(--w-paper);border-block:1px solid var(--w-line)"><div class="wrap grid c3" style="padding-block:30px">
+    ${[['ID-checked agents ' + mk(3), 'A person reviews every agent\'s identity before their listings can go live.'], ['Visits on record', 'Both sides confirm the visit happened. No-shows count against a trust score.'], ['Reviews from real visits', 'Only a renter with a completed visit can review the agent.']].map(([h, t]) => `<div class="stack-sm">${ph('Icon', '', 'width:56px;height:56px;min-height:0')}<h3>${h}</h3><p class="small muted">${t}</p></div>`).join('')}
+  </div></section>
+  <section class="wrap row wrap between" style="padding-block:30px;gap:18px">
+    <div class="stack-sm" style="max-width:520px"><div class="eyebrow">For agents</div><h2>List your properties for free ${mk(2)}</h2><p class="small muted">Start building listings today. They go live once your identity is approved.</p></div>
+    <a class="btn pri">Create an agent account</a>
+  </section>
+  <footer style="border-top:1px solid var(--w-line);padding:22px 0"><div class="wrap row wrap between xs muted"><span>◇ DrymHome</span><span>Terms · Privacy · Help</span></div></footer>
+  </div>`,
+});
+
+add({
+  id: 'search', group: 'discover', name: 'Search feed', route: '/search', change: 'changed', dec: ['D1', 'D3', 'D5'],
+  summary: 'The weighted photo feed the media pipeline was built for, with the map beside it on wide screens and one tap away on narrow ones.',
+  api: ['GET /listings', 'GET /listings/map', 'GET /locations/tree', 'GET /property-types', 'GET /amenities'],
+  states: [['feed', 'Feed'], ['map', 'Map view (below xl)'], ['empty', 'No results']],
+  notes: [
+    ['api', 'Filters map one-to-one onto the search request: <code>type</code> (rent/sale), <code>location_id</code>, <code>property_type_id</code>, min/max price, min/max bedrooms, <code>is_furnished</code>, <code>amenity_ids</code>. Sort by price, newest or available date.'],
+    ['gap', 'The old wireframe\'s "Verified only" chip has no backend parameter, and it would do nothing: every live listing already belongs to an ID-approved agent. Dropped, along with the impossible "Unverified" badge (D3).'],
+    ['dec', 'Tile size follows photo count: 3–5 standard, 6–9 tall, 10+ tall with a photo strip (D5). <code>MediaResource</code> returns intrinsic width/height, so tiles reserve their space and the feed doesn\'t reflow on slow connections.'],
+    ['dec', 'At <code>xl</code> and wider the map sits beside the feed; below it a floating Map button swaps views (D1). Pins come from <code>GET /listings/map</code>.'],
+    ['rule', 'Guests see listings in their IP-inferred country; signed-in users see their profile country.'],
+  ],
+  render: s => {
+    const filters = `<div class="filterbar"><div class="wrap wide filters"><span style="flex:none">${seg(['Rent', 'Buy'])}</span>${['Type', 'Price', 'Bedrooms', 'Furnished', 'Amenities'].map(f => `<span class="chip" style="flex:none">${f} ▾</span>`).join('')}${mk(1)}<span class="grow hide-md"></span><span class="chip hide-md" style="flex:none">Sort: Newest ▾</span></div></div>`;
+    if (s === 'map') {
+      return `<div class="wf">${topnav(false, true)}${filters}<div class="map fullmap">${pins(0)}<a class="btn pri pill maptoggle">☰ List ${mk(4)}</a><div class="carousel">${[L[0], L[1], L[4]].map(l => `<div class="mcard">${ph('Photo', '', 'width:88px;min-height:74px;flex:none')}<div class="small"><b>${l.p}</b> <span class="xs muted">${l.u}</span><div>${l.t}</div><div class="xs muted">${l.loc} · Trust ${l.tr}</div></div></div>`).join('')}</div></div></div>`;
+    }
+    if (s === 'empty') {
+      return `<div class="wf">${topnav(false, true)}${filters}<div class="wrap" style="padding-block:44px"><div class="stack" style="max-width:460px;margin:0 auto;text-align:center">${ph('Illustration', 'r169', 'max-width:200px;margin:0 auto')}<h2>No homes match all your filters</h2><p class="muted small">Remove one, or try a nearby neighborhood.</p><div class="row wrap" style="justify-content:center;gap:8px"><span class="chip on">✕ Furnished</span><span class="chip on">✕ Up to 60,000</span></div><div class="row wrap" style="justify-content:center;gap:8px"><span class="chip">Kotto</span><span class="chip">Logpom</span><span class="chip">PK14</span></div><div><a class="btn">Clear all filters</a></div></div></div></div>`;
+    }
+    return `<div class="wf">${topnav(false, true)}${filters}<div class="wrap wide"><div class="feed-map"><div class="stack" style="padding-block:14px 24px;min-width:0"><div class="row between wrap"><div><b>48 homes</b> <span class="muted small">for rent in Makepe and nearby</span> ${mk(2)}</div>${mk(3)}</div><div class="masonry">${L.map(tile).join('')}</div><div class="row" style="justify-content:center"><a class="btn">Show more</a></div></div><div class="mapcol"><div class="map stickymap">${pins()}</div></div></div></div><div class="fabwrap"><a class="btn pri pill map-fab">${I('🗺')} Map ${mk(4)}</a></div></div>`;
+  },
+});
+
+const agentCard = `<div class="box row top" style="gap:14px"><span class="avatar" style="width:64px;height:64px"></span><div class="grow stack-sm"><div class="row wrap between"><b>Jean M. · Agence Horizon</b><span class="badge">ID verified</span></div><div class="small muted">Trust 92 · ★ 4.8 from 23 reviews</div><div class="row wrap" style="gap:8px"><a class="btn sm">Message ${mk(3)}</a><a class="btn sm ghost">View profile</a></div></div></div>`;
+const criteria = `<div class="stack-sm">${[['Place matched the listing', 92, '4.6'], ['Agent\'s professionalism', 98, '4.9'], ['Costs as stated', 94, '4.7']].map(([k, w, v]) => `<div class="row"><span class="small" style="width:180px;flex:none">${k}</span><div class="meter grow"><i style="width:${w}%"></i></div><b class="small">${v}</b></div>`).join('')}</div>`;
+const reviewSnip = (who, when, n) => `<div class="box stack-sm" style="padding:12px"><div class="row between wrap"><b class="small">${who} · visited ${when}</b><span class="xs">${stars(n)}</span></div>${bars(92, 64)}</div>`;
+
+add({
+  id: 'listing', group: 'discover', name: 'Listing detail', route: '/listings/[id]', change: 'changed', dec: ['D2'],
+  summary: 'Photos, facts, the agent, and the visit request. The booking panel changes with who is looking.',
+  api: ['GET /listings/{id}', 'POST /saved-listings/{id}', 'POST /conversations', 'POST /visits'],
+  states: [['guest', 'Guest'], ['unverified', 'Signed in, ID not verified'], ['verified', 'Signed in, verified'], ['own', 'Agent viewing own listing']],
+  notes: [
+    ['rule', 'The visit fee is display-only: paid directly to the agent. DrymHome never collects, holds or refunds it.'],
+    ['api', 'Requesting a visit needs a verified identity (<code>403 IDENTITY_VERIFICATION_REQUIRED</code>). Show the requirement before the tap, not as an error after it.'],
+    ['api', '"Message" is <code>POST /conversations</code> with <code>market_activity_id</code>. Phone and email are never shown: chat is the only contact channel.'],
+    ['gap', 'Reviews exist per agent, not per listing (<code>GET /agents/{user}/reviews</code>), so they\'re labelled as the agent\'s. The three criteria are the backend\'s own.'],
+    ['rule', 'Location is the neighborhood only; properties store no street address. Photo GPS is an admin signal and never becomes a map pin.'],
+    ['rule', 'Live listings are frozen against edits (#102). Archiving to edit costs a publish, which counts against the plan limit.'],
+  ],
+  render: s => {
+    const price = `<b style="font-size:20px" class="price">120,000 FCFA <span class="muted small">/ month</span></b><div class="kv small"><span class="muted">Visit fee</span><span>5,000 FCFA ${mk(1)}</span></div><p class="xs muted">Paid directly to the agent at the visit. DrymHome never handles it.</p>`;
+    const panels = {
+      guest: `${price}<a class="btn pri block">Sign in to request a visit</a><a class="btn block">Message the agent</a>`,
+      unverified: `${price}<div class="alert"><b class="small">Verify your identity to request visits ${mk(2)}</b><p class="xs muted">A CNI or passport and a selfie. Saving and messaging work while it's reviewed.</p></div><a class="btn pri block">Verify my identity</a><a class="btn block">Message the agent</a>`,
+      verified: `${price}${field('Propose a time', `<div class="row">${inp(`${I('📅')} Sat 4 Oct`, 'grow')}${inp('10:00 ▾')}</div>`, 'Jean M. accepts, or suggests another time in chat.')}<a class="btn pri block">Request a visit</a><a class="btn block">Message the agent</a><p class="xs muted">After the visit you both confirm it happened. Unconfirmed visits are recorded as no-shows.</p>`,
+      own: `<div class="row between"><span class="badge solid">Live</span><span class="xs muted">Published 12 Sep</span></div><b>This is your listing</b><p class="small muted">Live listings can't be edited. Archive it to make changes; republishing counts toward your plan's live-listing limit. ${mk(6)}</p><a class="btn block">Archive to edit</a><a class="btn block">Visit requests (2)</a>`,
+    };
+    const mobile = s === 'own' ? `<span class="small"><b>Your listing</b> · Live</span><a class="btn sm">Manage</a>` : `<span><b class="price">120,000 FCFA</b> <span class="xs muted">/mo</span></span><a class="btn pri sm">${s === 'guest' ? 'Sign in to visit' : s === 'unverified' ? 'Verify to visit' : 'Request a visit'}</a>`;
+    return `<div class="wf">${topnav(s !== 'guest')}<div class="wrap stack" style="padding-block:14px 30px">
+      <div class="row between xs muted"><span class="hide-sm">Search / Makepe / 2-bedroom apartment</span><span class="show-sm">← Back</span><span class="row" style="gap:12px"><span>♡ Save</span><span class="hide-sm">Share</span><span>⚑ Report</span></span></div>
+      <div class="gallery">${ph('Cover photo', 'g-hero')}${ph('Photo', 'g-t')}${ph('Photo', 'g-t')}${ph('Photo', 'g-t')}${ph('Photo', 'g-t')}<a class="btn sm more">View all 8 photos</a></div>
+      <div class="lsplit"><div class="stack-lg" style="min-width:0">
+        <div class="stack-sm"><div class="row wrap" style="gap:6px"><span class="badge solid">For rent</span><span class="badge">Furnished</span><span class="badge">Available 1 Oct</span></div><h1>2-bedroom apartment, Makepe Rond-point</h1><b style="font-size:20px" class="price hide-lg">120,000 FCFA <span class="muted small">/ month</span></b></div>
+        <div class="grid c4">${[['2', 'Bedrooms'], ['1', 'Bathroom'], ['2', 'Toilets'], ['60 m²', 'Size']].map(([v, k]) => `<div class="box" style="padding:12px"><b>${v}</b><div class="xs muted">${k}</div></div>`).join('')}</div>
+        <div class="stack-sm"><h3>About this place</h3>${bars(96, 90, 72)}</div>
+        <div class="stack-sm"><h3>Amenities</h3>${chips(['Water', 'Prepaid electricity', 'Parking', 'Security guard', 'Balcony'])}</div>
+        <div class="stack-sm"><h3>Where it is ${mk(5)}</h3><div class="map"><span class="area"></span></div><p class="xs muted">Makepe, Douala 5e. The agent shares the exact address in chat.</p></div>
+        <div class="stack-sm"><h3>The agent</h3>${agentCard}</div>
+        <div class="stack-sm"><div class="row between"><h3>Reviews of Jean M. ${mk(4)}</h3><a class="small muted">All 23 →</a></div>${criteria}${reviewSnip('Paul T.', 'Aug 2026', 5)}</div>
+      </div><aside class="hide-lg"><div class="box stack booking">${panels[s]}</div></aside></div>
+    </div><div class="mobilebar">${mobile}</div></div>`;
+  },
+});
+
+add({
+  id: 'agent', group: 'discover', name: 'Agent profile', route: '/agents/[id]', change: 'changed', dec: ['D3'],
+  summary: 'Who the agent is, how they\'re rated, and what they have live. No contact details: messaging starts from a listing.',
+  api: ['GET /agents/{user}/reviews', 'GET /trust-scores/{user}', '(missing) public profile + listings'],
+  states: [['listings', 'Listings tab'], ['reviews', 'Reviews tab']],
+  notes: [
+    ['gap', 'No public endpoint returns an agent\'s profile (agency, zones, years of experience) or their live listings. Only reviews and the trust score exist (D3).'],
+    ['api', '<code>GET /trust-scores/{user}</code> gives score, total reviews, average rating and <code>is_trusted</code>.'],
+    ['api', 'Report agent is <code>POST /reports</code> with <code>target_type: user</code>.'],
+  ],
+  render: s => `<div class="wf">${topnav(true)}<div class="wrap stack-lg" style="padding-block:22px 34px">
+    <div class="row top wrap" style="gap:20px"><span class="avatar lg"></span><div class="grow stack-sm" style="min-width:220px"><div class="row wrap" style="gap:8px"><h1>Jean M.</h1><span class="badge">ID verified</span></div><div class="muted">Agence Horizon · 6 years' experience ${mk(1)}</div>${chips(['Makepe', 'Bonamoussadi', 'Logpom', 'Kotto'])}</div>
+    <div class="box stack-sm" style="min-width:220px"><div class="row between"><span class="small muted">Trust score ${mk(2)}</span><b style="font-size:22px">92</b></div><div class="meter"><i style="width:92%"></i></div><div class="xs muted">★ 4.8 from 23 reviews</div></div></div>
+    <div class="tabs"><span class="tab ${s === 'listings' ? 'on' : ''}">Live listings (12)</span><span class="tab ${s === 'reviews' ? 'on' : ''}">Reviews (23)</span></div>
+    ${s === 'listings' ? `<div class="masonry">${L.slice(0, 6).map(tile).join('')}</div>` : `<div class="stack">${criteria}${reviewSnip('Paul T.', 'Aug 2026', 5)}${reviewSnip('Clarisse B.', 'Jul 2026', 4)}${reviewSnip('Hervé N.', 'Jul 2026', 5)}</div>`}
+    <div class="row wrap between xs muted"><span>On DrymHome since March 2026</span><a>⚑ Report this agent ${mk(3)}</a></div>
+  </div></div>`,
+});
+
+add({
+  id: 'plans', group: 'discover', name: 'Plans', route: '/plans', change: 'new', dec: ['D3', 'D4'],
+  summary: 'Public pricing, drawn with only what the code enforces today: agents get Free and Pro, and renters get everything for free.',
+  api: ['(missing) public plan list', 'POST /subscriptions/{plan}/subscribe'],
+  states: [['agent', 'Agents'], ['renter', 'Renters']],
+  notes: [
+    ['rule', 'Every new account gets a signup-trial grant per audience. Grace after expiry is an admin setting (7 days by default).'],
+    ['dec', 'Of 16 seeded plan features, only <code>max_active_listings</code> is enforced. Pro and Premium are both "unlimited", so Premium is hidden, and so are renter paid tiers, which buy nothing (D4).'],
+    ['gap', 'No public endpoint lists plans. <code>subscribe</code> needs a plan UUID the client can\'t discover (D3).'],
+    ['rule', 'Prices and allowances are admin-editable data (<code>PATCH /admin/plans</code>). Never hardcode them in copy.'],
+  ],
+  render: s => {
+    const planCard = (name, price, per, lines, cta, strong = false) => `<div class="box stack ${strong ? 'strong' : ''}"><div class="stack-sm"><b>${name}</b><div><b style="font-size:24px" class="price">${price}</b> <span class="muted small">${per}</span></div></div><div class="stack-sm">${lines.map(t => ck(true, t)).join('')}</div><a class="btn ${strong ? 'pri' : ''} block">${cta}</a></div>`;
+    const agentPlans = `<div class="grid c2" style="max-width:760px;margin:0 auto">${planCard('Free', '0 FCFA', '', ['2 live listings ' + mk(2), 'Unlimited properties, photos and drafts', 'Visits, chat and reviews'], 'Start free')}${planCard('Pro', '5,000 FCFA', '/ month', ['Unlimited live listings', 'Unlimited properties, photos and drafts', 'Visits, chat and reviews'], 'Choose Pro ' + mk(3), true)}</div>`;
+    const renterPlans = `<div class="box stack" style="max-width:520px;margin:0 auto"><b>Free for renters ${mk(2)}</b><div class="stack-sm">${['Search and save homes', 'Message agents', 'Request visits (after ID verification)', 'Review agents after a visit'].map(t => ck(true, t)).join('')}</div><a class="btn pri block">Create a free account</a></div>`;
+    return `<div class="wf">${topnav()}<div class="wrap stack-lg" style="padding-block:34px 44px">
+      <div class="stack-sm" style="text-align:center;max-width:560px;margin:0 auto"><h1>Plans ${mk(4)}</h1><p class="muted">${s === 'agent' ? 'Every new agent account starts with a free Pro trial.' : 'Everything renters need is free.'} ${mk(1)}</p><div style="margin-top:10px">${seg(['I\'m looking for a place', 'I\'m an agent'], s === 'agent' ? 1 : 0)}</div></div>
+      ${s === 'agent' ? agentPlans : renterPlans}
+      ${s === 'agent' ? `<div class="box row wrap between" style="gap:12px;max-width:760px;margin-inline:auto"><div class="stack-sm"><b>Extend your trial</b><p class="small muted">Verify your identity, or invite another agent with your code. Both add days.</p></div><a class="btn">How it works</a></div>` : ''}
+    </div></div>`;
+  },
+});
+
+/* =========================== ACCOUNT & SIGN-IN =========================== */
+const authSplit = form => `<div class="wf"><div class="authsplit"><div class="authform"><div class="stack" style="width:100%;max-width:380px">${form}</div></div><div class="authart hide-lg">${ph('Photo · a Douala street')}</div></div></div>`;
+const social = `<div class="stack-sm">${['Google', 'Facebook', 'Apple'].map(p => `<a class="btn block">Continue with ${p}</a>`).join('')}</div><div class="row xs muted"><hr class="grow">or<hr class="grow"></div>`;
+
+add({
+  id: 'signin', group: 'account', name: 'Sign in', route: '/auth/sign-in', change: 'changed',
+  summary: 'Split out of the old combined auth screen. One generic failure message, and its own copy for the rate limit.',
+  api: ['POST /auth/login', 'GET /auth/social/{provider}/redirect'],
+  states: [['default', 'Default'], ['error', 'Wrong credentials'], ['throttled', 'Too many attempts']],
+  notes: [
+    ['rule', 'One message for a wrong email and a wrong password. Never reveal whether an account exists.'],
+    ['api', '<code>throttle:login</code> is its own budget. The 429 gets its own copy, not a generic error.'],
+    ['rule', 'A sign-in from a new device notifies the account owner (<code>LoginFromNewDevice</code>). Nothing to show here, but Sign-in &amp; security lists the sessions.'],
+  ],
+  render: s => authSplit(`<span class="logo">◇ DrymHome</span><div class="stack-sm"><h1>Sign in</h1><p class="small muted">New here? <u>Create an account</u></p></div>
+    ${s === 'error' ? `<div class="alert small">That email and password don't match. Check both, or reset your password. ${mk(1)}</div>` : ''}
+    ${s === 'throttled' ? `<div class="alert small">Too many sign-in attempts. Wait a minute, then try again. ${mk(2)}</div>` : ''}
+    ${social}${field('Email', inp('awa@example.com'))}<div class="field"><div class="row between"><span class="lbl">Password</span><a class="xs muted"><u>Forgot password?</u></a></div>${inp('••••••••')}</div>
+    <a class="btn pri block ${s === 'throttled' ? 'off' : ''}">Sign in</a><p class="xs muted">${mk(3)}</p>`),
+});
+
+add({
+  id: 'register', group: 'account', name: 'Create account', route: '/auth/register', change: 'changed',
+  summary: 'Two sign-up paths on one page, because the backend has two endpoints and agents must give an agency and zones.',
+  api: ['POST /auth/register', 'POST /auth/register/agent'],
+  states: [['renter', 'Renter'], ['agent', 'Agent'], ['country', 'Country guessed from network']],
+  notes: [
+    ['api', 'Agent sign-up is a different endpoint with two required extras: <code>agency_name</code> and <code>zone_coverage</code> (at least one area).'],
+    ['rule', 'Social buttons only on the renter tab: OAuth can\'t supply agency and zones.'],
+    ['rule', 'Country is inferred: explicit, then phone, then IP, then Cameroon. When only the IP decided it, the user has to confirm, because the country fences which listings they see and can book.'],
+    ['api', 'Optional 8-character invite code (<code>referral_code</code>) issues the referral grant pair.'],
+  ],
+  render: s => {
+    const agent = s === 'agent';
+    return authSplit(`<span class="logo">◇ DrymHome</span><h1>Create your account</h1>${seg(['I\'m looking for a place', 'I\'m an agent ' + mk(1)], agent ? 1 : 0, true)}
+      ${agent ? '' : `<div>${social}</div><p class="xs muted" style="margin-top:-6px">${mk(2)}</p>`}
+      <div class="grid c2">${field('First name', inp('Awa'))}${field('Last name', inp('Ndiaye'))}</div>
+      ${field('Email', inp('awa@example.com'))}
+      ${field('Phone (optional)', `<div class="row">${inp('+237 ▾')}${inp('6XX XX XX XX', 'grow')}</div>`)}
+      ${agent ? field('Agency name', inp('Agence Horizon')) + field('Areas you cover', inp('<span class="chip on">Makepe ✕</span><span class="chip on">Logpom ✕</span> + Add'), 'At least one. Shown on your public profile.') : ''}
+      ${field('Password', inp('••••••••'), 'At least 8 characters.')}${field('Confirm password', inp('••••••••'))}
+      ${field('Invite code (optional) ' + mk(4), inp('8 characters'))}
+      ${s === 'country' ? `<div class="alert stack-sm"><b class="small">Are you in Cameroon? ${mk(3)}</b><p class="xs muted">We guessed from your network. It decides which listings you see and can visit.</p><div class="row wrap" style="gap:8px"><a class="btn sm pri">Yes, Cameroon</a><a class="btn sm">Choose another country</a></div></div>` : `<div class="row between small"><span>Country: <b>Cameroon</b></span><u class="muted">Change</u></div>`}
+      <a class="btn pri block">Create account</a><p class="xs muted">By creating an account you accept the Terms and the Privacy Policy.</p>`);
+  },
+});
+
+add({
+  id: 'forgot', group: 'account', name: 'Forgot password', route: '/auth/forgot-password', change: 'new',
+  summary: 'Request a reset link. The confirmation reads the same whether or not the account exists.',
+  api: ['POST /auth/password/forgot'],
+  states: [['form', 'Form'], ['sent', 'Sent'], ['throttled', 'Rate limited']],
+  notes: [
+    ['api', 'The backend ignores the outcome of <code>sendResetLink</code>, so the reply never leaks whether an email is registered. Keep the copy just as neutral.'],
+    ['api', '<code>throttle:password-reset</code> is keyed per email: the threat is someone mail-bombing an address they don\'t own.'],
+  ],
+  render: s => `<div class="wf">${miniHead('<a class="btn sm">Sign in</a>')}${centerCard(
+    s === 'sent'
+      ? `<div class="glyph">✉</div><h1>Check your email</h1><p class="muted">If an account uses awa@example.com, a reset link is on its way. It works once and expires soon. ${mk(1)}</p><a class="btn block">Back to sign in</a><p class="xs muted">Nothing arrived? Check spam, then <u>send it again</u>.</p>`
+      : `<h1>Reset your password</h1><p class="muted">Enter the email you signed up with and we'll send you a link.</p>${s === 'throttled' ? `<div class="alert small">Too many reset requests for this address. Try again in a few minutes. ${mk(2)}</div>` : ''}${field('Email', inp('awa@example.com'))}<a class="btn pri block ${s === 'throttled' ? 'off' : ''}">Send reset link</a>`
+  )}</div>`,
+});
+
+add({
+  id: 'reset', group: 'account', name: 'Reset password', route: '/auth/reset-password', change: 'new',
+  summary: 'Required by the shipped reset flow: a real form fed by ?token and ?email from the emailed link.',
+  api: ['POST /auth/password/reset'],
+  states: [['form', 'Form'], ['done', 'Changed'], ['expired', 'Link expired']],
+  notes: [
+    ['rule', 'Route must exist: the reset email already links here. It reads <code>token</code> and <code>email</code> from the query string.'],
+    ['api', 'A successful reset revokes every token (<code>tokens()->delete()</code>), so the user is signed out everywhere. Say so.'],
+    ['rule', 'Admins reset through this same page: <code>FRONTEND_URL</code> points at the client app, one auth surface for everyone.'],
+  ],
+  render: s => `<div class="wf">${miniHead()}${centerCard(
+    s === 'done' ? `<div class="glyph">✓</div><h1>Password changed</h1><p class="muted">You've been signed out on every device. Sign in with your new password. ${mk(2)}</p><a class="btn pri block">Sign in</a>`
+    : s === 'expired' ? `<div class="glyph">!</div><h1>This link has expired</h1><p class="muted">Reset links work once and only for a short time. Ask for a new one.</p><a class="btn pri block">Send a new link</a>`
+    : `<h1>Choose a new password ${mk(1)}</h1>${field('Account', inp('awa@example.com', 'off'))}${field('New password', inp('••••••••'), 'At least 8 characters.')}${field('Confirm new password', inp('••••••••'))}<a class="btn pri block">Save new password</a><p class="xs muted">${mk(3)}</p>`
+  )}</div>`,
+});
+
+add({
+  id: 'email-verified', group: 'account', name: 'Email confirmed', route: '/auth/email-verified', change: 'new',
+  summary: 'Required landing page for the verification link. It reads ?status and shows one of three outcomes.',
+  api: ['GET /auth/email/verify/{id}/{hash} → redirect'],
+  states: [['success', 'success'], ['already', 'already-verified'], ['invalid', 'invalid']],
+  notes: [
+    ['rule', 'An outcome page, no input. The backend redirects here with <code>?status=success|already-verified|invalid</code>.'],
+    ['rule', '"Invalid" can\'t resend by itself: resend needs a signed-in session, so the button goes through sign-in.'],
+  ],
+  render: s => s === 'success' ? outcome('✓', 'Email confirmed', 'Thanks. awa@example.com is confirmed and your account is ready. ' + mk(1), '<a class="btn pri block">Continue</a>')
+    : s === 'already' ? outcome('✓', 'Already confirmed', 'This address was confirmed earlier. There\'s nothing else to do.', '<a class="btn pri block">Go to DrymHome</a>')
+    : outcome('!', 'This link doesn\'t work', 'It may have expired or been copied incompletely. Sign in and we\'ll send a fresh one. ' + mk(2), '<a class="btn pri block">Sign in to resend</a>'),
+});
+
+add({
+  id: 'email-changed', group: 'account', name: 'Email change result', route: '/auth/email-changed', change: 'new',
+  summary: 'Required landing page for both links in the staged email change: confirm from the new inbox, cancel from the old one.',
+  api: ['GET /auth/email/change/confirm/{id}/{hash}', 'GET /auth/email/change/cancel/{id}/{hash}'],
+  states: [['success', 'success'], ['cancelled', 'cancelled'], ['invalid', 'invalid'], ['unavailable', 'unavailable']],
+  notes: [
+    ['rule', 'Reads <code>?status=success|cancelled|invalid|unavailable</code>. The sign-in email only moves after the new inbox proves itself.'],
+    ['rule', 'Both links carry a hash of the pending address, so any link in flight dies the moment a change is cancelled or replaced. "Invalid" is usually that, not tampering.'],
+    ['rule', '"Cancelled" is the old address\'s safety net. Point it straight at securing the account.'],
+  ],
+  render: s => ({
+    success: outcome('✓', 'Email updated', 'You now sign in with awa.new@example.com. ' + mk(1), '<a class="btn pri block">Go to DrymHome</a>'),
+    cancelled: outcome('✕', 'Email change cancelled', 'Your sign-in email stays awa@example.com. If you didn\'t ask for this change, change your password now. ' + mk(3), '<a class="btn pri block">Secure my account</a><a class="btn block">Go to DrymHome</a>'),
+    invalid: outcome('!', 'This link no longer works', 'The change was cancelled or replaced by a newer request, so older links stopped working. ' + mk(2), '<a class="btn pri block">Go to Sign-in &amp; security</a>'),
+    unavailable: outcome('!', 'That address is taken', 'Another account started using awa.new@example.com before you confirmed. Your email hasn\'t changed.', '<a class="btn pri block">Try a different address</a>'),
+  })[s],
+});
+
+add({
+  id: 'confirm-email', group: 'account', name: 'Confirm your email', route: '/auth/confirm-email', change: 'new', dec: ['D3'],
+  summary: 'The holding screen for an unconfirmed account. It\'s a real app state with actions, not an error toast.',
+  api: ['POST /auth/email/resend', 'POST /auth/email/change', 'POST /auth/password/set', 'POST /auth/logout'],
+  states: [['email', 'Signed up with email'], ['social', 'Signed up with Google'], ['resent', 'Link resent']],
+  notes: [
+    ['rule', 'Unconfirmed accounts are inert: only <code>/auth/me</code>, logout, resend, change email and set password work. Everything else returns 403.'],
+    ['rule', '"Wrong address?" is reachable on purpose: people mistype. Changing email needs the current password, so a social account has to set one first.'],
+    ['gap', '<code>/auth/me</code> doesn\'t say whether a password exists (D3), so the social branch can\'t be chosen yet.'],
+    ['api', 'Resend is on <code>throttle:sensitive</code> (5 per minute). Show a cooldown, not an error.'],
+  ],
+  render: s => `<div class="wf">${miniHead('<a class="small muted"><u>Sign out</u></a>')}${centerCard(`<div class="glyph">✉</div><h1>Confirm your email ${mk(1)}</h1><p class="muted">We sent a link to <b>awa@example.com</b>. Open it to start using DrymHome.</p>
+    ${s === 'resent' ? `<div class="alert soft small">Sent again. Check spam as well. You can resend in 58 s. ${mk(4)}</div><a class="btn block off">Resend link</a>` : `<a class="btn pri block">Resend link</a>`}
+    <hr>
+    ${s === 'social' ? `<div class="stack-sm"><b class="small">Wrong address? ${mk(2)}</b><p class="small muted">You signed up with Google, so there's no password yet. Set one first, then you can change your email. ${mk(3)}</p><a class="btn block">Set a password</a></div>` : `<div class="stack-sm"><b class="small">Wrong address? ${mk(2)}</b><p class="small muted">Change it. You'll need your password.</p><a class="btn block">Change email</a></div>`}`)}</div>`,
+});
+
+/* =========================== ONBOARDING =========================== */
+const obHead = step => `${miniHead('<a class="small muted"><u>Skip for now</u></a>')}<div class="wrap" style="padding-top:18px;max-width:680px"><div class="steps">${[1, 2, 3].map(i => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div><p class="xs muted" style="margin-top:6px">Step ${step} of 3</p></div>`;
+
+add({
+  id: "ob-situation", group: "onboarding", name: "Your situation", route: "/onboarding/situation", change: "kept",
+  summary: "Renter onboarding, step 1. Four situations, with optional details for people renting now.",
+  api: ["POST /onboarding/situation", "POST /onboarding/situation/complete"],
+  states: [["choose", "Choose"], ["renting", "Currently renting"]],
+  notes: [
+    ["api", "The four options are the <code>RenterSituation</code> enum: currently renting, first rental, rented before, searching for someone else."],
+    ["rule", "Current rent and neighborhood are optional and never shown to agents. They're for comparing prices."],
+  ],
+  render: s => `<div class="wf">${obHead(1)}<div class="wrap stack-lg" style="padding-block:18px 44px;max-width:680px">
+    <div class="stack-sm"><h1>Where are you in your search? ${mk(1)}</h1><p class="muted">This shapes what we show you first.</p></div>
+    <div class="grid c2">${radio(s === 'renting', "I'm renting now", "and want to move")}${radio(false, "First rental", "I've never rented before")}${radio(false, "I've rented before", "but not right now")}${radio(false, "For someone else", "a relative, a colleague, a student")}</div>
+    ${s === 'renting' ? `<div class="box stack"><b class="small">About your current place <span class="muted">(optional)</span> ${mk(2)}</b><div class="grid c2">${field("City", inp("Douala"))}${field("Neighborhood", inp("Bonamoussadi"))}${field("Type of place", inp("Studio ▾"))}${field("Rent per month", `<div class="row">${inp("80,000", "grow")}${inp("FCFA")}</div>`)}</div></div>` : ''}
+    <div class="row between"><span></span><a class="btn pri">Continue</a></div>
+  </div></div>`,
+});
+
+add({
+  id: "ob-prefs", group: "onboarding", name: "What you're looking for", route: "/onboarding/preferences", change: "kept", dec: ["D3"],
+  summary: "Renter onboarding, step 2. Saved as a search preference, and renters can keep more than one.",
+  api: ["POST /onboarding/search-preferences"],
+  states: [["default", "Default"]],
+  notes: [
+    ["api", "Search preferences are a collection. <code>urgency</code> is urgent, in one to three months, or just browsing."],
+    ["gap", "Saving a preference sends no alerts. <code>SavedSearchAlert</code> exists as a model and nothing uses it, so the copy promises nothing about being notified (D3)."],
+    ["rule", "Step 3 is identity verification, and it's skippable. Browsing, saving and messaging work without it; requesting a visit doesn't."],
+  ],
+  render: () => `<div class="wf">${obHead(2)}<div class="wrap stack-lg" style="padding-block:18px 44px;max-width:680px">
+    <div class="stack-sm"><h1>What are you looking for? ${mk(1)}</h1><p class="muted">We'll use this to start your search. You can change it any time.</p></div>
+    <div class="box stack">
+      ${field("Type of place", chips(["Apartment", "Studio", "Room", "House"], [0]))}
+      ${field("Neighborhood", inp('<span class="chip on">Makepe ✕</span> Add another…'))}
+      <div class="grid c2">${field("Budget from", inp("60,000 FCFA"))}${field("up to", inp("120,000 FCFA"))}</div>
+      <div class="grid c2">${field("Bedrooms", seg(["Any", "1", "2", "3+"], 2))}${field("Furnished", seg(["Any", "Yes", "No"], 0))}</div>
+      ${field("When do you need it?", `<div class="grid c3">${radio(false, "Urgently")}${radio(true, "In 1–3 months")}${radio(false, "Just browsing")}</div>`)}
+    </div>
+    <a class="small muted"><u>+ Add another search</u> ${mk(2)}</a>
+    <div class="row between"><a class="btn">Back</a><a class="btn pri">Continue ${mk(3)}</a></div>
+  </div></div>`,
+});
+
+add({
+  id: "kyc", group: "onboarding", name: "Identity verification", route: "/verification", change: "changed",
+  summary: "One screen for renters and agents, since approval unlocks different things for each. It has four states, and one of them can last days.",
+  api: ["POST /verification", "GET /verification/status"],
+  states: [["form", "Submit"], ["pending", "Under review"], ["rejected", "Rejected"], ["approved", "Approved"]],
+  notes: [
+    ["rule", "Approval unlocks booking and reviews for renters, publishing for agents, and may add bonus trial days. Don't present it as an agent-only step."],
+    ["rule", "A person reviews it, so pending is neither success nor failure. Tell people what they can do while they wait."],
+    ["api", "The rejection reason comes back on <code>rejection_reason</code>. Only a rejected verification can be resubmitted; a second submission while pending is refused."],
+    ["api", "A CNI needs a back image, and a passport must not have one. Images are JPG, PNG or PDF up to 5 MB; the selfie is JPG or PNG. <code>throttle:sensitive</code>."],
+  ],
+  render: s => {
+    const head = miniHead('<a class="small muted">← Back</a>');
+    const wrap = inner => `<div class="wf">${head}<div class="wrap stack-lg" style="padding-block:28px 44px;max-width:680px">${inner}</div></div>`;
+    if (s === 'pending') return wrap(`<div class="glyph">◷</div><div class="stack-sm"><h1>We're checking your documents ${mk(2)}</h1><p class="muted">Submitted Sun 14 Sep. You'll get an email and a notification when it's done.</p></div><div class="box stack-sm"><b class="small">While you wait</b>${ck(true, "Browse, save homes and message agents")}${ck(true, "Agents: add properties, photos and draft listings")}${ck(null, "Requesting visits and publishing listings open after approval")}</div>`);
+    if (s === 'rejected') return wrap(`<div class="glyph">!</div><div class="stack-sm"><h1>We couldn't verify these documents</h1><p class="muted">Nothing is shared or published. Fix the issue below and send them again.</p></div><div class="alert stack-sm"><b class="small">Reason from our team ${mk(3)}</b><p class="small">The back of the CNI is too blurry to read the document number.</p></div><a class="btn pri">Submit again</a>`);
+    if (s === 'approved') return wrap(`<div class="glyph">✓</div><div class="stack-sm"><h1>You're verified</h1><p class="muted">Your identity was approved on Tue 16 Sep. ${mk(1)}</p></div><div class="box stack-sm">${ck(true, "Request visits")}${ck(true, "Review agents after a visit")}${ck(true, "Agents: publish listings")}</div><div class="alert soft small">Bonus: extra trial days were added to your plan.</div><a class="btn pri">Continue</a>`);
+    return wrap(`<div class="stack-sm"><h1>Verify your identity ${mk(1)}</h1><p class="muted">A person on our team checks it. Renters need it to request visits; agents need it before listings go live.</p></div>
+      <div class="box stack">${field("Document", seg(["CNI", "Passport"], 0))}${field("Document number", inp("e.g. 112233445"))}
+      <div class="grid c2">${field("Front", ph("Upload front", "r43"))}${field("Back " + mk(4), ph("Upload back", "r43"))}</div><p class="hint">JPG, PNG or PDF, up to 5 MB each.</p>
+      ${field("Selfie", `<div class="row">${ph("Take a selfie", "r11", "width:120px")}<p class="small muted">Your face, clearly visible. JPG or PNG.</p></div>`)}</div>
+      <p class="xs muted">Only DrymHome's review team sees these files.</p><a class="btn pri">Submit for review</a>`);
+  },
+});
+
+/* =========================== RENTER =========================== */
+add({
+  id: "r-home", group: "renter", name: "Renter home", route: "/home", change: "changed", dec: ["D2", "D3", "D4"],
+  summary: "What needs the renter today. The saved-search alert claim and the trial chip are gone: neither exists.",
+  api: ["GET /visits", "GET /saved-listings", "GET /onboarding/search-preferences"],
+  states: [["verified", "Verified, visit to confirm"], ["unverified", "Not verified"]],
+  notes: [
+    ["dec", "“Needs you” leads with visits waiting on this renter. The deadline shown is the end of the grace period (visit time + 24 h), before the 02:00 UTC sweep that records no-shows (D2)."],
+    ["gap", "The old dashboard said saved searches send alerts. They don't: <code>SavedSearchAlert</code> is unused (D3). This section only reruns the search."],
+    ["dec", "No renter trial chip: renter paid tiers buy nothing today (D4)."],
+  ],
+  render: s => shell("renter", "home", `<div class="stack-lg">
+    ${s === 'unverified' ? `<div class="alert row wrap between" style="gap:10px"><div><b>Verify your identity to request visits</b><div class="small muted">Browsing, saving and messaging work without it.</div></div><a class="btn sm pri">Verify now</a></div>` : ''}
+    <div class="row wrap between"><div class="stack-sm"><h1>Hello, Awa</h1><p class="muted small">Here's what needs you today. ${mk(3)}</p></div><a class="btn">⌕ Search homes</a></div>
+    ${s === 'verified' ? `<div class="stack-sm"><h2>Needs you ${mk(1)}</h2><div class="box strong row wrap between" style="gap:10px"><div class="row">${ph("Pic", "thumb")}<div class="small"><b>Did your visit to 2-bd · Makepe happen?</b><div class="muted">Sat 13 Sep with Jean M. · confirm by Sun 14 Sep, 10:00</div></div></div><a class="btn sm pri">Confirm</a></div></div>` : ''}
+    <div class="stack-sm"><div class="row between"><h2>Upcoming visits</h2><a class="small muted">All visits →</a></div>${visitRow("Studio · Bonamoussadi", "Tue 16 Sep, 15:00", "Paul T.", { t: "Requested" }, "Waiting for the agent to accept")}${visitRow("3-bd house · Bonapriso", "Thu 18 Sep, 11:00", "Marie K.", { t: "Accepted" })}</div>
+    <div class="stack-sm"><div class="row between"><h2>Saved</h2><a class="small muted">All 12 →</a></div><div class="grid c3">${[L[0], L[1], L[5]].map(l => card(l)).join('')}</div></div>
+    <div class="stack-sm"><div class="row between"><h2>Your searches ${mk(2)}</h2><a class="small muted">Edit</a></div><div class="box row wrap between" style="gap:10px"><div class="small"><b>Makepe · 2 bedrooms · up to 120,000 FCFA</b><div class="muted">From your onboarding</div></div><a class="btn sm">Run this search</a></div></div>
+  </div>`),
+});
+
+add({
+  id: "saved", group: "renter", name: "Saved homes", route: "/saved", change: "new",
+  summary: "Everything the renter has hearted, including homes that have since gone off the market.",
+  api: ["GET /saved-listings", "DELETE /saved-listings/{id}"],
+  states: [["default", "Default"]],
+  notes: [
+    ["rule", "A saved listing can leave the market (archived, rented, taken down). Keep the card, mark it “No longer listed” and offer Remove. A card that 404s on tap looks broken."],
+    ["api", "Saving needs a confirmed email, not ID verification."],
+  ],
+  render: () => shell("renter", "saved", `<div class="stack-lg"><div class="row wrap between"><h1>Saved homes</h1><span class="small muted">12 homes ${mk(2)}</span></div>
+    <div class="grid c3">${[L[0], L[1], L[4], L[5]].map(l => card(l)).join('')}<div class="card" style="opacity:.6">${ph("Photo unavailable", "r43")}<div class="tb"><span class="badge dash">No longer listed ${mk(1)}</span><div class="small muted">Studio · Akwa</div><a class="xs"><u>Remove</u></a></div></div>${card(L[7])}</div></div>`),
+});
+
+add({
+  id: "visits", group: "renter", name: "Visits", route: "/visits", change: "changed", dec: ["D2"],
+  summary: "One list for both roles. It always says whose move it is. Agents get a Requests tab with the renter's trust signals.",
+  api: ["GET /visits", "(proposed) POST /visits/{id}/accept", "POST /visits/{id}/cancel"],
+  states: [["renter", "Renter"], ["agent", "Agent"]],
+  notes: [
+    ["dec", "Accept is its own action here. Today the agent's <code>confirm</code> both accepts and counts as attendance, which is the defect in D2."],
+    ["rule", "The row's second line always answers “waiting for whom?”. Confirmation is mutual and order-independent, so that's the most useful fact on the row."],
+    ["api", "Agent rows show renter trust signals from <code>VisitResource</code>: trust score, completed visits, no-shows, ID verified. They're only visible on the agent side."],
+  ],
+  render: s => s === 'agent'
+    ? shell("agent", "visits", `<div class="stack-lg"><h1>Visits</h1><div class="tabs"><span class="tab on">Requests (3)</span><span class="tab">Upcoming (4)</span><span class="tab">Past</span><span class="tab">Disputed</span></div><div class="stack-sm">
+      ${visitRow("2-bd apartment · Makepe", "Sat 20 Sep, 10:00", "Awa N.", { t: "New request", solid: true }, `Trust 78 · 4 visits · 0 no-shows · ID verified ${mk(3)}`, `<a class="btn sm pri">Accept ${mk(1)}</a><a class="btn sm">Decline</a>`)}
+      ${visitRow("Studio · Logpom", "Mon 22 Sep, 16:00", "Hervé N.", { t: "New request", solid: true }, "Trust 64 · 1 visit · 1 no-show · ID verified", `<a class="btn sm pri">Accept</a><a class="btn sm">Decline</a>`)}
+    </div></div>`)
+    : shell("renter", "visits", `<div class="stack-lg"><h1>Visits</h1><div class="tabs"><span class="tab on">Upcoming (3)</span><span class="tab">Past</span><span class="tab">Disputed</span></div><div class="stack-sm">
+      ${visitRow("2-bd apartment · Makepe", "Sat 13 Sep, 10:00", "Jean M.", { t: "Confirm now", solid: true }, `<b>Waiting for you</b> · confirm by Sun 14 Sep, 10:00 ${mk(2)}`)}
+      ${visitRow("Studio · Bonamoussadi", "Tue 16 Sep, 15:00", "Paul T.", { t: "Requested" }, "Waiting for the agent to accept")}
+      ${visitRow("3-bd house · Bonapriso", "Thu 18 Sep, 11:00", "Marie K.", { t: "Accepted" }, "See you there")}
+    </div></div>`),
+});
+
+const VISIT = {
+  requested: { pill: "Requested", step: 1, alert: `<b>Waiting for Jean M. to accept.</b><p class="small muted">You'll get a notification when they reply. Change of plan? Cancel the request.</p>`, actions: `<a class="btn">Message Jean M.</a><a class="btn ghost">Cancel request</a>` },
+  upcoming: { pill: "Accepted", step: 2, alert: `<b>Your visit is on Sat 13 Sep at 10:00.</b><p class="small muted">Afterwards, you both confirm that it happened.</p>`, actions: `<a class="btn">Add to calendar</a><a class="btn">Message Jean M.</a><a class="btn ghost">Cancel visit</a>` },
+  confirm: { pill: "Confirm now", step: 3, alert: `<b>Did the visit happen? Confirm by Sun 14 Sep, 10:00. ${mk(3)}</b><p class="small muted">If nobody confirms in time, it's recorded as a no-show on your trust score, because you booked the slot. ${mk(4)}</p><div class="check" style="margin-top:8px"><span class="box-ck"></span><span class="small">Share my location as proof (optional) ${mk(6)}</span></div>`, actions: `<a class="btn pri">Yes, it happened</a><a class="btn">It didn't happen: report a problem</a>` },
+  waiting: { pill: "Waiting for agent", step: 3, alert: `<b>You confirmed at 12:40. Waiting for Jean M. to confirm. ${mk(2)}</b><p class="small muted">If they don't confirm in time, the no-show is recorded against them.</p>`, actions: `<a class="btn">Message Jean M.</a><a class="btn ghost">Report a problem</a>` },
+  completed: { pill: "Completed", step: 4, alert: `<b>You both confirmed this visit.</b><p class="small muted">How did it go? Your review helps the next renter.</p>`, actions: `<a class="btn pri">Leave a review</a>` },
+  disputed: { pill: "Under review", step: 3, alert: `<b>You reported a problem on Sat 13 Sep. An admin is reviewing it. ${mk(5)}</b><p class="small muted">If it's upheld, it counts against the agent. If it's dismissed, it counts against you.</p>`, actions: `<a class="btn">Message support</a>` },
+  expired: { pill: "No-show recorded", step: 3, alert: `<b>Nobody confirmed this visit in time.</b><p class="small muted">It was recorded as a no-show on your trust score on Mon 15 Sep. It can't be disputed any more.</p>`, actions: `<a class="btn">Find similar homes</a>` },
+};
+
+add({
+  id: "visit", group: "renter", name: "Visit detail", route: "/visits/[id]", change: "changed", dec: ["D2", "D6"],
+  summary: "Every state a visit can be in, from both sides. The copy always names whose move it is and what happens if nobody acts.",
+  api: ["GET /visits/{id}", "(proposed) POST /visits/{id}/accept", "POST /visits/{id}/confirm", "POST /visits/{id}/cancel", "POST /visits/{id}/dispute"],
+  states: [["requested", "Requested"], ["upcoming", "Accepted"], ["confirm", "Confirm now"], ["waiting", "Waiting for agent"], ["completed", "Completed"], ["disputed", "Disputed"], ["expired", "No-show"], ["agent", "Agent: new request"]],
+  notes: [
+    ["dec", "Drawn with D2's split: the agent accepts, and after the visit time both parties confirm attendance. Today one <code>confirm</code> call does both, so agents can't be no-shows."],
+    ["rule", "Confirmation is mutual and order-independent. The status panel always says who we're waiting for."],
+    ["rule", "The no-show sweep runs at 02:00 UTC for visits past their time + 24 h grace. The penalty is silent, so warn before it happens, not after."],
+    ["dec", "When neither party confirms, the renter takes the no-show (policy 1, D6)."],
+    ["rule", "Disputes cut both ways: a dismissed dispute counts against the person who raised it. Say so before they submit."],
+    ["api", "<code>confirm</code> accepts optional latitude/longitude. Offer it as opt-in proof, never require it."],
+    ["api", "The agent side shows renter trust signals: trust score, completed visits, no-shows, ID verified."],
+  ],
+  render: s => {
+    if (s === 'agent') {
+      return shell("agent", "visits", `<div class="stack-lg"><a class="small muted">← Visits</a><div class="split"><div class="stack-lg" style="min-width:0">
+        <div class="stack-sm"><span class="badge solid">New request</span><h1>Visit request · 2-bedroom apartment, Makepe</h1><p class="muted">Awa N. proposed Sat 20 Sep 2026, 10:00</p></div>${tl(1)}
+        <div class="alert stack-sm"><b>Accept, or decline and suggest another time in chat. ${mk(1)}</b><p class="small muted">Accepting doesn't count as the visit happening. You'll both confirm that afterwards.</p><div class="row wrap" style="gap:8px"><a class="btn pri">Accept</a><a class="btn">Decline</a><a class="btn ghost">Message Awa</a></div></div>
+      </div><aside class="stack"><div class="box stack-sm"><b class="small">About Awa N. ${mk(7)}</b><div class="kv small"><span class="muted">Trust score</span><b>78</b><span class="muted">Completed visits</span><b>4</b><span class="muted">No-shows</span><b>0</b><span class="muted">Identity</span><b>Verified</b></div></div></aside></div></div>`);
+    }
+    const v = VISIT[s];
+    return shell("renter", "visits", `<div class="stack-lg"><a class="small muted">← Visits</a><div class="split"><div class="stack-lg" style="min-width:0">
+      <div class="stack-sm"><span class="badge solid">${v.pill}</span><h1>Visit · 2-bedroom apartment, Makepe</h1><p class="muted">Sat 13 Sep 2026, 10:00 · Makepe Rond-point</p></div>
+      ${tl(v.step)}
+      <div class="alert stack-sm">${v.alert}</div>
+      <div class="row wrap" style="gap:8px">${v.actions}</div>
+      <div class="box row wrap between small" style="gap:8px"><span>Visit fee <b>5,000 FCFA</b></span><span class="muted">Paid directly to Jean M. at the visit</span></div>
+    </div><aside class="stack">${card(L[0])}<div class="box row" style="gap:10px"><span class="avatar"></span><div class="small grow"><b>Jean M.</b><div class="muted">Agence Horizon · Trust 92</div></div><a class="btn sm">Message</a></div></aside></div></div>`);
+  },
+});
+
+const bookUnder = () => S.find(x => x.id === 'listing').render('verified');
+add({
+  id: "book", group: "renter", name: "Request a visit", route: "/listings/[id] (sheet)", change: "new", dec: ["D2"],
+  summary: "The booking sheet and each way it can refuse, every one with its own message and fix.",
+  api: ["POST /visits"],
+  states: [["form", "Form"], ["sent", "Sent"], ["verify", "ID required"], ["cap", "Too many pending"], ["duplicate", "Already booked"], ["country", "Other country"], ["inactive", "Listing gone"]],
+  notes: [
+    ["dec", "Time is required here. The API makes <code>scheduled_at</code> optional, and nothing can set it later, so an untimed visit never expires (D2). The API caps it at 90 days ahead."],
+    ["api", "One button, six refusals: <code>403 IDENTITY_VERIFICATION_REQUIRED</code>, <code>422 LISTING_NOT_ACTIVE</code>, <code>CANNOT_BOOK_OWN_LISTING</code>, <code>CROSS_COUNTRY_BOOKING</code>, <code>DUPLICATE_ACTIVE_VISIT</code>, <code>429 TOO_MANY_PENDING_VISITS</code>. Each gets its own message and remedy."],
+    ["rule", "Your own listing never shows the button, so <code>CANNOT_BOOK_OWN_LISTING</code> should be unreachable from the UI."],
+    ["api", "Pending requests are capped at 3 per renter (<code>visits.max_concurrent_pending</code>)."],
+  ],
+  render: s => {
+    const ctx = `<div class="row">${ph("Pic", "thumb")}<div class="small"><b>2-bd apartment · Makepe</b><div class="muted">Jean M. · Agence Horizon</div></div></div>`;
+    const bodies = {
+      form: `${dhead("Request a visit")}${ctx}<div class="grid c2">${field("Day " + mk(1), inp(`${I('📅')} Sat 4 Oct`))}${field("Time", inp("10:00 ▾"))}</div><div class="box small stack-sm" style="background:var(--w-bg)"><div class="row between"><span>Visit fee</span><b>5,000 FCFA</b></div><span class="xs muted">You pay Jean M. directly at the visit.</span></div><p class="xs muted">After the visit, you both confirm it happened. If it isn't confirmed, it's recorded as a no-show.</p><a class="btn pri block">Send request</a><p class="xs muted">${mk(2)} ${mk(3)}</p>`,
+      sent: `${dhead("Request sent")}${ctx}<p class="muted">Jean M. has been notified. You'll hear back when they accept.</p><a class="btn pri block">View visit</a><a class="btn block">Message Jean M.</a>`,
+      verify: `${dhead("Verify your identity first")}<p class="muted">Visits are open to renters whose identity has been checked. That protects agents from fake bookings, and protects you from fake agents.</p><a class="btn pri block">Verify my identity</a><a class="btn ghost block">Not now</a>`,
+      cap: `${dhead("You have 3 requests waiting " + mk(4))}<p class="muted">You can have up to 3 visit requests waiting for agents at once. Cancel one, or wait for a reply.</p><div class="stack-sm">${["Studio · Bonamoussadi", "3-bd · Kotto", "Room · Ndokotti"].map(t => `<div class="row between small"><span>${t}</span><a class="btn sm">Cancel</a></div>`).join('')}</div>`,
+      duplicate: `${dhead("You already have a visit for this home")}<p class="muted">Sat 13 Sep, 10:00 · Accepted</p><a class="btn pri block">Open that visit</a>`,
+      country: `${dhead("This home is in another country")}<p class="muted">Visits can only be requested for homes in your country, Cameroon.</p><a class="btn block">Back to search</a>`,
+      inactive: `${dhead("This home is no longer available")}<p class="muted">The agent took it off the market.</p><a class="btn pri block">See similar homes</a>`,
+    };
+    return dialog(bookUnder(), bodies[s]);
+  },
+});
+
+add({
+  id: "review", group: "renter", name: "Leave a review", route: "/visits/[id]/review", change: "changed",
+  summary: "Three questions the backend actually stores, asked after a completed visit. The old “property, agent, environment” ratings didn't exist.",
+  api: ["POST /reviews"],
+  states: [["form", "Form"], ["done", "Posted"]],
+  notes: [
+    ["api", "The review is tied to <code>visit_id</code> and scores <code>listing_accuracy</code>, <code>professionalism</code> and <code>hidden_fees</code> from 1 to 5, plus an optional comment of up to 2,000 characters."],
+    ["gap", "Check the direction of <code>hidden_fees</code> with the backend: the question has to read so that 5 means no surprise costs."],
+    ["api", "Requires a verified identity (<code>verified.id</code>)."],
+  ],
+  render: s => dialog(S.find(x => x.id === 'visit').render('completed'), s === 'done'
+    ? `${dhead("Thanks for your review")}<p class="muted">It's now on Jean M.'s profile.</p><a class="btn pri block">Done</a>`
+    : `${dhead("How was your visit? " + mk(3))}<p class="small muted">2-bd apartment · Makepe · with Jean M.</p>${[["Did the place match the listing? " + mk(1), 4], ["How professional was Jean M.?", 5], ["Were the costs what you were told? " + mk(2), 4]].map(([q, n]) => `<div class="stack-sm"><b class="small">${q}</b><span class="stars">${stars(n)}</span></div>`).join('')}${field("Anything else? (optional)", inp("What should the next renter know?", "area"), "Up to 2,000 characters. Shown on the agent's profile.")}<a class="btn pri block">Post review</a>`),
+});
+
+/* =========================== AGENT =========================== */
+add({
+  id: "a-home", group: "agent", name: "Agent home", route: "/agent", change: "changed", dec: ["D3", "D6"],
+  summary: "A working inventory builder from day one. Only publishing waits for approval, and the page says exactly where the agent stands.",
+  api: ["GET /my-listings", "GET /visits", "GET /subscriptions/current"],
+  states: [["pending", "Awaiting approval"], ["approved", "Approved, at limit"], ["paused", "Publishing paused"]],
+  notes: [
+    ["dec", "Agents are productive before approval: properties, photos and drafts are open, and only publishing is gated (policy 4, D6). So this is not a locked door."],
+    ["rule", "Plan limit comes from <code>max_active_listings</code> (Free = 2). The meter shows used vs allowed, so the quota refusal is never a surprise."],
+    ["gap", "Publishing status (<code>publishing_enabled_at</code>) is only exposed to admins. The agent can't learn they were paused except by a failed publish (D3)."],
+    ["rule", "Paused ≠ unverified. A report freeze leaves live listings visible, and an admin revoke moves them to drafts. The UI never infers “can publish” from “is verified”."],
+  ],
+  render: s => {
+    const status = {
+      pending: `<div class="alert stack-sm"><b>Your identity is being reviewed ${mk(1)}</b><p class="small muted">Keep building: properties, photos and drafts are all open. Publishing unlocks when you're approved.</p><div class="row wrap" style="gap:14px">${ck(true, "Email confirmed")}${ck(true, "Documents sent")}${ck(null, "Approved")}</div></div>`,
+      approved: `<div class="box row wrap between" style="gap:12px"><div class="stack-sm grow" style="min-width:220px"><div class="row between"><b>Live listings ${mk(2)}</b><span class="small">2 of 2 · Free plan</span></div><div class="meter"><i style="width:100%"></i></div><p class="xs muted">You're at your limit. Archive a listing or upgrade to publish another.</p></div><a class="btn pri">Upgrade</a></div>`,
+      paused: `<div class="alert stack-sm"><b>Publishing is paused on your account ${mk(3)}</b><p class="small muted">Your live listings are still visible, but you can't publish new ones. We emailed you the reason on Fri 12 Sep. ${mk(4)}</p><a class="btn sm">Contact support</a></div>`,
+    }[s];
+    return shell("agent", "home", `<div class="stack-lg">${status}
+      <div class="row wrap between"><h1>Good morning, Jean</h1><a class="btn pri">+ New listing</a></div>
+      <div class="grid c4">${[["Live listings", s === 'pending' ? '0' : '2'], ["Drafts", "3"], ["Visit requests", "2"], ["Unread messages", "5"]].map(([k, v]) => `<div class="box"><div class="xs muted">${k}</div><b style="font-size:22px">${v}</b></div>`).join('')}</div>
+      <div class="stack-sm"><div class="row between"><h2>Visit requests</h2><a class="small muted">All →</a></div>${visitRow("2-bd apartment · Makepe", "Sat 20 Sep, 10:00", "Awa N.", { t: "New", solid: true }, "Trust 78 · 4 visits · 0 no-shows", `<a class="btn sm pri">Accept</a>`)}</div>
+      <div class="stack-sm"><div class="row between"><h2>Drafts</h2><a class="small muted">All →</a></div>${lrow("3-bd · Kotto", "For rent · 180,000 FCFA · 10 photos", { t: "Draft", dash: true }, `<a class="btn sm ${s === 'approved' ? 'pri' : 'off'}">Publish</a>`)}${lrow("Studio · Logpom", "For rent · 95,000 FCFA · 2 photos", { t: "Draft", dash: true }, `<a class="btn sm">Add photos</a>`)}</div>
+    </div>`);
+  },
+});
+
+const photoGrid = issues => {
+  const tags = issues
+    ? ['<span class="ptag">★ Cover</span>', '', '', '<span class="ptag bad">Too blurry</span>', '<span class="ptag">Processing…</span>', '', '<span class="ptag bad">Same as photo 2</span>', '<span class="ptag bad">Too small</span>']
+    : ['<span class="ptag">★ Cover</span>', '', '', '', '<span class="ptag">Processing…</span>', '', '', ''];
+  return `<div class="grid c4">${tags.map((t, i) => `<div class="stack-sm">${ph(`Photo ${i + 1}${t}`, 'r43')}${issues && t.includes('bad') ? '<a class="xs"><u>Replace</u> · <u>Remove</u></a>' : ''}</div>`).join('')}</div>`;
+};
+
+add({
+  id: "properties", group: "agent", name: "Property & photos", route: "/agent/properties/[id]", change: "new", dec: ["D5"],
+  summary: "The place itself: details and photos. Listings are offers on top of it, so one flat can be for rent and for sale.",
+  api: ["PUT /properties/{id}", "POST /properties/{id}/media", "POST /media/{id}/primary", "DELETE /media/{id}"],
+  states: [["edit", "Editing"], ["issues", "Photos need attention"]],
+  notes: [
+    ["rule", "Property = details + photos. A listing = rent or sale, price, visit fee. One property can carry both kinds of listing."],
+    ["api", "Up to 10 files per upload: JPG, PNG, WebP, MP4, MOV, max 50 MB each. Processing runs in a queue, so tiles show “Processing…” until the sizes exist."],
+    ["rule", "Quality checks run after upload and are enforced at publish: long edge ≥ 800 px, a blur floor, and near-duplicates. Each refusal names the photo, so show it on that photo, not in a toast."],
+    ["rule", "GPS is read once, then stripped from the files. It's an admin review signal and never shown to renters."],
+    ["rule", "While a listing on it is live, the property is frozen too (#102). Adding photos authorizes an update on the property."],
+    ["dec", "Tile size in the feed follows photo count, and publishing needs at least 3 photos (D5). Say so next to the counter."],
+  ],
+  render: s => shell("agent", "properties", `<div class="stack-lg"><a class="small muted">← Properties</a>
+    <div class="row wrap between"><h1>2-bedroom apartment, Makepe</h1><span class="badge">Draft listing · not live</span></div>
+    <div class="split"><div class="stack-lg" style="min-width:0">
+      <div class="box stack"><h3>Details ${mk(1)}</h3>${field("Title", inp("2-bedroom apartment, Makepe Rond-point"))}
+        <div class="grid c2">${field("Type", inp("Apartment ▾"))}${field("Neighborhood", inp("Makepe, Douala 5e ▾"))}</div>
+        <div class="grid c3">${field("Bedrooms", inp("2"))}${field("Bathrooms", inp("1"))}${field("Toilets", inp("2"))}</div>
+        <div class="grid c2">${field("Size", inp("60 m²"))}${field("Furnished", seg(["Yes", "No"], 0))}</div>
+        ${field("Description", inp("Bright second-floor flat, 5 min from the roundabout…", "area"))}
+        ${field("Amenities", chips(["Water", "Prepaid electricity", "Parking", "Security guard", "Balcony", "Generator"], [0, 1, 2, 3, 4]))}
+      </div>
+      <div class="box stack"><div class="row wrap between"><h3>Photos (8) ${mk(6)}</h3><a class="btn sm">+ Add photos</a></div>
+        ${s === 'issues' ? `<div class="alert small">3 photos need attention before this can be published. ${mk(3)}</div>` : ''}
+        ${ph(`Drop photos or videos here · up to 10 at a time ${mk(2)}`, '', 'min-height:84px')}
+        ${photoGrid(s === 'issues')}
+        <p class="hint">At least 3 photos to publish. Location data in your photos is removed before anyone sees them. ${mk(4)}</p>
+      </div>
+    </div><aside class="stack"><div class="box stack-sm"><b class="small">Listings on this property</b>${lrow("For rent", "120,000 FCFA / month", { t: "Draft", dash: true })}<a class="btn sm block">+ List it for sale</a></div><div class="alert soft small">While a listing is live, this property can't be edited. ${mk(5)}</div></aside></div>
+  </div>`),
+});
+
+add({
+  id: "listing-edit", group: "agent", name: "Listing editor", route: "/agent/listings/[id]/edit", change: "changed", dec: ["D5", "D6"],
+  summary: "The offer on a property, plus a pre-publish checklist, so every refusal is visible before the button is pressed.",
+  api: ["POST /listings", "PUT /listings/{id}", "POST /listings/{id}/publish", "POST /listings/{id}/archive"],
+  states: [["draft", "Ready to publish"], ["not-approved", "Not approved"], ["quota", "At plan limit"], ["photos", "Photo checks failed"], ["frozen", "Live: frozen"]],
+  notes: [
+    ["api", "Publish is guarded twice: the <code>agent.approved</code> middleware and the policy. <code>403 AGENT_NOT_APPROVED</code> and <code>422 LISTING_QUOTA_REACHED</code> are different problems with different fixes."],
+    ["rule", "The quota refusal carries the limit and the current count, so the alert can say “2 of 2”."],
+    ["rule", "<code>visit_fee</code> is required and informational: renters pay the agent directly. Currency is fixed by the listing's country."],
+    ["rule", "Live listings are frozen (#102). Archiving returns <code>meta.republish_blocked</code> when republishing would exceed the plan, so warn before archiving."],
+    ["dec", "At least 3 photos to publish (D5). The checklist shows it next to the other gates."],
+  ],
+  render: s => {
+    const frozen = s === 'frozen';
+    const refusal = {
+      'not-approved': `<div class="alert stack-sm"><b>You can't publish yet ${mk(1)}</b><p class="small muted">Your identity is still being reviewed. This draft is saved and ready for when you're approved.</p></div>`,
+      quota: `<div class="alert stack-sm"><b>You've reached your plan's limit: 2 of 2 live listings ${mk(2)}</b><p class="small muted">Archive a live listing or upgrade to publish this one.</p><div class="row wrap" style="gap:8px"><a class="btn sm pri">Upgrade</a><a class="btn sm">See live listings</a></div></div>`,
+      photos: `<div class="alert stack-sm"><b>2 photos need attention</b><p class="small muted">Photo 4 is too blurry, and photo 7 looks the same as photo 2.</p><a class="btn sm">Fix photos</a></div>`,
+      frozen: `<div class="alert stack-sm"><b>Live listings can't be edited ${mk(4)}</b><p class="small muted">That way renters see what they were shown. Archive it to make changes. Republishing counts toward your plan's limit, and you're at 2 of 2.</p><a class="btn sm">Archive listing</a></div>`,
+    }[s] || '';
+    const off = frozen ? 'off' : '';
+    const checks = [
+      [s !== 'not-approved', "Identity approved"],
+      [s === 'quota' ? false : true, s === 'quota' ? "2 of 2 live listings used" : "1 of 2 live listings used"],
+      [s === 'photos' ? false : true, "8 photos, all pass checks " + mk(5)],
+    ];
+    return shell("agent", "listings", `<div class="stack-lg"><a class="small muted">← My listings</a>
+      <div class="row wrap between"><div class="stack-sm"><span class="badge ${frozen ? 'solid' : 'dash'}">${frozen ? 'Live' : 'Draft'}</span><h1>For rent · 2-bedroom apartment, Makepe</h1></div><div class="row" style="gap:8px"><a class="btn ${off}">Save draft</a><a class="btn pri ${s === 'draft' ? '' : 'off'}">Publish</a></div></div>
+      ${refusal}
+      <div class="split"><div class="box stack" style="min-width:0">
+        ${field("Property", inp("2-bedroom apartment, Makepe ▾", off), "Details and photos come from the property.")}
+        ${field("Offer", seg(["For rent", "For sale"], 0))}
+        <div class="grid c2">${field("Rent per month", inp("120,000", off))}${field("Currency", inp("FCFA", "off"))}</div>
+        ${field("Visit fee " + mk(3), inp("5,000 FCFA", off), "Renters pay you directly at the visit. DrymHome only displays it.")}
+        ${field("Available from", inp(`${I('📅')} 1 Oct 2026`, off))}
+      </div><aside class="stack">${tile(L[0])}<div class="box stack-sm"><b class="small">Before it goes live</b>${checks.map(([ok, t]) => ck(ok, t)).join('')}</div></aside></div>
+    </div>`);
+  },
+});
+
+add({
+  id: "my-listings", group: "agent", name: "My listings", route: "/agent/listings", change: "new", dec: ["D3", "D6"],
+  summary: "Every listing by status, with banners that explain why listings moved when the platform moved them.",
+  api: ["GET /my-listings", "POST /listings/{id}/publish", "POST /listings/{id}/archive"],
+  states: [["normal", "Normal"], ["swept", "Plan lapsed"], ["revoked", "Publishing revoked"]],
+  notes: [
+    ["rule", "When a plan lapses, the 04:00 sweep moves every live listing to drafts, not just the excess (policy 2, D6). Without this banner, support becomes the notification channel."],
+    ["rule", "An admin revoke also moves live listings to drafts and emails the agent. The banner repeats that, so nobody hunts for listings that seem to have vanished."],
+    ["gap", "RENTED and SOLD exist as listing states, but no endpoint sets them, so “Mark as rented” has nothing to call (D3)."],
+  ],
+  render: s => {
+    const banner = {
+      swept: `<div class="alert stack-sm"><b>Your Pro plan ended, so your 3 live listings moved to drafts ${mk(1)}</b><p class="small muted">The Free plan allows 2 live listings. Choose which go back live; nothing was deleted.</p><div class="row wrap" style="gap:8px"><a class="btn sm pri">Choose listings</a><a class="btn sm">Upgrade</a></div></div>`,
+      revoked: `<div class="alert stack-sm"><b>Publishing was switched off on your account ${mk(2)}</b><p class="small muted">On Fri 12 Sep your live listings were moved to drafts. The reason is in the email we sent you.</p><a class="btn sm">Contact support</a></div>`,
+    }[s] || '';
+    const live = s === 'normal';
+    return shell("agent", "listings", `<div class="stack-lg"><div class="row wrap between"><h1>My listings</h1><a class="btn pri">+ New listing</a></div>${banner}
+      <div class="tabs"><span class="tab ${live ? 'on' : ''}">Live (${live ? 2 : 0})</span><span class="tab ${live ? '' : 'on'}">Drafts (${live ? 3 : 6})</span><span class="tab">Archived (1)</span><span class="tab">Rented / sold ${mk(3)}</span></div>
+      <div class="stack-sm">${live
+        ? lrow("2-bd apartment · Makepe", "For rent · 120,000 FCFA · 2 visit requests", { t: "Live", solid: true }, `<a class="btn sm">View</a><a class="btn sm">Archive</a><a class="btn sm off">Mark rented</a>`) + lrow("4-bd villa · Bonamoussadi", "For sale · 45,000,000 FCFA", { t: "Live", solid: true }, `<a class="btn sm">View</a><a class="btn sm">Archive</a>`)
+        : ["2-bd apartment · Makepe", "4-bd villa · Bonamoussadi", "Studio · Akwa"].map(t => lrow(t, s === 'swept' ? "Was live until Thu 18 Sep" : "Was live until Fri 12 Sep", { t: "Draft", dash: true }, `<a class="btn sm ${s === 'revoked' ? 'off' : ''}">Publish</a><a class="btn sm">Edit</a>`)).join('')}</div>
+    </div>`);
+  },
+});
+
+add({
+  id: "republish", group: "agent", name: "Choose what goes live", route: "/agent/listings/republish", change: "new", dec: ["D6"],
+  summary: "Required by the quota sweep: the agent picks which drafted listings return within the new allowance.",
+  api: ["GET /subscriptions/current", "POST /listings/{id}/publish (per listing)"],
+  states: [["default", "Default"]],
+  notes: [
+    ["dec", "The platform won't choose which listing survives (policy 2, D6), so the agent does, here."],
+    ["api", "There's no bulk publish. The client calls publish per listing, and each can still fail on its own (photos, approval), so show a result per row."],
+    ["rule", "The allowance comes from the current effective plan, which is read from <code>/subscriptions/current</code>, never from the status column."],
+  ],
+  render: () => shell("agent", "listings", `<div class="stack-lg" style="max-width:720px"><a class="small muted">← My listings</a>
+    <div class="stack-sm"><h1>Choose what goes back live ${mk(1)}</h1><p class="muted">The Free plan allows 2 live listings. Pick up to 2; the rest stay as drafts. Nothing is deleted.</p></div>
+    <div class="box stack-sm"><div class="row between small"><b>2 of 2 selected</b><span class="muted">Free plan ${mk(3)}</span></div><div class="meter"><i style="width:100%"></i></div></div>
+    <div class="stack-sm">${[[true, "2-bd apartment · Makepe", "For rent · 120,000 FCFA · 8 photos"], [true, "4-bd villa · Bonamoussadi", "For sale · 45,000,000 FCFA · 9 photos"], [false, "Studio · Akwa", "For rent · 95,000 FCFA · 5 photos"]].map(([on, t, sub]) => `<div class="box row" style="gap:12px;padding:12px"><span class="box-ck">${on ? '✓' : ''}</span>${ph("Pic", "thumb")}<div class="small grow"><b>${t}</b><div class="muted">${sub}</div></div></div>`).join('')}</div>
+    <div class="row wrap between" style="gap:10px"><a class="btn ghost">Upgrade to keep all 3 live</a><a class="btn pri">Publish 2 listings ${mk(2)}</a></div>
+  </div>`),
+});
+
+/* =========================== EVERYONE =========================== */
+add({
+  id: "messages", group: "shared", name: "Messages", route: "/messages/[id]", change: "kept",
+  summary: "The only contact channel on the platform. Conversations start from a listing or a visit and keep that context in the header.",
+  api: ["GET /conversations", "POST /conversations", "GET|POST /conversations/{id}/messages", "PATCH|DELETE /messages/{id}", "POST /conversations/{id}/typing"],
+  states: [["thread", "Conversation open"], ["empty", "No conversations"]],
+  notes: [
+    ["rule", "Phone numbers and emails are never shown between users. Chat is the contact channel, which is why the listing context sits in the thread header."],
+    ["api", "Message types: text, image, file, voice note. System messages (e.g. visit accepted) come from the platform and can't be sent."],
+    ["api", "Files download through <code>/messages/{id}/download</code>, which checks authorization. They're never public URLs."],
+    ["api", "Typing and read receipts arrive over Reverb. Users can edit and delete their own messages."],
+    ["rule", "Below <code>md</code>, the list and the thread are separate views, and the thread gets a back arrow."],
+  ],
+  render: s => {
+    if (s === 'empty') return shell("renter", "messages", `<div class="wrap" style="padding-block:60px"><div class="stack" style="max-width:420px;margin:0 auto;text-align:center"><div class="glyph" style="margin:0 auto">✉</div><h2>No conversations yet</h2><p class="muted small">Message an agent from any listing. Your conversations will show up here.</p><div><a class="btn">Browse homes</a></div></div></div>`);
+    const conv = (name, ctx, last, time, on, unread) => `<div class="conv ${on ? 'on' : ''}"><span class="avatar"></span><div class="grow small" style="min-width:0"><div class="row between"><b>${name}</b><span class="xs muted">${time}</span></div><div class="xs muted">${ctx}</div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${last}</div></div>${unread ? '<span class="badge solid">1</span>' : ''}</div>`;
+    return shell("renter", "messages", `<div class="chat"><div class="clist"><div style="padding:12px">${inp('⌕ Search conversations')}</div>
+      ${conv("Jean M.", "2-bd apartment · Makepe", "See you Saturday at 10.", "09:12", true, false)}${conv("Paul T.", "Studio · Bonamoussadi", "Is the water supply regular?", "Mon", false, true)}${conv("Marie K.", "3-bd house · Bonapriso", "Voice note (0:21)", "Sun", false, false)}</div>
+      <div class="thread"><div class="th-head"><span class="th-back">←</span><span class="avatar sm"></span><div class="grow small" style="min-width:0"><b>Jean M.</b> <span class="muted">· Agence Horizon</span><div class="xs muted">2-bd apartment · Makepe · Visit Sat 13 Sep, 10:00 ${mk(1)}</div></div><span class="muted">⋯</span></div>
+      <div class="msgs"><div class="sys">Visit accepted for Sat 13 Sep, 10:00 ${mk(2)}</div><div class="bub">Hello Awa, the flat is free from 1 October. Saturday works for me.</div><div class="bub me">Great, thank you. Is parking included? <span class="xs" style="opacity:.7">✓✓</span></div>${ph("Photo · parking", "r43", "width:220px")}<div class="bub" style="display:flex;align-items:center;gap:8px"><b>▶</b><span style="letter-spacing:1px">▂▃▅▂▆▃▅▂▃</span><span class="xs muted">0:14</span></div><div class="bub">📄 Bail-modele.pdf · 220 KB ${mk(3)}</div><div class="bub me">Perfect. See you Saturday at 10.</div><div class="xs muted">Jean is typing… ${mk(4)}</div></div>
+      <div class="composer"><span class="muted">📎</span>${inp("Write a message…", "grow")}<span class="muted">🎤</span><a class="btn sm pri">Send</a></div></div></div>`, true);
+  },
+});
+
+add({
+  id: "notifications", group: "shared", name: "Notifications", route: "/notifications", change: "kept",
+  summary: "The in-app inbox. Each item says what happened and links to the one place to act on it.",
+  api: ["GET /notifications", "POST /notifications/{id}/read", "POST /notifications/read-all"],
+  states: [["renter", "Renter"], ["agent", "Agent"]],
+  notes: [
+    ["api", "<code>GET /notifications</code> supports <code>unread_only</code> and returns <code>unread_count</code> for the bell."],
+    ["rule", "The plan-expiry reminder for agents carries <code>listings_at_risk</code>. It's the most valuable message in the product, so it names exactly what will come down and when."],
+    ["rule", "Report outcomes only say the report was reviewed. Whether an agent was frozen isn't disclosed, so the copy never promises visible action."],
+  ],
+  render: s => {
+    const item = (title, sub, time, unread) => `<div class="box row top" style="gap:12px;padding:12px${unread ? ';border-color:var(--w-ink)' : ''}">${ph("", "", "width:36px;height:36px;min-height:0;border-radius:50%;flex:none")}<div class="grow small"><div class="row between top"><b>${title}</b><span class="xs muted" style="white-space:nowrap">${time}</span></div><div class="muted">${sub}</div></div>${unread ? '<span class="avatar" style="width:8px;height:8px;background:var(--w-ink);border:0"></span>' : ''}</div>`;
+    const today = s === 'agent'
+      ? item("Your Pro plan ends in 3 days " + mk(2), "On Sun 21 Sep your plan returns to Free (2 live listings). 1 of your 3 live listings will move to drafts.", "09:00", true) + item("New visit request", "Awa N. · 2-bd apartment, Makepe · Sat 20 Sep, 10:00", "08:41", true)
+      : item("Jean M. accepted your visit", "Sat 13 Sep, 10:00 · 2-bd apartment, Makepe", "09:14", true) + item("New sign-in on Chrome · Windows", "If this wasn't you, sign out of that session.", "07:02", true);
+    const earlier = s === 'agent'
+      ? item("Your identity is verified", "You can now publish listings.", "Tue", false) + item("New review: ★★★★★", "Paul T. reviewed your visit on 2 Aug.", "Mon", false)
+      : item("Your identity is verified", "You can now request visits.", "Tue", false) + item("Your report was reviewed " + mk(3), "Thanks for reporting “Studio, Akwa”. Our team has reviewed it.", "Mon", false) + item("Visit recorded as a no-show", "Nobody confirmed your visit on 2 Sep in time.", "3 Sep", false);
+    return shell(s, "home", `<div class="stack-lg" style="max-width:760px"><div class="row wrap between"><h1>Notifications ${mk(1)}</h1><a class="small"><u>Mark all as read</u></a></div>${seg(["All", "Unread (2)"], 0)}<div class="stack-sm"><div class="eyebrow">Today</div>${today}</div><div class="stack-sm"><div class="eyebrow">Earlier</div>${earlier}</div></div>`);
+  },
+});
+
+add({
+  id: "plan", group: "shared", name: "My plan", route: "/plan", change: "changed", dec: ["D3", "D4"],
+  summary: "The three real subscription states (active, in grace, lapsed), shown from the agent's side, where they cost something.",
+  api: ["GET /subscriptions/current", "POST /subscriptions/{plan}/subscribe"],
+  states: [["trial", "Trial active"], ["grace", "In grace"], ["lapsed", "Lapsed to Free"]],
+  notes: [
+    ["api", "Read state from <code>GET /subscriptions/current</code> (<code>effective_plan</code>, <code>effective_until</code>, <code>is_in_grace_period</code>, <code>grace_until</code>, <code>paid_plan</code>), never from the status column: grace has no column."],
+    ["rule", "During grace, paid features still apply. The banner's job is to say what happens after it ends: the 04:00 sweep drafts every listing over the Free limit."],
+    ["rule", "An active plan beats one in grace even at a lower tier. Inside grace, the most recently expired plan wins."],
+    ["api", "Subscribe returns a CinetPay redirect URL. Activation happens on the webhook, so the return page must not assume success."],
+    ["dec", "Only Free and Pro are shown, because Premium buys nothing extra today (D4)."],
+  ],
+  render: s => {
+    const status = {
+      trial: `<div class="box stack-sm"><div class="row wrap between"><div><span class="badge solid">Pro trial</span> <b>Unlimited live listings ${mk(1)}</b></div><span class="small muted">Ends Thu 25 Sep</span></div><div class="meter"><i style="width:35%"></i></div><p class="small muted">After that, the Free plan's limit of 2 live listings applies.</p></div>`,
+      grace: `<div class="alert stack-sm"><b>Your Pro plan ended on Wed 10 Sep ${mk(2)}</b><p class="small muted">You keep Pro until Wed 17 Sep. After that, the Free plan's 2-listing limit applies and your other live listings move to drafts.</p><a class="btn sm pri">Renew Pro</a></div>`,
+      lapsed: `<div class="box stack-sm"><div class="row wrap between"><div><span class="badge">Free plan</span> <b>2 live listings</b></div><a class="btn sm">Choose what goes live</a></div><p class="small muted">On Thu 18 Sep, 3 listings moved to drafts because they were over your limit.</p></div>`,
+    }[s];
+    const planCard = (name, price, line, cur, cta) => `<div class="box stack ${cur ? 'strong' : ''}"><div class="row between"><b>${name}</b>${cur ? '<span class="badge">Current</span>' : ''}</div><div><b style="font-size:22px">${price}</b></div>${ck(true, line)}<a class="btn ${cta ? 'pri' : 'off'} block">${cta || 'Current plan'}</a></div>`;
+    return shell("agent", "plan", `<div class="stack-lg" style="max-width:820px"><h1>My plan</h1>${status}
+      <div class="grid c2">${planCard("Free", "0 FCFA", "2 live listings", s === 'lapsed', s === 'lapsed' ? '' : 'Switch to Free')}${planCard("Pro " + mk(5), "5,000 FCFA / month", "Unlimited live listings", s !== 'lapsed', s === 'lapsed' ? 'Choose Pro' : s === 'grace' ? 'Renew Pro' : 'Keep Pro after trial')}</div>
+      <p class="xs muted">You'll pay on CinetPay's secure page. ${mk(4)}</p>
+      <div class="box row wrap between" style="gap:10px"><div class="small"><b>Invite another agent</b><div class="muted">You both get extra days. Your code: <code>DRYM4K2P</code></div></div><a class="btn sm">Copy code</a></div>
+    </div>`);
+  },
+});
+
+add({
+  id: "pay-return", group: "shared", name: "After payment", route: "/plan/return", change: "new", dec: ["D3"],
+  summary: "Where CinetPay sends people back. It checks the real plan state instead of trusting the redirect.",
+  api: ["GET /subscriptions/current"],
+  states: [["checking", "Checking"], ["active", "Plan active"], ["pending", "Not confirmed yet"]],
+  notes: [
+    ["rule", "Activation happens on CinetPay's webhook, not on this redirect. Poll <code>/subscriptions/current</code> a few times, then fall back to “not confirmed yet”."],
+    ["gap", "No endpoint exposes a payment's status to its payer, so a failed payment can't be told apart from a slow one. That's why there's no “failed” state (D3)."],
+    ["rule", "People close the tab mid-payment. Nothing here can be required for the plan to activate."],
+  ],
+  render: s => ({
+    checking: outcome('◷', 'Confirming your payment', 'This usually takes a few seconds. ' + mk(1), '<a class="btn block off">Please wait…</a>'),
+    active: outcome('✓', "You're on Pro", 'Active until Thu 16 Oct 2026. Unlimited live listings.', '<a class="btn pri block">Go to my listings</a>'),
+    pending: outcome('…', 'Waiting for confirmation', "CinetPay hasn't confirmed this payment yet. If you paid, your plan updates within a few minutes, and it's safe to close this page. " + mk(2), '<a class="btn pri block">Check again</a><a class="btn block">Back to DrymHome</a>'),
+  })[s],
+});
+
+add({
+  id: "s-profile", group: "shared", name: "Settings · Profile", route: "/settings/profile", change: "changed", dec: ["D3"],
+  summary: "Exactly the fields the profile endpoint accepts. Agents get an agency section; everyone chooses which name others see.",
+  api: ["GET /profile", "PATCH /profile"],
+  states: [["renter", "Renter"], ["agent", "Agent"]],
+  notes: [
+    ["api", "Editable fields: username, which name is shown (personal or business), business name/phone/address, agency name, zones, years of experience, bio, time zone."],
+    ["gap", "First and last name aren't editable through the profile endpoint, and the avatar is only a URL field: there's no upload (D3)."],
+    ["rule", "Completing the profile fires <code>ProfileCompleted</code> once, which can feed a trial grant."],
+  ],
+  render: s => settings(s, "profile", `<div class="row wrap between"><h1>Profile</h1><div class="small muted" style="min-width:180px">72% complete ${mk(3)}<div class="meter" style="margin-top:4px"><i style="width:72%"></i></div></div></div>
+    <div class="box stack"><div class="row"><span class="avatar lg"></span><a class="btn sm">Change photo ${mk(2)}</a></div>
+      <div class="grid c2">${field("First name", inp(s === 'agent' ? "Jean" : "Awa", "off"))}${field("Last name", inp(s === 'agent' ? "Mbarga" : "Ndiaye", "off"))}</div>
+      ${field("Name others see " + mk(1), seg([s === 'agent' ? "Jean Mbarga" : "Awa Ndiaye", "Business name"], 0))}
+      ${field("Username", inp(s === 'agent' ? "jean.horizon" : "awa_n"))}${field("About you", inp("A few words…", "area"))}${field("Time zone", inp("Africa/Douala ▾"))}</div>
+    ${s === 'agent' ? `<div class="box stack"><h3>Agency</h3>${field("Agency name", inp("Agence Horizon"))}${field("Areas you cover", inp('<span class="chip on">Makepe ✕</span><span class="chip on">Logpom ✕</span> + Add'))}${field("Years of experience", inp("6"))}</div>` : ''}
+    <div><a class="btn pri">Save changes</a></div>`),
+});
+
+add({
+  id: "s-security", group: "shared", name: "Settings · Security", route: "/settings/security", change: "new", dec: ["D3"],
+  summary: "Everything the account-security flow already ships: staged email change, set or reset password, and signed-in sessions.",
+  api: ["POST /auth/email/change", "POST /auth/password/set", "POST /auth/password/forgot", "GET /auth/sessions", "DELETE /auth/sessions/{id}", "POST /auth/logout-everywhere"],
+  states: [["password", "Has a password"], ["social", "Google account, no password"], ["pending", "Email change pending"]],
+  notes: [
+    ["rule", "Changing email needs the current password, and the sign-in email only moves after the new inbox confirms. The old address gets a cancel link straight away."],
+    ["api", "There's no signed-in “change password”: <code>password/set</code> refuses accounts that already have one (<code>PASSWORD_ALREADY_SET</code>) and points to the reset flow. The button sends a reset link."],
+    ["gap", "<code>/auth/me</code> exposes neither <code>has_password</code> nor <code>pending_email</code>, so this screen can't pick its state yet (D3)."],
+    ["api", "“Sign out everywhere” deletes every token, including this device's. The label says so."],
+  ],
+  render: s => settings("renter", "security", `<h1>Sign-in &amp; security</h1>
+    <div class="box stack"><div class="row wrap between"><div class="small"><b>Email</b><div class="muted">awa@example.com</div></div><a class="btn sm ${s === 'social' ? 'off' : ''}">Change email ${mk(1)}</a></div>
+      ${s === 'pending' ? `<div class="alert stack-sm"><b class="small">Waiting for you to confirm awa.new@example.com ${mk(3)}</b><p class="xs muted">We also emailed awa@example.com a link to cancel. Until you confirm, you still sign in with your current address.</p><div class="row wrap" style="gap:8px"><a class="btn sm">Resend</a><a class="btn sm">Cancel change</a></div></div>` : ''}
+      <hr>
+      ${s === 'social'
+        ? `<div class="row wrap between" style="gap:10px"><div class="small"><b>Password</b><div class="muted">You sign in with Google. Set a password to change your email or sign in without Google.</div></div><a class="btn sm pri">Set a password</a></div>`
+        : `<div class="row wrap between" style="gap:10px"><div class="small"><b>Password</b><div class="muted">We'll email you a link to choose a new one. ${mk(2)}</div></div><a class="btn sm">Send reset link</a></div>`}
+    </div>
+    <div class="box stack"><h3>Where you're signed in</h3>
+      ${[["Chrome on Windows", "Active now · this device", true], ["DrymHome on Android", "Last used 2 days ago", false], ["Safari on iPhone", "Last used 3 weeks ago", false]].map(([d, sub, cur]) => `<div class="row wrap between" style="gap:8px"><div class="small"><b>${d}</b><div class="muted">${sub}</div></div>${cur ? '<span class="badge">This device</span>' : '<a class="btn sm">Sign out</a>'}</div>`).join('<hr>')}
+      <div><a class="btn">Sign out everywhere, including here ${mk(4)}</a></div>
+    </div>`),
+});
+
+add({
+  id: "s-notifs", group: "shared", name: "Settings · Notifications", route: "/settings/notifications", change: "new",
+  summary: "Per-type channel choices, with account-critical emails shown as locked rather than hidden.",
+  api: ["GET /notification-preferences", "PUT /notification-preferences/{type}", "POST|DELETE /push-subscriptions"],
+  states: [["off", "Push not set up"], ["on", "Push on"]],
+  notes: [
+    ["rule", "Account-critical messages (password reset, publishing revoked, listings taken down) always go by email and can't be switched off. Show them locked so nobody wonders where they went."],
+    ["api", "Push needs the VAPID public key in the frontend, which hasn't been handed over yet. Until then this card can't work."],
+    ["api", "Channel defaults per type are admin-configured; user preferences override them."],
+  ],
+  render: s => settings("renter", "notifs", `<h1>Notifications</h1>
+    ${s === 'off' ? `<div class="alert row wrap between" style="gap:10px"><div class="small"><b>Browser notifications are off on this device ${mk(2)}</b><div class="muted">Turn them on to hear about visits and messages straight away.</div></div><a class="btn sm pri">Turn on</a></div>` : `<div class="box row wrap between small"><span><b>Browser notifications are on</b> for this device</span><a class="btn sm">Turn off</a></div>`}
+    <div class="box" style="overflow-x:auto"><table class="pref"><thead><tr><th>What</th><th>In app</th><th>Email</th><th>Push</th></tr></thead><tbody>
+      ${[["Visit updates", 1, 1, s === 'on' ? 1 : 0], ["Messages", 1, 0, s === 'on' ? 1 : 0], ["Reviews", 1, 1, 0], ["Plan and trial reminders", 1, 1, 0]].map(([k, a, b, c]) => `<tr><td>${k} ${k === 'Visit updates' ? mk(3) : ''}</td>${[a, b, c].map((v, i) => `<td><span class="tog ${v ? 'on' : ''} ${i === 2 && s === 'off' ? 'lock' : ''}"></span></td>`).join('')}</tr>`).join('')}
+      <tr><td>Account security ${mk(1)}<div class="xs muted">Always emailed</div></td><td><span class="tog on lock"></span></td><td><span class="tog on lock"></span></td><td><span class="tog lock"></span></td></tr>
+    </tbody></table></div>`),
+});
+
+add({
+  id: "report", group: "shared", name: "Report", route: "(sheet on a listing or profile)", change: "changed",
+  summary: "Report a listing or a person. Serious in tone, specific about what happens next, and no promises about outcomes.",
+  api: ["POST /reports"],
+  states: [["form", "Form"], ["sent", "Sent"], ["throttled", "Rate limited"]],
+  notes: [
+    ["api", "Payload: <code>target_type</code> (user or listing), <code>target_id</code>, one of six reasons, optional details up to 2,000 characters. One report per person per target."],
+    ["rule", "The reporter is told the report was reviewed, never what enforcement followed. The copy must not imply the listing will come down."],
+    ["api", "<code>throttle:sensitive</code>: 5 per minute. Disable the button while sending."],
+    ["rule", "Disputes about a visit live on the visit, not here, because their consequences differ and need explaining in context."],
+  ],
+  render: s => dialog(S.find(x => x.id === 'listing').render('verified'), s === 'sent'
+    ? `${dhead("Report sent")}<p class="muted">Our team will review it and let you know once it has been reviewed. ${mk(2)}</p><a class="btn pri block">Done</a>`
+    : `${dhead("Report this listing " + mk(1))}<p class="small muted">2-bd apartment · Makepe · Jean M.</p>${s === 'throttled' ? `<div class="alert small">You've sent several reports in a short time. Try again in a minute. ${mk(3)}</div>` : ''}
+      <div class="stack-sm">${[["Scam or fraud", true], ["Fake listing"], ["Misleading details"], ["Inappropriate content"], ["Harassment"], ["Something else"]].map(([t, on]) => `<div class="row small"><span class="radio ${on ? 'on' : ''}"></span>${t}</div>`).join('')}</div>
+      ${field("What happened?", inp("Asked me to pay a deposit before any visit…", "area"), "Up to 2,000 characters.")}
+      <p class="xs muted">Our team reviews every report. Problems with a visit? Report them from the visit instead. ${mk(4)}</p>
+      <a class="btn pri block ${s === 'throttled' ? 'off' : ''}">Send report</a>`),
+});
+
+/* =====================================================================
+   Review data — decisions, groups, labels
+   ===================================================================== */
+const GROUPS = [
+  { id: "discover", label: "Discover" },
+  { id: "account", label: "Account & sign-in" },
+  { id: "onboarding", label: "Onboarding" },
+  { id: "renter", label: "Renter" },
+  { id: "agent", label: "Agent" },
+  { id: "shared", label: "Everyone signed in" },
+];
+const STATUS = { pending: "Not reviewed", changes: "Needs changes", approved: "Approved" };
+const CHANGE = { new: "New", changed: "Reworked", kept: "Kept" };
+const KIND = { api: "API", rule: "Rule", gap: "Gap", dec: "Decision" };
+const BPS = [
+  { id: "xs", label: "<sm", w: 375, h: 760 },
+  { id: "sm", label: "sm", w: 640, h: 880 },
+  { id: "md", label: "md", w: 768, h: 960 },
+  { id: "lg", label: "lg", w: 1024, h: 768 },
+  { id: "xl", label: "xl", w: 1280, h: 800 },
+  { id: "2xl", label: "2xl", w: 1536, h: 864 },
+];
+
+const DECISIONS = [
+  {
+    id: "D1", tag: ["Layout", ""], title: "Where the map goes in the photo feed", affects: ["search", "home"],
+    rows: [
+      ["Situation", "The media pipeline was built for a weighted photo feed: tile size follows photo count, and the near-duplicate gate exists so agents can't game it. The last approved search wireframe (Variant A) is a plain list with a sticky map. Where the map sits in a feed was never settled."],
+      ["Recommendation", "Keep Variant A's structure and turn its list into the feed. At <code>xl</code> and wider, the masonry feed sits beside a sticky map. Below <code>xl</code>, the map moves behind a floating <b>Map</b> button that swaps views.", true],
+      ["Why", "In Douala a renter's first filter is the neighborhood, so the map earns permanent space where there's room for it. On a phone, a split view shrinks both halves until neither is usable."],
+      ["I'd reject", "Map-first, which buries the photo feed the gates were built for. Feed-only at every width, which drops location context on the desktop, where people shortlist."],
+    ],
+  },
+  {
+    id: "D2", tag: ["Backend defect", "warn"], title: "Accepting a visit isn't attending it", affects: ["visit", "visits", "book", "r-home"],
+    rows: [
+      ["What's wrong", "<code>POST /visits/{id}/confirm</code> does two jobs. When the agent calls it, it accepts the request (PENDING → SCHEDULED) <i>and</i> records the agent's attendance, so every scheduled visit already counts as confirmed by the agent."],
+      ["Consequence", "The nightly sweep can never mark an agent a no-show, only renters. A renter can “confirm” before the visit happens, completing it and unlocking a review. <code>scheduled_at</code> is optional with no endpoint to set it later, so an untimed visit never expires. The test for the agent-penalty branch passes only because the factory builds a scheduled visit with no agent confirmation, a state the API can't produce."],
+      ["Recommendation", "Split it into <code>accept</code> (PENDING → SCHEDULED, time required) and <code>confirm</code> (attendance, allowed only once <code>scheduled_at</code> has passed). Make the time required at booking. Every visit screen here is drawn with that split.", true],
+      ["Why now", "The screens have to draw one or the other. Designing around today's single button would ship a trust score that can't penalise the side renters most need protection from."],
+    ],
+  },
+  {
+    id: "D3", tag: ["Missing API", "gap"], title: "Endpoints the screens need", affects: ["plans", "agent", "confirm-email", "s-security", "a-home", "my-listings", "s-profile", "pay-return", "ob-prefs", "search"],
+    rows: [
+      ["Situation", "Eight things these screens need are missing from the API or only half-built. Each one below is tagged in its screen's notes."],
+      ["Recommendation", `<div style="overflow-x:auto"><table class="dtable"><thead><tr><th>Need</th><th>Screens</th><th>Call</th></tr></thead><tbody>
+        <tr><td>Public list of plans with prices and allowances</td><td>Plans, My plan</td><td><span class="call build">Build</span>: subscribe takes a plan UUID the client can't discover</td></tr>
+        <tr><td><code>has_password</code>, <code>pending_email</code> and publishing status on <code>/auth/me</code></td><td>Security, Confirm email, Agent home</td><td><span class="call build">Build</span>: three screens branch on facts only admins can see</td></tr>
+        <tr><td>Public agent profile and their live listings</td><td>Agent profile</td><td><span class="call build">Build</span></td></tr>
+        <tr><td>Mark a listing rented or sold</td><td>My listings</td><td><span class="call build">Build</span>: the states exist, nothing sets them</td></tr>
+        <tr><td>Avatar upload (profile only takes a URL)</td><td>Profile</td><td><span class="call build">Build</span> on the media pipeline</td></tr>
+        <tr><td>Payment status for the return page</td><td>After payment</td><td><span class="call defer">Defer</span>: “not confirmed yet” covers it</td></tr>
+        <tr><td>Saved-search alerts</td><td>Renter home, Preferences</td><td><span class="call defer">Defer</span> and drop the claim: the model exists, nothing uses it</td></tr>
+        <tr><td>“Verified only” search filter</td><td>Search</td><td><span class="call drop">Drop</span>: every live listing already comes from an ID-approved agent</td></tr>
+      </tbody></table></div>`, true],
+    ],
+  },
+  {
+    id: "D4", tag: ["Product", ""], title: "What a paid plan actually buys", affects: ["plans", "plan", "r-home"],
+    rows: [
+      ["What's wrong", "16 plan features are seeded, and exactly one, <code>max_active_listings</code>, is enforced anywhere in the code. Analytics, featured placement, heatmaps, rent trends and AI alerts exist only as seed rows."],
+      ["Consequence", "Agent Pro (5,000 FCFA) and Premium (10,000 FCFA) both grant unlimited live listings and nothing else, so Premium buys nothing Pro doesn't. Renter Explorer and Premium buy nothing at all. A pricing page built from the seed data would sell features that don't exist."],
+      ["Recommendation", "Pricing lists only enforced entitlements. Show agents Free and Pro. Hide agent Premium, every renter paid tier and renter “trial” copy until each has at least one real feature.", true],
+      ["I'd reject", "Listing seeded features as “coming soon” on a paid card. People pay for what's on the card."],
+    ],
+  },
+  {
+    id: "D5", tag: ["Layout", ""], title: "Tile ladder and the minimum photo count", affects: ["search", "home", "properties", "listing-edit"],
+    rows: [
+      ["Situation", "Tile size follows photo count, but no ladder is defined. A listing with zero photos can still publish, and in a photo feed that's an empty tile."],
+      ["Recommendation", "3–5 photos give a standard 4:3 tile, 6–9 a tall 3:4 tile, and 10 or more a tall tile with a photo strip. Require at least 3 photos to publish.", true],
+      ["Why", "A rental decision needs more than one room. The near-duplicate gate already stops padding, so a bigger tile has to be earned with genuinely different photos."],
+      ["I'd reject", "Sizing tiles by plan or trust score. It turns the feed into ad space, and featured placement isn't built anyway (D4)."],
+    ],
+  },
+  {
+    id: "D6", tag: ["Policy", ""], title: "Four rules the code already enforces", affects: ["visit", "my-listings", "republish", "a-home"],
+    rows: [
+      ["Situation", "These four came out of the flow diagrams: they were read from the code, never decided. Each one shapes copy on these screens."],
+      ["The four", `<ol><li>When neither party confirms a visit, the renter takes the no-show: they booked the slot. <i>Keep, but it's only fair once D2 lets agents be penalised too.</i></li><li>When a plan lapses, the sweep drafts <i>every</i> live listing, not just the excess. <i>Keep: the republish screen makes recovery one step.</i></li><li>An upheld report never freezes an agent automatically; an admin opts in. <i>Keep.</i></li><li>Agents can build properties, photos and drafts before approval, and only publishing waits. <i>Keep.</i></li></ol>`],
+      ["Recommendation", "Keep all four.", true],
+    ],
+  },
+];
+
+const DROPPED = [
+  "<b>Billing &amp; receipts</b>: there's no payment history in the API (D3). My plan covers what exists.",
+  "<b>Agent profile setup</b>: agency and zones are required at agent sign-up, and the rest lives in Settings · Profile.",
+  "<b>Agent first listing</b>: a listing needs a property first, so it became Property &amp; photos plus the Listing editor.",
+  "<b>Agent visit requests</b> and <b>Agent subscription</b>: merged into the role-aware Visits and My plan.",
+  "<b>Report + dispute</b>: split. Report is a sheet; disputes live on the visit, where their consequences can be explained.",
+];
+
+/* =====================================================================
+   Review app
+   ===================================================================== */
+const $ = sel => document.querySelector(sel);
+const rail = $('#rail'), main = $('#main'), picker = $('#picker'), toastEl = $('#toast');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmtTime = iso => { try { return new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+
+const UI_KEY = 'drymhome-lofi-ui';
+const ui = { view: 'overview', bp: 'xl', fit: true, marks: true, state: {} };
+try { Object.assign(ui, JSON.parse(localStorage.getItem(UI_KEY) || '{}')); } catch (e) { /* storage unavailable */ }
+const persistUi = () => { try { localStorage.setItem(UI_KEY, JSON.stringify({ bp: ui.bp, fit: ui.fit, marks: ui.marks, state: ui.state })); } catch (e) { /* ignore */ } };
+
+/* ---------- shared review store (db capability) ---------- */
+const store = { db: null, mode: 'connecting', reviews: {}, decisions: {} };
+const pendingData = {}, inflight = {}, dirty = new Set();
+
+function canWrite() { return store.mode === 'ready'; }
+function toast(msg) { toastEl.textContent = msg; toastEl.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { toastEl.hidden = true; }, 3200); }
+function setSave(id, msg) { const el = document.getElementById('save-' + id); if (el) { el.textContent = msg; } }
+
+async function writeDoc(path, data, retried) {
+  try { await store.db.doc(path).set(data); return true; }
+  catch (e) {
+    const code = e && e.code;
+    if (code === 'unavailable' && !retried) { await new Promise(r => setTimeout(r, 600 + Math.random() * 900)); return writeDoc(path, data, true); }
+    if (code === 'invalid_argument') { store.mode = 'readonly'; refreshDynamic(); toast('This view is read-only, so your review wasn’t saved.'); }
+    else if (code === 'quota_exceeded') { toast('This page’s storage is full. Tell Claude.'); }
+    else if (code === 'resource_exhausted') { toast('Saving too quickly. Pause a moment, then edit again.'); }
+    else if (code === 'revoked') { store.mode = 'none'; refreshDynamic(); }
+    else { toast('Couldn’t save. Try again in a moment.'); }
+    return false;
+  }
+}
+async function flush(path) {
+  let ok = true;
+  while (pendingData[path]) { const d = pendingData[path]; delete pendingData[path]; ok = await writeDoc(path, d); }
+  inflight[path] = null;
+  return ok;
+}
+function enqueue(path, data) { pendingData[path] = data; if (!inflight[path]) { inflight[path] = flush(path); } return inflight[path]; }
+
+function saveDoc(kind, id, patch) {
+  if (!canWrite()) { return; }
+  const map = kind === 'reviews' ? store.reviews : store.decisions;
+  const cur = map[id] || {};
+  const doc = kind === 'reviews'
+    ? { status: patch.status || cur.status || 'pending', note: patch.note !== undefined ? patch.note : (cur.note || ''), updatedAt: new Date().toISOString() }
+    : { choice: patch.choice || cur.choice || '', note: patch.note !== undefined ? patch.note : (cur.note || ''), updatedAt: new Date().toISOString() };
+  map[id] = doc;
+  setSave(id, 'Saving…');
+  enqueue(kind + '/' + id, doc).then(ok => { dirty.delete(id); if (ok) { setSave(id, 'Saved ' + fmtTime(doc.updatedAt)); } });
+  refreshDynamic();
+}
+
+/* ---------- rail + picker ---------- */
+const reviewStatus = id => (store.reviews[id] || {}).status || 'pending';
+const count = st => S.filter(s => reviewStatus(s.id) === st).length;
+const settled = () => DECISIONS.filter(d => (store.decisions[d.id] || {}).choice === 'accept').length;
+
+function renderRail() {
+  const approved = count('approved');
+  rail.innerHTML = `<div class="rv-brand"><b>DrymHome wireframes</b><span>drim-home-fo · lo-fi · round 2</span></div>
+    <div class="rail-prog"><div class="track"><i style="width:${(approved / S.length) * 100}%"></i></div>${approved} of ${S.length} screens approved</div>
+    <button type="button" class="rv-navbtn" data-go="overview" ${ui.view === 'overview' ? 'aria-current="page"' : ''}><span class="nm">Overview &amp; decisions</span><span class="chg">${settled()}/${DECISIONS.length}</span></button>
+    ${GROUPS.map(g => { const items = S.filter(s => s.group === g.id); return `<div class="rv-grp"><h3><span>${g.label}</span><span>${items.length}</span></h3>${items.map(s => { const st = reviewStatus(s.id); return `<button type="button" class="rv-navbtn" data-go="${s.id}" ${ui.view === s.id ? 'aria-current="page"' : ''}><span class="dot ${st}" aria-hidden="true"></span><span class="nm">${s.name}</span>${s.change === 'new' ? '<span class="chg new">new</span>' : ''}<span class="sr">${STATUS[st]}</span></button>`; }).join('')}</div>`; }).join('')}`;
+}
+function renderPicker() {
+  picker.innerHTML = `<option value="overview">Overview &amp; decisions</option>` + GROUPS.map(g => `<optgroup label="${g.label}">${S.filter(s => s.group === g.id).map(s => `<option value="${s.id}">${s.name} · ${STATUS[reviewStatus(s.id)]}</option>`).join('')}</optgroup>`).join('');
+  picker.value = ui.view;
+}
+
+/* ---------- overview ---------- */
+function decisionCard(d) {
+  const r = store.decisions[d.id] || {};
+  const dis = canWrite() ? '' : 'disabled';
+  return `<article class="dcard" id="${d.id}"><header><span class="did">${d.id}</span><h3>${d.title}</h3><span class="dtag ${d.tag[1]}">${d.tag[0]}</span></header>
+    <dl>${d.rows.map(([k, v, rec]) => `<dt>${k}</dt><dd class="${rec ? 'rec' : ''}">${v}</dd>`).join('')}</dl>
+    <p class="affects">Drawn into: ${d.affects.map(id => { const s = S.find(x => x.id === id); return s ? `<button type="button" class="linkbtn" data-go="${id}">${s.name}</button>` : ''; }).join(', ')}</p>
+    <div class="dctl"><div class="seg" role="group" aria-label="${d.id} decision"><button type="button" data-choice="accept" data-dec="${d.id}" aria-pressed="${r.choice === 'accept'}" ${dis}>Accept recommendation</button><button type="button" data-choice="discuss" data-dec="${d.id}" aria-pressed="${r.choice === 'discuss'}" ${dis}>Let's discuss</button></div>
+    <label class="sr" for="note-${d.id}">Your take on ${d.id}</label><textarea id="note-${d.id}" data-note="${d.id}" data-kind="decisions" maxlength="4000" rows="2" placeholder="Your take (optional)" ${canWrite() ? '' : 'readonly'}>${esc(r.note || '')}</textarea>
+    <div class="savestate" id="save-${d.id}" aria-live="polite">${saveLine(r)}</div></div></article>`;
+}
+function saveLine(r) {
+  if (store.mode === 'connecting') { return 'Connecting…'; }
+  if (store.mode !== 'ready') { return 'Can’t be saved in this view. Leave a comment on the page instead.'; }
+  return r.updatedAt ? 'Saved ' + fmtTime(r.updatedAt) : '';
+}
+function statsHtml() {
+  return `<div class="stat"><b>${count('approved')} / ${S.length}</b><span>screens approved</span></div><div class="stat"><b>${count('changes')}</b><span>need changes</span></div><div class="stat"><b>${settled()} / ${DECISIONS.length}</b><span>decisions accepted</span></div>`;
+}
+function renderOverview() {
+  const counts = { new: S.filter(s => s.change === 'new').length, changed: S.filter(s => s.change === 'changed').length, kept: S.filter(s => s.change === 'kept').length };
+  main.innerHTML = `<div class="ov">
+    <header><p class="eyebrow">drim-home-fo · lo-fi wireframes · round 2</p><h1 class="rv-h1">DrymHome client app</h1>
+    <p class="lede">${S.length} screens, re-baselined from the five flow diagrams and the live API routes (backend <code>main</code> at <code>c417041</code>, 16 Sep 2026). They're grayscale on purpose: judge structure, states and copy, not looks. ${counts.new} screens are new, ${counts.changed} reworked, ${counts.kept} kept from the first list of 24.</p>
+    <div class="stats" id="stats">${statsHtml()}</div></header>
+    <section><h2 class="rv-h2">How to review</h2><ol class="howto"><li>Settle the six decisions below. The screens are drawn as if you accept each recommendation.</li><li>Open a screen and switch its states and breakpoints (<code>&lt;sm</code> to <code>2xl</code>). Blue numbers in the frame match the notes under it.</li><li>Mark each screen <b>Approved</b> or <b>Needs changes</b> with a note. For a specific spot, comment on the frame.</li></ol></section>
+    <section><h2 class="rv-h2">Decide these first</h2><div class="dgrid">${DECISIONS.map(decisionCard).join('')}</div></section>
+    <section><h2 class="rv-h2">Screen inventory</h2><div class="tablewrap"><table class="inv"><thead><tr><th>Screen</th><th>Vs. first list</th><th>Route</th><th>Backend</th><th>Review</th></tr></thead><tbody>
+      ${GROUPS.map(g => `<tr class="grp"><td colspan="5">${g.label}</td></tr>` + S.filter(s => s.group === g.id).map(s => `<tr><td><button type="button" class="linkbtn" data-go="${s.id}">${s.name}</button></td><td><span class="chg ${s.change === 'new' ? 'new' : ''}">${CHANGE[s.change]}</span></td><td><code>${esc(s.route)}</code></td><td><code>${esc(s.api[0])}</code>${s.api.length > 1 ? ` <span class="muted small">+${s.api.length - 1}</span>` : ''}</td><td class="st" data-st="${s.id}"><span class="dot ${reviewStatus(s.id)}"></span> ${STATUS[reviewStatus(s.id)]}</td></tr>`).join('')).join('')}
+    </tbody></table></div></section>
+    <section><h2 class="rv-h2">Dropped or merged from the first list</h2><ul class="droplist">${DROPPED.map(t => `<li>${t}</li>`).join('')}</ul></section>
+  </div>`;
+}
+
+/* ---------- screen view ---------- */
+function currentState(sc) { const st = ui.state[sc.id]; return sc.states.some(x => x[0] === st) ? st : sc.states[0][0]; }
+function renderScreen(sc) {
+  const st = currentState(sc);
+  const r = store.reviews[sc.id] || {};
+  const idx = S.indexOf(sc), prev = S[idx - 1], next = S[idx + 1];
+  const grp = GROUPS.find(g => g.id === sc.group);
+  const dis = canWrite() ? '' : 'disabled';
+  main.innerHTML = `<p class="eyebrow"><button type="button" data-go="overview">Overview</button> / ${grp.label}</p>
+    <div class="sc-title"><h1 class="rv-h1">${sc.name}</h1><span class="chg ${sc.change === 'new' ? 'new' : ''}">${CHANGE[sc.change]}</span></div>
+    <p class="lede">${sc.summary}</p>
+    <div class="sc-meta"><span>Route <code>${esc(sc.route)}</code></span><span>API ${sc.api.map(a => `<code>${esc(a)}</code>`).join(' ')}</span>${sc.dec ? `<span>Depends on ${sc.dec.map(d => `<button type="button" class="linkbtn" data-dec-link="${d}">${d}</button>`).join(' ')}</span>` : ''}</div>
+    <div class="toolbar">
+      ${sc.states.length > 1 ? `<div class="tbg"><span class="tbl">State</span><div class="seg" role="group" aria-label="State">${sc.states.map(([id, label]) => `<button type="button" data-state="${id}" aria-pressed="${id === st}">${label}</button>`).join('')}</div></div>` : ''}
+      <div class="tbg"><span class="tbl">Breakpoint</span><div class="seg bp" role="group" aria-label="Breakpoint">${BPS.map(b => `<button type="button" data-bp="${b.id}" aria-pressed="${b.id === ui.bp}">${esc(b.label)}<small>${b.w}</small></button>`).join('')}</div></div>
+      <div class="tbg"><span class="tbl">View</span><div class="tbrow"><button type="button" class="tbtn" data-fit aria-pressed="${ui.fit}">Fit to width</button><button type="button" class="tbtn" data-marks aria-pressed="${ui.marks}">Markers</button><button type="button" class="tbtn only-comments" data-comment>Comment on frame</button></div></div>
+    </div>
+    <div class="stage" id="stage"><div class="sizer" id="sizer"><div class="scaler" id="scaler"><div class="device" id="frame"></div></div></div></div>
+    <div class="stagecap" id="stagecap"></div>
+    <div class="below">
+      <section class="panel"><h2 class="rv-h2">What the backend says</h2><ol class="nlist">${sc.notes.map(([k, t], i) => `<li><span class="nnum">${i + 1}</span><p><span class="nkind k-${k}">${KIND[k]}</span>${t}</p></li>`).join('')}</ol></section>
+      <section class="panel review"><h2 class="rv-h2">Your review</h2>
+        <div class="seg" role="group" aria-label="Review status">${['pending', 'changes', 'approved'].map(k => `<button type="button" data-review="${k}" aria-pressed="${(r.status || 'pending') === k}" ${dis}>${STATUS[k]}</button>`).join('')}</div>
+        <label class="sr" for="note-${sc.id}">Notes for ${esc(sc.name)}</label>
+        <textarea id="note-${sc.id}" data-note="${sc.id}" data-kind="reviews" maxlength="4000" placeholder="What should change? Name the state and breakpoint if it matters." ${canWrite() ? '' : 'readonly'}>${esc(r.note || '')}</textarea>
+        <div class="savestate" id="save-${sc.id}" aria-live="polite">${saveLine(r)}</div>
+        <p class="only-comments small muted">To point at one spot, use <b>Comment on frame</b>.</p>
+        <div class="pager">${prev ? `<button type="button" class="linkbtn" data-go="${prev.id}">← ${prev.name}</button>` : '<span></span>'}${next ? `<button type="button" class="linkbtn" data-go="${next.id}">${next.name} →</button>` : ''}</div>
+      </section>
+    </div>`;
+  mountFrame(sc, st);
+}
+function mountFrame(sc, st) {
+  const frame = $('#frame');
+  if (!frame) { return; }
+  const bp = BPS.find(b => b.id === ui.bp) || BPS[4];
+  frame.style.width = bp.w + 'px';
+  frame.style.height = bp.h + 'px';
+  frame.style.setProperty('--vh', bp.h + 'px');
+  frame.classList.toggle('no-marks', !ui.marks);
+  frame.setAttribute('aria-label', `${sc.name} wireframe, ${bp.label} at ${bp.w} pixels`);
+  frame.innerHTML = sc.render(st);
+  frame.scrollTop = 0;
+  layoutStage();
+}
+function layoutStage() {
+  const stage = $('#stage'), sizer = $('#sizer'), scaler = $('#scaler');
+  if (!stage || !sizer) { return; }
+  const bp = BPS.find(b => b.id === ui.bp) || BPS[4];
+  const cs = getComputedStyle(stage);
+  const avail = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const s = ui.fit ? Math.min(1, avail / bp.w) : 1;
+  scaler.style.transform = `scale(${s})`;
+  sizer.style.width = Math.round(bp.w * s) + 'px';
+  sizer.style.height = Math.round(bp.h * s) + 'px';
+  stage.classList.toggle('actual', !ui.fit);
+  $('#stagecap').innerHTML = `<span>${esc(bp.label)} · ${bp.w} × ${bp.h}</span><span>${s < 1 ? `shown at ${Math.round(s * 100)}% · scroll inside the frame` : 'actual size · scroll inside the frame'}</span>`;
+}
+
+/* ---------- routing + live refresh ---------- */
+function readHash() { const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith('s/')) { const id = h.slice(2); if (S.some(x => x.id === id)) { return id; } } return 'overview'; }
+function render() {
+  renderRail(); renderPicker();
+  const sc = S.find(x => x.id === ui.view);
+  if (sc) { renderScreen(sc); } else { ui.view = 'overview'; renderOverview(); }
+}
+function go(id, anchor) {
+  const target = id === 'overview' ? '#overview' : '#s/' + id;
+  const after = () => { if (anchor) { const el = document.getElementById(anchor); if (el) { el.scrollIntoView({ block: 'start' }); } } else { window.scrollTo(0, 0); } };
+  if (location.hash === target) { ui.view = id; render(); after(); } else { go.pendingAnchor = anchor; location.hash = target; }
+}
+window.addEventListener('hashchange', () => {
+  ui.view = readHash(); render();
+  const a = go.pendingAnchor; go.pendingAnchor = null;
+  if (a) { const el = document.getElementById(a); if (el) { el.scrollIntoView({ block: 'start' }); } } else { window.scrollTo(0, 0); }
+});
+
+function refreshDynamic() {
+  renderRail(); renderPicker();
+  const stats = $('#stats'); if (stats) { stats.innerHTML = statsHtml(); }
+  document.querySelectorAll('[data-st]').forEach(td => { const st = reviewStatus(td.dataset.st); td.innerHTML = `<span class="dot ${st}"></span> ${STATUS[st]}`; });
+  const writable = canWrite();
+  document.querySelectorAll('[data-review],[data-choice]').forEach(b => {
+    b.disabled = !writable;
+    if (b.dataset.review) { const sc = S.find(x => x.id === ui.view); if (sc) { b.setAttribute('aria-pressed', String(reviewStatus(sc.id) === b.dataset.review)); } }
+    if (b.dataset.choice) { b.setAttribute('aria-pressed', String((store.decisions[b.dataset.dec] || {}).choice === b.dataset.choice)); }
+  });
+  document.querySelectorAll('textarea[data-note]').forEach(t => {
+    const id = t.dataset.note; const map = t.dataset.kind === 'reviews' ? store.reviews : store.decisions;
+    t.readOnly = !writable;
+    if (document.activeElement !== t && !dirty.has(id)) { t.value = (map[id] || {}).note || ''; }
+    const line = document.getElementById('save-' + id);
+    if (line && !dirty.has(id) && !inflight['reviews/' + id] && !inflight['decisions/' + id]) { line.textContent = saveLine(map[id] || {}); }
+  });
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (!t) { return; }
+  if (t.dataset.go) { go(t.dataset.go); return; }
+  if (t.dataset.decLink) { go('overview', t.dataset.decLink); return; }
+  const sc = S.find(x => x.id === ui.view);
+  if (t.dataset.state && sc) { ui.state[sc.id] = t.dataset.state; persistUi(); document.querySelectorAll('[data-state]').forEach(b => b.setAttribute('aria-pressed', String(b === t))); mountFrame(sc, t.dataset.state); return; }
+  if (t.dataset.bp && sc) { ui.bp = t.dataset.bp; persistUi(); document.querySelectorAll('[data-bp]').forEach(b => b.setAttribute('aria-pressed', String(b === t))); mountFrame(sc, currentState(sc)); return; }
+  if (t.hasAttribute('data-fit')) { ui.fit = !ui.fit; persistUi(); t.setAttribute('aria-pressed', String(ui.fit)); layoutStage(); return; }
+  if (t.hasAttribute('data-marks')) { ui.marks = !ui.marks; persistUi(); t.setAttribute('aria-pressed', String(ui.marks)); const f = $('#frame'); if (f) { f.classList.toggle('no-marks', !ui.marks); } return; }
+  if (t.dataset.review && sc) { const note = $('#note-' + sc.id); saveDoc('reviews', sc.id, { status: t.dataset.review, note: note ? note.value : undefined }); return; }
+  if (t.dataset.choice) { const note = $('#note-' + t.dataset.dec); saveDoc('decisions', t.dataset.dec, { choice: t.dataset.choice, note: note ? note.value : undefined }); return; }
+  if (t.hasAttribute('data-comment')) { openComment(); }
+});
+const noteTimers = {};
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (!(t instanceof HTMLTextAreaElement) || !t.dataset.note || !canWrite()) { return; }
+  const id = t.dataset.note, kind = t.dataset.kind;
+  dirty.add(id); setSave(id, 'Editing…');
+  clearTimeout(noteTimers[id]);
+  noteTimers[id] = setTimeout(() => saveDoc(kind, id, { note: t.value }), 900);
+});
+picker.addEventListener('change', () => go(picker.value));
+if (typeof ResizeObserver === 'function') { new ResizeObserver(() => layoutStage()).observe(main); } else { window.addEventListener('resize', layoutStage); }
+
+/* ---------- comments: open the shell composer on the frame ---------- */
+let commentsApi = null;
+async function openComment() {
+  const frame = $('#frame');
+  if (!commentsApi || !frame) { return; }
+  try {
+    const res = await commentsApi.openComposer({ element: frame });
+    if (res && res.opened === false) { toast('Finish or close the comment you have open first.'); }
+  } catch (err) {
+    const code = err && err.code;
+    if (code === 'rate_limited') { toast('Too many comment requests. Wait a moment.'); }
+    else { commentsApi = null; document.documentElement.classList.remove('has-comments'); }
+  }
+}
+
+/* ---------- boot: render immediately, light capabilities up later ---------- */
+ui.view = readHash();
+render();
+
+const useCap = name => { try { return (window.claude && typeof window.claude.use === 'function') ? window.claude.use(name) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } };
+useCap('comments').then(api => { commentsApi = api || null; document.documentElement.classList.toggle('has-comments', !!commentsApi); }).catch(() => { commentsApi = null; });
+useCap('db').then(db => {
+  if (!db) { store.mode = 'none'; refreshDynamic(); return; }
+  store.db = db; store.mode = 'ready'; refreshDynamic();
+  const onErr = err => { const code = err && err.code; if (code === 'revoked' || code === 'not_granted' || code === 'capability_disabled') { store.mode = 'none'; } refreshDynamic(); };
+  db.collection('reviews').onSnapshot(snap => { const m = {}; snap.docs.forEach(d => { if (d.exists) { m[d.id] = d.data(); } }); store.reviews = Object.assign(m, pickDirty(store.reviews)); refreshDynamic(); }, onErr);
+  db.collection('decisions').onSnapshot(snap => { const m = {}; snap.docs.forEach(d => { if (d.exists) { m[d.id] = d.data(); } }); store.decisions = Object.assign(m, pickDirty(store.decisions)); refreshDynamic(); }, onErr);
+}).catch(() => { store.mode = 'none'; refreshDynamic(); });
+function pickDirty(map) { const keep = {}; dirty.forEach(id => { if (map[id]) { keep[id] = map[id]; } }); return keep; }
+})();
+</script>
