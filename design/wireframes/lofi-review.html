@@ -240,7 +240,9 @@ p.only-comments{margin:8px 0 0}
 .wf .nav-in{display:flex;align-items:center;gap:18px;height:60px}
 .wf .logo{font-weight:700;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
 .wf .nav-search{flex:0 1 340px;min-height:38px}
+.wf .nav-row{display:flex;justify-content:center;padding:8px 0;border-top:1px solid var(--w-line)}
 .wf .navlinks{display:flex;gap:18px;font-size:14px;color:var(--w-soft)}
+.wf .navtoggle{display:none;padding:8px 10px}
 
 /* authed shell */
 .wf .appbar{position:sticky;top:0;z-index:20;background:var(--w-paper);border-bottom:1px solid var(--w-line);height:56px;display:flex;align-items:center;gap:14px;padding:0 16px}
@@ -373,8 +375,15 @@ p.only-comments{margin:8px 0 0}
 }
 @container dev (max-width:767.98px){
   .wf .navlinks{display:none}
+  .wf .navtoggle{display:inline-flex}
+  .wf .nav-row{display:none}
+  .wf .topnav.nav-open .nav-row{display:block;border-top:1px solid var(--w-line);padding:6px 14px 10px}
+  .wf .topnav.nav-open .navlinks{display:flex;flex-direction:column;gap:0}
+  .wf .topnav.nav-open .navlinks a{padding:11px 4px;border-bottom:1px solid var(--w-line)}
+  .wf .topnav.nav-open .navlinks a:last-child{border-bottom:0}
   .wf .c3{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .wf .appshell{grid-template-columns:1fr}
+  .wf{display:flex;flex-direction:column}
+  .wf .appshell{grid-template-columns:1fr;flex:1;min-height:0}
   .wf .appside{display:none}
   .wf .apptabs{display:flex}
   .wf .appmain{padding:16px 16px 28px}
@@ -452,7 +461,7 @@ const card = (l, extra = '') => `<a class="card"><div class="ph r43">Photo<span 
 const PINS = [[26, 22, '120k'], [56, 34, '85k'], [42, 56, '250k'], [72, 64, '60k'], [32, 76, '150k'], [80, 26, '95k'], [16, 48, '180k']];
 const pins = (hot = -1) => PINS.map(([x, y, t], i) => `<span class="pin ${i === hot ? 'hot' : ''}" style="left:${x}%;top:${y}%">${t}</span>`).join('');
 
-const topnav = (signed = false, wide = false) => `<header class="topnav"><div class="wrap ${wide ? 'wide' : ''} nav-in"><span class="logo">◇ DrymHome</span>${inp(`${I('📍')} Neighborhood or city`, 'nav-search hide-sm')}<nav class="navlinks hide-md"><a>Browse</a><a>For agents</a><a>Plans</a></nav><span class="grow"></span>${signed ? `<span class="bell">${I('🔔')}<b>3</b></span><span class="avatar sm"></span>` : `<a class="btn sm hide-sm">Log in</a><a class="btn sm pri">Sign up</a>`}</div></header>`;
+const topnav = (signed = false, wide = false) => `<header class="topnav"><div class="wrap ${wide ? 'wide' : ''} nav-in"><button type="button" class="btn sm navtoggle" data-navtoggle aria-label="Open menu" aria-expanded="false">☰</button><span class="logo">◇ DrymHome</span>${inp(`${I('📍')} Neighborhood or city`, 'nav-search hide-sm')}<span class="grow"></span>${signed ? `<span class="bell">${I('🔔')}<b>3</b></span><span class="avatar sm"></span>` : `<a class="btn sm hide-sm">Log in</a><a class="btn sm pri">Sign up</a>`}</div><div class="wrap ${wide ? 'wide' : ''} nav-row"><nav class="navlinks"><a>Browse</a><a>For agents</a><a>Plans</a></nav></div></header>`;
 const miniHead = (right = '') => `<header class="topnav"><div class="wrap nav-in"><span class="logo">◇ DrymHome</span><span class="grow"></span>${right}</div></header>`;
 const centerCard = (inner, max = 460) => `<div class="wrap" style="padding-block:40px 56px"><div class="box stack center-card" style="max-width:${max}px;margin:0 auto">${inner}</div></div>`;
 const outcome = (glyph, h, p, actions) => `<div class="wf">${miniHead()}${centerCard(`<div class="glyph">${glyph}</div><h1>${h}</h1><p class="muted">${p}</p><div class="stack-sm">${actions}</div>`)}</div>`;
@@ -618,8 +627,8 @@ add({
   ],
   render: s => {
     const planCard = (name, price, per, lines, cta, strong = false) => `<div class="box stack ${strong ? 'strong' : ''}"><div class="stack-sm"><b>${name}</b><div><b style="font-size:24px" class="price">${price}</b> <span class="muted small">${per}</span></div></div><div class="stack-sm">${lines.map(t => ck(true, t)).join('')}</div><a class="btn ${strong ? 'pri' : ''} block">${cta}</a></div>`;
-    const agentPlans = `<div class="grid c2" style="max-width:760px;margin:0 auto">${planCard('Free', '0 FCFA', '', ['2 live listings ' + mk(2), 'Unlimited properties, photos and drafts', 'Visits, chat and reviews'], 'Start free')}${planCard('Pro', '5,000 FCFA', '/ month', ['Unlimited live listings', 'Unlimited properties, photos and drafts', 'Visits, chat and reviews'], 'Choose Pro ' + mk(3), true)}</div>`;
-    const renterPlans = `<div class="box stack" style="max-width:520px;margin:0 auto"><b>Free for renters ${mk(2)}</b><div class="stack-sm">${['Search and save homes', 'Message agents', 'Request visits (after ID verification)', 'Review agents after a visit'].map(t => ck(true, t)).join('')}</div><a class="btn pri block">Create a free account</a></div>`;
+    const agentPlans = `<div class="grid c2" style="max-width:760px;margin:0 auto;margin-top:20px">${planCard('Free', '0 FCFA', '', ['2 live listings ' + mk(2), 'Unlimited properties, photos and drafts', 'Visits, chat and reviews'], 'Start free')}${planCard('Pro', '5,000 FCFA', '/ month', ['Unlimited live listings', 'Unlimited properties, photos and drafts', 'Visits, chat and reviews'], 'Choose Pro ' + mk(3), true)}</div>`;
+    const renterPlans = `<div class="box stack" style="max-width:520px;margin:0 auto;margin-top:20px"><b>Free for renters ${mk(2)}</b><div class="stack-sm">${['Search and save homes', 'Message agents', 'Request visits (after ID verification)', 'Review agents after a visit'].map(t => ck(true, t)).join('')}</div><a class="btn pri block">Create a free account</a></div>`;
     return `<div class="wf">${topnav()}<div class="wrap stack-lg" style="padding-block:34px 44px">
       <div class="stack-sm" style="text-align:center;max-width:560px;margin:0 auto"><h1>Plans ${mk(4)}</h1><p class="muted">${s === 'agent' ? 'Every new agent account starts with a free Pro trial.' : 'Everything renters need is free.'} ${mk(1)}</p><div style="margin-top:10px">${seg(['I\'m looking for a place', 'I\'m an agent'], s === 'agent' ? 1 : 0)}</div></div>
       ${s === 'agent' ? agentPlans : renterPlans}
@@ -841,7 +850,7 @@ add({
     ${s === 'unverified' ? `<div class="alert row wrap between" style="gap:10px"><div><b>Verify your identity to request visits</b><div class="small muted">Browsing, saving and messaging work without it.</div></div><a class="btn sm pri">Verify now</a></div>` : ''}
     <div class="row wrap between"><div class="stack-sm"><h1>Hello, Awa</h1><p class="muted small">Here's what needs you today. ${mk(3)}</p></div><a class="btn">⌕ Search homes</a></div>
     ${s === 'verified' ? `<div class="stack-sm"><h2>Needs you ${mk(1)}</h2><div class="box strong row wrap between" style="gap:10px"><div class="row">${ph("Pic", "thumb")}<div class="small"><b>Did your visit to 2-bd · Makepe happen?</b><div class="muted">Sat 13 Sep with Jean M. · confirm by Sun 14 Sep, 10:00</div></div></div><a class="btn sm pri">Confirm</a></div></div>` : ''}
-    <div class="stack-sm"><div class="row between"><h2>Upcoming visits</h2><a class="small muted">All visits →</a></div>${visitRow("Studio · Bonamoussadi", "Tue 16 Sep, 15:00", "Paul T.", { t: "Requested" }, "Waiting for the agent to accept")}${visitRow("3-bd house · Bonapriso", "Thu 18 Sep, 11:00", "Marie K.", { t: "Accepted" })}</div>
+    ${s === 'verified' ? `<div class="stack-sm"><div class="row between"><h2>Upcoming visits</h2><a class="small muted">All visits →</a></div>${visitRow("Studio · Bonamoussadi", "Tue 16 Sep, 15:00", "Paul T.", { t: "Requested" }, "Waiting for the agent to accept")}${visitRow("3-bd house · Bonapriso", "Thu 18 Sep, 11:00", "Marie K.", { t: "Accepted" })}</div>` : ''}
     <div class="stack-sm"><div class="row between"><h2>Saved</h2><a class="small muted">All 12 →</a></div><div class="grid c3">${[L[0], L[1], L[5]].map(l => card(l)).join('')}</div></div>
     <div class="stack-sm"><div class="row between"><h2>Your searches ${mk(2)}</h2><a class="small muted">Edit</a></div><div class="box row wrap between" style="gap:10px"><div class="small"><b>Makepe · 2 bedrooms · up to 120,000 FCFA</b><div class="muted">From your onboarding</div></div><a class="btn sm">Run this search</a></div></div>
   </div>`),
@@ -883,10 +892,10 @@ add({
 });
 
 const VISIT = {
-  requested: { pill: "Requested", step: 1, alert: `<b>Waiting for Jean M. to accept.</b><p class="small muted">You'll get a notification when they reply. Change of plan? Cancel the request.</p>`, actions: `<a class="btn">Message Jean M.</a><a class="btn ghost">Cancel request</a>` },
-  upcoming: { pill: "Accepted", step: 2, alert: `<b>Your visit is on Sat 13 Sep at 10:00.</b><p class="small muted">Afterwards, you both confirm that it happened.</p>`, actions: `<a class="btn">Add to calendar</a><a class="btn">Message Jean M.</a><a class="btn ghost">Cancel visit</a>` },
+  requested: { pill: "Requested", step: 1, alert: `<b>Waiting for Jean M. to accept.</b><p class="small muted">You'll get a notification when they reply. Change of plan? Cancel the request.</p>`, actions: ``, message: true, cancel: "Cancel request" },
+  upcoming: { pill: "Accepted", step: 2, alert: `<b>Your visit is on Sat 13 Sep at 10:00.</b><p class="small muted">Afterwards, you both confirm that it happened.</p>`, actions: `<a class="btn">Add to calendar</a>`, message: true, cancel: "Cancel visit" },
   confirm: { pill: "Confirm now", step: 3, alert: `<b>Did the visit happen? Confirm by Sun 14 Sep, 10:00. ${mk(3)}</b><p class="small muted">If nobody confirms in time, it's recorded as a no-show on your trust score, because you booked the slot. ${mk(4)}</p><div class="check" style="margin-top:8px"><span class="box-ck"></span><span class="small">Share my location as proof (optional) ${mk(6)}</span></div>`, actions: `<a class="btn pri">Yes, it happened</a><a class="btn">It didn't happen: report a problem</a>` },
-  waiting: { pill: "Waiting for agent", step: 3, alert: `<b>You confirmed at 12:40. Waiting for Jean M. to confirm. ${mk(2)}</b><p class="small muted">If they don't confirm in time, the no-show is recorded against them.</p>`, actions: `<a class="btn">Message Jean M.</a><a class="btn ghost">Report a problem</a>` },
+  waiting: { pill: "Waiting for agent", step: 3, alert: `<b>You confirmed at 12:40. Waiting for Jean M. to confirm. ${mk(2)}</b><p class="small muted">If they don't confirm in time, the no-show is recorded against them.</p>`, actions: `<a class="btn ghost">Report a problem</a>`, message: true },
   completed: { pill: "Completed", step: 4, alert: `<b>You both confirmed this visit.</b><p class="small muted">How did it go? Your review helps the next renter.</p>`, actions: `<a class="btn pri">Leave a review</a>` },
   disputed: { pill: "Under review", step: 3, alert: `<b>You reported a problem on Sat 13 Sep. An admin is reviewing it. ${mk(5)}</b><p class="small muted">If it's upheld, it counts against the agent. If it's dismissed, it counts against you.</p>`, actions: `<a class="btn">Message support</a>` },
   expired: { pill: "No-show recorded", step: 3, alert: `<b>Nobody confirmed this visit in time.</b><p class="small muted">It was recorded as a no-show on your trust score on Mon 15 Sep. It can't be disputed any more.</p>`, actions: `<a class="btn">Find similar homes</a>` },
@@ -915,12 +924,13 @@ add({
     }
     const v = VISIT[s];
     return shell("renter", "visits", `<div class="stack-lg"><a class="small muted">← Visits</a><div class="split"><div class="stack-lg" style="min-width:0">
-      <div class="stack-sm"><span class="badge solid">${v.pill}</span><h1>Visit · 2-bedroom apartment, Makepe</h1><p class="muted">Sat 13 Sep 2026, 10:00 · Makepe Rond-point</p></div>
+      <div class="stack-sm" style="margin-bottom:20px"><span class="badge solid">${v.pill}</span><h1>Visit · 2-bedroom apartment, Makepe</h1><p class="muted">Sat 13 Sep 2026, 10:00 · Makepe Rond-point</p></div>
       ${tl(v.step)}
       <div class="alert stack-sm">${v.alert}</div>
-      <div class="row wrap" style="gap:8px">${v.actions}</div>
+      ${v.actions ? `<div class="row wrap" style="gap:8px">${v.actions}</div>` : ''}
+      <div class="box stack-sm"><h3>About the property</h3><div class="grid c4">${[['2', 'Bedrooms'], ['1', 'Bathroom'], ['2', 'Toilets'], ['60 m²', 'Size']].map(([val, k]) => `<div class="box" style="padding:12px"><b>${val}</b><div class="xs muted">${k}</div></div>`).join('')}</div>${chips(['Water', 'Prepaid electricity', 'Parking', 'Security guard', 'Balcony'])}</div>
       <div class="box row wrap between small" style="gap:8px"><span>Visit fee <b>5,000 FCFA</b></span><span class="muted">Paid directly to Jean M. at the visit</span></div>
-    </div><aside class="stack">${card(L[0])}<div class="box row" style="gap:10px"><span class="avatar"></span><div class="small grow"><b>Jean M.</b><div class="muted">Agence Horizon · Trust 92</div></div><a class="btn sm">Message</a></div></aside></div></div>`);
+    </div><aside class="stack">${card(L[0])}<div class="box row" style="gap:10px"><span class="avatar"></span><div class="small grow"><b>Jean M.</b><div class="muted">Agence Horizon · Trust 92</div></div></div>${(v.message || v.cancel) ? `<div class="row" style="gap:8px">${v.message ? '<a class="btn grow">Message Jean M.</a>' : ''}${v.cancel ? `<a class="btn grow">${v.cancel}</a>` : ''}</div>` : ''}</aside></div></div>`);
   },
 });
 
@@ -955,15 +965,15 @@ add({
   id: "review", group: "renter", name: "Leave a review", route: "/visits/[id]/review", change: "changed",
   summary: "Three questions the backend actually stores, asked after a completed visit. The old “property, agent, environment” ratings didn't exist.",
   api: ["POST /reviews"],
-  states: [["form", "Form"], ["done", "Posted"]],
+  states: [["form", "Rate"], ["done", "Posted"]],
   notes: [
-    ["api", "The review is tied to <code>visit_id</code> and scores <code>listing_accuracy</code>, <code>professionalism</code> and <code>hidden_fees</code> from 1 to 5, plus an optional comment of up to 2,000 characters."],
+    ["api", "The review is tied to <code>visit_id</code> and scores <code>listing_accuracy</code>, <code>professionalism</code> and <code>hidden_fees</code> from 1 to 5."],
     ["gap", "Check the direction of <code>hidden_fees</code> with the backend: the question has to read so that 5 means no surprise costs."],
     ["api", "Requires a verified identity (<code>verified.id</code>)."],
   ],
   render: s => dialog(S.find(x => x.id === 'visit').render('completed'), s === 'done'
     ? `${dhead("Thanks for your review")}<p class="muted">It's now on Jean M.'s profile.</p><a class="btn pri block">Done</a>`
-    : `${dhead("How was your visit? " + mk(3))}<p class="small muted">2-bd apartment · Makepe · with Jean M.</p>${[["Did the place match the listing? " + mk(1), 4], ["How professional was Jean M.?", 5], ["Were the costs what you were told? " + mk(2), 4]].map(([q, n]) => `<div class="stack-sm"><b class="small">${q}</b><span class="stars">${stars(n)}</span></div>`).join('')}${field("Anything else? (optional)", inp("What should the next renter know?", "area"), "Up to 2,000 characters. Shown on the agent's profile.")}<a class="btn pri block">Post review</a>`),
+    : `${dhead("How was your visit? " + mk(3))}<p class="small muted">2-bd apartment · Makepe · with Jean M.</p>${[["Did the place match the listing? " + mk(1), 4], ["How professional was Jean M.?", 5], ["Were the costs what you were told? " + mk(2), 4]].map(([q, n]) => `<div class="stack-sm"><b class="small">${q}</b><span class="stars">${stars(n)}</span></div>`).join('')}${field("Your comment", inp("What should the next renter know?", "area"), "Up to 2,000 characters.")}<a class="btn pri block">Post review</a>`),
 });
 
 /* =========================== AGENT =========================== */
@@ -1588,6 +1598,7 @@ function refreshDynamic() {
 document.addEventListener('click', e => {
   const t = e.target.closest('button');
   if (!t) { return; }
+  if (t.hasAttribute('data-navtoggle')) { const header = t.closest('.topnav'); if (header) { const open = header.classList.toggle('nav-open'); t.setAttribute('aria-expanded', String(open)); } return; }
   if (t.dataset.go) { go(t.dataset.go); return; }
   if (t.dataset.decLink) { go('overview', t.dataset.decLink); return; }
   const sc = S.find(x => x.id === ui.view);
