@@ -91,6 +91,12 @@ body{margin:0;background:#EFEAE3;color:var(--color-ink);font-family:var(--font-u
 .score{display:inline-flex;align-items:baseline;gap:var(--space-1);color:var(--color-trust);font-weight:600;font-variant-numeric:tabular-nums}
 
 .topnav{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-3) var(--space-4);background:var(--color-surface);border-bottom:1px solid var(--color-hairline)}
+/* Search shell: identity and account face each other on the top row, the query
+   gets its own full-width row. On a browse screen the search field is the
+   page's subject, not a nav item squeezed between two other things. */
+.topnav--stack{flex-direction:column;align-items:stretch;gap:var(--space-3)}
+.topnav__row{display:flex;align-items:center;gap:var(--space-4)}
+.topnav__search{width:100%}
 .wordmark{font-family:var(--font-display);font-weight:700;font-size:var(--text-xl)}
 .sheet{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-3) var(--space-4);background:var(--color-surface);border-top:1px solid var(--color-hairline);box-shadow:var(--shadow-overlay)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--space-4)}
@@ -109,7 +115,9 @@ body{margin:0;background:#EFEAE3;color:var(--color-ink);font-family:var(--font-u
 h2{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1.15;margin:0}
 h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
 .masonry{column-count:3;column-gap:var(--space-3);margin-top:var(--space-4)}
-.tile__body{display:block}
+/* Price, description and trust score each own a line — inline children
+   would reflow into one run-on sentence in a narrow masonry column. */
+.tile__body{display:grid;gap:var(--space-1);justify-items:start}
 .triptych{background:var(--color-surface);border-block:1px solid var(--color-hairline);margin-top:var(--space-7);padding-block:var(--space-6)}
 .triptych__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
 .triptych p{color:var(--color-muted);margin:0}
@@ -320,10 +328,13 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
 </footer>
 </template>
 <template id="screen-feed">
-<header class="topnav">
-  <span class="wordmark">DrymHome</span>
-  <span class="input grow">Makepe, Douala</span>
-  <a class="btn" href="#">Se connecter</a>
+<header class="topnav topnav--stack">
+  <div class="topnav__row">
+    <span class="wordmark">DrymHome</span>
+    <span class="grow"></span>
+    <a class="btn" href="#">Se connecter</a>
+  </div>
+  <span class="input topnav__search">Makepe, Douala</span>
 </header>
 
 <div class="filterbar">
@@ -376,10 +387,13 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
 
 <div class="fabwrap"><button class="btn btn--primary map-fab">Carte</button></div>
 </template>
-<template id="screen-listing"><header class="topnav">
-  <span class="wordmark">DrymHome</span>
-  <span class="input grow">Makepe, Douala</span>
-  <a class="btn" href="#">Se connecter</a>
+<template id="screen-listing"><header class="topnav topnav--stack">
+  <div class="topnav__row">
+    <span class="wordmark">DrymHome</span>
+    <span class="grow"></span>
+    <a class="btn" href="#">Se connecter</a>
+  </div>
+  <span class="input topnav__search">Makepe, Douala</span>
 </header>
 
 <div class="wrap">
