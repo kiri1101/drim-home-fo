@@ -37,7 +37,7 @@ for (const cls of REQUIRED_CLASSES) {
 const REQUIRED_FR = [
   'Demander une visite',
   'Trouvez un logement sans mauvaise surprise',
-  "payée directement à l’agent",
+  "payés directement à l’agent",
 ];
 for (const phrase of REQUIRED_FR) {
   if (!html.includes(phrase)) {
