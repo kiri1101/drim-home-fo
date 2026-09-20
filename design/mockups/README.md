@@ -12,7 +12,18 @@ Both must exit 0 before publishing.
 
 ## Publishing
 
-Publish with the Artifact tool. To update the existing artifact rather than create a second one, pass its URL — the controller records that URL when it first publishes.
+**Published:** https://claude.ai/artifact/1ofPMexVhMvTrkrGJPJJpb (v1, 2026-09-20)
+
+Publish `dist/hifi-review.artifact.html`, not `hifi-review.html`. Build it with:
+
+    node design/mockups/build-artifact.mjs
+
+The platform supplies `<!doctype>`, `<html>`, `<head>` and `<body>`, so the built
+file starts at the `<meta charset>` and carries the page's own `<title>` and
+`<style>`; publishing the source file directly would nest a second document.
+
+To update the artifact rather than create a second one, pass the URL above as
+`url` from any conversation. Publishing without it creates a separate artifact.
 
 ## Rules that outlive this file
 
