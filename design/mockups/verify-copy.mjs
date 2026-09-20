@@ -60,5 +60,10 @@ for (const [pattern, what] of MARKUP_MARKERS) {
   }
 }
 
+if (!html.includes('id="contrast"')) {
+  console.error('FAIL contrast table missing from the review chrome');
+  failed++;
+}
+
 console.log(failed === 0 ? 'Copy rules hold.' : `${failed} copy failure(s).`);
 process.exit(failed === 0 ? 0 : 1);

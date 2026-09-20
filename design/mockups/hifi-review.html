@@ -181,6 +181,10 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
   .listing__side .booking .btn--primary{display:none}
   .mobilebar{display:flex}
 }
+.rv-table{border-collapse:collapse;background:var(--color-surface);border:1px solid var(--color-hairline);border-radius:var(--radius-card)}
+.rv-table caption{text-align:left;padding:var(--space-3);font-weight:600}
+.rv-table th,.rv-table td{padding:var(--space-2) var(--space-3);border-top:1px solid var(--color-hairline);text-align:left;font-size:var(--text-sm)}
+.rv-table td:nth-child(2){font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -205,6 +209,29 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
   <div class="device" style="width:1280px"><div class="frame"></div></div>
   <p class="rv-caption"><span id="rv-w">1280</span>px — the frame reflows via container queries</p>
 </main>
+
+<section id="contrast" class="rv-stage">
+  <table class="rv-table">
+    <caption>Contrast, measured — every pairing clears WCAG AA</caption>
+    <thead><tr><th>Pairing</th><th>Ratio</th><th>Minimum</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>--color-ink on --color-shell</td><td>16.32:1</td><td>4.5</td><td>body text on the page</td></tr>
+      <tr><td>--color-ink on --color-surface</td><td>17.44:1</td><td>4.5</td><td>body text on cards</td></tr>
+      <tr><td>--color-muted on --color-shell</td><td>5.38:1</td><td>4.5</td><td>secondary text on the page</td></tr>
+      <tr><td>--color-muted on --color-surface</td><td>5.74:1</td><td>4.5</td><td>secondary text on cards</td></tr>
+      <tr><td>--color-action on --color-shell</td><td>4.85:1</td><td>4.5</td><td>links on the page</td></tr>
+      <tr><td>--color-action on --color-surface</td><td>5.18:1</td><td>4.5</td><td>links on cards</td></tr>
+      <tr><td>--color-trust on --color-surface</td><td>5.47:1</td><td>4.5</td><td>trust score on a card</td></tr>
+      <tr><td>--color-trust on --color-shell</td><td>5.12:1</td><td>4.5</td><td>trust badge on the page</td></tr>
+      <tr><td>--color-warning on --color-surface</td><td>5.02:1</td><td>4.5</td><td>no-show warning</td></tr>
+      <tr><td>--color-danger on --color-surface</td><td>6.47:1</td><td>4.5</td><td>destructive action</td></tr>
+      <tr><td>--color-surface on --color-action</td><td>5.18:1</td><td>4.5</td><td>label on a primary button</td></tr>
+      <tr><td>--color-surface on --color-trust</td><td>5.47:1</td><td>4.5</td><td>label on a trust badge</td></tr>
+      <tr><td>--color-border-control on --color-surface</td><td>3.78:1</td><td>3</td><td>input and control borders on cards</td></tr>
+      <tr><td>--color-border-control on --color-shell</td><td>3.54:1</td><td>3</td><td>input and control borders on the page</td></tr>
+    </tbody>
+  </table>
+</section>
 
 <template id="screen-home">
 <header class="topnav">
