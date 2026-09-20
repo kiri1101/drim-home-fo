@@ -1,0 +1,37 @@
+name: Mockup gates
+
+# The design invariants are worth no more than the frequency they are checked.
+# These scripts import nothing but node builtins, so this job needs no install
+# step and no lockfile — it stays fast enough that nobody is tempted to skip it.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  gates:
+    name: Contrast, copy, publish contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      # WCAG AA on every pairing the screens actually render, including the
+      # colour-mix tints and gradient stops that a token-only check misses.
+      - name: Contrast
+        run: node design/mockups/verify-contrast.mjs
+
+      # No money-custody language (the Pure-SaaS posture), French copy present
+      # with typographic apostrophes, and the component vocabulary present in
+      # the MARKUP rather than only in the stylesheet.
+      - name: Copy rules
+        run: node design/mockups/verify-copy.mjs
+
+      # The published fragment must not carry its own document skeleton, must
+      # be titled, and must reference no origin the artifact CSP would drop.
+      - name: Publish contract
+        run: node design/mockups/verify-artifact.mjs

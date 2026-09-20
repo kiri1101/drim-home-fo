@@ -1,6 +1,6 @@
 # Client App Mockups — Phase A Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Produce one reviewable artifact that proves DrymHome's visual language on three signature screens — home, search feed, listing detail — in French, at six breakpoints, with every colour pairing measured against WCAG AA.
 
@@ -53,7 +53,7 @@ Sections inside `hifi-review.html`, in order: token `:root` block → review she
 - Consumes: nothing.
 - Produces: the `:root` custom properties every later task styles with — `--color-shell`, `--color-surface`, `--color-ink`, `--color-muted`, `--color-hairline`, `--color-action`, `--color-trust`, `--color-warning`, `--color-danger`, `--space-1..8`, `--radius-card`, `--radius-input`, `--radius-chip`, `--shadow-overlay`, `--font-ui`, `--font-display`, `--text-xs..5xl`. Also `node design/mockups/verify-contrast.mjs`, which later tasks re-run.
 
-- [ ] **Step 1: Write the failing check**
+- [x] **Step 1: Write the failing check**
 
 Create `design/mockups/verify-contrast.mjs`:
 
@@ -133,12 +133,12 @@ console.log(failed === 0 ? '\nAll pairings clear AA.' : `\n${failed} pairing(s) 
 process.exit(failed === 0 ? 0 : 1);
 ```
 
-- [ ] **Step 2: Run it to make sure it fails**
+- [x] **Step 2: Run it to make sure it fails**
 
 Run: `node design/mockups/verify-contrast.mjs`
 Expected: FAIL — `Error: ENOENT ... hifi-review.html`, because the mockup does not exist yet.
 
-- [ ] **Step 3: Write the minimal token block**
+- [x] **Step 3: Write the minimal token block**
 
 Create `design/mockups/hifi-review.html` with only the head and tokens:
 
@@ -187,13 +187,13 @@ Create `design/mockups/hifi-review.html` with only the head and tokens:
 </html>
 ```
 
-- [ ] **Step 4: Run the check to verify it passes**
+- [x] **Step 4: Run the check to verify it passes**
 
 Run: `node design/mockups/verify-contrast.mjs`
 Expected: PASS for all thirteen rows, ending `All pairings clear AA.`
 If any row fails, darken that token until it clears and record the change in the spec's palette table — do not lower the minimum.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add design/mockups/hifi-review.html design/mockups/verify-contrast.mjs
@@ -211,7 +211,7 @@ git commit -m "design(mockups): token layer with a measured contrast gate"
 - Consumes: the `:root` tokens from Task 1.
 - Produces: the DOM contract every screen task fills — `#screen-home`, `#screen-feed`, `#screen-listing` as `<template>` elements, rendered into `.device .frame` by `renderScreen(id)`. Also the CSS class `.device` carrying `container-type: inline-size`, which every component query targets.
 
-- [ ] **Step 1: Write the failing check**
+- [x] **Step 1: Write the failing check**
 
 Add to `design/mockups/verify-copy.mjs` (created here, extended in Task 8):
 
@@ -247,12 +247,12 @@ console.log(failed === 0 ? 'Copy rules hold.' : `${failed} copy failure(s).`);
 process.exit(failed === 0 ? 0 : 1);
 ```
 
-- [ ] **Step 2: Run it to make sure it fails**
+- [x] **Step 2: Run it to make sure it fails**
 
 Run: `node design/mockups/verify-copy.mjs`
 Expected: FAIL — three `missing screen template` errors, because no screens exist yet.
 
-- [ ] **Step 3: Build the shell**
+- [x] **Step 3: Build the shell**
 
 Replace `<body></body>` in `hifi-review.html` with the shell, and append its CSS inside the existing `<style>`:
 
@@ -334,13 +334,13 @@ body{margin:0;background:#EFEAE3;color:var(--color-ink);font-family:var(--font-u
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 ```
 
-- [ ] **Step 4: Run the check to verify it passes**
+- [x] **Step 4: Run the check to verify it passes**
 
 Run: `node design/mockups/verify-copy.mjs`
 Expected: PASS — `Copy rules hold.`
 Then open the file in a browser: the three screen buttons and six breakpoint buttons render, and clicking a breakpoint changes the frame width and the caption.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add design/mockups/hifi-review.html design/mockups/verify-copy.mjs
@@ -358,7 +358,7 @@ git commit -m "design(mockups): review shell with a six-breakpoint container fra
 - Consumes: tokens (Task 1), `.device` container (Task 2).
 - Produces: the class vocabulary every screen uses — `.btn`, `.btn--primary`, `.btn--ghost`, `.chip`, `.chip--on`, `.field`, `.input`, `.card`, `.tile`, `.tile--tall`, `.tile--strip`, `.badge-trust`, `.score`, `.topnav`, `.appbar`, `.sheet`, `.photo`, `.photo--4x3`, `.photo--3x4`, `.hairline`.
 
-- [ ] **Step 1: Write the failing check**
+- [x] **Step 1: Write the failing check**
 
 Append to `verify-copy.mjs`, before the final `console.log`:
 
@@ -372,12 +372,12 @@ for (const cls of REQUIRED_CLASSES) {
 }
 ```
 
-- [ ] **Step 2: Run it to make sure it fails**
+- [x] **Step 2: Run it to make sure it fails**
 
 Run: `node design/mockups/verify-copy.mjs`
 Expected: FAIL — six `missing component class` errors.
 
-- [ ] **Step 3: Write the component CSS**
+- [x] **Step 3: Write the component CSS**
 
 Append inside `<style>`:
 
@@ -427,12 +427,12 @@ Append inside `<style>`:
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--space-4)}
 ```
 
-- [ ] **Step 4: Run the check to verify it passes**
+- [x] **Step 4: Run the check to verify it passes**
 
 Run: `node design/mockups/verify-copy.mjs` → `Copy rules hold.`
 Run: `node design/mockups/verify-contrast.mjs` → still all PASS (the hover shade `#A6350A` is darker than `--color-action`, so it cannot regress the button pairing).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add design/mockups/hifi-review.html design/mockups/verify-copy.mjs
@@ -450,7 +450,7 @@ git commit -m "design(mockups): component primitives — buttons, chips, cards, 
 - Consumes: every class from Task 3.
 - Produces: `.hero`, `.searchbar`, `.triptych`, `.masonry` — `.masonry` is reused verbatim by Task 5.
 
-- [ ] **Step 1: Write the failing check**
+- [x] **Step 1: Write the failing check**
 
 Append to `verify-copy.mjs`, before the final `console.log`:
 
@@ -469,12 +469,12 @@ for (const phrase of REQUIRED_FR) {
 }
 ```
 
-- [ ] **Step 2: Run it to make sure it fails**
+- [x] **Step 2: Run it to make sure it fails**
 
 Run: `node design/mockups/verify-copy.mjs`
 Expected: FAIL — three `missing required French copy` errors.
 
-- [ ] **Step 3: Fill the home template**
+- [x] **Step 3: Fill the home template**
 
 Inside `<template id="screen-home">`:
 
@@ -605,12 +605,12 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
 }
 ```
 
-- [ ] **Step 4: Run the checks to verify they pass**
+- [x] **Step 4: Run the checks to verify they pass**
 
 Run: `node design/mockups/verify-copy.mjs` → `Copy rules hold.` (the two remaining French phrases arrive in Task 6; if it still fails on those, that is expected — re-run after Task 6).
 Open in a browser and step through all six breakpoints: at `<sm` the nav links are hidden, the search bar stacks, and the feed is two columns; at `xl` the masonry is three columns and nothing overflows.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add design/mockups/hifi-review.html design/mockups/verify-copy.mjs
@@ -628,7 +628,7 @@ git commit -m "design(mockups): home screen in French"
 - Consumes: `.masonry`, `.tile*`, `.chip`, `.btn` from Tasks 3–4.
 - Produces: `.feed`, `.filterbar`, `.mapcol`, `.map`, `.pin`, `.map-fab`, `.feed-empty` — Task 8 screenshots these at every breakpoint.
 
-- [ ] **Step 1: Write the failing check**
+- [x] **Step 1: Write the failing check**
 
 Append to `verify-copy.mjs`:
 
@@ -643,12 +643,12 @@ for (const marker of ['class="mapcol"', 'class="map-fab"']) {
 }
 ```
 
-- [ ] **Step 2: Run it to make sure it fails**
+- [x] **Step 2: Run it to make sure it fails**
 
 Run: `node design/mockups/verify-copy.mjs`
 Expected: FAIL — two `search feed missing` errors.
 
-- [ ] **Step 3: Fill the feed template**
+- [x] **Step 3: Fill the feed template**
 
 Inside `<template id="screen-feed">`:
 
@@ -737,12 +737,12 @@ Append the CSS:
 }
 ```
 
-- [ ] **Step 4: Run the checks to verify they pass**
+- [x] **Step 4: Run the checks to verify they pass**
 
 Run: `node design/mockups/verify-copy.mjs` → the two feed markers pass.
 In the browser at `xl` and `2xl`: map is pinned beside the feed and stays while the feed scrolls. At `lg` and below: map column gone, **Carte** button floating. No horizontal scrollbar at any width.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add design/mockups/hifi-review.html design/mockups/verify-copy.mjs
@@ -760,16 +760,16 @@ git commit -m "design(mockups): search feed with sticky map and Carte toggle"
 - Consumes: everything from Tasks 3–5.
 - Produces: `.gallery`, `.facts`, `.booking`, `.agentcard`, `.mobilebar` — the last screen; Task 7 publishes, Task 8 verifies.
 
-- [ ] **Step 1: Write the failing check**
+- [x] **Step 1: Write the failing check**
 
 The check already exists: `verify-copy.mjs` requires `Demander une visite` and `payée directement à l’agent`, which only this screen provides.
 
-- [ ] **Step 2: Run it to make sure it fails**
+- [x] **Step 2: Run it to make sure it fails**
 
 Run: `node design/mockups/verify-copy.mjs`
 Expected: FAIL — two `missing required French copy` errors.
 
-- [ ] **Step 3: Fill the listing template**
+- [x] **Step 3: Fill the listing template**
 
 Inside `<template id="screen-listing">`:
 
@@ -877,13 +877,13 @@ Append the CSS:
 }
 ```
 
-- [ ] **Step 4: Run the checks to verify they pass**
+- [x] **Step 4: Run the checks to verify they pass**
 
 Run: `node design/mockups/verify-copy.mjs` → `Copy rules hold.`
 Run: `node design/mockups/verify-contrast.mjs` → all PASS.
 In the browser: at `md` and below the sticky bottom bar appears and the sidebar's duplicate primary button is hidden, so only one *Demander une visite* is visible at a time.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add design/mockups/hifi-review.html design/mockups/verify-copy.mjs
@@ -902,7 +902,7 @@ git commit -m "design(mockups): listing detail with booking card and trust block
 - Consumes: the measured output of `verify-contrast.mjs`.
 - Produces: a `#contrast` section in the review chrome — the spec's success criterion 1 made visible to the reviewer.
 
-- [ ] **Step 1: Write the failing check**
+- [x] **Step 1: Write the failing check**
 
 Append to `verify-copy.mjs`:
 
@@ -913,12 +913,12 @@ if (!html.includes('id="contrast"')) {
 }
 ```
 
-- [ ] **Step 2: Run it to make sure it fails**
+- [x] **Step 2: Run it to make sure it fails**
 
 Run: `node design/mockups/verify-copy.mjs`
 Expected: FAIL — `contrast table missing`.
 
-- [ ] **Step 3: Add the table and the README**
+- [x] **Step 3: Add the table and the README**
 
 Run `node design/mockups/verify-contrast.mjs` and paste its measured numbers into a section placed after `</main>` in the shell:
 
@@ -969,12 +969,12 @@ note for the mockup phase.
 - Copy inside a frame is French; the chrome is English.
 ```
 
-- [ ] **Step 4: Run the checks to verify they pass**
+- [x] **Step 4: Run the checks to verify they pass**
 
 Run: `node design/mockups/verify-copy.mjs` → `Copy rules hold.`
 Run: `node design/mockups/verify-contrast.mjs` → all PASS, and every number in it appears in the table.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add design/mockups/hifi-review.html design/mockups/README.md design/mockups/verify-copy.mjs
@@ -992,7 +992,7 @@ git commit -m "design(mockups): measured contrast table and mockup README"
 - Consumes: the finished file.
 - Produces: the published artifact URL, recorded in the project memory note.
 
-- [ ] **Step 1: Sweep all three screens at all six breakpoints**
+- [x] **Step 1: Sweep all three screens at all six breakpoints**
 
 For each of `375, 640, 768, 1024, 1280, 1536` × home, feed, listing, check and note:
 1. No horizontal scrollbar on the frame.
@@ -1001,23 +1001,23 @@ For each of `375, 640, 768, 1024, 1280, 1536` × home, feed, listing, check and 
 4. Exactly one primary action visible per screen.
 5. Teal appears only on trust affordances.
 
-- [ ] **Step 2: Fix everything the sweep found, then re-run both checks**
+- [x] **Step 2: Fix everything the sweep found, then re-run both checks**
 
 Run: `node design/mockups/verify-contrast.mjs && node design/mockups/verify-copy.mjs`
 Expected: both exit 0.
 
-- [ ] **Step 3: Commit the fixes**
+- [x] **Step 3: Commit the fixes**
 
 ```bash
 git add design/mockups/hifi-review.html
 git commit -m "design(mockups): breakpoint sweep fixes across the three screens"
 ```
 
-- [ ] **Step 4: Publish the artifact**
+- [x] **Step 4: Publish the artifact**
 
 Publish `design/mockups/hifi-review.html` with the Artifact tool, `icon: "design"`, description "DrymHome hi-fi mockups — home, search feed, listing detail". Enable the `comments` capability so review works as it did for the wireframes.
 
-- [ ] **Step 5: Record and hand over**
+- [x] **Step 5: Record and hand over**
 
 Write the artifact URL into the mockup-phase memory note, then report to the user: the three screens, what to look at first (the trust colour discipline, the French copy at `<sm`, the feed at `xl` where the map is pinned), and how to leave comments.
 

@@ -7,7 +7,12 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "build:artifact": "node design/mockups/build-artifact.mjs",
+    "verify:contrast": "node design/mockups/verify-contrast.mjs",
+    "verify:copy": "node design/mockups/verify-copy.mjs",
+    "verify:artifact": "node design/mockups/verify-artifact.mjs",
+    "verify:mockups": "npm run verify:contrast && npm run verify:copy && npm run verify:artifact"
   },
   "dependencies": {
     "nuxt": "^4.4.6",

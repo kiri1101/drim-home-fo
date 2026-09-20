@@ -1,0 +1,93 @@
+#!/usr/bin/env node
+// The copy rules that outlive any screen: the platform never holds money,
+// and everything inside a product frame is French.
+import { readFileSync } from 'node:fs';
+
+const html = readFileSync(new URL('./hifi-review.html', import.meta.url), 'utf8');
+
+// A denylist proves these terms are absent, not that the copy is clean — it is
+// a tripwire for the phrasings that keep reappearing, not a proof of the
+// Pure-SaaS posture. Read new copy; do not rely on this list alone.
+const BANNED = ['escrow', 'wallet', 'séquestre', 'paiement sécurisé',
+  'secure payment', 'fonds protégés', 'protected funds', 'porte-monnaie',
+  'acompte', 'versement', 'paiement en ligne', 'remboursement garanti',
+  'nous encaissons', 'caution en ligne'];
+
+let failed = 0;
+
+for (const term of BANNED) {
+  if (html.toLowerCase().includes(term.toLowerCase())) {
+    console.error(`FAIL banned copy present: "${term}"`);
+    failed++;
+  }
+}
+
+const REQUIRED_IDS = ['screen-home', 'screen-feed', 'screen-listing'];
+for (const id of REQUIRED_IDS) {
+  if (!html.includes(`id="${id}"`)) {
+    console.error(`FAIL missing screen template: ${id}`);
+    failed++;
+  }
+}
+
+// These must appear in the MARKUP. Written as '.btn--primary' this check was
+// satisfied by the stylesheet alone: it passed on a page whose templates held
+// no tiles, cards, chips, badges or primary buttons at all. Collect the class
+// tokens the markup actually carries and look for exact members — no
+// constructed regex, so there is no escaping to get subtly wrong.
+const MARKUP_CLASSES = new Set(
+  [...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].trim().split(/\s+/)),
+);
+
+const REQUIRED_CLASSES = ['btn--primary', 'chip', 'card', 'tile', 'badge-trust', 'photo--4x3'];
+for (const cls of REQUIRED_CLASSES) {
+  if (!MARKUP_CLASSES.has(cls)) {
+    console.error(`FAIL component class absent from markup: ${cls}`);
+    failed++;
+  }
+}
+
+// Spot-check that screens carry French copy, not translated-later English.
+const REQUIRED_FR = [
+  'Demander une visite',
+  'Trouvez un logement sans mauvaise surprise',
+  "payés directement à l’agent",
+];
+for (const phrase of REQUIRED_FR) {
+  if (!html.includes(phrase)) {
+    console.error(`FAIL missing required French copy: "${phrase}"`);
+    failed++;
+  }
+}
+
+// D1: the map is beside the feed at xl+, behind a button below xl. Both
+// affordances must exist in the MARKUP — a bare substring would also match
+// a stylesheet rule or a comment, and prove nothing.
+const MARKUP_MARKERS = [
+  [/class="[^"]*\bmapcol\b[^"]*"/, 'sticky map column'],
+  [/class="[^"]*\bmap-fab\b[^"]*"/, 'floating Carte button'],
+];
+for (const [pattern, what] of MARKUP_MARKERS) {
+  if (!pattern.test(html)) {
+    console.error(`FAIL search feed missing ${what} (${pattern})`);
+    failed++;
+  }
+}
+
+if (!html.includes('id="contrast"')) {
+  console.error('FAIL contrast table missing from the review chrome');
+  failed++;
+}
+
+// Third time this slipped through by hand: French elision inside a product
+// frame must use ' (U+2019). The chrome outside the templates may use ASCII.
+for (const [, frame] of html.matchAll(/<template[^>]*>([\s\S]*?)<\/template>/g)) {
+  const bad = frame.match(/[A-Za-zÀ-ÿ]'[A-Za-zÀ-ÿ]/g);
+  if (bad) {
+    console.error(`FAIL ASCII apostrophe in French copy: ${[...new Set(bad)].join(', ')}`);
+    failed++;
+  }
+}
+
+console.log(failed === 0 ? 'Copy tripwires clear.' : `${failed} copy failure(s).`);
+process.exit(failed === 0 ? 0 : 1);
