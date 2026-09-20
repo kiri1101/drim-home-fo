@@ -25,5 +25,13 @@ for (const id of REQUIRED_IDS) {
   }
 }
 
+const REQUIRED_CLASSES = ['.btn--primary', '.chip', '.card', '.tile', '.badge-trust', '.photo--4x3'];
+for (const cls of REQUIRED_CLASSES) {
+  if (!html.includes(cls)) {
+    console.error(`FAIL missing component class: ${cls}`);
+    failed++;
+  }
+}
+
 console.log(failed === 0 ? 'Copy rules hold.' : `${failed} copy failure(s).`);
 process.exit(failed === 0 ? 0 : 1);
