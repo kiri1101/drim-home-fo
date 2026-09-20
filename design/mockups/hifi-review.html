@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DrymHome — maquettes haute fidélité</title>
+<title>Maquettes DrymHome</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap&subset=latin,latin-ext">
@@ -40,7 +40,7 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:#EFEAE3;color:var(--color-ink);font-family:var(--font-ui);font-size:var(--text-sm)}
-.rv-bar{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center;padding:var(--space-3) var(--space-4);background:var(--color-surface);border-bottom:1px solid var(--color-hairline);position:sticky;top:0;z-index:10}
+.rv-bar{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center;padding:var(--space-3) var(--space-4);background:var(--color-surface);border-bottom:1px solid var(--color-hairline);position:sticky;top:env(safe-area-inset-top, 0px);z-index:10}
 .rv-screens,.rv-bps{display:flex;gap:var(--space-1)}
 .rv-bar button{min-height:44px;min-width:44px;padding:0 var(--space-3);border:1px solid var(--color-border-control);border-radius:var(--radius-input);background:var(--color-surface);font:inherit;cursor:pointer}
 .rv-bar button[aria-pressed="true"]{border-color:var(--color-action);color:var(--color-action)}
@@ -52,7 +52,7 @@ body{margin:0;background:#EFEAE3;color:var(--color-ink);font-family:var(--font-u
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* Buttons — 44px minimum, terracotta for the one action that matters. */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-4);border:1px solid var(--color-hairline);border-radius:var(--radius-input);background:var(--color-surface);color:var(--color-ink);font:600 var(--text-sm)/1 var(--font-ui);cursor:pointer;transition:background 140ms ease-out,border-color 140ms ease-out}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-4);border:1px solid var(--color-hairline);border-radius:var(--radius-input);background:var(--color-surface);color:var(--color-ink);font:600 var(--text-sm)/1 var(--font-ui);text-decoration:none;cursor:pointer;transition:background 140ms ease-out,border-color 140ms ease-out}
 .btn:hover{border-color:var(--color-ink)}
 .btn--primary{background:var(--color-action);border-color:var(--color-action);color:var(--color-surface)}
 .btn--primary:hover{background:#A6350A;border-color:#A6350A}
@@ -242,7 +242,7 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
   </nav>
   <span class="grow"></span>
   <a class="btn" href="#">Se connecter</a>
-  <a class="btn btn--primary" href="#">Créer un compte</a>
+  <a class="btn" href="#">Créer un compte</a>
 </header>
 
 <section class="hero wrap">
