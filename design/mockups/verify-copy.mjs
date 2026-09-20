@@ -22,7 +22,8 @@ for (const term of BANNED) {
   }
 }
 
-const REQUIRED_IDS = ['screen-home', 'screen-feed', 'screen-listing'];
+const REQUIRED_IDS = ['screen-home', 'screen-feed', 'screen-sale',
+  'screen-filters', 'screen-empty', 'screen-listing'];
 for (const id of REQUIRED_IDS) {
   if (!html.includes(`id="${id}"`)) {
     console.error(`FAIL missing screen template: ${id}`);
@@ -39,7 +40,8 @@ const MARKUP_CLASSES = new Set(
   [...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].trim().split(/\s+/)),
 );
 
-const REQUIRED_CLASSES = ['btn--primary', 'chip', 'card', 'tile', 'badge-trust', 'photo--4x3'];
+const REQUIRED_CLASSES = ['btn--primary', 'chip', 'card', 'tile', 'badge-trust', 'photo--4x3',
+  'segmented', 'filters__sheet', 'filtersheet', 'empty'];
 for (const cls of REQUIRED_CLASSES) {
   if (!MARKUP_CLASSES.has(cls)) {
     console.error(`FAIL component class absent from markup: ${cls}`);
@@ -52,6 +54,10 @@ const REQUIRED_FR = [
   'Demander une visite',
   'Trouvez un logement sans mauvaise surprise',
   "payés directement à l’agent",
+  // Renting and buying are both first-class: an agent may list either.
+  'Acheter',
+  // The empty state is a designed screen, not a blank column.
+  'Aucun logement ne correspond',
 ];
 for (const phrase of REQUIRED_FR) {
   if (!html.includes(phrase)) {
@@ -72,6 +78,18 @@ for (const [pattern, what] of MARKUP_MARKERS) {
     console.error(`FAIL search feed missing ${what} (${pattern})`);
     failed++;
   }
+}
+
+// A sale is priced absolutely; only a rental is priced per month. The tile and
+// price components are shared, so the only thing stopping "45 000 000 FCFA/mois"
+// from shipping is a check that the sale screen never says "mois".
+const saleScreen = html.match(/<template id="screen-sale">([\s\S]*?)<\/template>/);
+if (!saleScreen) {
+  console.error('FAIL no screen-sale template to check pricing against');
+  failed++;
+} else if (/mois/i.test(saleScreen[1])) {
+  console.error('FAIL sale screen prices something per month — a sale price is absolute');
+  failed++;
 }
 
 if (!html.includes('id="contrast"')) {
