@@ -38,7 +38,76 @@
   --text-xs:12px; --text-sm:14px; --text-base:16px; --text-lg:18px;
   --text-xl:22px; --text-2xl:28px; --text-3xl:36px; --text-4xl:48px;
 }
+*{box-sizing:border-box}
+body{margin:0;background:#EFEAE3;color:var(--color-ink);font-family:var(--font-ui);font-size:var(--text-sm)}
+.rv-bar{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center;padding:var(--space-3) var(--space-4);background:var(--color-surface);border-bottom:1px solid var(--color-hairline);position:sticky;top:0;z-index:10}
+.rv-screens,.rv-bps{display:flex;gap:var(--space-1)}
+.rv-bar button{min-height:44px;padding:0 var(--space-3);border:1px solid var(--color-border-control);border-radius:var(--radius-input);background:var(--color-surface);font:inherit;cursor:pointer}
+.rv-bar button[aria-pressed="true"]{border-color:var(--color-action);color:var(--color-action)}
+.rv-stage{padding:var(--space-5);display:flex;flex-direction:column;align-items:center;gap:var(--space-2)}
+.rv-caption{color:var(--color-muted);font-size:var(--text-xs);margin:0}
+/* The product frame: light-only, and the container every component queries. */
+.device{container-type:inline-size;max-width:100%;background:var(--color-shell);border:1px solid var(--color-hairline);border-radius:var(--radius-card);overflow:hidden;color-scheme:light}
+.frame{min-height:520px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body></body>
+<body>
+<header class="rv-bar">
+  <b>DrymHome — maquettes</b>
+  <nav class="rv-screens">
+    <button type="button" data-screen="screen-home" aria-pressed="true">Accueil</button>
+    <button type="button" data-screen="screen-feed" aria-pressed="false">Recherche</button>
+    <button type="button" data-screen="screen-listing" aria-pressed="false">Annonce</button>
+  </nav>
+  <nav class="rv-bps" aria-label="Breakpoint">
+    <button type="button" data-w="375" aria-pressed="false">&lt;sm</button>
+    <button type="button" data-w="640" aria-pressed="false">sm</button>
+    <button type="button" data-w="768" aria-pressed="false">md</button>
+    <button type="button" data-w="1024" aria-pressed="false">lg</button>
+    <button type="button" data-w="1280" aria-pressed="true">xl</button>
+    <button type="button" data-w="1536" aria-pressed="false">2xl</button>
+  </nav>
+</header>
+
+<main class="rv-stage">
+  <div class="device" style="width:1280px"><div class="frame"></div></div>
+  <p class="rv-caption"><span id="rv-w">1280</span>px — le cadre reflue par container queries</p>
+</main>
+
+<template id="screen-home"></template>
+<template id="screen-feed"></template>
+<template id="screen-listing"></template>
+
+<script>
+(function () {
+  'use strict';
+  const frame = document.querySelector('.frame');
+  const device = document.querySelector('.device');
+
+  function renderScreen(id) {
+    const tpl = document.getElementById(id);
+    frame.replaceChildren(tpl.content.cloneNode(true));
+    document.querySelectorAll('[data-screen]').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.screen === id)));
+  }
+
+  function setWidth(px) {
+    device.style.width = px + 'px';
+    document.getElementById('rv-w').textContent = px;
+    document.querySelectorAll('[data-w]').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.w === String(px))));
+  }
+
+  document.addEventListener('click', (e) => {
+    const s = e.target.closest('[data-screen]');
+    if (s) return renderScreen(s.dataset.screen);
+    const w = e.target.closest('[data-w]');
+    if (w) return setWidth(Number(w.dataset.w));
+  });
+
+  renderScreen('screen-home');
+})();
+</script>
+</body>
 </html>
