@@ -46,5 +46,14 @@ for (const phrase of REQUIRED_FR) {
   }
 }
 
+// D1: the map is beside the feed at xl+, behind a button below xl. Both
+// affordances must exist in the markup, or the decision is not represented.
+for (const marker of ['class="mapcol"', 'map-fab']) {
+  if (!html.includes(marker)) {
+    console.error(`FAIL search feed missing ${marker}`);
+    failed++;
+  }
+}
+
 console.log(failed === 0 ? 'Copy rules hold.' : `${failed} copy failure(s).`);
 process.exit(failed === 0 ? 0 : 1);
