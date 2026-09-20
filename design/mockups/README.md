@@ -29,7 +29,7 @@ page under review and the branch can never drift apart unnoticed:
 | v1 | `3448366` |
 | v2 | `7678d62` |
 | v3 | `0c0068e` |
-| v4 | this commit |
+| v4 | `72e2e9e` |
 
 Publish `dist/hifi-review.artifact.html`, not `hifi-review.html`. Build it with:
 
