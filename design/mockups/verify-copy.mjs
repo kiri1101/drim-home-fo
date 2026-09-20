@@ -5,8 +5,13 @@ import { readFileSync } from 'node:fs';
 
 const html = readFileSync(new URL('./hifi-review.html', import.meta.url), 'utf8');
 
+// A denylist proves these terms are absent, not that the copy is clean — it is
+// a tripwire for the phrasings that keep reappearing, not a proof of the
+// Pure-SaaS posture. Read new copy; do not rely on this list alone.
 const BANNED = ['escrow', 'wallet', 'séquestre', 'paiement sécurisé',
-  'secure payment', 'fonds protégés', 'protected funds', 'porte-monnaie'];
+  'secure payment', 'fonds protégés', 'protected funds', 'porte-monnaie',
+  'acompte', 'versement', 'paiement en ligne', 'remboursement garanti',
+  'nous encaissons', 'caution en ligne'];
 
 let failed = 0;
 
@@ -25,10 +30,19 @@ for (const id of REQUIRED_IDS) {
   }
 }
 
-const REQUIRED_CLASSES = ['.btn--primary', '.chip', '.card', '.tile', '.badge-trust', '.photo--4x3'];
+// These must appear in the MARKUP. Written as '.btn--primary' this check was
+// satisfied by the stylesheet alone: it passed on a page whose templates held
+// no tiles, cards, chips, badges or primary buttons at all. Collect the class
+// tokens the markup actually carries and look for exact members — no
+// constructed regex, so there is no escaping to get subtly wrong.
+const MARKUP_CLASSES = new Set(
+  [...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].trim().split(/\s+/)),
+);
+
+const REQUIRED_CLASSES = ['btn--primary', 'chip', 'card', 'tile', 'badge-trust', 'photo--4x3'];
 for (const cls of REQUIRED_CLASSES) {
-  if (!html.includes(cls)) {
-    console.error(`FAIL missing component class: ${cls}`);
+  if (!MARKUP_CLASSES.has(cls)) {
+    console.error(`FAIL component class absent from markup: ${cls}`);
     failed++;
   }
 }
@@ -75,5 +89,5 @@ for (const [, frame] of html.matchAll(/<template[^>]*>([\s\S]*?)<\/template>/g))
   }
 }
 
-console.log(failed === 0 ? 'Copy rules hold.' : `${failed} copy failure(s).`);
+console.log(failed === 0 ? 'Copy tripwires clear.' : `${failed} copy failure(s).`);
 process.exit(failed === 0 ? 0 : 1);

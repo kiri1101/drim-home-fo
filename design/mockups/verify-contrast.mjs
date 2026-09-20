@@ -22,12 +22,22 @@ const PAIRINGS = [
   ['--color-surface', '--color-trust', 4.5, 'label on a trust badge'],
   ['--color-border-control', '--color-surface', 3, 'input and control borders on cards'],
   ['--color-border-control', '--color-shell', 3, 'input and control borders on the page'],
+  // Derived surfaces. A token pairing is not what the eye sees when the
+  // background is a colour-mix or a gradient stop, so measure those too.
+  ['--color-trust', 'mix(--color-trust,--color-surface,12%)', 4.5, 'trust badge text on its own tint'],
+  ['--color-muted', '#EAE4DB', 4.5, 'placeholder label on a photo'],
 ];
 
 function tokens() {
   const html = readFileSync(HTML, 'utf8');
-  const root = html.match(/:root\s*\{([\s\S]*?)\}/);
-  if (!root) throw new Error('No :root token block found in hifi-review.html');
+  // Only the FIRST :root used to be read, so a later block redefining a token
+  // was invisible to this gate — it could report a ratio the page never renders.
+  const blocks = [...html.matchAll(/:root\s*\{([\s\S]*?)\}/g)];
+  if (blocks.length === 0) throw new Error('No :root token block found in hifi-review.html');
+  if (blocks.length > 1) {
+    throw new Error(`${blocks.length} :root blocks found; this gate measures one. Merge them.`);
+  }
+  const root = blocks[0];
   const found = {};
   for (const [, name, value] of root[1].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
     found[name] = value.trim();
@@ -57,13 +67,36 @@ const t = tokens();
 const rows = [];
 let failed = 0;
 
+/**
+ * A pairing side is a token (--name), a literal (#rrggbb), or a CSS-style
+ * mix(--a,--b,P%) matching what color-mix() paints.
+ * @param {string} spec
+ * @param {Record<string,string>} tok
+ * @returns {string|null} six-digit hex, or null when a token is missing
+ */
+function resolve(spec, tok) {
+  if (spec.startsWith('#')) { return spec; }
+  const mix = /^mix\((--[\w-]+),\s*(--[\w-]+),\s*(\d+)%\)$/.exec(spec);
+  if (mix) {
+    const [a, b] = [resolve(mix[1], tok), resolve(mix[2], tok)];
+    if (!a || !b) { return null; }
+    const p = Number(mix[3]) / 100;
+    const part = (h, i) => parseInt(h.replace('#', '').slice(i * 2, i * 2 + 2), 16);
+    return '#' + [0, 1, 2]
+      .map((i) => Math.round(part(a, i) * p + part(b, i) * (1 - p)).toString(16).padStart(2, '0'))
+      .join('');
+  }
+  return tok[spec] ?? null;
+}
+
 for (const [fg, bg, min, where] of PAIRINGS) {
-  if (!t[fg] || !t[bg]) {
-    console.error(`MISSING token: ${!t[fg] ? fg : bg}`);
+  const [fgHex, bgHex] = [resolve(fg, t), resolve(bg, t)];
+  if (!fgHex || !bgHex) {
+    console.error(`MISSING token: ${!fgHex ? fg : bg}`);
     failed++;
     continue;
   }
-  const r = ratio(t[fg], t[bg]);
+  const r = ratio(fgHex, bgHex);
   const ok = r >= min;
   if (!ok) failed++;
   rows.push(`${ok ? 'PASS' : 'FAIL'}  ${r.toFixed(2).padStart(5)}:1  (min ${min})  ${fg} on ${bg} — ${where}`);

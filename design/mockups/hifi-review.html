@@ -29,6 +29,9 @@
   /* Shape */
   --radius-card:10px; --radius-input:8px; --radius-chip:999px;
 
+  /* The frame is a bounded scrollport so sticky affordances actually stick. */
+  --frame-h:min(780px,80vh);
+
   /* The only shadow: overlays and sheets. Structure is hairlines. */
   --shadow-overlay:0 12px 32px -12px rgba(26,26,23,.28);
 
@@ -45,15 +48,25 @@ body{margin:0;background:#EFEAE3;color:var(--color-ink);font-family:var(--font-u
 .rv-bar button{min-height:44px;min-width:44px;padding:0 var(--space-3);border:1px solid var(--color-border-control);border-radius:var(--radius-input);background:var(--color-surface);font:inherit;cursor:pointer}
 .rv-bar button[aria-pressed="true"]{border-color:var(--color-action);color:var(--color-action)}
 .rv-stage{padding:var(--space-5);display:flex;flex-direction:column;align-items:center;gap:var(--space-2)}
+main.rv-stage{display:block;overflow-x:auto}
+main.rv-stage .device{margin-inline:auto}
+main.rv-stage .rv-caption{text-align:center;margin-top:var(--space-2)}
 .rv-caption{color:var(--color-muted);font-size:var(--text-xs);margin:0}
 /* The product frame: light-only, and the container every component queries. */
-.device{container-type:inline-size;max-width:100%;background:var(--color-shell);border:1px solid var(--color-hairline);border-radius:var(--radius-card);overflow:hidden;color-scheme:light;box-sizing:content-box}
+/* No max-width: a clamped frame would query a narrower width than the caption
+   claims and fire the wrong breakpoint — the stage scrolls instead. The
+   scrollbar is hidden because a classic scrollbar eats inline size, which is
+   the same way the 1px border once shifted every breakpoint by one step. */
+.device{container-type:inline-size;height:var(--frame-h);background:var(--color-shell);border:1px solid var(--color-hairline);border-radius:var(--radius-card);overflow:auto;scrollbar-width:none;color-scheme:light;box-sizing:content-box}
+.device::-webkit-scrollbar{display:none}
 .frame{min-height:520px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* Buttons — 44px minimum, terracotta for the one action that matters. */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-4);border:1px solid var(--color-hairline);border-radius:var(--radius-input);background:var(--color-surface);color:var(--color-ink);font:600 var(--text-sm)/1 var(--font-ui);text-decoration:none;cursor:pointer;transition:background 140ms ease-out,border-color 140ms ease-out}
 .btn:hover{border-color:var(--color-ink)}
+/* Focus is an accessibility target in the spec, so the mockup shows it. */
+:where(a,button,[tabindex]):focus-visible{outline:2px solid var(--color-action);outline-offset:2px;border-radius:var(--radius-input)}
 .btn--primary{background:var(--color-action);border-color:var(--color-action);color:var(--color-surface)}
 .btn--primary:hover{background:#A6350A;border-color:#A6350A}
 .btn--ghost{background:transparent;border-color:transparent;color:var(--color-action)}
@@ -62,16 +75,13 @@ body{margin:0;background:#EFEAE3;color:var(--color-ink);font-family:var(--font-u
 .chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-3);border:1px solid var(--color-hairline);border-radius:var(--radius-chip);background:var(--color-surface);color:var(--color-muted);font-size:var(--text-sm);white-space:nowrap}
 .chip--on{background:var(--color-ink);border-color:var(--color-ink);color:var(--color-surface)}
 
-.field{display:block}
-.field > .lbl{display:block;font-size:var(--text-sm);font-weight:600;margin-bottom:var(--space-1)}
 .input{display:flex;align-items:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-3);border:1px solid var(--color-border-control);border-radius:var(--radius-input);background:var(--color-surface);color:var(--color-muted);font-size:var(--text-sm)}
 
 .card{background:var(--color-surface);border:1px solid var(--color-hairline);border-radius:var(--radius-card);overflow:hidden}
-.hairline{border:0;border-top:1px solid var(--color-hairline);margin:0}
 
 /* Photos reserve their ratio so nothing reflows as images arrive. */
-.photo{position:relative;display:block;background:
-  linear-gradient(135deg,#EFE9E0 0 45%,#E5DED3 45% 55%,#EFE9E0 55% 100%);
+.photo{position:relative;background:
+  linear-gradient(135deg,#EFE9E0 0 45%,#EAE4DB 45% 55%,#EFE9E0 55% 100%);
   color:var(--color-muted);font-size:var(--text-xs);display:grid;place-items:center}
 .photo--4x3{aspect-ratio:4/3}
 .photo--3x4{aspect-ratio:3/4}
@@ -79,7 +89,9 @@ body{margin:0;background:#EFEAE3;color:var(--color-ink);font-family:var(--font-u
 .photo__save{position:absolute;right:var(--space-2);top:var(--space-2);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--color-surface);border:1px solid var(--color-hairline)}
 
 /* Feed tile. The ladder (D5) is expressed by which modifier a tile carries. */
-.tile{display:block;background:var(--color-surface);border:1px solid var(--color-hairline);border-radius:var(--radius-card);overflow:hidden;break-inside:avoid;margin-bottom:var(--space-3)}
+/* A real href makes the tile keyboard-reachable, which also opts it into the
+   UA's link colour and underline — both have to be turned back off. */
+.tile{display:block;color:inherit;text-decoration:none;background:var(--color-surface);border:1px solid var(--color-hairline);border-radius:var(--radius-card);overflow:hidden;break-inside:avoid;margin-bottom:var(--space-3)}
 .tile__body{padding:var(--space-3)}
 .tile__price{font-size:var(--text-lg);font-weight:600;font-variant-numeric:tabular-nums}
 .tile__meta{color:var(--color-muted);font-size:var(--text-sm)}
@@ -102,7 +114,7 @@ body{margin:0;background:#EFEAE3;color:var(--color-ink);font-family:var(--font-u
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--space-4)}
 
 .nav-links{display:flex;gap:var(--space-4)}
-.nav-links a{color:var(--color-muted);text-decoration:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--color-muted);text-decoration:none}
 .grow{flex:1}
 .eyebrow{margin:0;color:var(--color-muted);font-size:var(--text-xs);letter-spacing:.12em;text-transform:uppercase}
 .hero{padding-block:var(--space-7) var(--space-6)}
@@ -112,7 +124,7 @@ body{margin:0;background:#EFEAE3;color:var(--color-ink);font-family:var(--font-u
 .searchbar .input{flex:1 1 140px}
 .chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4)}
 .row-between{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
-h2{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1.15;margin:0}
+h2{font-family:var(--font-display);font-weight:700;font-size:var(--text-2xl);line-height:1.15;margin:0}
 h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
 .masonry{column-count:3;column-gap:var(--space-3);margin-top:var(--space-4)}
 /* Price, description and trust score each own a line — inline children
@@ -145,7 +157,7 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
 .filters{display:flex;gap:var(--space-2);align-items:center;overflow-x:auto;padding-block:var(--space-3);scrollbar-width:none}
 .feed{display:grid;grid-template-columns:minmax(0,1fr) 38%;gap:var(--space-5);padding-block:var(--space-4)}
 .feed__list{min-width:0}
-.mapcol{position:sticky;top:76px;align-self:start;height:calc(100vh - 140px)}
+.mapcol{position:sticky;top:76px;align-self:start;height:calc(var(--frame-h) - 140px)}
 /* Muted paper-toned map so terracotta pins read against it. */
 .map{position:relative;height:100%;min-height:320px;border-radius:var(--radius-card);border:1px solid var(--color-hairline);background:
   linear-gradient(0deg,transparent 49.6%,var(--color-hairline) 50%,transparent 50.4%),
@@ -168,7 +180,7 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
 .gallery__hero{grid-row:1/3}
 .gallery__more{position:absolute;right:var(--space-3);bottom:var(--space-3)}
 .listing{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--space-6);padding-block:var(--space-5)}
-.listing h1{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1.15;margin:0}
+.listing h1{font-family:var(--font-display);font-weight:700;font-size:var(--text-2xl);line-height:1.15;margin:0}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-2);margin-block:var(--space-4)}
 .fact{padding:var(--space-3);display:grid;gap:2px}
 .fact b{font-size:var(--text-lg)}
@@ -279,23 +291,23 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
     <a class="btn btn--ghost" href="#">Tout voir</a>
   </div>
   <div class="masonry">
-    <a class="tile"><span class="photo photo--4x3">Photo<span class="photo__save">♡</span><span class="photo__count">4 photos</span></span>
+    <a class="tile" href="#"><span class="photo photo--4x3">Photo<span class="photo__save">♡</span><span class="photo__count">4 photos</span></span>
       <span class="tile__body"><b class="tile__price">85 000 <span class="tile__meta">FCFA/mois</span></b>
       <span class="tile__meta">Studio · 30 m² · Bonamoussadi</span>
       <span class="score">Confiance 80</span></span></a>
 
-    <a class="tile"><span class="photo photo--3x4">Photo<span class="photo__save">♡</span><span class="photo__count">8 photos</span></span>
+    <a class="tile" href="#"><span class="photo photo--3x4">Photo<span class="photo__save">♡</span><span class="photo__count">8 photos</span></span>
       <span class="tile__body"><b class="tile__price">120 000 <span class="tile__meta">FCFA/mois</span></b>
       <span class="tile__meta">2 chambres · 60 m² · Makepe</span>
       <span class="score">Confiance 92</span></span></a>
 
-    <a class="tile tile--strip"><span class="photo photo--3x4">Photo<span class="photo__save">♡</span><span class="photo__count">12 photos</span></span>
+    <a class="tile tile--strip" href="#"><span class="photo photo--3x4">Photo<span class="photo__save">♡</span><span class="photo__count">12 photos</span></span>
       <span class="strip"><span class="photo"></span><span class="photo"></span><span class="photo"></span></span>
       <span class="tile__body"><b class="tile__price">250 000 <span class="tile__meta">FCFA/mois</span></b>
       <span class="tile__meta">Maison 3 chambres · Bonapriso</span>
       <span class="score">Confiance 96</span></span></a>
 
-    <a class="tile"><span class="photo photo--4x3">Photo<span class="photo__save">♡</span><span class="photo__count">3 photos</span></span>
+    <a class="tile" href="#"><span class="photo photo--4x3">Photo<span class="photo__save">♡</span><span class="photo__count">3 photos</span></span>
       <span class="tile__body"><b class="tile__price">60 000 <span class="tile__meta">FCFA/mois</span></b>
       <span class="tile__meta">Chambre · 16 m² · Ndokotti</span>
       <span class="score">Confiance 71</span></span></a>
@@ -355,20 +367,20 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
       <span class="tile__meta">Makepe et alentours</span>
     </div>
     <div class="masonry">
-      <a class="tile"><span class="photo photo--3x4">Photo<span class="photo__save">♡</span><span class="photo__count">8 photos</span></span>
+      <a class="tile" href="#"><span class="photo photo--3x4">Photo<span class="photo__save">♡</span><span class="photo__count">8 photos</span></span>
         <span class="tile__body"><b class="tile__price">120 000 <span class="tile__meta">FCFA/mois</span></b>
         <span class="tile__meta">2 chambres · 60 m² · Makepe</span><span class="score">Confiance 92</span></span></a>
-      <a class="tile"><span class="photo photo--4x3">Photo<span class="photo__save">♡</span><span class="photo__count">5 photos</span></span>
+      <a class="tile" href="#"><span class="photo photo--4x3">Photo<span class="photo__save">♡</span><span class="photo__count">5 photos</span></span>
         <span class="tile__body"><b class="tile__price">150 000 <span class="tile__meta">FCFA/mois</span></b>
         <span class="tile__meta">2 chambres meublées · Akwa</span><span class="score">Confiance 88</span></span></a>
-      <a class="tile tile--strip"><span class="photo photo--3x4">Photo<span class="photo__save">♡</span><span class="photo__count">10 photos</span></span>
+      <a class="tile tile--strip" href="#"><span class="photo photo--3x4">Photo<span class="photo__save">♡</span><span class="photo__count">10 photos</span></span>
         <span class="strip"><span class="photo"></span><span class="photo"></span><span class="photo"></span></span>
         <span class="tile__body"><b class="tile__price">180 000 <span class="tile__meta">FCFA/mois</span></b>
         <span class="tile__meta">3 chambres · 95 m² · Kotto</span><span class="score">Confiance 90</span></span></a>
-      <a class="tile"><span class="photo photo--4x3">Photo<span class="photo__save">♡</span><span class="photo__count">3 photos</span></span>
+      <a class="tile" href="#"><span class="photo photo--4x3">Photo<span class="photo__save">♡</span><span class="photo__count">3 photos</span></span>
         <span class="tile__body"><b class="tile__price">70 000 <span class="tile__meta">FCFA/mois</span></b>
         <span class="tile__meta">1 chambre · 35 m² · PK14</span><span class="score">Confiance 76</span></span></a>
-      <a class="tile"><span class="photo photo--3x4">Photo<span class="photo__save">♡</span><span class="photo__count">7 photos</span></span>
+      <a class="tile" href="#"><span class="photo photo--3x4">Photo<span class="photo__save">♡</span><span class="photo__count">7 photos</span></span>
         <span class="tile__body"><b class="tile__price">95 000 <span class="tile__meta">FCFA/mois</span></b>
         <span class="tile__meta">Studio · 28 m² · Logpom</span><span class="score">Confiance 84</span></span></a>
     </div>
@@ -475,7 +487,12 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
 
   function setWidth(px) {
     device.style.width = px + 'px';
-    document.getElementById('rv-w').textContent = px;
+    // Report the MEASURED inline size, never the requested one: a caption that
+    // asserts a width the frame does not have is how a review reaches the
+    // wrong conclusion about which breakpoint it is looking at.
+    const actual = Math.round(device.clientWidth);
+    document.getElementById('rv-w').textContent =
+      actual === px ? String(px) : `${actual} — requested ${px}, panel too narrow`;
     document.querySelectorAll('[data-w]').forEach(b =>
       b.setAttribute('aria-pressed', String(b.dataset.w === String(px))));
   }
