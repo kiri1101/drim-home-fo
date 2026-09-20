@@ -19,4 +19,4 @@ Publish with the Artifact tool. To update the existing artifact rather than crea
 - `--color-trust` styles verification affordances only.
 - The frame is light-only; the review chrome may follow the platform theme.
 - Copy inside a frame is French; the chrome is English.
-- French elision uses the typographic apostrophe ' (U+2019), never ASCII `'`. Edit with a UTF-8-aware tool; a shell one-liner on Windows drops the character silently.
+- French elision uses the typographic apostrophe ’ (U+2019), never ASCII `'`. Edit with a UTF-8-aware tool; a shell one-liner on Windows drops the character silently.

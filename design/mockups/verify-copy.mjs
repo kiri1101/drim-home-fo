@@ -65,5 +65,15 @@ if (!html.includes('id="contrast"')) {
   failed++;
 }
 
+// Third time this slipped through by hand: French elision inside a product
+// frame must use ' (U+2019). The chrome outside the templates may use ASCII.
+for (const [, frame] of html.matchAll(/<template[^>]*>([\s\S]*?)<\/template>/g)) {
+  const bad = frame.match(/[A-Za-zÀ-ÿ]'[A-Za-zÀ-ÿ]/g);
+  if (bad) {
+    console.error(`FAIL ASCII apostrophe in French copy: ${[...new Set(bad)].join(', ')}`);
+    failed++;
+  }
+}
+
 console.log(failed === 0 ? 'Copy rules hold.' : `${failed} copy failure(s).`);
 process.exit(failed === 0 ? 0 : 1);
