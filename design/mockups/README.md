@@ -5,10 +5,17 @@ screens, six breakpoints, French copy.
 
 ## Checks
 
-    node design/mockups/verify-contrast.mjs   # WCAG AA on every used pairing
-    node design/mockups/verify-copy.mjs       # banned money-custody copy, required French, structure
+    npm run verify:mockups    # all three, in order
 
-Both must exit 0 before publishing.
+or individually:
+
+    node design/mockups/verify-contrast.mjs   # WCAG AA on every rendered pairing
+    node design/mockups/verify-copy.mjs       # money-custody copy, French, components in markup
+    node design/mockups/verify-artifact.mjs   # builds, then checks the publish contract
+
+All three must exit 0 before publishing, and CI runs them on every push and on
+every PR into `main` (`.github/workflows/mockups.yml`). They import nothing but
+node builtins, so CI needs no install step.
 
 ## Publishing
 
@@ -47,5 +54,11 @@ To update the artifact rather than create a second one, pass the URL above as
   map columns and mobile action bars cannot be reviewed in a frame that never scrolls.
 - A gate that checks markup must be proven to FAIL on stripped markup while the
   stylesheet is left intact. `.btn--primary` as a substring only ever matched CSS.
+- Every gate is proven in BOTH directions before it is trusted — failing on a
+  real violation, passing on the real page. A check that rejects everything is
+  indistinguishable from a correct one if you only test rejection.
+- Publish `dist/`, never the source. `verify-artifact.mjs` enforces that, plus
+  the title rule and the origin allowlist; a blocked origin fails silently at
+  view time, so the page just renders without its fonts and nothing says why.
 - Copy inside a frame is French; the chrome is English.
 - French elision uses the typographic apostrophe ’ (U+2019), never ASCII `'`. Edit with a UTF-8-aware tool; a shell one-liner on Windows drops the character silently.
