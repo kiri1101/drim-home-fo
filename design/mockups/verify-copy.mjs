@@ -47,10 +47,15 @@ for (const phrase of REQUIRED_FR) {
 }
 
 // D1: the map is beside the feed at xl+, behind a button below xl. Both
-// affordances must exist in the markup, or the decision is not represented.
-for (const marker of ['class="mapcol"', 'map-fab']) {
-  if (!html.includes(marker)) {
-    console.error(`FAIL search feed missing ${marker}`);
+// affordances must exist in the MARKUP — a bare substring would also match
+// a stylesheet rule or a comment, and prove nothing.
+const MARKUP_MARKERS = [
+  [/class="[^"]*\bmapcol\b[^"]*"/, 'sticky map column'],
+  [/class="[^"]*\bmap-fab\b[^"]*"/, 'floating Carte button'],
+];
+for (const [pattern, what] of MARKUP_MARKERS) {
+  if (!pattern.test(html)) {
+    console.error(`FAIL search feed missing ${what} (${pattern})`);
     failed++;
   }
 }
