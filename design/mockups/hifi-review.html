@@ -75,7 +75,7 @@ body{margin:0;background:#EFEAE3;color:var(--color-ink);font-family:var(--font-u
   color:var(--color-muted);font-size:var(--text-xs);display:grid;place-items:center}
 .photo--4x3{aspect-ratio:4/3}
 .photo--3x4{aspect-ratio:3/4}
-.photo__count{position:absolute;right:var(--space-2);bottom:var(--space-2);padding:2px var(--space-2);border-radius:var(--radius-chip);background:rgba(26,26,23,.78);color:#fff;font-size:var(--text-xs)}
+.photo__count{position:absolute;right:var(--space-2);bottom:var(--space-2);padding:2px var(--space-2);border-radius:var(--radius-chip);background:color-mix(in srgb, var(--color-ink) 78%, transparent);color:var(--color-surface);font-size:var(--text-xs)}
 .photo__save{position:absolute;right:var(--space-2);top:var(--space-2);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--color-surface);border:1px solid var(--color-hairline)}
 
 /* Feed tile. The ladder (D5) is expressed by which modifier a tile carries. */
@@ -87,13 +87,50 @@ body{margin:0;background:#EFEAE3;color:var(--color-ink);font-family:var(--font-u
 .tile--strip .strip .photo{aspect-ratio:1}
 
 /* Trust — the only teal on the page. */
-.badge-trust{display:inline-flex;align-items:center;gap:var(--space-1);padding:2px var(--space-2);border-radius:var(--radius-chip);background:#E6F2F0;color:var(--color-trust);font-size:var(--text-xs);font-weight:600}
+.badge-trust{display:inline-flex;align-items:center;gap:var(--space-1);padding:2px var(--space-2);border-radius:var(--radius-chip);background:color-mix(in srgb, var(--color-trust) 12%, var(--color-surface));color:var(--color-trust);font-size:var(--text-xs);font-weight:600}
 .score{display:inline-flex;align-items:baseline;gap:var(--space-1);color:var(--color-trust);font-weight:600;font-variant-numeric:tabular-nums}
 
 .topnav{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-3) var(--space-4);background:var(--color-surface);border-bottom:1px solid var(--color-hairline)}
 .wordmark{font-family:var(--font-display);font-weight:700;font-size:var(--text-xl)}
 .sheet{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-3) var(--space-4);background:var(--color-surface);border-top:1px solid var(--color-hairline);box-shadow:var(--shadow-overlay)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--space-4)}
+
+.nav-links{display:flex;gap:var(--space-4)}
+.nav-links a{color:var(--color-muted);text-decoration:none}
+.grow{flex:1}
+.eyebrow{margin:0;color:var(--color-muted);font-size:var(--text-xs);letter-spacing:.12em;text-transform:uppercase}
+.hero{padding-block:var(--space-7) var(--space-6)}
+.hero h1{font-family:var(--font-display);font-weight:700;font-size:var(--text-4xl);line-height:1.15;margin:var(--space-2) 0 0;max-width:16ch}
+.lede{color:var(--color-muted);font-size:var(--text-base);max-width:58ch}
+.searchbar{display:flex;flex-wrap:wrap;gap:var(--space-2);padding:var(--space-2);margin-top:var(--space-5)}
+.searchbar .input{flex:1 1 140px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4)}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
+h2{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1.15;margin:0}
+h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
+.masonry{column-count:3;column-gap:var(--space-3);margin-top:var(--space-4)}
+.tile__body{display:block}
+.triptych{background:var(--color-surface);border-block:1px solid var(--color-hairline);margin-top:var(--space-7);padding-block:var(--space-6)}
+.triptych__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
+.triptych p{color:var(--color-muted);margin:0}
+.agents-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-4);padding-block:var(--space-7)}
+.footer{display:flex;align-items:center;justify-content:space-between;padding-block:var(--space-5);border-top:1px solid var(--color-hairline)}
+
+@container (max-width:1023px){
+  .masonry{column-count:2}
+  .triptych__grid{grid-template-columns:1fr;gap:var(--space-4)}
+}
+@container (max-width:767px){
+  .nav-links{display:none}
+  .hero h1{font-size:var(--text-3xl)}
+  .searchbar{flex-direction:column}
+  .searchbar .input,.searchbar .btn{width:100%}
+}
+@container (max-width:639px){
+  .masonry{column-count:2;column-gap:var(--space-2)}
+  .hero{padding-block:var(--space-5)}
+  .hero h1{font-size:var(--text-2xl)}
+}
 </style>
 </head>
 <body>
@@ -119,7 +156,91 @@ body{margin:0;background:#EFEAE3;color:var(--color-ink);font-family:var(--font-u
   <p class="rv-caption"><span id="rv-w">1280</span>px — the frame reflows via container queries</p>
 </main>
 
-<template id="screen-home"></template>
+<template id="screen-home">
+<header class="topnav">
+  <span class="wordmark">DrymHome</span>
+  <nav class="nav-links">
+    <a href="#">Explorer</a><a href="#">Pour les agents</a><a href="#">Tarifs</a>
+  </nav>
+  <span class="grow"></span>
+  <a class="btn" href="#">Se connecter</a>
+  <a class="btn btn--primary" href="#">Créer un compte</a>
+</header>
+
+<section class="hero wrap">
+  <p class="eyebrow">Douala · Yaoundé</p>
+  <h1>Trouvez un logement sans mauvaise surprise</h1>
+  <p class="lede">L'identité de chaque agent est vérifiée par une personne. Chaque visite est enregistrée. Les avis viennent uniquement de personnes qui ont visité.</p>
+
+  <div class="searchbar card">
+    <span class="input">Quartier ou ville</span>
+    <span class="input">Louer</span>
+    <span class="input">Type</span>
+    <span class="input">Budget</span>
+    <button class="btn btn--primary">Rechercher</button>
+  </div>
+
+  <div class="chips">
+    <span class="chip">Makepe</span><span class="chip">Bonamoussadi</span>
+    <span class="chip">Bonapriso</span><span class="chip">Akwa</span>
+    <span class="chip">Logpom</span><span class="chip">Bastos</span>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="row-between">
+    <h2>Nouveautés cette semaine</h2>
+    <a class="btn btn--ghost" href="#">Tout voir</a>
+  </div>
+  <div class="masonry">
+    <a class="tile"><span class="photo photo--4x3">Photo<span class="photo__save">♡</span><span class="photo__count">4 photos</span></span>
+      <span class="tile__body"><b class="tile__price">85 000 <span class="tile__meta">FCFA/mois</span></b>
+      <span class="tile__meta">Studio · 30 m² · Bonamoussadi</span>
+      <span class="score">Confiance 80</span></span></a>
+
+    <a class="tile"><span class="photo photo--3x4">Photo<span class="photo__save">♡</span><span class="photo__count">8 photos</span></span>
+      <span class="tile__body"><b class="tile__price">120 000 <span class="tile__meta">FCFA/mois</span></b>
+      <span class="tile__meta">2 chambres · 60 m² · Makepe</span>
+      <span class="score">Confiance 92</span></span></a>
+
+    <a class="tile tile--strip"><span class="photo photo--3x4">Photo<span class="photo__save">♡</span><span class="photo__count">12 photos</span></span>
+      <span class="strip"><span class="photo"></span><span class="photo"></span><span class="photo"></span></span>
+      <span class="tile__body"><b class="tile__price">250 000 <span class="tile__meta">FCFA/mois</span></b>
+      <span class="tile__meta">Maison 3 chambres · Bonapriso</span>
+      <span class="score">Confiance 96</span></span></a>
+
+    <a class="tile"><span class="photo photo--4x3">Photo<span class="photo__save">♡</span><span class="photo__count">3 photos</span></span>
+      <span class="tile__body"><b class="tile__price">60 000 <span class="tile__meta">FCFA/mois</span></b>
+      <span class="tile__meta">Chambre · 16 m² · Ndokotti</span>
+      <span class="score">Confiance 71</span></span></a>
+  </div>
+</section>
+
+<section class="triptych">
+  <div class="wrap triptych__grid">
+    <div><span class="badge-trust">✓ Vérifié</span><h3>Des agents dont l'identité est vérifiée</h3>
+      <p>Une personne contrôle la pièce d'identité de chaque agent avant la mise en ligne de ses annonces.</p></div>
+    <div><span class="badge-trust">✓ Enregistré</span><h3>Des visites enregistrées</h3>
+      <p>Les deux parties confirment que la visite a eu lieu. Les absences comptent dans le score de confiance.</p></div>
+    <div><span class="badge-trust">✓ Authentique</span><h3>Des avis après visite</h3>
+      <p>Seule une personne ayant réellement visité peut laisser un avis sur l'agent.</p></div>
+  </div>
+</section>
+
+<section class="wrap agents-band">
+  <div>
+    <p class="eyebrow">Pour les agents</p>
+    <h2>Publiez vos biens gratuitement</h2>
+    <p class="lede">Préparez vos annonces dès aujourd'hui. Elles passent en ligne une fois votre identité validée.</p>
+  </div>
+  <a class="btn btn--primary">Créer un compte agent</a>
+</section>
+
+<footer class="footer wrap">
+  <span class="wordmark">DrymHome</span>
+  <span class="tile__meta">Conditions · Confidentialité · Aide</span>
+</footer>
+</template>
 <template id="screen-feed"></template>
 <template id="screen-listing"></template>
 

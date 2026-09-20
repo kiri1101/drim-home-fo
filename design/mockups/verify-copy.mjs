@@ -33,5 +33,18 @@ for (const cls of REQUIRED_CLASSES) {
   }
 }
 
+// Spot-check that screens carry French copy, not translated-later English.
+const REQUIRED_FR = [
+  'Demander une visite',
+  'Trouvez un logement sans mauvaise surprise',
+  'payée directement à l\'agent',
+];
+for (const phrase of REQUIRED_FR) {
+  if (!html.includes(phrase)) {
+    console.error(`FAIL missing required French copy: "${phrase}"`);
+    failed++;
+  }
+}
+
 console.log(failed === 0 ? 'Copy rules hold.' : `${failed} copy failure(s).`);
 process.exit(failed === 0 ? 0 : 1);
