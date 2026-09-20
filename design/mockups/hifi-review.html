@@ -154,6 +154,33 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
 @container (max-width:639px){
   .feed .masonry{column-count:2;column-gap:var(--space-2)}
 }
+.gallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:var(--space-1);position:relative;margin-top:var(--space-4);border-radius:var(--radius-card);overflow:hidden}
+.gallery .photo{aspect-ratio:auto;min-height:150px}
+.gallery__hero{grid-row:1/3}
+.gallery__more{position:absolute;right:var(--space-3);bottom:var(--space-3)}
+.listing{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--space-6);padding-block:var(--space-5)}
+.listing h1{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1.15;margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-2);margin-block:var(--space-4)}
+.fact{padding:var(--space-3);display:grid;gap:2px}
+.fact b{font-size:var(--text-lg)}
+.trustblock{padding:var(--space-4);margin-top:var(--space-5)}
+.trustblock ul{margin:var(--space-2) 0 0;padding-left:0;list-style:none;display:grid;gap:var(--space-2);color:var(--color-muted)}
+.booking{padding:var(--space-4);display:grid;gap:var(--space-2);position:sticky;top:var(--space-4)}
+.agentcard{padding:var(--space-4);display:flex;gap:var(--space-3);align-items:center;margin-top:var(--space-3)}
+.avatar{width:48px;height:48px;border-radius:50%;background:#EFE9E0;border:1px solid var(--color-hairline);flex:none}
+.mobilebar{display:none}
+
+@container (max-width:1023px){
+  .listing{grid-template-columns:1fr}
+  .booking{position:static}
+}
+@container (max-width:767px){
+  .gallery{grid-template-columns:1fr;grid-template-rows:220px}
+  .gallery .photo:not(.gallery__hero){display:none}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .listing__side .booking .btn--primary{display:none}
+  .mobilebar{display:flex}
+}
 </style>
 </head>
 <body>
@@ -321,7 +348,75 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
 
 <div class="fabwrap"><button class="btn btn--primary map-fab">Carte</button></div>
 </template>
-<template id="screen-listing"></template>
+<template id="screen-listing"><header class="topnav">
+  <span class="wordmark">DrymHome</span>
+  <span class="input grow">Makepe, Douala</span>
+  <a class="btn" href="#">Se connecter</a>
+</header>
+
+<div class="wrap">
+  <div class="gallery">
+    <span class="photo gallery__hero">Photo</span>
+    <span class="photo">Photo</span>
+    <span class="photo">Photo</span>
+    <button class="btn gallery__more">Voir les 8 photos</button>
+  </div>
+
+  <div class="listing">
+    <div class="listing__main">
+      <h1>Appartement 2 chambres · Makepe</h1>
+      <p class="tile__meta">Makepe Rond-point, Douala · Disponible immédiatement</p>
+
+      <div class="facts">
+        <div class="card fact"><b>2</b><span class="tile__meta">Chambres</span></div>
+        <div class="card fact"><b>1</b><span class="tile__meta">Salle de bain</span></div>
+        <div class="card fact"><b>2</b><span class="tile__meta">Toilettes</span></div>
+        <div class="card fact"><b>60 m²</b><span class="tile__meta">Surface</span></div>
+      </div>
+
+      <h2>Équipements</h2>
+      <div class="chips">
+        <span class="chip">Eau courante</span><span class="chip">Compteur prépayé</span>
+        <span class="chip">Parking</span><span class="chip">Gardien</span><span class="chip">Balcon</span>
+      </div>
+
+      <h2>Description</h2>
+      <p class="lede">Appartement lumineux au premier étage, à cinq minutes du rond-point de Makepe. Cuisine équipée, balcon donnant sur une cour calme, quartier bien desservi.</p>
+
+      <div class="card trustblock">
+        <h3>Ce que DrymHome garantit</h3>
+        <ul>
+          <li><span class="badge-trust">✓ Vérifié</span> L’identité de l’agent a été contrôlée par une personne.</li>
+          <li><span class="badge-trust">✓ Enregistré</span> La visite est enregistrée : vous et l’agent la confirmez.</li>
+          <li>Les frais de visite sont <b>payée directement à l’agent</b>. DrymHome ne perçoit jamais cet argent.</li>
+        </ul>
+      </div>
+    </div>
+
+    <aside class="listing__side">
+      <div class="card booking">
+        <b class="tile__price">120 000 <span class="tile__meta">FCFA/mois</span></b>
+        <p class="tile__meta">Frais de visite : 5 000 FCFA, payée directement à l’agent.</p>
+        <button class="btn btn--primary btn--block">Demander une visite</button>
+        <button class="btn btn--block">Message</button>
+      </div>
+
+      <div class="card agentcard">
+        <span class="avatar"></span>
+        <div>
+          <b>Jean M.</b>
+          <div class="tile__meta">Agence Horizon</div>
+          <span class="score">Confiance 92</span> <span class="badge-trust">✓ Identité vérifiée</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="sheet mobilebar">
+  <div><b class="tile__price">120 000</b> <span class="tile__meta">FCFA/mois</span></div>
+  <button class="btn btn--primary">Demander une visite</button>
+</div></template>
 
 <script>
 (function () {
