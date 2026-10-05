@@ -19,7 +19,11 @@ node builtins, so CI needs no install step.
 
 ## Publishing
 
-**Published:** ~~https://claude.ai/artifact/1ofPMexVhMvTrkrGJPJJpb~~ (deleted 2026-10-05 — link is dead)
+**Published:** https://claude.ai/artifact/VQmiocCSEAH1SUMy3oGrmC (v1, 2026-10-05)
+
+The earlier artifact (`1ofPMexVhMvTrkrGJPJJpb`) was deleted on 2026-10-05. A deleted
+artifact cannot be republished in place — the URL is gone for good and a new publish
+mints a new one, so the table below restarts its numbering here.
 
 Record the source commit beside the version whenever you republish, so the
 page under review and the branch can never drift apart unnoticed:
@@ -30,7 +34,8 @@ page under review and the branch can never drift apart unnoticed:
 | v2 | `7678d62` |
 | v3 | `0c0068e` |
 | v4 | `72e2e9e` |
-| v5 | this commit — **not published**: the artifact at the URL above was deleted 2026-10-05, so a republish would mint a new URL. Rebuild from `dist/` and publish fresh when a new review link is wanted. |
+| v5 (old URL) | `d5a1620` — never published; old artifact already deleted |
+| **new v1** | `75cb65f` — first publish at the new URL, Montserrat |
 
 Publish `dist/hifi-review.artifact.html`, not `hifi-review.html`. Build it with:
 
