@@ -6,7 +6,7 @@
 <title>Maquettes DrymHome</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap&subset=latin,latin-ext">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap&subset=latin,latin-ext">
 <style>
 :root{
   /* Palette — trust is reserved for verification affordances only. */
@@ -36,7 +36,7 @@
   --shadow-overlay:0 12px 32px -12px rgba(26,26,23,.28);
 
   /* Type */
-  --font-ui:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-ui:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --font-display:"Fraunces",Georgia,"Times New Roman",serif;
   --text-xs:12px; --text-sm:14px; --text-base:16px; --text-lg:18px;
   --text-xl:22px; --text-2xl:28px; --text-3xl:36px; --text-4xl:48px;
@@ -59,7 +59,7 @@ main.rv-stage .rv-caption{text-align:center;margin-top:var(--space-2)}
    the same way the 1px border once shifted every breakpoint by one step. */
 .device{container-type:inline-size;height:var(--frame-h);background:var(--color-shell);border:1px solid var(--color-hairline);border-radius:var(--radius-card);overflow:auto;scrollbar-width:none;color-scheme:light;box-sizing:content-box}
 .device::-webkit-scrollbar{display:none}
-.frame{min-height:520px}
+.frame{position:relative;min-height:520px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* Buttons — 44px minimum, terracotta for the one action that matters. */
@@ -75,9 +75,17 @@ main.rv-stage .rv-caption{text-align:center;margin-top:var(--space-2)}
 .chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-3);border:1px solid var(--color-hairline);border-radius:var(--radius-chip);background:var(--color-surface);color:var(--color-muted);font-size:var(--text-sm);white-space:nowrap}
 .chip--on{background:var(--color-ink);border-color:var(--color-ink);color:var(--color-surface)}
 
+/* Market type. Renting and buying are peers, so both stay visible: a control
+   that hides one behind a dropdown makes that half of the catalogue feel
+   like an afterthought. */
+.segmented{display:inline-flex;flex:none;border:1px solid var(--color-border-control);border-radius:var(--radius-input);overflow:hidden;background:var(--color-surface)}
+.segmented span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--space-4);font-size:var(--text-sm);color:var(--color-muted);white-space:nowrap}
+.segmented span.is-on{background:var(--color-ink);color:var(--color-surface);font-weight:600}
+
 .input{display:flex;align-items:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-3);border:1px solid var(--color-border-control);border-radius:var(--radius-input);background:var(--color-surface);color:var(--color-muted);font-size:var(--text-sm)}
 
 .card{background:var(--color-surface);border:1px solid var(--color-hairline);border-radius:var(--radius-card);overflow:hidden}
+.hairline{border:0;border-top:1px solid var(--color-hairline);margin:0}
 
 /* Photos reserve their ratio so nothing reflows as images arrive. */
 .photo{position:relative;background:
@@ -155,6 +163,34 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
 
 .filterbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--color-shell) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--color-hairline)}
 .filters{display:flex;gap:var(--space-2);align-items:center;overflow-x:auto;padding-block:var(--space-3);scrollbar-width:none}
+/* Below lg the chip strip becomes one button. Six chips plus a sort control
+   do not fit a phone, and the scroller that used to hold them hid three
+   filters and the sort behind an invisible scrollbar. */
+.filters__sheet{display:none;flex:none}
+.filters__count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:var(--radius-chip);background:var(--color-action);color:var(--color-surface);font-size:var(--text-xs);font-weight:600}
+
+/* The sheet itself, and the clipped frame it is positioned inside. */
+.modalwrap{position:relative;height:calc(var(--frame-h) - 2px);overflow:hidden}
+/* Above the sticky filter bar (z-index 5), or the bar floats over the sheet. */
+.scrim{position:absolute;inset:0;z-index:20;background:color-mix(in srgb, var(--color-ink) 45%, transparent)}
+.filtersheet{position:absolute;left:0;right:0;bottom:0;z-index:21;max-height:74%;overflow:auto;display:grid;gap:var(--space-4);padding:var(--space-4);background:var(--color-surface);border-radius:var(--radius-card) var(--radius-card) 0 0;box-shadow:var(--shadow-overlay)}
+.filtersheet__grip{width:36px;height:4px;border-radius:var(--radius-chip);background:var(--color-hairline);justify-self:center}
+.fgroup{display:grid;gap:var(--space-2)}
+.fgroup__label{font-weight:600;font-size:var(--text-sm)}
+.range{display:flex;align-items:center;gap:var(--space-2)}
+.range .input{flex:1}
+/* Pinned to the sheet's own scrollport: the count is the whole point of the
+   sheet, so it must never scroll out of reach behind the filters. */
+.sheet-actions{position:sticky;bottom:0;display:flex;gap:var(--space-3);align-items:center;background:var(--color-surface);padding-block:var(--space-3)}
+.sheet-actions .btn--primary{flex:1}
+
+/* Empty state. At launch the catalogue is thin and the filter space is wide,
+   so this is a likely first result, not an edge case. It always offers a way
+   forward: drop the filter that costs the most, or move one neighbourhood. */
+.empty{display:grid;gap:var(--space-4);max-width:56ch;padding-block:var(--space-6)}
+.empty h2{font-size:var(--text-xl)}
+.empty__why{color:var(--color-muted)}
+.suggestions{display:flex;flex-wrap:wrap;gap:var(--space-2)}
 .feed{display:grid;grid-template-columns:minmax(0,1fr) 38%;gap:var(--space-5);padding-block:var(--space-4)}
 .feed__list{min-width:0}
 .mapcol{position:sticky;top:76px;align-self:start;height:calc(var(--frame-h) - 140px)}
@@ -167,6 +203,11 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
 .pin--hot{background:var(--color-surface);color:var(--color-action);outline:2px solid var(--color-action)}
 .fabwrap{display:none;position:sticky;bottom:var(--space-4);justify-content:center}
 
+@container (max-width:1023px){
+  .filters .chip{display:none}
+  .filters .grow{display:none}
+  .filters__sheet{display:inline-flex}
+}
 @container (max-width:1279px){
   .feed{grid-template-columns:1fr}
   .mapcol{display:none}
@@ -214,6 +255,9 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
   <nav class="rv-screens">
     <button type="button" data-screen="screen-home" aria-pressed="true">Home</button>
     <button type="button" data-screen="screen-feed" aria-pressed="false">Search</button>
+    <button type="button" data-screen="screen-sale" aria-pressed="false">Vente</button>
+    <button type="button" data-screen="screen-filters" aria-pressed="false">Filtres</button>
+    <button type="button" data-screen="screen-empty" aria-pressed="false">Vide</button>
     <button type="button" data-screen="screen-listing" aria-pressed="false">Listing</button>
   </nav>
   <nav class="rv-bps" aria-label="Breakpoint">
@@ -272,7 +316,7 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
 
   <div class="searchbar card">
     <span class="input">Quartier ou ville</span>
-    <span class="input">Louer</span>
+    <span class="segmented"><span class="is-on">Louer</span><span>Acheter</span></span>
     <span class="input">Type</span>
     <span class="input">Budget</span>
     <button class="btn btn--primary">Rechercher</button>
@@ -351,12 +395,13 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
 
 <div class="filterbar">
   <div class="wrap filters">
-    <span class="chip chip--on">Louer</span>
+    <span class="segmented"><span class="is-on">Louer</span><span>Acheter</span></span>
     <span class="chip">Type</span><span class="chip">Prix</span>
     <span class="chip">Chambres</span><span class="chip">Meublé</span>
     <span class="chip">Équipements</span>
     <span class="grow"></span>
     <span class="chip">Tri : Plus récentes</span>
+    <button class="btn filters__sheet">Filtres <span class="filters__count">2</span></button>
   </div>
 </div>
 
@@ -398,6 +443,183 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
 </div>
 
 <div class="fabwrap"><button class="btn btn--primary map-fab">Carte</button></div>
+</template>
+<template id="screen-sale">
+<header class="topnav topnav--stack">
+  <div class="topnav__row">
+    <span class="wordmark">DrymHome</span>
+    <span class="grow"></span>
+    <a class="btn" href="#">Se connecter</a>
+  </div>
+  <span class="input topnav__search">Makepe, Douala</span>
+</header>
+
+<div class="filterbar">
+  <div class="wrap filters">
+    <span class="segmented"><span>Louer</span><span class="is-on">Acheter</span></span>
+    <span class="chip">Type</span><span class="chip">Prix</span>
+    <span class="chip">Chambres</span><span class="chip">Surface</span>
+    <span class="chip">Équipements</span>
+    <span class="grow"></span>
+    <span class="chip">Tri : Plus récentes</span>
+    <button class="btn filters__sheet">Filtres <span class="filters__count">1</span></button>
+  </div>
+</div>
+
+<div class="wrap feed">
+  <div class="feed__list">
+    <div class="row-between">
+      <h2>16 biens à vendre</h2>
+      <span class="tile__meta">Douala et alentours</span>
+    </div>
+    <div class="masonry">
+      <a class="tile" href="#"><span class="photo photo--3x4">Photo<span class="photo__save">♡</span><span class="photo__count">9 photos</span></span>
+        <span class="tile__body"><b class="tile__price">45 000 000 <span class="tile__meta">FCFA</span></b>
+        <span class="tile__meta">Maison 4 chambres · 250 m² · Bonapriso</span><span class="score">Confiance 94</span></span></a>
+      <a class="tile" href="#"><span class="photo photo--4x3">Photo<span class="photo__save">♡</span><span class="photo__count">4 photos</span></span>
+        <span class="tile__body"><b class="tile__price">18 500 000 <span class="tile__meta">FCFA</span></b>
+        <span class="tile__meta">Terrain 500 m² · Yassa</span><span class="score">Confiance 81</span></span></a>
+      <a class="tile tile--strip" href="#"><span class="photo photo--3x4">Photo<span class="photo__save">♡</span><span class="photo__count">14 photos</span></span>
+        <span class="strip"><span class="photo"></span><span class="photo"></span><span class="photo"></span></span>
+        <span class="tile__body"><b class="tile__price">92 000 000 <span class="tile__meta">FCFA</span></b>
+        <span class="tile__meta">Villa 5 chambres · 400 m² · Bonanjo</span><span class="score">Confiance 97</span></span></a>
+      <a class="tile" href="#"><span class="photo photo--4x3">Photo<span class="photo__save">♡</span><span class="photo__count">6 photos</span></span>
+        <span class="tile__body"><b class="tile__price">27 000 000 <span class="tile__meta">FCFA</span></b>
+        <span class="tile__meta">Appartement 3 chambres · 110 m² · Akwa</span><span class="score">Confiance 86</span></span></a>
+    </div>
+  </div>
+
+  <aside class="mapcol">
+    <div class="map">
+      <span class="pin" style="left:30%;top:26%">45M</span>
+      <span class="pin pin--hot" style="left:58%;top:40%">18,5M</span>
+      <span class="pin" style="left:44%;top:60%">92M</span>
+      <span class="pin" style="left:70%;top:70%">27M</span>
+    </div>
+  </aside>
+</div>
+
+<div class="fabwrap"><button class="btn btn--primary map-fab">Carte</button></div>
+</template>
+<template id="screen-filters">
+<div class="modalwrap">
+<header class="topnav topnav--stack">
+  <div class="topnav__row">
+    <span class="wordmark">DrymHome</span>
+    <span class="grow"></span>
+    <a class="btn" href="#">Se connecter</a>
+  </div>
+  <span class="input topnav__search">Makepe, Douala</span>
+</header>
+
+<div class="filterbar">
+  <div class="wrap filters">
+    <span class="segmented"><span class="is-on">Louer</span><span>Acheter</span></span>
+    <button class="btn filters__sheet">Filtres <span class="filters__count">2</span></button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="row-between"><h2>48 logements</h2></div>
+</div>
+
+<div class="scrim"></div>
+
+<div class="filtersheet">
+  <span class="filtersheet__grip"></span>
+  <div class="row-between"><h2>Filtres</h2><span class="tile__meta">2 actifs</span></div>
+
+  <div class="fgroup">
+    <span class="fgroup__label">Type de bien</span>
+    <div class="chips">
+      <span class="chip chip--on">Appartement</span><span class="chip">Studio</span>
+      <span class="chip">Maison</span><span class="chip">Chambre</span>
+    </div>
+  </div>
+
+  <div class="fgroup">
+    <span class="fgroup__label">Prix par mois</span>
+    <div class="range"><span class="input">50 000 FCFA</span><span class="tile__meta">à</span><span class="input">150 000 FCFA</span></div>
+  </div>
+
+  <div class="fgroup">
+    <span class="fgroup__label">Chambres</span>
+    <div class="chips">
+      <span class="chip">Studio</span><span class="chip chip--on">1</span>
+      <span class="chip">2</span><span class="chip">3</span><span class="chip">4+</span>
+    </div>
+  </div>
+
+  <div class="fgroup">
+    <span class="fgroup__label">Équipements</span>
+    <div class="chips">
+      <span class="chip">Meublé</span><span class="chip">Eau courante</span>
+      <span class="chip">Parking</span><span class="chip">Gardien</span>
+    </div>
+  </div>
+
+  <div class="fgroup">
+    <span class="fgroup__label">Trier par</span>
+    <div class="chips">
+      <span class="chip chip--on">Plus récentes</span><span class="chip">Prix croissant</span>
+      <span class="chip">Prix décroissant</span>
+    </div>
+  </div>
+
+  <hr class="hairline">
+  <div class="sheet-actions">
+    <a class="btn btn--ghost" href="#">Tout effacer</a>
+    <button class="btn btn--primary">Voir 48 logements</button>
+  </div>
+</div>
+</div>
+</template>
+<template id="screen-empty">
+<header class="topnav topnav--stack">
+  <div class="topnav__row">
+    <span class="wordmark">DrymHome</span>
+    <span class="grow"></span>
+    <a class="btn" href="#">Se connecter</a>
+  </div>
+  <span class="input topnav__search">Makepe, Douala</span>
+</header>
+
+<div class="filterbar">
+  <div class="wrap filters">
+    <span class="segmented"><span class="is-on">Louer</span><span>Acheter</span></span>
+    <span class="chip chip--on">Bonapriso</span><span class="chip chip--on">2 chambres</span>
+    <span class="chip chip--on">Meublé</span><span class="chip chip--on">— de 100 000</span>
+    <span class="grow"></span>
+    <button class="btn filters__sheet">Filtres <span class="filters__count">4</span></button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="empty">
+    <h2>Aucun logement ne correspond</h2>
+    <p class="empty__why">Vous cherchez un 2 chambres meublé à Bonapriso, à moins de 100 000 FCFA par mois. Aucune annonce ne réunit ces quatre critères aujourd’hui.</p>
+
+    <div class="fgroup">
+      <span class="fgroup__label">Retirez un critère</span>
+      <div class="suggestions">
+        <a class="btn" href="#">Sans « meublé » · 42 logements</a>
+        <a class="btn" href="#">Jusqu’à 150 000 FCFA · 18 logements</a>
+      </div>
+    </div>
+
+    <div class="fgroup">
+      <span class="fgroup__label">Ou regardez un quartier voisin</span>
+      <div class="suggestions">
+        <a class="btn" href="#">Bonamoussadi · 12</a>
+        <a class="btn" href="#">Makepe · 8</a>
+        <a class="btn" href="#">Logpom · 5</a>
+      </div>
+    </div>
+
+    <p class="empty__why">Vous pouvez aussi être prévenu dès qu’une annonce correspond.</p>
+    <div><a class="btn btn--primary" href="#">Créer une alerte</a></div>
+  </div>
+</div>
 </template>
 <template id="screen-listing"><header class="topnav topnav--stack">
   <div class="topnav__row">

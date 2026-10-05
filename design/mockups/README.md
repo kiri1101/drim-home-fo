@@ -19,7 +19,7 @@ node builtins, so CI needs no install step.
 
 ## Publishing
 
-**Published:** https://claude.ai/artifact/1ofPMexVhMvTrkrGJPJJpb
+**Published:** ~~https://claude.ai/artifact/1ofPMexVhMvTrkrGJPJJpb~~ (deleted 2026-10-05 — link is dead)
 
 Record the source commit beside the version whenever you republish, so the
 page under review and the branch can never drift apart unnoticed:
@@ -29,6 +29,8 @@ page under review and the branch can never drift apart unnoticed:
 | v1 | `3448366` |
 | v2 | `7678d62` |
 | v3 | `0c0068e` |
+| v4 | `72e2e9e` |
+| v5 | this commit — **not published**: the artifact at the URL above was deleted 2026-10-05, so a republish would mint a new URL. Rebuild from `dist/` and publish fresh when a new review link is wanted. |
 
 Publish `dist/hifi-review.artifact.html`, not `hifi-review.html`. Build it with:
 
@@ -44,6 +46,12 @@ To update the artifact rather than create a second one, pass the URL above as
 ## Rules that outlive this file
 
 - `--color-trust` styles verification affordances only.
+- Rent and sale are peers. A sale price is absolute; only a rental carries
+  `/mois`. `verify-copy.mjs` fails if the sale screen prices anything per month,
+  because the tile and price components are shared between the two modes.
+- Nothing in the filter strip may be reachable only by scrolling: below `lg` the
+  chips collapse into a sheet whose action bar is pinned, so the result count is
+  always visible.
 - The frame is light-only; the review chrome may follow the platform theme.
 - The frame must BE the width the caption states. No `max-width` on `.device`,
   and its scrollbar stays hidden — a border or a scrollbar eating inline size
