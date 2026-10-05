@@ -40,7 +40,9 @@ Every text-on-background pairing must clear **WCAG AA** (4.5:1 body, 3:1 for lar
 
 ### Type
 
-- **UI:** Instrument Sans — humanist, complete latin-ext diacritics, holds up at 13–14px on mid-range Android screens.
+- **UI:** Montserrat — chosen by the user 2026-10-05, replacing Instrument Sans. Geometric rather than humanist, with complete latin-ext diacritics.
+  - **Measured trade-off:** Montserrat sets the same French strings **8–16% wider** (avg ~12%). French already runs ~20% longer than English, so the two compound. The six screens were re-measured at all six breakpoints after the swap: **zero overflow, zero sub-44px targets** — the layouts absorb it because they were drawn in French from the start. What is gone is headroom: a label that fits today has less slack tomorrow.
+  - **Carry into Phase B:** watch body legibility at 13–14px on low-end Android. Montserrat's wide, geometric letterforms are built for display sizes; if small text reads poorly on a real device, raise the body floor to 15px rather than switching face.
 - **Display:** Fraunces — warmth for the home hero and section headings only.
 - Self-hosted, subset to latin + latin-ext, **two weights per family** (UI 400/600, display 500/700). No webfont CDN: a blocked or slow third-party font request is a blank page on a bad connection.
 - Scale: 12 / 14 / 16 / 18 / 22 / 28 / 36 / 48. Body line-height 1.5, headings 1.15.
