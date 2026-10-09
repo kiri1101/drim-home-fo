@@ -251,8 +251,20 @@ it would build the wrong product. It is rewritten as part of this phase.
    the same six breakpoints Phase A was reviewed at.
 3. The trust score renders on feed tiles from the listing payload, in one
    request per page.
-4. The feed query plan contains no sequential scan over `market_activities` or
-   `properties` at 5,000 seeded listings with realistic skew.
+4. At 5,000 seeded listings with realistic skew, the feed's **page** query
+   contains no sequential scan over `market_activities` or `properties`. Its
+   `COUNT(*)` may sequentially scan when the filter is not selective enough for
+   an index to pay.
+
+   *Amended 2026-10-06, by the user's decision.* As first written, the criterion
+   forbade any sequential scan, which is unsound for `COUNT(*)`: when a filter
+   matches a large share of the table, a sequential scan is the correct plan and
+   forcing an index would cost more. The evidence is `EXPLAIN (ANALYZE, BUFFERS)`
+   on the real feed across four filter shapes (default, hot location, sale with a
+   price sort, `available_from` sort), recorded in the Stage 1 PR. One shape — a
+   hot-location `COUNT(*)` matching 30% of rows — seq-scans correctly while
+   falling outside "most rows", which is why the exception is worded by
+   selectivity rather than by proportion.
 5. Tests pass and `nuxt build` succeeds.
 6. You approve the look on the running application.
 
