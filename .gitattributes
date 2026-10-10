@@ -1,0 +1,4 @@
+# Fixtures are compared byte for byte by `npm run fixtures:check`, and the
+# capture writes LF. Without this, autocrlf would rewrite them as CRLF on a
+# Windows checkout and the check would report every file as changed.
+fixtures/** text eol=lf

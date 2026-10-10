@@ -169,6 +169,12 @@ async function capture(out) {
         if (counted.meta.total > 0) {
           const page = await saveGet(fixtureKeys.listings({ ...alternative.query, per_page: FEED_PER_PAGE }), `listings/index/${scenario.slug}--${alternative.suffix}.p1.json`)
           page.data.forEach(listing => listingIds.add(listing.id))
+
+          const alternativeMapKey = fixtureKeys.map(alternative.query)
+          if (!maps.has(alternativeMapKey)) {
+            maps.add(alternativeMapKey)
+            await saveGet(alternativeMapKey, `listings/map/${scenario.slug}--${alternative.suffix}.json`)
+          }
         }
       }
     }

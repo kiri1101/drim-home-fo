@@ -62,8 +62,21 @@ describe('captured fixtures', () => {
       // An alternative the page links to must open a captured results page.
       if (read<ListingPage>(count).meta.total > 0) {
         expect(manifest[fixtureKeys.listings({ ...alternative, per_page: FEED_PER_PAGE })], `page behind ${count}`).toBeDefined()
+        expect(manifest[fixtureKeys.map(alternative)], `map behind ${count}`).toBeDefined()
       }
     }
+  })
+
+  it.each([
+    ['rent', 2], ['sale', 2], ['sale-prix-croissant', 1], ['rent-makepe-appartement-1ch', 1], ['rent-bonapriso-vide', 1],
+    ['rent-akwa', 1], ['rent-bonanjo', 1], ['rent-bonapriso', 1], ['rent-deido', 1], ['rent-kotto', 1], ['rent-makepe', 1],
+  ])('resolves every request the %s search page makes', (name, pages) => {
+    const query = queryOf(keyOf(`listings/index/${name}.p1.json`))
+    for (let page = 1; page <= pages; page++) {
+      expect(manifest[fixtureKeys.listings({ ...query, per_page: FEED_PER_PAGE, page })], `page ${page}`).toBeDefined()
+    }
+    expect(manifest[fixtureKeys.listings(countQuery(query))], 'count').toBeDefined()
+    expect(manifest[fixtureKeys.map(query)], 'map').toBeDefined()
   })
 
   it('captures a detail page for every listing a captured feed page shows', () => {
