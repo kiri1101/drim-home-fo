@@ -1,0 +1,30 @@
+name: App
+
+# Every gate the app has, on every PR into main. The mockup gates keep their
+# own workflow: they import no dependencies and stay fast.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  app:
+    name: Typecheck, tests, build, browser
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:unit
+      - run: npm run test:nuxt
+      - run: npm run test:api
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
