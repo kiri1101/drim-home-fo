@@ -12,6 +12,10 @@ describe('PhotoFrame', () => {
     expect(frame.find('source').attributes('srcset')).toMatch(/400\.webp 400w, .*800\.webp 800w/)
     expect(frame.find('img').attributes('alt')).toBe('Séjour')
     expect(frame.find('img').attributes('width')).toBe('1600')
+    expect(frame.find('img').attributes('srcset')).toMatch(/400\.jpg 400w, .*800\.jpg 800w/)
+    expect(frame.find('img').attributes('src')).toMatch(/800\.jpg$/)
+    expect(frame.find('source').attributes('sizes')).toBe('50vw')
+    expect(frame.find('img').attributes('sizes')).toBe('50vw')
   })
 
   it('shows the paper placeholder, never a broken image, when there is nothing to serve', async () => {
@@ -68,5 +72,20 @@ describe('ListingTile', () => {
     expect(useHoveredListing().value).toBe('fb81b561-9bf6-5fb0-bb0a-4b907608cc68')
     await tile.trigger('mouseleave')
     expect(useHoveredListing().value).toBeNull()
+  })
+
+  it('does not blank another tile’s highlight on a fast move, and follows keyboard focus', async () => {
+    const tile = await mountSuspended(ListingTile, { props: { listing: makeListing() } })
+    const hovered = useHoveredListing()
+    await tile.trigger('mouseenter')
+    expect(hovered.value).toBe('fb81b561-9bf6-5fb0-bb0a-4b907608cc68')
+    hovered.value = 'another-listing'
+    await tile.trigger('mouseleave')
+    expect(hovered.value).toBe('another-listing')
+    hovered.value = null
+    await tile.find('a.tile').trigger('focus')
+    expect(hovered.value).toBe('fb81b561-9bf6-5fb0-bb0a-4b907608cc68')
+    await tile.find('a.tile').trigger('blur')
+    expect(hovered.value).toBeNull()
   })
 })
