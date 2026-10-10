@@ -1,0 +1,193 @@
+{
+  "data": {
+    "available_from": "2026-10-17T00:00:00.000000Z",
+    "country": {
+      "iso_code": "CM",
+      "name": "Cameroon"
+    },
+    "created_at": "2026-10-05T08:49:00.000000Z",
+    "currency": {
+      "decimal_places": 0,
+      "iso_code": "XAF",
+      "symbol": "FCFA"
+    },
+    "id": "eca269af-b742-5de8-bf90-2264e58c6400",
+    "media": [],
+    "price": "160000.00",
+    "property": {
+      "amenities": [
+        {
+          "id": "9d216253-6799-51e1-8df5-093d3fb27355",
+          "name": "Ascenseur"
+        },
+        {
+          "id": "3adb449d-9331-568f-9541-b0e3025b4fa1",
+          "name": "Balcon"
+        },
+        {
+          "id": "bf640977-9021-58ee-85d6-2c997040f6e0",
+          "name": "Caméras"
+        },
+        {
+          "id": "6ad5782d-5d3d-57a5-b19e-db875054802b",
+          "name": "Parking"
+        },
+        {
+          "id": "6286690b-279d-5715-8ef8-9431828771d2",
+          "name": "Piscine"
+        }
+      ],
+      "bathrooms": 1,
+      "bedrooms": 2,
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "description": "Stationnement possible dans la cour fermée. Quartier calme, à quelques minutes à pied des commerces. Balcon ou cour selon l’étage, pratique pour sécher le linge.",
+      "id": "f2d36224-a24e-5e70-9fde-182f93890787",
+      "is_furnished": false,
+      "location": {
+        "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+        "lat": "4.0282000",
+        "long": "9.6897000",
+        "name": "Bonanjo",
+        "type": "neighborhood",
+        "type_label": "Neighborhood"
+      },
+      "media": [
+        {
+          "alt_text": "Séjour",
+          "height": 1200,
+          "id": "8d9669de-c8fa-53f3-b573-12364f910fe4",
+          "is_primary": true,
+          "mime_type": "image/jpeg",
+          "order": 1,
+          "size": 1934250,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/8d9669de-c8fa-53f3-b573-12364f910fe4/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/8d9669de-c8fa-53f3-b573-12364f910fe4/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/8d9669de-c8fa-53f3-b573-12364f910fe4/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/8d9669de-c8fa-53f3-b573-12364f910fe4/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/8d9669de-c8fa-53f3-b573-12364f910fe4/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/8d9669de-c8fa-53f3-b573-12364f910fe4/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Façade",
+          "height": 1200,
+          "id": "1143dfa2-ae41-57ce-9842-590c41af1b91",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 4024110,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/1143dfa2-ae41-57ce-9842-590c41af1b91/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/1143dfa2-ae41-57ce-9842-590c41af1b91/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/1143dfa2-ae41-57ce-9842-590c41af1b91/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/1143dfa2-ae41-57ce-9842-590c41af1b91/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/1143dfa2-ae41-57ce-9842-590c41af1b91/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/1143dfa2-ae41-57ce-9842-590c41af1b91/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Cuisine",
+          "height": 1600,
+          "id": "967fd94c-7066-5ee6-8544-9ae061a53e3a",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 2,
+          "size": 2371987,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/967fd94c-7066-5ee6-8544-9ae061a53e3a/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/967fd94c-7066-5ee6-8544-9ae061a53e3a/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/967fd94c-7066-5ee6-8544-9ae061a53e3a/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/967fd94c-7066-5ee6-8544-9ae061a53e3a/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Chambre",
+          "height": 1200,
+          "id": "e37cacad-f05f-5a30-9918-0c90cd65d1a9",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 3,
+          "size": 1912236,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/e37cacad-f05f-5a30-9918-0c90cd65d1a9/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/e37cacad-f05f-5a30-9918-0c90cd65d1a9/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/e37cacad-f05f-5a30-9918-0c90cd65d1a9/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/e37cacad-f05f-5a30-9918-0c90cd65d1a9/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/e37cacad-f05f-5a30-9918-0c90cd65d1a9/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/e37cacad-f05f-5a30-9918-0c90cd65d1a9/800.webp"
+          },
+          "width": 1600
+        }
+      ],
+      "property_type": {
+        "description": "A self-contained housing unit that occupies only part of a building.",
+        "id": "9244ebb8-580c-5c35-a466-55fff7909a7f",
+        "name": "Apartment"
+      },
+      "size": "61.40",
+      "title": "Appartement à Bonanjo, accès facile",
+      "toilets": 2,
+      "updated_at": "2026-10-05T12:00:00.000000Z"
+    },
+    "status": "active",
+    "status_label": "Active",
+    "type": "rent",
+    "type_label": "Rent",
+    "updated_at": "2026-10-05T12:00:00.000000Z",
+    "user": {
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "first_name": "Demetrius",
+      "id": "811bbfb0-9416-558c-a4f1-eb6bdd91adb8",
+      "last_name": "Lynch",
+      "profile": {
+        "active_name": "personal",
+        "agency_name": "Bonapriso Résidences",
+        "avatar": {
+          "alt_text": "Photo de profil",
+          "height": 800,
+          "id": "e286dce9-671a-53d5-9871-6d0f80bd4945",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 2889390,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/e286dce9-671a-53d5-9871-6d0f80bd4945/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/e286dce9-671a-53d5-9871-6d0f80bd4945/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/e286dce9-671a-53d5-9871-6d0f80bd4945/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/e286dce9-671a-53d5-9871-6d0f80bd4945/800.webp"
+          },
+          "width": 800
+        },
+        "bio": "Location et vente de maisons familiales dans les quartiers résidentiels de Douala.",
+        "country": {
+          "iso_code": "CM",
+          "name": "Cameroon"
+        },
+        "id": "b032c868-cfa2-5296-a434-e532c2f292ec",
+        "status": "active",
+        "tz": "Africa/Douala",
+        "username": null,
+        "years_experience": null,
+        "zone_coverage": null
+      },
+      "trust": {
+        "score": "77.29"
+      }
+    },
+    "visit_fee": "3000.00"
+  }
+}

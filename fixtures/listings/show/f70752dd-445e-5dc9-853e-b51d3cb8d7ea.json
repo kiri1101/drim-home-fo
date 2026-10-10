@@ -1,0 +1,214 @@
+{
+  "data": {
+    "available_from": "2026-12-28T00:00:00.000000Z",
+    "country": {
+      "iso_code": "CM",
+      "name": "Cameroon"
+    },
+    "created_at": "2026-10-05T09:07:00.000000Z",
+    "currency": {
+      "decimal_places": 0,
+      "iso_code": "XAF",
+      "symbol": "FCFA"
+    },
+    "id": "f70752dd-445e-5dc9-853e-b51d3cb8d7ea",
+    "media": [],
+    "price": "180000.00",
+    "property": {
+      "amenities": [
+        {
+          "id": "921fe5be-90ae-5d32-ad88-c464797d8ed9",
+          "name": "Climatisation"
+        },
+        {
+          "id": "47a083ff-a970-571d-8824-01936ae41741",
+          "name": "Compteur prépayé"
+        },
+        {
+          "id": "ed03a2ad-b5c7-508d-9d7a-d198be9f515a",
+          "name": "Gardien"
+        },
+        {
+          "id": "518f5eeb-e1ce-5299-aa1a-6ea626c5be2b",
+          "name": "Groupe électrogène"
+        },
+        {
+          "id": "4dc766e7-90b2-53bf-9cb8-cbd49c7e90ee",
+          "name": "Portail automatique"
+        }
+      ],
+      "bathrooms": 2,
+      "bedrooms": 0,
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+      "id": "f1cc8327-7286-5944-bb05-b9dc9d1a0bb4",
+      "is_furnished": false,
+      "location": {
+        "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+        "lat": "4.0208000",
+        "long": "9.6964000",
+        "name": "Bonapriso",
+        "type": "neighborhood",
+        "type_label": "Neighborhood"
+      },
+      "media": [
+        {
+          "alt_text": "Vue 4",
+          "height": 1200,
+          "id": "4e4d3984-d936-57df-9d4f-a01a09a7553a",
+          "is_primary": true,
+          "mime_type": "image/jpeg",
+          "order": 3,
+          "size": 4854383,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/4e4d3984-d936-57df-9d4f-a01a09a7553a/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/4e4d3984-d936-57df-9d4f-a01a09a7553a/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/4e4d3984-d936-57df-9d4f-a01a09a7553a/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/4e4d3984-d936-57df-9d4f-a01a09a7553a/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/4e4d3984-d936-57df-9d4f-a01a09a7553a/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/4e4d3984-d936-57df-9d4f-a01a09a7553a/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 1",
+          "height": 1600,
+          "id": "f71ebc94-67c6-5a71-8105-3d7749dc7c4e",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 1973422,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/f71ebc94-67c6-5a71-8105-3d7749dc7c4e/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/f71ebc94-67c6-5a71-8105-3d7749dc7c4e/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/f71ebc94-67c6-5a71-8105-3d7749dc7c4e/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/f71ebc94-67c6-5a71-8105-3d7749dc7c4e/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Vue 2",
+          "height": 1200,
+          "id": "2aadc245-1a62-5cff-9d4c-b3654e7ee43b",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 1,
+          "size": 2706970,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/2aadc245-1a62-5cff-9d4c-b3654e7ee43b/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/2aadc245-1a62-5cff-9d4c-b3654e7ee43b/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/2aadc245-1a62-5cff-9d4c-b3654e7ee43b/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/2aadc245-1a62-5cff-9d4c-b3654e7ee43b/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/2aadc245-1a62-5cff-9d4c-b3654e7ee43b/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/2aadc245-1a62-5cff-9d4c-b3654e7ee43b/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 3",
+          "height": 1200,
+          "id": "4c4379bb-5fc5-5fcc-ad57-bfbc429c2c87",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 2,
+          "size": 1348857,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/4c4379bb-5fc5-5fcc-ad57-bfbc429c2c87/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/4c4379bb-5fc5-5fcc-ad57-bfbc429c2c87/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/4c4379bb-5fc5-5fcc-ad57-bfbc429c2c87/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/4c4379bb-5fc5-5fcc-ad57-bfbc429c2c87/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/4c4379bb-5fc5-5fcc-ad57-bfbc429c2c87/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/4c4379bb-5fc5-5fcc-ad57-bfbc429c2c87/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 5",
+          "height": 1600,
+          "id": "921104b5-7844-50ba-88da-c7e8d24685ad",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 4,
+          "size": 1535817,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/921104b5-7844-50ba-88da-c7e8d24685ad/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/921104b5-7844-50ba-88da-c7e8d24685ad/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/921104b5-7844-50ba-88da-c7e8d24685ad/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/921104b5-7844-50ba-88da-c7e8d24685ad/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Vue 6",
+          "height": 1200,
+          "id": "e778feea-b065-59ad-97f1-f21d0db80c12",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 5,
+          "size": 4736649,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/e778feea-b065-59ad-97f1-f21d0db80c12/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/e778feea-b065-59ad-97f1-f21d0db80c12/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/e778feea-b065-59ad-97f1-f21d0db80c12/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/e778feea-b065-59ad-97f1-f21d0db80c12/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/e778feea-b065-59ad-97f1-f21d0db80c12/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/e778feea-b065-59ad-97f1-f21d0db80c12/800.webp"
+          },
+          "width": 1600
+        }
+      ],
+      "property_type": {
+        "description": "Properties used for business purposes.",
+        "id": "71931eda-e4c4-5b0d-80b5-abc40a9888dc",
+        "name": "Commercial"
+      },
+      "size": "159.10",
+      "title": "Local commercial à Bonapriso, proche des commodités",
+      "toilets": 1,
+      "updated_at": "2026-10-05T12:00:00.000000Z"
+    },
+    "status": "active",
+    "status_label": "Active",
+    "type": "rent",
+    "type_label": "Rent",
+    "updated_at": "2026-10-05T12:00:00.000000Z",
+    "user": {
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "first_name": "Adaline",
+      "id": "0f6ae766-c94e-5b9e-821f-270a6fccb096",
+      "last_name": "Lehner",
+      "profile": {
+        "active_name": "personal",
+        "agency_name": null,
+        "avatar": null,
+        "bio": null,
+        "country": {
+          "iso_code": "CM",
+          "name": "Cameroon"
+        },
+        "id": "e45ea35d-3ad7-50df-9f2d-091794ef2725",
+        "status": "active",
+        "tz": "Africa/Douala",
+        "username": null,
+        "years_experience": null,
+        "zone_coverage": null
+      },
+      "trust": {
+        "score": "84.00"
+      }
+    },
+    "visit_fee": "3000.00"
+  }
+}

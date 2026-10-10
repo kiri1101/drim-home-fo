@@ -1,0 +1,168 @@
+{
+  "data": {
+    "available_from": null,
+    "country": {
+      "iso_code": "CM",
+      "name": "Cameroon"
+    },
+    "created_at": "2026-10-05T07:39:00.000000Z",
+    "currency": {
+      "decimal_places": 0,
+      "iso_code": "XAF",
+      "symbol": "FCFA"
+    },
+    "id": "46182203-401c-5064-ba95-e8079e25bd84",
+    "media": [],
+    "price": "36000000.00",
+    "property": {
+      "amenities": [
+        {
+          "id": "921fe5be-90ae-5d32-ad88-c464797d8ed9",
+          "name": "Climatisation"
+        },
+        {
+          "id": "47a083ff-a970-571d-8824-01936ae41741",
+          "name": "Compteur prépayé"
+        },
+        {
+          "id": "518f5eeb-e1ce-5299-aa1a-6ea626c5be2b",
+          "name": "Groupe électrogène"
+        }
+      ],
+      "bathrooms": 1,
+      "bedrooms": 4,
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "description": "Entretien des parties communes compris dans le loyer. Cuisine équipée et rangements dans chaque pièce. Carrelage neuf et peinture refaite récemment.",
+      "id": "31631099-14b4-5430-ad24-c8ded73c8962",
+      "is_furnished": true,
+      "location": {
+        "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+        "lat": "4.0282000",
+        "long": "9.6897000",
+        "name": "Bonanjo",
+        "type": "neighborhood",
+        "type_label": "Neighborhood"
+      },
+      "media": [
+        {
+          "alt_text": "Chambre",
+          "height": 1200,
+          "id": "0d26484c-270b-5751-a9f9-1ace1d5f3f51",
+          "is_primary": true,
+          "mime_type": "image/jpeg",
+          "order": 3,
+          "size": 1557154,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/0d26484c-270b-5751-a9f9-1ace1d5f3f51/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/0d26484c-270b-5751-a9f9-1ace1d5f3f51/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/0d26484c-270b-5751-a9f9-1ace1d5f3f51/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/0d26484c-270b-5751-a9f9-1ace1d5f3f51/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/0d26484c-270b-5751-a9f9-1ace1d5f3f51/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/0d26484c-270b-5751-a9f9-1ace1d5f3f51/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Façade",
+          "height": 1600,
+          "id": "cc0ad07b-4063-594b-b5c4-3340cd78ddc8",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 2542205,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/cc0ad07b-4063-594b-b5c4-3340cd78ddc8/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/cc0ad07b-4063-594b-b5c4-3340cd78ddc8/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/cc0ad07b-4063-594b-b5c4-3340cd78ddc8/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/cc0ad07b-4063-594b-b5c4-3340cd78ddc8/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Séjour",
+          "height": 1200,
+          "id": "c30b1a7b-698f-5520-83e9-b9d1d6bcc75f",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 1,
+          "size": 3570495,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/c30b1a7b-698f-5520-83e9-b9d1d6bcc75f/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/c30b1a7b-698f-5520-83e9-b9d1d6bcc75f/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/c30b1a7b-698f-5520-83e9-b9d1d6bcc75f/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/c30b1a7b-698f-5520-83e9-b9d1d6bcc75f/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/c30b1a7b-698f-5520-83e9-b9d1d6bcc75f/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/c30b1a7b-698f-5520-83e9-b9d1d6bcc75f/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Cuisine",
+          "height": 1200,
+          "id": "74a2f593-ac0d-5dc9-8daa-d28bc633bf1b",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 2,
+          "size": 335500,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/74a2f593-ac0d-5dc9-8daa-d28bc633bf1b/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/74a2f593-ac0d-5dc9-8daa-d28bc633bf1b/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/74a2f593-ac0d-5dc9-8daa-d28bc633bf1b/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/74a2f593-ac0d-5dc9-8daa-d28bc633bf1b/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/74a2f593-ac0d-5dc9-8daa-d28bc633bf1b/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/74a2f593-ac0d-5dc9-8daa-d28bc633bf1b/800.webp"
+          },
+          "width": 1600
+        }
+      ],
+      "property_type": {
+        "description": "A self-contained housing unit that occupies only part of a building.",
+        "id": "9244ebb8-580c-5c35-a466-55fff7909a7f",
+        "name": "Apartment"
+      },
+      "size": "198.73",
+      "title": "Appartement à Bonanjo, proche des commodités",
+      "toilets": 3,
+      "updated_at": "2026-10-05T12:00:00.000000Z"
+    },
+    "status": "active",
+    "status_label": "Active",
+    "type": "sale",
+    "type_label": "Sale",
+    "updated_at": "2026-10-05T12:00:00.000000Z",
+    "user": {
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "first_name": "Michale",
+      "id": "0d0944aa-ace6-5f22-9289-8227477c5c04",
+      "last_name": "Hilpert",
+      "profile": {
+        "active_name": "personal",
+        "agency_name": null,
+        "avatar": null,
+        "bio": null,
+        "country": {
+          "iso_code": "CM",
+          "name": "Cameroon"
+        },
+        "id": "71e78b3c-0fcf-5c98-ac04-58006f7fa985",
+        "status": "active",
+        "tz": "Africa/Douala",
+        "username": null,
+        "years_experience": null,
+        "zone_coverage": null
+      },
+      "trust": {
+        "score": "72.00"
+      }
+    },
+    "visit_fee": "3000.00"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "data": {
+    "available_from": "2026-10-18T00:00:00.000000Z",
+    "country": {
+      "iso_code": "CM",
+      "name": "Cameroon"
+    },
+    "created_at": "2026-10-05T11:48:00.000000Z",
+    "currency": {
+      "decimal_places": 0,
+      "iso_code": "XAF",
+      "symbol": "FCFA"
+    },
+    "id": "7637552b-beb3-5c2b-bb04-b958d706d638",
+    "media": [],
+    "price": "170000.00",
+    "property": {
+      "amenities": [],
+      "bathrooms": 1,
+      "bedrooms": 0,
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+      "id": "62c8f26a-a930-5f7d-bcd4-e2cc3901928a",
+      "is_furnished": false,
+      "location": {
+        "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+        "lat": "4.0435000",
+        "long": "9.6966000",
+        "name": "Akwa",
+        "type": "neighborhood",
+        "type_label": "Neighborhood"
+      },
+      "media": [
+        {
+          "alt_text": "Vue 2",
+          "height": 1600,
+          "id": "5fa4a173-7b37-59eb-8320-fdbd41902e51",
+          "is_primary": true,
+          "mime_type": "image/jpeg",
+          "order": 1,
+          "size": 3438758,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/5fa4a173-7b37-59eb-8320-fdbd41902e51/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/5fa4a173-7b37-59eb-8320-fdbd41902e51/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/5fa4a173-7b37-59eb-8320-fdbd41902e51/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/5fa4a173-7b37-59eb-8320-fdbd41902e51/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Vue 1",
+          "height": 1200,
+          "id": "3d7862c9-85db-5e3c-b503-f215fbe5219c",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 2869885,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/3d7862c9-85db-5e3c-b503-f215fbe5219c/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/3d7862c9-85db-5e3c-b503-f215fbe5219c/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/3d7862c9-85db-5e3c-b503-f215fbe5219c/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/3d7862c9-85db-5e3c-b503-f215fbe5219c/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/3d7862c9-85db-5e3c-b503-f215fbe5219c/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/3d7862c9-85db-5e3c-b503-f215fbe5219c/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 3",
+          "height": 1200,
+          "id": "326de598-e624-5c34-ace2-b991e38db4c9",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 2,
+          "size": 2651375,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/326de598-e624-5c34-ace2-b991e38db4c9/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/326de598-e624-5c34-ace2-b991e38db4c9/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/326de598-e624-5c34-ace2-b991e38db4c9/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/326de598-e624-5c34-ace2-b991e38db4c9/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/326de598-e624-5c34-ace2-b991e38db4c9/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/326de598-e624-5c34-ace2-b991e38db4c9/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 4",
+          "height": 1200,
+          "id": "3dff4eff-1306-510a-8535-799e121f2af1",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 3,
+          "size": 3517928,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/3dff4eff-1306-510a-8535-799e121f2af1/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/3dff4eff-1306-510a-8535-799e121f2af1/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/3dff4eff-1306-510a-8535-799e121f2af1/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/3dff4eff-1306-510a-8535-799e121f2af1/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/3dff4eff-1306-510a-8535-799e121f2af1/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/3dff4eff-1306-510a-8535-799e121f2af1/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 5",
+          "height": 1200,
+          "id": "b58f229c-d78b-5639-b91b-8a01e4e0443b",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 4,
+          "size": 3733741,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/b58f229c-d78b-5639-b91b-8a01e4e0443b/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/b58f229c-d78b-5639-b91b-8a01e4e0443b/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/b58f229c-d78b-5639-b91b-8a01e4e0443b/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/b58f229c-d78b-5639-b91b-8a01e4e0443b/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/b58f229c-d78b-5639-b91b-8a01e4e0443b/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/b58f229c-d78b-5639-b91b-8a01e4e0443b/800.webp"
+          },
+          "width": 1600
+        }
+      ],
+      "property_type": {
+        "description": "Properties used for business purposes.",
+        "id": "71931eda-e4c4-5b0d-80b5-abc40a9888dc",
+        "name": "Commercial"
+      },
+      "size": "225.98",
+      "title": "Local commercial à Akwa",
+      "toilets": 1,
+      "updated_at": "2026-10-05T12:00:00.000000Z"
+    },
+    "status": "active",
+    "status_label": "Active",
+    "type": "rent",
+    "type_label": "Rent",
+    "updated_at": "2026-10-05T12:00:00.000000Z",
+    "user": {
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "first_name": "Rod",
+      "id": "3bb9732d-c156-599d-9ca2-84ff15f72569",
+      "last_name": "Runolfsdottir",
+      "profile": {
+        "active_name": "personal",
+        "agency_name": "Agence du Plateau",
+        "avatar": {
+          "alt_text": "Photo de profil",
+          "height": 800,
+          "id": "e7e6dd6c-c0c3-5470-bdde-2d9285badce9",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 2181619,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/e7e6dd6c-c0c3-5470-bdde-2d9285badce9/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/e7e6dd6c-c0c3-5470-bdde-2d9285badce9/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/e7e6dd6c-c0c3-5470-bdde-2d9285badce9/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/e7e6dd6c-c0c3-5470-bdde-2d9285badce9/800.webp"
+          },
+          "width": 800
+        },
+        "bio": "Studios et chambres pour étudiants et jeunes actifs, visites possibles le week-end.",
+        "country": {
+          "iso_code": "CM",
+          "name": "Cameroon"
+        },
+        "id": "423b78da-6c60-5c1f-91a3-f363d8c09ecc",
+        "status": "active",
+        "tz": "Africa/Douala",
+        "username": null,
+        "years_experience": null,
+        "zone_coverage": null
+      },
+      "trust": null
+    },
+    "visit_fee": "3000.00"
+  }
+}

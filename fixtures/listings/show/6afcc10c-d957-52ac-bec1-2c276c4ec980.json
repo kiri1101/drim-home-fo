@@ -1,0 +1,198 @@
+{
+  "data": {
+    "available_from": "2026-10-19T00:00:00.000000Z",
+    "country": {
+      "iso_code": "CM",
+      "name": "Cameroon"
+    },
+    "created_at": "2026-10-05T11:47:00.000000Z",
+    "currency": {
+      "decimal_places": 0,
+      "iso_code": "XAF",
+      "symbol": "FCFA"
+    },
+    "id": "6afcc10c-d957-52ac-bec1-2c276c4ec980",
+    "media": [],
+    "price": "180000.00",
+    "property": {
+      "amenities": [
+        {
+          "id": "921fe5be-90ae-5d32-ad88-c464797d8ed9",
+          "name": "Climatisation"
+        }
+      ],
+      "bathrooms": 3,
+      "bedrooms": 0,
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+      "id": "bb3ef45c-de2d-56c4-bf30-986c3145e233",
+      "is_furnished": false,
+      "location": {
+        "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+        "lat": "4.0208000",
+        "long": "9.6964000",
+        "name": "Bonapriso",
+        "type": "neighborhood",
+        "type_label": "Neighborhood"
+      },
+      "media": [
+        {
+          "alt_text": "Vue 4",
+          "height": 1200,
+          "id": "4e416512-e2b0-50ff-b530-1572b55f4717",
+          "is_primary": true,
+          "mime_type": "image/jpeg",
+          "order": 3,
+          "size": 3695003,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/4e416512-e2b0-50ff-b530-1572b55f4717/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/4e416512-e2b0-50ff-b530-1572b55f4717/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/4e416512-e2b0-50ff-b530-1572b55f4717/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/4e416512-e2b0-50ff-b530-1572b55f4717/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/4e416512-e2b0-50ff-b530-1572b55f4717/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/4e416512-e2b0-50ff-b530-1572b55f4717/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 1",
+          "height": 1600,
+          "id": "29ebf0d1-c7d0-55f8-92e7-6151664d6266",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 3180390,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/29ebf0d1-c7d0-55f8-92e7-6151664d6266/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/29ebf0d1-c7d0-55f8-92e7-6151664d6266/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/29ebf0d1-c7d0-55f8-92e7-6151664d6266/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/29ebf0d1-c7d0-55f8-92e7-6151664d6266/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Vue 2",
+          "height": 1200,
+          "id": "003ff2da-ba7c-562e-abf4-d38529750e28",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 1,
+          "size": 1579707,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/003ff2da-ba7c-562e-abf4-d38529750e28/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/003ff2da-ba7c-562e-abf4-d38529750e28/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/003ff2da-ba7c-562e-abf4-d38529750e28/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/003ff2da-ba7c-562e-abf4-d38529750e28/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/003ff2da-ba7c-562e-abf4-d38529750e28/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/003ff2da-ba7c-562e-abf4-d38529750e28/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 3",
+          "height": 1200,
+          "id": "d82dd80c-e9fa-5a40-a434-d767d779d38e",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 2,
+          "size": 4975053,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/d82dd80c-e9fa-5a40-a434-d767d779d38e/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/d82dd80c-e9fa-5a40-a434-d767d779d38e/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/d82dd80c-e9fa-5a40-a434-d767d779d38e/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/d82dd80c-e9fa-5a40-a434-d767d779d38e/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/d82dd80c-e9fa-5a40-a434-d767d779d38e/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/d82dd80c-e9fa-5a40-a434-d767d779d38e/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 5",
+          "height": 1600,
+          "id": "aeb5e013-e300-5e43-b76e-115ee69676a5",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 4,
+          "size": 4583950,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/aeb5e013-e300-5e43-b76e-115ee69676a5/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/aeb5e013-e300-5e43-b76e-115ee69676a5/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/aeb5e013-e300-5e43-b76e-115ee69676a5/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/aeb5e013-e300-5e43-b76e-115ee69676a5/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Vue 6",
+          "height": 1200,
+          "id": "f5f39b90-0077-5caa-aff9-c214bbd18f26",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 5,
+          "size": 449147,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/f5f39b90-0077-5caa-aff9-c214bbd18f26/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/f5f39b90-0077-5caa-aff9-c214bbd18f26/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/f5f39b90-0077-5caa-aff9-c214bbd18f26/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/f5f39b90-0077-5caa-aff9-c214bbd18f26/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/f5f39b90-0077-5caa-aff9-c214bbd18f26/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/f5f39b90-0077-5caa-aff9-c214bbd18f26/800.webp"
+          },
+          "width": 1600
+        }
+      ],
+      "property_type": {
+        "description": "Properties used for manufacturing or warehousing.",
+        "id": "d699572d-e768-5aed-946b-2edf15b549c0",
+        "name": "Industrial"
+      },
+      "size": "234.07",
+      "title": "Entrepôt à Bonapriso, proche des commodités",
+      "toilets": 1,
+      "updated_at": "2026-10-05T12:00:00.000000Z"
+    },
+    "status": "active",
+    "status_label": "Active",
+    "type": "rent",
+    "type_label": "Rent",
+    "updated_at": "2026-10-05T12:00:00.000000Z",
+    "user": {
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "first_name": "Marisa",
+      "id": "b314cacc-5bd1-5056-97c1-6cd6be4c02ae",
+      "last_name": "Aufderhar",
+      "profile": {
+        "active_name": "personal",
+        "agency_name": "Wouri Immobilier",
+        "avatar": null,
+        "bio": "Bureaux, commerces et entrepôts : je connais chaque zone d’activité de la ville.",
+        "country": {
+          "iso_code": "CM",
+          "name": "Cameroon"
+        },
+        "id": "a32cd789-7cf6-54fb-8870-f5f96996d3ec",
+        "status": "active",
+        "tz": "Africa/Douala",
+        "username": null,
+        "years_experience": null,
+        "zone_coverage": null
+      },
+      "trust": {
+        "score": "74.18"
+      }
+    },
+    "visit_fee": "3000.00"
+  }
+}

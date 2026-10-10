@@ -1,0 +1,169 @@
+{
+  "data": {
+    "available_from": "2026-12-16T00:00:00.000000Z",
+    "country": {
+      "iso_code": "CM",
+      "name": "Cameroon"
+    },
+    "created_at": "2026-10-05T07:49:00.000000Z",
+    "currency": {
+      "decimal_places": 0,
+      "iso_code": "XAF",
+      "symbol": "FCFA"
+    },
+    "id": "2755924a-04cf-5675-bf19-df55b3b88f16",
+    "media": [],
+    "price": "160000.00",
+    "property": {
+      "amenities": [
+        {
+          "id": "9d216253-6799-51e1-8df5-093d3fb27355",
+          "name": "Ascenseur"
+        },
+        {
+          "id": "3adb449d-9331-568f-9541-b0e3025b4fa1",
+          "name": "Balcon"
+        },
+        {
+          "id": "47a083ff-a970-571d-8824-01936ae41741",
+          "name": "Compteur prépayé"
+        },
+        {
+          "id": "600a7ca2-1f5c-5f71-ae70-4422a0c1d311",
+          "name": "Eau courante"
+        },
+        {
+          "id": "6ad5782d-5d3d-57a5-b19e-db875054802b",
+          "name": "Parking"
+        }
+      ],
+      "bathrooms": 3,
+      "bedrooms": 0,
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+      "id": "607e5524-5ed9-5775-996f-115fce60d63e",
+      "is_furnished": true,
+      "location": {
+        "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+        "lat": "4.0282000",
+        "long": "9.6897000",
+        "name": "Bonanjo",
+        "type": "neighborhood",
+        "type_label": "Neighborhood"
+      },
+      "media": [
+        {
+          "alt_text": "Vue 2",
+          "height": 1200,
+          "id": "6a772e9e-58cb-5c56-b928-af68b00fd3cd",
+          "is_primary": true,
+          "mime_type": "image/jpeg",
+          "order": 1,
+          "size": 492568,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/6a772e9e-58cb-5c56-b928-af68b00fd3cd/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/6a772e9e-58cb-5c56-b928-af68b00fd3cd/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/6a772e9e-58cb-5c56-b928-af68b00fd3cd/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/6a772e9e-58cb-5c56-b928-af68b00fd3cd/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/6a772e9e-58cb-5c56-b928-af68b00fd3cd/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/6a772e9e-58cb-5c56-b928-af68b00fd3cd/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Visite en vidéo",
+          "height": null,
+          "id": "acae42e2-33a3-5af4-9866-646fe4a6aaa5",
+          "is_primary": false,
+          "mime_type": "video/mp4",
+          "order": 0,
+          "size": 33588883,
+          "type": "video",
+          "url": "properties/607e5524-5ed9-5775-996f-115fce60d63e/0.mp4",
+          "variants": [],
+          "width": null
+        },
+        {
+          "alt_text": "Vue 3",
+          "height": 1600,
+          "id": "33e94f64-7807-5609-a35d-1c834d0d4f56",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 2,
+          "size": 678326,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/33e94f64-7807-5609-a35d-1c834d0d4f56/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/33e94f64-7807-5609-a35d-1c834d0d4f56/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/33e94f64-7807-5609-a35d-1c834d0d4f56/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/33e94f64-7807-5609-a35d-1c834d0d4f56/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Vue 4",
+          "height": 1200,
+          "id": "3828767f-f1dd-5504-940b-90e0d7f33e4d",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 3,
+          "size": 210247,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/3828767f-f1dd-5504-940b-90e0d7f33e4d/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/3828767f-f1dd-5504-940b-90e0d7f33e4d/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/3828767f-f1dd-5504-940b-90e0d7f33e4d/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/3828767f-f1dd-5504-940b-90e0d7f33e4d/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/3828767f-f1dd-5504-940b-90e0d7f33e4d/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/3828767f-f1dd-5504-940b-90e0d7f33e4d/800.webp"
+          },
+          "width": 1600
+        }
+      ],
+      "property_type": {
+        "description": "Properties used for manufacturing or warehousing.",
+        "id": "d699572d-e768-5aed-946b-2edf15b549c0",
+        "name": "Industrial"
+      },
+      "size": "99.96",
+      "title": "Entrepôt à Bonanjo, accès facile",
+      "toilets": 2,
+      "updated_at": "2026-10-05T12:00:00.000000Z"
+    },
+    "status": "active",
+    "status_label": "Active",
+    "type": "rent",
+    "type_label": "Rent",
+    "updated_at": "2026-10-05T12:00:00.000000Z",
+    "user": {
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "first_name": "Demond",
+      "id": "83df200b-8bbb-5fe1-93c3-b932c29f8c3b",
+      "last_name": "Ziemann",
+      "profile": {
+        "active_name": "personal",
+        "agency_name": "Littoral Homes",
+        "avatar": null,
+        "bio": "Location et vente de maisons familiales dans les quartiers résidentiels de Douala.",
+        "country": {
+          "iso_code": "CM",
+          "name": "Cameroon"
+        },
+        "id": "40597fbd-9b0e-5b1e-8b61-69e4f43d5493",
+        "status": "active",
+        "tz": "Africa/Douala",
+        "username": null,
+        "years_experience": null,
+        "zone_coverage": null
+      },
+      "trust": {
+        "score": "62.74"
+      }
+    },
+    "visit_fee": "3000.00"
+  }
+}
