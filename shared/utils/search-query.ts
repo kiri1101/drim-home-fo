@@ -70,9 +70,14 @@ function wholeNumber(value: unknown, min: number, max = Number.MAX_SAFE_INTEGER)
   return parsed >= min && parsed <= max ? parsed : undefined
 }
 
+/**
+ * Bounds keep every accepted price finite, below `Number.MAX_SAFE_INTEGER` and
+ * printed without an exponent by `String()`, so no hand-edited URL can carry
+ * `Infinity`, `1e+21` or `1e-7` into a request or a fixture key.
+ */
 function amount(value: unknown): number | undefined {
   const raw = firstString(value)
-  return raw !== undefined && /^\d+(\.\d+)?$/.test(raw) ? Number(raw) : undefined
+  return raw !== undefined && /^\d{1,15}(\.\d{1,2})?$/.test(raw) ? Number(raw) : undefined
 }
 
 function flag(value: unknown): boolean | undefined {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { LocationNode } from '../../shared/types/api'
 import {
-  activeFilterCount, countQuery, fixtureKeys, nearestSiblings, parseSearchQuery, relaxationsOf,
+  activeFilterCount, compactQuery, countQuery, fixtureKeys, nearestSiblings, parseSearchQuery, relaxationsOf,
   toApiQuery, toFetchQuery, toMapQuery, toRouteQuery, topNeighbourhoods, widenPrice,
 } from '../../shared/utils/search-query'
 
@@ -10,10 +10,28 @@ const B = '0ce78c3a-e2dc-4b1e-ae72-4c727ce1f570'
 const C = 'f9d12892-d2f3-443f-8d01-c767841e65a4'
 
 describe('parseSearchQuery', () => {
-  it('defaults to renting and drops everything it cannot trust', () => {
-    expect(parseSearchQuery({
-      type: 'foo', min_bedrooms: '-1', page: 'abc', amenity_ids: 'nope', location_id: 'x', min_price: '1e9', per_page: '500',
-    })).toEqual({ type: 'rent' })
+  it.each([
+    ['type', 'foo'],
+    ['location_id', 'x'],
+    ['property_type_id', 'not-a-uuid'],
+    ['min_price', '-1'],
+    ['max_price', 'abc'],
+    ['min_bedrooms', '1.5'],
+    ['max_bedrooms', '-2'],
+    ['is_furnished', 'maybe'],
+    ['amenity_ids', ['nope', '']],
+    ['sort_by', 'rating'],
+    ['page', '0'],
+    ['per_page', '51'],
+    ['type', ''],
+    ['type', ['', '']],
+  ])('drops a hostile %s (%j) and defaults to renting', (field, hostileValue) => {
+    expect(parseSearchQuery({ [field]: hostileValue })).toEqual({ type: 'rent' })
+  })
+
+  it('falls back to a descending sort when the direction is invalid', () => {
+    expect(parseSearchQuery({ sort_by: 'price', sort_direction: 'sideways' }))
+      .toEqual({ type: 'rent', sort_by: 'price', sort_direction: 'desc' })
   })
 
   it('keeps every valid filter, normalised', () => {
@@ -39,6 +57,11 @@ describe('parseSearchQuery', () => {
     expect(parseSearchQuery({ 'amenity_ids[]': [C] }).amenity_ids).toEqual([C])
   })
 
+  it.each(['9'.repeat(400), '1e21', '0.0000001', '0x10', ' 5', '-1', ''])('drops the malformed price %j for both bounds', (value) => {
+    expect(parseSearchQuery({ min_price: value })).toEqual({ type: 'rent' })
+    expect(parseSearchQuery({ max_price: value })).toEqual({ type: 'rent' })
+  })
+
   it('keeps zero bounds and an explicit "not furnished"', () => {
     expect(parseSearchQuery({ min_bedrooms: '0', max_bedrooms: '0', is_furnished: '0' }))
       .toEqual({ type: 'rent', min_bedrooms: 0, max_bedrooms: 0, is_furnished: false })
@@ -52,7 +75,16 @@ describe('serialisations', () => {
     expect(toApiQuery(query)).toBe(`amenity_ids[]=${C}&is_furnished=1&location_id=${A}&max_price=60000&per_page=24&type=rent`)
   })
 
-  it('round-trips through the server-route query without changing the fixture key', () => {
+  it('round-trips every field through the server-route query without changing the fixture key', () => {
+    const full = parseSearchQuery({
+      type: 'sale', location_id: A, property_type_id: B, min_price: '1000', max_price: '5000', min_bedrooms: '2', max_bedrooms: '3',
+      is_furnished: '1', amenity_ids: [C], sort_by: 'price', sort_direction: 'asc', page: '2', per_page: '24',
+    })
+    expect(toApiQuery(parseSearchQuery(toFetchQuery(full)))).toBe(toApiQuery(full))
+    expect(parseSearchQuery(toFetchQuery(full))).toEqual(compactQuery(full))
+  })
+
+  it('round-trips the short search without changing the fixture key', () => {
     expect(toApiQuery(parseSearchQuery(toFetchQuery(query)))).toBe(toApiQuery(query))
   })
 

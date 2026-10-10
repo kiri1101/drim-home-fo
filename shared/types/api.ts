@@ -90,7 +90,7 @@ export interface Listing {
   updated_at: string
 }
 
-export interface PageMeta {
+export interface ListingPageMeta {
   current_page: number
   from: number | null
   last_page: number
@@ -100,7 +100,7 @@ export interface PageMeta {
   total: number
 }
 
-export interface ListingPage { data: Listing[], meta: PageMeta }
+export interface ListingPage { data: Listing[], meta: ListingPageMeta }
 export interface ListingResponse { data: Listing }
 
 export interface MapPin {
