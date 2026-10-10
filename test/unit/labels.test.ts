@@ -31,6 +31,16 @@ describe('the empty state', () => {
     )
   })
 
+  it('says so plainly when there are no criteria at all', () => {
+    expect(describeSearch({ type: 'rent' }, names)).toBe('Aucun logement n’est proposé à la location pour le moment.')
+    expect(describeSearch({ type: 'sale' }, names)).toBe('Aucun bien n’est proposé à la vente pour le moment.')
+  })
+
+  it('uses the singular sentence for a single criterion', () => {
+    expect(describeSearch({ type: 'rent', is_furnished: true }, names))
+      .toBe('Vous cherchez : meublé. Aucune annonce ne correspond à ce critère aujourd’hui.')
+  })
+
   it('names each relaxation', () => {
     expect(relaxationsOf(empty).map(r => relaxationLabel(r, empty, names)))
       // Guillemets carry no-break spaces so they never wrap away from their words.

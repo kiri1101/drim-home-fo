@@ -104,10 +104,15 @@ export function criteriaOf(query: SearchQuery, names: NameIndex): string[] {
 
 export function describeSearch(query: SearchQuery, names: NameIndex): string {
   const criteria = criteriaOf(query, names)
+  if (criteria.length === 0) {
+    return query.type === 'rent'
+      ? 'Aucun logement n’est proposé à la location pour le moment.'
+      : 'Aucun bien n’est proposé à la vente pour le moment.'
+  }
   const closing = criteria.length === 1
     ? 'Aucune annonce ne correspond à ce critère aujourd’hui.'
     : `Aucune annonce ne réunit ces ${NUMBER_WORDS[criteria.length] ?? criteria.length} critères aujourd’hui.`
-  return criteria.length === 0 ? closing : `Vous cherchez : ${criteria.join(' · ')}. ${closing}`
+  return `Vous cherchez : ${criteria.join(' · ')}. ${closing}`
 }
 
 export function relaxationLabel(relaxation: Relaxation, query: SearchQuery, names: NameIndex): string {
