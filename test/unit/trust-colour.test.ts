@@ -20,4 +20,10 @@ describe('trust colour', () => {
       .filter(file => !ALLOWED.has(file) && TRUST.test(readFileSync(join(APP, file), 'utf8')))
     expect(offenders).toEqual([])
   })
+
+  it('is used by both trust components', () => {
+    for (const file of ['components/TrustScore.vue', 'components/TrustBadge.vue']) {
+      expect(readFileSync(join(APP, file), 'utf8'), file).toMatch(TRUST)
+    }
+  })
 })
