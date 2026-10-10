@@ -7,13 +7,18 @@ const MEDIA_ORIGIN = /^https?:\/\/[^/]+\/storage\/m\//
 
 let manifest: Promise<Record<string, string> | null> | undefined
 
+function loadManifest(): Promise<Record<string, string> | null> {
+  manifest ??= useStorage('assets:fixtures').getItem<Record<string, string>>('manifest.json')
+    .catch((error: unknown) => {
+      manifest = undefined // a transient failure must not stick for the life of the process
+      throw error
+    })
+  return manifest
+}
+
 export async function readFixture<T>(key: string): Promise<T> {
   const storage = useStorage('assets:fixtures')
-  manifest ??= storage.getItem<Record<string, string>>('manifest.json')
-  const file = (await manifest)?.[key]
-  if (file === undefined) {
-    throw createError({ statusCode: 404, statusMessage: 'Fixture not captured', data: { reason: 'fixture-not-captured', key } })
-  }
+  const file = fixturePath(await loadManifest(), key)
   const body = await storage.getItem<T>(file)
   if (body === null) {
     throw createError({ statusCode: 500, statusMessage: `Fixture file missing: ${file}` })
