@@ -17,7 +17,7 @@ Each one is recorded in a GitHub issue; none is silent.
 | # | Decision | Why | Issue |
 |---|---|---|---|
 | 1 | Task 1 (backend) fixes three capture prerequisites first: an upper-bound filter sent alone is rejected (422); reference-data UUIDs are random on every fresh seed; demo text is Latin lorem | Each one makes fixtures wrong or non-deterministic | drim-home#185, #193, #189 |
-| 2 | **No PrimeVue.** `FilterSheet` and the photo viewer use native `<dialog>` + `showModal()`; the neighbourhood field is a native `<select>` | The platform gives focus containment, Escape and an inert background; PrimeVue would arrive for one dialog with the 4.x→5.x licence trap | drim-home-fo#9 |
+| 2 | **PrimeVue 4.5.5, unstyled** — a headless `Dialog` for the filter sheet and the photo viewer; the neighbourhood field stays a native `<select>` | The user's decision (2026-10-10). PrimeVue supplies focus containment, Escape, mask dismissal, scroll locking and focus return; our tokens supply every pixel through pass-through. Pinned exactly: npm's `latest` tag is the commercially licensed 5.x | drim-home-fo#9 |
 | 3 | The 10+ photo strip shows two photos and a "+N" cell | The feed payload carries at most three images per tile (Stage 1 contract) | drim-home-fo#9 |
 | 4 | No "Surface" chip on the sale feed | The API has no size filter | drim-home#190, drim-home-fo#9 |
 | 5 | Map style: OpenFreeMap `positron` for Phase B, held at city zoom (`minZoom: 9`); style URL is configuration | No key, vector tiles; launch decision stays open | drim-home-fo#3 |
@@ -29,7 +29,7 @@ Each one is recorded in a GitHub issue; none is silent.
 ## Global Constraints
 
 - Node **24**, npm 11; Nuxt **4.6.x** (Nitro **2** — `useStorage`, `defineEventHandler`, h3 1). Run builds and tests from **Bash**, never PowerShell (PowerShell 5.1 turns stderr warnings into a failed exit code).
-- Dependencies added by this plan, and no others: `tailwindcss@^4.3.3`, `@tailwindcss/vite@^4.3.3`, `maplibre-gl@^6.13.0`, `nuxt-security@^2.6.0`; dev: `vitest@^5.0.3`, `@nuxt/test-utils@^4.3.3`, `@vue/test-utils@^2.4.6`, `happy-dom@^20.0.11`, `@playwright/test@^1.64.0`, `typescript`, `vue-tsc`. **No PrimeVue** (decision 2).
+- Dependencies added by this plan, and no others: `tailwindcss@^4.3.3`, `@tailwindcss/vite@^4.3.3`, `maplibre-gl@^6.13.0`, `nuxt-security@^2.6.0`; dev: `vitest@^5.0.3`, `@nuxt/test-utils@^4.3.3`, `@vue/test-utils@^2.4.6`, `happy-dom@^20.0.11`, `@playwright/test@^1.64.0`, `typescript`, `vue-tsc`; and, from Task 9, **`primevue@4.5.5` exactly** (`--save-exact`) — never 5.x, and neither `@primevue/nuxt-module` nor a theme package (unstyled mode needs neither). Every installed `primevue`, `@primevue/*` and `@primeuix/*` package must stay MIT — `test/unit/licences.test.ts` enforces it.
 - French default: `<html lang="fr">`; every user-facing string is French; apostrophes in copy are typographic `’` (U+2019), never `'`.
 - Fonts are self-hosted from `public/fonts/` — Montserrat (UI, 400–600) and Fraunces (display, 500–700). No webfont CDN at runtime.
 - Tokens are copied **verbatim** from `design/mockups/hifi-review.html` `:root` (all except the review-only `--frame-h`): shell `#FAF7F2`, surface `#FFFFFF`, ink `#1A1A17`, muted `#6B6560`, hairline `#E7E1D8`, action `#C2410C`, trust `#0F766E`, warning `#B45309`, danger `#B91C1C`, border-control `#8A8279`; spacing 4/8/12/16/24/32/48/64 px; radius card 10px, input 8px, chip 999px; one shadow `0 12px 32px -12px rgba(26,26,23,.28)` for overlays and sheets only; type scale 12/14/16/18/22/28/36/48 px.
@@ -42,7 +42,7 @@ Each one is recorded in a GitHub issue; none is silent.
 - Fixtures: committed, pretty-printed JSON with recursively sorted keys; regeneration against a freshly reset backend must produce **no diff**.
 - Server routes mirror the API one-for-one: `/api/listings`, `/api/listings/[id]`, `/api/listings/map`, `/api/locations/tree`, `/api/property-types`, `/api/amenities`.
 - Commit after every task; messages end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
-- Repos and branches: Task 1 in `D:\laragon\www\drim-home` on `fix/phase-b-capture-prereqs`; Tasks 2–17 in `D:\laragon\www\drim-home-fo` on `feat/phase-b-client`. Both branch from an up-to-date `main`.
+- Repos and branches: Task 1 in `D:\laragon\www\drim-home` on `fix/phase-b-capture-prereqs`, from an up-to-date `main`; Tasks 2–17 in `D:\laragon\www\drim-home-fo` on `feat/phase-b-client`, which already exists — it carries this plan's commit, so the plan ships with the code it describes.
 
 ## Review Focus
 
@@ -77,6 +77,7 @@ drim-home-fo (client, Tasks 2–17)
   .github/workflows/app.yml          typecheck · vitest · build · playwright
   app/
     app.vue, error.vue
+    plugins/primevue.ts              PrimeVue 4.5.5, unstyled — behaviour only
     assets/css/main.css              @font-face, @theme tokens, base, shared layout classes
     components/                      BaseButton BaseChip BaseCard SegmentedControl PhotoFrame
                                      TrustScore TrustBadge ListingTile TopNav LocationField
@@ -623,7 +624,7 @@ Expected: 5,000 listings. Task 6 captures from this state. (Merging the PR is th
 - [ ] **Step 1: Branch and install**
 
 ```bash
-cd /d/laragon/www/drim-home-fo && git checkout main && git pull --ff-only && git checkout -b feat/phase-b-client
+cd /d/laragon/www/drim-home-fo && git checkout feat/phase-b-client && git status --short
 npm install maplibre-gl@^6.13.0 nuxt-security@^2.6.0
 npm install -D tailwindcss@^4.3.3 @tailwindcss/vite@^4.3.3 vitest@^5.0.3 @nuxt/test-utils@^4.3.3 @vue/test-utils@^2.4.6 happy-dom@^20.0.11 @playwright/test@^1.64.0 typescript vue-tsc
 npx playwright install chromium
@@ -3340,17 +3341,86 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 9: Navigation and filters — `TopNav`, `LocationField`, `FilterBar`, `FilterSheet`
 
 **Files:**
-- Create: `app/utils/search-ui.ts`, `app/components/TopNav.vue`, `LocationField.vue`, `FilterBar.vue`, `FilterSheet.vue`
-- Test: `test/nuxt/filters.test.ts`
+- Create: `app/plugins/primevue.ts`, `app/utils/search-ui.ts`, `app/components/TopNav.vue`, `LocationField.vue`, `FilterBar.vue`, `FilterSheet.vue`
+- Modify: `package.json`, `package-lock.json`
+- Test: `test/unit/licences.test.ts`, `test/nuxt/filters.test.ts`
 
 **Interfaces:**
 - Consumes: `SearchQuery`, `activeFilterCount`, `countQuery`, `toFetchQuery`, `compactQuery`; `NameIndex`, `bedroomsLabel`, `priceChipLabel`, `sortLabel`, `SORT_CHOICES`, `resultHeading`.
 - Produces: from `app/utils/search-ui.ts` — `type FilterGroup = 'property_type' | 'price' | 'bedrooms' | 'amenities' | 'sort'` and `interface Suggestion { label, count, to }` (Task 10 uses it); consumers import them explicitly with `import type { … } from '~/utils/search-ui'`. `<TopNav variant="home|search">` (default slot under the search variant's row); `<LocationField :model-value :neighbourhoods name? @update:model-value>`; `<FilterBar :query :names @open(group: FilterGroup | null) @type(type: MarketType)>`; `<FilterSheet :open :query :property-types :amenities :focus? @close @apply(query: SearchQuery)>`.
+- Produces: PrimeVue installed app-wide in **unstyled** mode by `app/plugins/primevue.ts`; components import `primevue/<name>` where they use it, never globally (Task 14's photo viewer relies on this).
 
-- [ ] **Step 1: Write the failing tests** — `test/nuxt/filters.test.ts`:
+- [ ] **Step 1: Install PrimeVue 4, pinned.** npm's `latest` tag is **5.0.2** — the commercially licensed line, which without a key draws a badge no CSS can hide. A bare `npm install primevue` would pull it.
+
+```bash
+npm install primevue@4.5.5 --save-exact
+node -e "const p=require('primevue/package.json'); console.log(p.name, p.version, p.license)"
+```
+Expected: `primevue 4.5.5 MIT`, and `package.json` lists `"primevue": "4.5.5"` with no caret. Do not install `@primevue/nuxt-module` or `@primeuix/themes`: unstyled mode needs neither, and the module would add `@primevue/forms`, `unplugin-vue-components` and a Nuxt 3 kit for nothing.
+
+- [ ] **Step 2: Guard the licence in CI** — `test/unit/licences.test.ts`:
 
 ```ts
-import { describe, expect, it, vi } from 'vitest'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { describe, expect, it } from 'vitest'
+
+/**
+ * PrimeVue 5 and the @primeuix packages it brings moved to a commercial
+ * licence, and npm's `latest` tag points there — one careless install would
+ * ship it. These checks fail the build first, transitive packages included.
+ */
+const ROOT = fileURLToPath(new URL('../../', import.meta.url))
+const read = (path: string) => JSON.parse(readFileSync(join(ROOT, path), 'utf8'))
+
+interface Installed { name: string, version: string, license: string }
+
+function primePackages(): Installed[] {
+  const found: Installed[] = []
+  const visit = (modules: string): void => {
+    if (!existsSync(modules)) {
+      return
+    }
+    for (const entry of readdirSync(modules)) {
+      const dirs = entry === '@primevue' || entry === '@primeuix'
+        ? readdirSync(join(modules, entry)).map(name => join(modules, entry, name))
+        : entry === 'primevue' ? [join(modules, entry)] : []
+      for (const dir of dirs) {
+        const manifest = join(dir, 'package.json')
+        if (existsSync(manifest)) {
+          const { name, version, license } = JSON.parse(readFileSync(manifest, 'utf8')) as Installed
+          found.push({ name, version, license })
+        }
+        visit(join(dir, 'node_modules'))
+      }
+    }
+  }
+  visit(join(ROOT, 'node_modules'))
+  return found
+}
+
+describe('PrimeVue licence', () => {
+  it('pins PrimeVue to the MIT 4.x line, exactly', () => {
+    expect(read('package.json').dependencies.primevue).toBe('4.5.5')
+    expect(read('node_modules/primevue/package.json').version).toMatch(/^4\./)
+  })
+
+  it('keeps every installed Prime package — transitive ones included — on MIT', () => {
+    const packages = primePackages()
+    expect(packages.length).toBeGreaterThan(1)
+    expect(packages.filter(pkg => pkg.license !== 'MIT')).toEqual([])
+  })
+})
+```
+
+Run `npm run test:unit` — PASS. Prove it: change the pin in `package.json` to `"^4.5.5"`, watch the first test fail; restore.
+
+- [ ] **Step 3: Write the failing tests** — `test/nuxt/filters.test.ts`:
+
+```ts
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { flushPromises } from '@vue/test-utils'
 import { mountSuspended, registerEndpoint } from '@nuxt/test-utils/runtime'
 import FilterBar from '~/components/FilterBar.vue'
 import FilterSheet from '~/components/FilterSheet.vue'
@@ -3385,52 +3455,75 @@ describe('FilterBar', () => {
 describe('FilterSheet', () => {
   const base = { open: true, propertyTypes, amenities, query: { type: 'rent' as const, location_id: MAKEPE } }
 
-  it('opens as a modal dialog', async () => {
-    const sheet = await mountSuspended(FilterSheet, { props: base, attachTo: document.body })
-    expect(sheet.find('dialog').attributes('open')).toBeDefined()
+  // PrimeVue's Dialog teleports to <body>, outside the mounted wrapper: query the document.
+  const dialog = () => document.querySelector<HTMLElement>('[role="dialog"]')
+  const button = (label: string) => [...(dialog()?.querySelectorAll<HTMLButtonElement>('button') ?? [])]
+    .find(element => element.textContent?.trim() === label)
+  const press = async (label: string) => {
+    button(label)!.click()
+    await flushPromises()
+  }
+  const submit = async () => {
+    dialog()!.querySelector('form')!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
+    await flushPromises()
+  }
+  const open = async (props: Record<string, unknown> = base) => {
+    const sheet = await mountSuspended(FilterSheet, { props, attachTo: document.body })
+    await flushPromises()
+    return sheet
+  }
+
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  it('opens as a modal dialog named by its heading', async () => {
+    await open()
+    expect(dialog()?.getAttribute('aria-modal')).toBe('true')
+    expect(dialog()?.getAttribute('aria-labelledby')).toBe('filtersheet-title')
+    expect(document.getElementById('filtersheet-title')?.textContent).toBe('Filtres')
   })
 
   it('applies the chosen type and bedrooms, keeping the location', async () => {
-    const sheet = await mountSuspended(FilterSheet, { props: base, attachTo: document.body })
-    await sheet.findAll('button.chip').find(chip => chip.text() === 'Apartment')!.trigger('click')
-    await sheet.findAll('button.chip').find(chip => chip.text() === '1')!.trigger('click')
-    await sheet.find('form').trigger('submit')
+    const sheet = await open()
+    await press('Apartment')
+    await press('1')
+    await submit()
     expect(sheet.emitted('apply')?.at(-1)).toEqual([{ type: 'rent', location_id: MAKEPE, property_type_id: APT, min_bedrooms: 1, max_bedrooms: 1 }])
   })
 
   it('clears everything except the market and the location', async () => {
-    const sheet = await mountSuspended(FilterSheet, { props: { ...base, query: { ...base.query, amenity_ids: [PARKING], is_furnished: true } }, attachTo: document.body })
-    await sheet.findAll('button').find(button => button.text() === 'Tout effacer')!.trigger('click')
-    await sheet.find('form').trigger('submit')
+    const sheet = await open({ ...base, query: { ...base.query, amenity_ids: [PARKING], is_furnished: true } })
+    await press('Tout effacer')
+    await submit()
     expect(sheet.emitted('apply')?.at(-1)).toEqual([{ type: 'rent', location_id: MAKEPE }])
   })
 
   it('shows the live count for the pending filters, and a neutral label when it is unknown', async () => {
-    vi.useFakeTimers()
     registerEndpoint('/api/listings', () => ({ data: [], meta: { total: 8 } }))
-    const sheet = await mountSuspended(FilterSheet, { props: base, attachTo: document.body })
-    await sheet.findAll('button.chip').find(chip => chip.text() === 'Apartment')!.trigger('click')
-    await vi.advanceTimersByTimeAsync(300)
-    vi.useRealTimers()
-    await vi.waitFor(() => expect(sheet.find('button[type="submit"]').text()).toBe('Voir 8 logements'))
+    await open()
+    expect(button('Voir les résultats')).toBeDefined()
+    await press('Apartment')
+    await vi.waitFor(() => expect(button('Voir 8 logements')).toBeDefined(), { timeout: 2000 })
   })
 
   it('offers "Meublé" only when renting', async () => {
-    const sheet = await mountSuspended(FilterSheet, { props: { ...base, query: { type: 'sale' } }, attachTo: document.body })
-    expect(sheet.findAll('button.chip').map(chip => chip.text())).not.toContain('Meublé')
+    await open({ ...base, query: { type: 'sale' } })
+    expect(button('Meublé')).toBeUndefined()
   })
 
-  it('reports Escape and backdrop closes to its parent', async () => {
-    const sheet = await mountSuspended(FilterSheet, { props: base, attachTo: document.body })
-    sheet.find('dialog').element.dispatchEvent(new Event('close'))
+  it('reports a close to its parent', async () => {
+    const sheet = await open()
+    dialog()!.querySelector<HTMLButtonElement>('[aria-label="Fermer les filtres"]')!.click()
+    await flushPromises()
     expect(sheet.emitted('close')).toBeTruthy()
   })
 })
 ```
 
-- [ ] **Step 2: Run `npm run test:nuxt` — FAIL.**
+- [ ] **Step 4: Run `npm run test:nuxt` — FAIL.**
 
-- [ ] **Step 3: Implement.**
+- [ ] **Step 5: Implement.**
 
 `app/utils/search-ui.ts`:
 ```ts
@@ -3571,18 +3664,36 @@ const count = computed(() => activeFilterCount(props.query))
 </style>
 ```
 
+`app/plugins/primevue.ts`:
+```ts
+import PrimeVue from 'primevue/config'
+
+/**
+ * PrimeVue 4.5.5 (MIT), unstyled: it supplies behaviour — focus containment,
+ * Escape, scroll locking, focus return — and every pixel comes from our tokens
+ * through pass-through classes. Components are imported where they are used,
+ * never registered globally. Pinned exactly: npm's `latest` is the
+ * commercially licensed 5.x (test/unit/licences.test.ts).
+ */
+export default defineNuxtPlugin((nuxtApp) => {
+  nuxtApp.vueApp.use(PrimeVue, { unstyled: true })
+})
+```
+
 `app/components/FilterSheet.vue`:
 ```vue
 <script setup lang="ts">
+import Dialog from 'primevue/dialog'
 import type { AmenityCategory, ListingPage, PropertyType } from '#shared/types/api'
 import type { SearchQuery } from '#shared/utils/search-query'
 import type { FilterGroup } from '~/utils/search-ui'
 
 /**
- * The filter sheet: a native modal dialog. `showModal()` gives focus
- * containment, Escape and an inert page behind it from the platform
- * (drim-home-fo#9). Filters are pending until "Voir …" applies them; the
- * button states how many results that will give, so the sheet never sends
+ * The filter sheet: PrimeVue's Dialog, unstyled and headless (`#container`).
+ * PrimeVue brings the behaviour — focus containment, Escape, a dismissable
+ * mask, scroll locking and focus returned to the opener — while the markup
+ * and every pixel stay ours. Filters are pending until "Voir …" applies them;
+ * the button states how many results that will give, so the sheet never sends
  * anyone to an empty page by surprise.
  */
 const props = withDefaults(defineProps<{
@@ -3603,7 +3714,15 @@ const BEDROOMS = [
   { label: '4+', min: 4, max: undefined },
 ] as const
 
-const dialog = ref<HTMLDialogElement | null>(null)
+const visible = computed({
+  get: () => props.open,
+  set: (value: boolean) => {
+    if (!value) {
+      emit('close')
+    }
+  },
+})
+const body = ref<HTMLFormElement | null>(null)
 const pending = ref<SearchQuery>({ ...props.query })
 const count = ref<number | null>(null)
 const allAmenities = computed(() => props.amenities.flatMap(category => category.amenities))
@@ -3613,36 +3732,24 @@ const activeLabel = computed(() => {
 })
 const applyLabel = computed(() => count.value === null ? 'Voir les résultats' : `Voir ${resultHeading(count.value, pending.value.type)}`)
 
-function show(): void {
-  const element = dialog.value
-  if (element === null || element.open) {
-    return
-  }
-  // Safari before 15.4 has no showModal: fall back to a plain open dialog.
-  if (typeof element.showModal === 'function') {
-    element.showModal()
-  } else {
-    element.setAttribute('open', '')
-  }
-  if (props.focus !== null) {
-    element.querySelector<HTMLElement>(`[data-group="${props.focus}"] button, [data-group="${props.focus}"] input`)?.focus()
-  }
-}
-
 watch(() => props.open, (open) => {
   if (open) {
     pending.value = { ...props.query }
-    show()
-  } else if (dialog.value?.open) {
-    dialog.value.close()
-  }
-}, { flush: 'post' })
-
-onMounted(() => {
-  if (props.open) {
-    show()
   }
 })
+
+/**
+ * A headless Dialog gets no initial focus from PrimeVue, so the sheet places
+ * it: on the group a chip asked for, else the first control. Deferred one tick
+ * on purpose — the Dialog records the opener, to give focus back on close,
+ * just after emitting `show`; focusing synchronously here would overwrite it.
+ */
+function onShow(): void {
+  void nextTick(() => {
+    const scope = props.focus === null ? body.value : body.value?.querySelector(`[data-group="${props.focus}"]`)
+    scope?.querySelector<HTMLElement>('button, input')?.focus()
+  })
+}
 
 let timer: ReturnType<typeof setTimeout> | undefined
 watch(pending, () => {
@@ -3696,79 +3803,88 @@ function clearAll(): void {
 function apply(): void {
   emit('apply', compactQuery(pending.value))
 }
-
-function onBackdrop(event: MouseEvent): void {
-  if (event.target === dialog.value) {
-    dialog.value?.close()
-  }
-}
 </script>
 
 <template>
-  <dialog ref="dialog" class="filtersheet" aria-labelledby="filtersheet-title" @close="emit('close')" @click="onBackdrop">
-    <form class="filtersheet__body" @submit.prevent="apply">
-      <span class="filtersheet__grip" aria-hidden="true" />
-      <div class="row-between">
-        <h2 id="filtersheet-title">Filtres</h2>
-        <span class="meta">{{ activeLabel }}</span>
-        <BaseButton variant="ghost" aria-label="Fermer les filtres" @click="dialog?.close()">✕</BaseButton>
-      </div>
-
-      <fieldset class="fgroup" data-group="property_type">
-        <legend class="fgroup__label">Type de bien</legend>
-        <div class="chips">
-          <BaseChip v-for="type in propertyTypes" :key="type.id" toggle :active="pending.property_type_id === type.id" @click="toggleType(type.id)">{{ type.name }}</BaseChip>
+  <Dialog
+    v-model:visible="visible"
+    modal
+    dismissable-mask
+    block-scroll
+    :draggable="false"
+    aria-labelledby="filtersheet-title"
+    :pt="{ mask: { class: 'filtersheet-mask' }, root: { class: 'filtersheet' } }"
+    @show="onShow"
+  >
+    <template #container="{ closeCallback }">
+      <form ref="body" class="filtersheet__body" @submit.prevent="apply">
+        <span class="filtersheet__grip" aria-hidden="true" />
+        <div class="row-between">
+          <h2 id="filtersheet-title">Filtres</h2>
+          <span class="meta">{{ activeLabel }}</span>
+          <BaseButton variant="ghost" aria-label="Fermer les filtres" @click="closeCallback">✕</BaseButton>
         </div>
-      </fieldset>
 
-      <fieldset class="fgroup" data-group="price">
-        <legend class="fgroup__label">{{ pending.type === 'rent' ? 'Prix par mois' : 'Prix' }}</legend>
-        <div class="range">
-          <label class="input"><span class="visually-hidden">Prix minimum, en FCFA</span>
-            <input type="number" inputmode="numeric" min="0" step="5000" placeholder="Minimum" :value="pending.min_price ?? ''" @input="setPrice('min_price', $event)">
-          </label>
-          <span class="meta">à</span>
-          <label class="input"><span class="visually-hidden">Prix maximum, en FCFA</span>
-            <input type="number" inputmode="numeric" min="0" step="5000" placeholder="Maximum" :value="pending.max_price ?? ''" @input="setPrice('max_price', $event)">
-          </label>
+        <fieldset class="fgroup" data-group="property_type">
+          <legend class="fgroup__label">Type de bien</legend>
+          <div class="chips">
+            <BaseChip v-for="type in propertyTypes" :key="type.id" toggle :active="pending.property_type_id === type.id" @click="toggleType(type.id)">{{ type.name }}</BaseChip>
+          </div>
+        </fieldset>
+
+        <fieldset class="fgroup" data-group="price">
+          <legend class="fgroup__label">{{ pending.type === 'rent' ? 'Prix par mois' : 'Prix' }}</legend>
+          <div class="range">
+            <label class="input"><span class="visually-hidden">Prix minimum, en FCFA</span>
+              <input type="number" inputmode="numeric" min="0" step="5000" placeholder="Minimum" :value="pending.min_price ?? ''" @input="setPrice('min_price', $event)">
+            </label>
+            <span class="meta">à</span>
+            <label class="input"><span class="visually-hidden">Prix maximum, en FCFA</span>
+              <input type="number" inputmode="numeric" min="0" step="5000" placeholder="Maximum" :value="pending.max_price ?? ''" @input="setPrice('max_price', $event)">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fgroup" data-group="bedrooms">
+          <legend class="fgroup__label">Chambres</legend>
+          <div class="chips">
+            <BaseChip v-for="choice in BEDROOMS" :key="choice.label" toggle :active="pending.min_bedrooms === choice.min && pending.max_bedrooms === choice.max" @click="chooseBedrooms(choice)">{{ choice.label }}</BaseChip>
+          </div>
+        </fieldset>
+
+        <fieldset class="fgroup" data-group="amenities">
+          <legend class="fgroup__label">Équipements</legend>
+          <div class="chips">
+            <BaseChip v-if="pending.type === 'rent'" toggle :active="pending.is_furnished === true" @click="toggleFurnished">Meublé</BaseChip>
+            <BaseChip v-for="amenity in allAmenities" :key="amenity.id" toggle :active="pending.amenity_ids?.includes(amenity.id) ?? false" @click="toggleAmenity(amenity.id)">{{ amenity.name }}</BaseChip>
+          </div>
+        </fieldset>
+
+        <fieldset class="fgroup" data-group="sort">
+          <legend class="fgroup__label">Trier par</legend>
+          <div class="chips">
+            <BaseChip v-for="choice in SORT_CHOICES" :key="choice.value" toggle :active="sortLabel(pending) === choice.label" @click="chooseSort(choice)">{{ choice.label }}</BaseChip>
+          </div>
+        </fieldset>
+
+        <hr class="hairline">
+        <div class="sheet-actions">
+          <BaseButton variant="ghost" @click="clearAll">Tout effacer</BaseButton>
+          <BaseButton variant="primary" type="submit">{{ applyLabel }}</BaseButton>
         </div>
-      </fieldset>
-
-      <fieldset class="fgroup" data-group="bedrooms">
-        <legend class="fgroup__label">Chambres</legend>
-        <div class="chips">
-          <BaseChip v-for="choice in BEDROOMS" :key="choice.label" toggle :active="pending.min_bedrooms === choice.min && pending.max_bedrooms === choice.max" @click="chooseBedrooms(choice)">{{ choice.label }}</BaseChip>
-        </div>
-      </fieldset>
-
-      <fieldset class="fgroup" data-group="amenities">
-        <legend class="fgroup__label">Équipements</legend>
-        <div class="chips">
-          <BaseChip v-if="pending.type === 'rent'" toggle :active="pending.is_furnished === true" @click="toggleFurnished">Meublé</BaseChip>
-          <BaseChip v-for="amenity in allAmenities" :key="amenity.id" toggle :active="pending.amenity_ids?.includes(amenity.id) ?? false" @click="toggleAmenity(amenity.id)">{{ amenity.name }}</BaseChip>
-        </div>
-      </fieldset>
-
-      <fieldset class="fgroup" data-group="sort">
-        <legend class="fgroup__label">Trier par</legend>
-        <div class="chips">
-          <BaseChip v-for="choice in SORT_CHOICES" :key="choice.value" toggle :active="sortLabel(pending) === choice.label" @click="chooseSort(choice)">{{ choice.label }}</BaseChip>
-        </div>
-      </fieldset>
-
-      <hr class="hairline">
-      <div class="sheet-actions">
-        <BaseButton variant="ghost" @click="clearAll">Tout effacer</BaseButton>
-        <BaseButton variant="primary" type="submit">{{ applyLabel }}</BaseButton>
-      </div>
-    </form>
-  </dialog>
+      </form>
+    </template>
+  </Dialog>
 </template>
 
+<style>
+/* Not scoped: PrimeVue renders the mask and the panel itself, teleported to <body>. */
+.filtersheet-mask{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;background:color-mix(in srgb,var(--color-ink) 45%,transparent)}
+.filtersheet{display:flex;flex-direction:column;width:100%;max-width:640px;max-height:min(86vh,860px);border-radius:var(--radius-card) var(--radius-card) 0 0;background:var(--color-surface);color:var(--color-ink);box-shadow:var(--shadow-overlay)}
+</style>
+
 <style scoped>
-.filtersheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:640px;max-height:min(86vh,860px);padding:0;border:0;border-radius:var(--radius-card) var(--radius-card) 0 0;background:var(--color-surface);color:var(--color-ink);box-shadow:var(--shadow-overlay)}
-.filtersheet::backdrop{background:color-mix(in srgb,var(--color-ink) 45%,transparent)}
-.filtersheet__body{display:grid;gap:var(--space-4);max-height:inherit;overflow:auto;padding:var(--space-4) var(--space-4) 0}
+.filtersheet__body{display:grid;gap:var(--space-4);min-height:0;overflow:auto;padding:var(--space-4) var(--space-4) 0}
 .filtersheet__grip{width:36px;height:4px;border-radius:var(--radius-chip);background:var(--color-hairline);justify-self:center}
 .fgroup{display:grid;gap:var(--space-2);margin:0;padding:0;border:0;min-inline-size:0}
 .fgroup__label{padding:0;font-weight:600;font-size:var(--text-sm)}
@@ -3779,13 +3895,13 @@ function onBackdrop(event: MouseEvent): void {
 </style>
 ```
 
-- [ ] **Step 4: Run `npm run test:nuxt` — PASS.** If happy-dom lacks `showModal`, the fallback path sets `open` and the test still holds. Prove: remove the location from `clearAll()` and watch the "clears everything except" test fail; restore.
+- [ ] **Step 6: Run `npm run test:nuxt` — PASS.** The Dialog teleports to `<body>`, which is why the sheet's tests query `document` rather than the wrapper; the Escape key and focus return are proven in the browser (Task 13). Prove: remove the location from `clearAll()` and watch the "clears everything except" test fail; restore.
 
-- [ ] **Step 5: Commit**
+- [ ] **Step 7: Commit**
 
 ```bash
-git add app test/nuxt/filters.test.ts
-git commit -m "feat(search): top navigation, location field, filter bar and native filter sheet
+git add app package.json package-lock.json test/unit/licences.test.ts test/nuxt/filters.test.ts
+git commit -m "feat(search): top navigation, location field, filter bar and a PrimeVue filter sheet
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
@@ -4798,7 +4914,7 @@ const alertTo = computed(() => `/connexion?redirect=${encodeURIComponent(route.f
 </style>
 ```
 
-- [ ] **Step 4: Build and run the browser tests — PASS.** Two known ways this can go wrong, both worth checking before reaching for a workaround: if the empty-state counts do not appear after a client-side navigation, the `useAsyncData` getter key is not re-running — check the installed Nuxt docs for reactive keys and add `watch: [query]` if needed; if focus does not return to the "Filtres" button after Escape, the dialog was opened without `showModal()` (the fallback path) — the browser test proves the real path.
+- [ ] **Step 4: Build and run the browser tests — PASS.** Two known ways this can go wrong, both worth checking before reaching for a workaround: if the empty-state counts do not appear after a client-side navigation, the `useAsyncData` getter key is not re-running — check the installed Nuxt docs for reactive keys and add `watch: [query]` if needed; if focus does not return to the "Filtres" button after Escape, something in `FilterSheet`'s `onShow` focused synchronously — PrimeVue records the focus-return target just after emitting `show` (see the comment there).
 
 - [ ] **Step 5: Commit**
 
@@ -4819,6 +4935,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 **Interfaces:**
 - Consumes: `formatPrice`, `formatAmount`, `formatArea`, `availabilityLabel`, `agentDisplayName`, `imagesOf`, `PhotoFrame`, `TrustScore`, `TrustBadge`, `BaseCard`, `BaseChip`, `TopNav`, `LocationField`.
+- Consumes: PrimeVue's `Dialog`, installed unstyled in Task 9.
 - Produces: `<PhotoDialog :open :images :title @close>`.
 
 - [ ] **Step 1: Write the failing browser tests** — `test/browser/listing.spec.ts`:
@@ -4889,47 +5006,65 @@ test('an unknown listing is a French 404, not a server error', async ({ page }) 
 
 ```vue
 <script setup lang="ts">
+import Dialog from 'primevue/dialog'
 import type { Media } from '#shared/types/api'
 
-/** Every photo of a listing, stacked, in a native modal dialog. */
+/**
+ * Every photo of a listing, stacked, in PrimeVue's Dialog — unstyled and
+ * headless, like the filter sheet. Focus lands on the close button and goes
+ * back to "Voir les … photos" when the viewer closes.
+ */
 const props = defineProps<{ open: boolean, images: Media[], title: string }>()
 const emit = defineEmits<{ close: [] }>()
-const dialog = ref<HTMLDialogElement | null>(null)
+const head = ref<HTMLElement | null>(null)
 
-watch(() => props.open, (open) => {
-  const element = dialog.value
-  if (element === null) {
-    return
-  }
-  if (open && !element.open) {
-    if (typeof element.showModal === 'function') {
-      element.showModal()
-    } else {
-      element.setAttribute('open', '')
+const visible = computed({
+  get: () => props.open,
+  set: (value: boolean) => {
+    if (!value) {
+      emit('close')
     }
-  } else if (!open && element.open) {
-    element.close()
-  }
-}, { flush: 'post' })
+  },
+})
+
+/** Deferred one tick so PrimeVue records the opener first (see FilterSheet.vue). */
+function onShow(): void {
+  void nextTick(() => head.value?.querySelector<HTMLElement>('button')?.focus())
+}
 </script>
 
 <template>
-  <dialog ref="dialog" class="photodialog" :aria-label="`Photos — ${title}`" @close="emit('close')">
-    <div class="photodialog__head">
-      <b>{{ images.length }} photos</b>
-      <BaseButton variant="ghost" aria-label="Fermer les photos" @click="dialog?.close()">✕</BaseButton>
-    </div>
-    <div class="photodialog__list">
-      <PhotoFrame v-for="image in images" :key="image.id" :media="image" sizes="(min-width: 960px) 928px, 100vw" />
-    </div>
-  </dialog>
+  <Dialog
+    v-model:visible="visible"
+    modal
+    dismissable-mask
+    block-scroll
+    :draggable="false"
+    :aria-label="`Photos — ${title}`"
+    :pt="{ mask: { class: 'photodialog-mask' }, root: { class: 'photodialog' } }"
+    @show="onShow"
+  >
+    <template #container="{ closeCallback }">
+      <div ref="head" class="photodialog__head">
+        <b>{{ images.length }} photos</b>
+        <BaseButton variant="ghost" aria-label="Fermer les photos" @click="closeCallback">✕</BaseButton>
+      </div>
+      <div class="photodialog__list">
+        <PhotoFrame v-for="image in images" :key="image.id" :media="image" sizes="(min-width: 960px) 928px, 100vw" />
+      </div>
+    </template>
+  </Dialog>
 </template>
 
+<style>
+/* Not scoped: PrimeVue renders the mask and the panel itself, teleported to <body>. */
+.photodialog-mask{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:var(--space-4);background:color-mix(in srgb,var(--color-ink) 70%,transparent)}
+.photodialog{display:flex;flex-direction:column;width:min(960px,100%);max-height:92vh;border-radius:var(--radius-card);background:var(--color-surface);color:var(--color-ink);box-shadow:var(--shadow-overlay);overflow:hidden}
+</style>
+
 <style scoped>
-.photodialog{width:min(960px,100%);max-height:92vh;padding:0;border:0;border-radius:var(--radius-card);background:var(--color-surface);color:var(--color-ink);box-shadow:var(--shadow-overlay);overflow:auto}
-.photodialog::backdrop{background:color-mix(in srgb,var(--color-ink) 70%,transparent)}
-.photodialog__head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:var(--space-2) var(--space-4);background:var(--color-surface);border-bottom:1px solid var(--color-hairline)}
-.photodialog__list{display:grid;gap:var(--space-2);padding:var(--space-4)}
+.photodialog__head{display:flex;justify-content:space-between;align-items:center;padding:var(--space-2) var(--space-4);border-bottom:1px solid var(--color-hairline)}
+.photodialog__list{display:grid;gap:var(--space-2);min-height:0;overflow:auto;padding:var(--space-4)}
 </style>
 ```
 
@@ -5393,12 +5528,12 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
   - **The design system** — tokens live in `app/assets/css/main.css` and are a verbatim copy of `design/mockups/hifi-review.html` (held by `test/unit/tokens.test.ts`); warm shell, terracotta for the one primary action, **teal reserved for trust**, structure by hairlines with one overlay shadow, Montserrat + Fraunces self-hosted, 44 px targets, viewport media queries for pages. No logo work is in scope.
   - **Architecture** — pages fetch only `/api/*` server routes; Phase B routes read `fixtures/` through `server/utils/fixtures.ts`; at integration only route bodies change. `shared/utils/search-query.ts` is the single search model (URL, route query, fixture key) and must keep no value imports. `formatPrice()` is the only place a price unit is decided.
   - **Commands** — `dev`, `build`, `typecheck`, `test:unit`, `test:nuxt`, `test:api`, `test:browser` (build first), `fixtures:capture` / `fixtures:check` (backend reset first), `verify:mockups`; `REVIEW_SCREENS=1` for review screenshots. Run builds from Bash, not PowerShell.
-  - **Rules** — no PrimeVue without approval (drim-home-fo#9); no new dependency without approval; French copy with `’`; every identified issue becomes a GitHub issue immediately; prove each test by breaking the code it protects.
+  - **Rules** — PrimeVue **4.5.5 only**, pinned exactly — never 5.x, which is commercially licensed and is npm's `latest` — used unstyled, imported where used, with behaviour from PrimeVue and every pixel from our tokens through pass-through; no new dependency without approval; French copy with `’`; every identified issue becomes a GitHub issue immediately; prove each test by breaking the code it protects.
   - **References** — the two specs, this plan, the mockup and its gates.
 
 - [ ] **Step 2: README.** Add a "Running the app" section: prerequisites (Node 24; the backend checked out at `D:\laragon\www\drim-home` only for fixture capture), `npm install`, `npm run dev`, the test commands, and "Regenerating fixtures": reset the backend (`php artisan migrate:fresh --seed && php artisan demo:seed`), then `npm run fixtures:capture`; `npm run fixtures:check` must report no difference.
 
-- [ ] **Step 3: Correct the spec (drim-home-fo#8).** In "Query pass on the public feed path", change "`per_page` is capped at 100" to "`per_page` is capped at 50 (`SearchListingRequest`)". Under "Stage 3 → Components", add one line: "Implementation deviations are recorded in drim-home-fo#9 (native dialog and select instead of PrimeVue; the +N strip cell; no Surface chip yet)."
+- [ ] **Step 3: Correct the spec (drim-home-fo#8).** In "Query pass on the public feed path", change "`per_page` is capped at 100" to "`per_page` is capped at 50 (`SearchListingRequest`)". Under "Stage 3 → Components", add one line: "Implementation deviations are recorded in drim-home-fo#9 (PrimeVue 4.5.5 unstyled `Dialog`, also used for the photo viewer; a native select for the neighbourhood field; the +N strip cell; no Surface chip yet)."
 
 - [ ] **Step 4: Full verification, in order, from Bash**
 
@@ -5429,4 +5564,4 @@ git commit -m "docs: rewrite CLAUDE.md for the approved product, document the ap
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
 
-- [ ] **Step 6: Hand over for the look review.** The branch is ready for the finishing step. The PR body (when the user chooses a PR) closes, **one keyword per line**: `Closes #2`, `Closes #4`, `Closes #6`, `Closes #8`. drim-home-fo#9 closes when the user signs off the deviations; drim-home-fo#3 stays open for the launch map decision. Spec success criterion 6 — the user approves the look on the running application — is the final gate: start `npm run dev`, share `review-screens/`, and record the verdict.
+- [ ] **Step 6: Hand over for the look review.** The branch is ready for the finishing step. The PR body (when the user chooses a PR) closes, **one keyword per line**: `Closes #2`, `Closes #4`, `Closes #6`, `Closes #8`. drim-home-fo#9 is already closed (deviations signed off 2026-10-10); drim-home-fo#3 stays open for the launch map decision. Spec success criterion 6 — the user approves the look on the running application — is the final gate: start `npm run dev`, share `review-screens/`, and record the verdict.
