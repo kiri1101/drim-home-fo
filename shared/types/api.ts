@@ -128,7 +128,8 @@ export interface LocationNode {
   lat: string | null
   lng: string | null
   listing_count: number
-  children: LocationNode[]
+  /** Absent on neighbourhood leaves: the API omits the key (drim-home issue #199). */
+  children?: LocationNode[]
 }
 
 export interface DataEnvelope<T> { data: T }

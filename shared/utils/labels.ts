@@ -13,7 +13,7 @@ export function buildNameIndex(tree: LocationNode[], types: PropertyType[], cate
   const locations = new Map<string, string>()
   const walk = (nodes: LocationNode[]): void => nodes.forEach((node) => {
     locations.set(node.id, node.name)
-    walk(node.children)
+    walk(node.children ?? [])
   })
   walk(tree)
   return {

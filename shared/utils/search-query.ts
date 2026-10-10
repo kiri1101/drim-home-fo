@@ -293,7 +293,7 @@ export function findLocation(tree: LocationNode[], id: string, parent: LocationN
     if (node.id === id) {
       return { node, parent }
     }
-    const found = findLocation(node.children, id, node)
+    const found = findLocation(node.children ?? [], id, node)
     if (found !== null) {
       return found
     }
@@ -315,7 +315,7 @@ export function nearestSiblings(tree: LocationNode[], id: string, limit = 3): Lo
     return []
   }
   const origin = found.node
-  return found.parent.children
+  return (found.parent.children ?? [])
     .filter(node => node.id !== id && node.lat !== null && node.lng !== null)
     .map(node => ({ node, distance: distanceKm(origin, node) }))
     .sort((a, b) => a.distance - b.distance || a.node.name.localeCompare(b.node.name, 'fr'))
@@ -324,7 +324,7 @@ export function nearestSiblings(tree: LocationNode[], id: string, limit = 3): Lo
 }
 
 export function neighbourhoods(tree: LocationNode[]): LocationNode[] {
-  return tree.flatMap(node => node.type === 'neighborhood' ? [node] : neighbourhoods(node.children))
+  return tree.flatMap(node => node.type === 'neighborhood' ? [node] : neighbourhoods(node.children ?? []))
 }
 
 /** The home page's neighbourhood chips: most listings first, then by name. */

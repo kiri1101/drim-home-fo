@@ -8,7 +8,7 @@ import { relaxationsOf, type SearchQuery } from '../../shared/utils/search-query
 
 const names = buildNameIndex(
   [{ id: 'dla', name: 'Douala', type: 'city', lat: null, lng: null, listing_count: 1, children: [
-    { id: 'bonapriso', name: 'Bonapriso', type: 'neighborhood', lat: '4.02', lng: '9.69', listing_count: 1, children: [] },
+    { id: 'bonapriso', name: 'Bonapriso', type: 'neighborhood', lat: '4.02', lng: '9.69', listing_count: 1 },
   ] }],
   [{ id: 'apt', name: 'Apartment', description: null }],
   [{ id: 'cat', name: 'Luxury', amenities: [{ id: 'park', name: 'Parking' }] }],

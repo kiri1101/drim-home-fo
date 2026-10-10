@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { LocationNode } from '../../shared/types/api'
 import {
-  activeFilterCount, compactQuery, countQuery, fixtureKeys, nearestSiblings, parseSearchQuery, relaxationsOf,
+  activeFilterCount, compactQuery, countQuery, findLocation, fixtureKeys, nearestSiblings, parseSearchQuery, relaxationsOf,
   toApiQuery, toFetchQuery, toMapQuery, toRouteQuery, topNeighbourhoods, widenPrice,
 } from '../../shared/utils/search-query'
 
@@ -133,7 +133,7 @@ describe('counts and relaxations', () => {
 
 describe('the location tree', () => {
   const hood = (name: string, lat: string, lng: string, count: number): LocationNode =>
-    ({ id: name, name, type: 'neighborhood', lat, lng, listing_count: count, children: [] })
+    ({ id: name, name, type: 'neighborhood', lat, lng, listing_count: count })
   const tree: LocationNode[] = [{
     id: 'cm', name: 'Cameroon', type: 'country', lat: null, lng: null, listing_count: 9, children: [{
       id: 'dla', name: 'Douala', type: 'city', lat: '4.05', lng: '9.76', listing_count: 9, children: [
@@ -146,6 +146,10 @@ describe('the location tree', () => {
 
   it('finds the nearest sibling neighbourhoods, nearest first', () => {
     expect(nearestSiblings(tree, 'Bonapriso', 3).map(n => n.name)).toEqual(['Bonanjo', 'New Bell', 'Akwa'])
+  })
+
+  it('finds a location past leaves that omit children', () => {
+    expect(findLocation(tree, 'Makepe')?.node.name).toBe('Makepe')
   })
 
   it('returns no siblings for an unknown location', () => {
