@@ -37,7 +37,7 @@ test('with JavaScript, the form sends only the chosen filters', async ({ page })
   await expect(page).toHaveURL(new RegExp(`location_id=${locationId('Makepe')}`))
   await expect(page).toHaveURL(/type=rent/)
   await expect(page).not.toHaveURL(/property_type_id=|max_price=/)
-  // Task 13 adds the results heading once /recherche exists.
+  await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText(/^196\slogements$/)
 })
 
 test('the form carries a type, a budget and the buying market', async ({ page }) => {

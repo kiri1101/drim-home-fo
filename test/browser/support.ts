@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import type { Page } from '@playwright/test'
 import type { ListingPage, LocationNode, PropertyType } from '../../shared/types/api'
 import { neighbourhoods, toRouteQuery, type SearchQuery } from '../../shared/utils/search-query'
 
@@ -37,4 +38,11 @@ export function searchPath(query: SearchQuery): string {
 
 export const EMPTY_SEARCH: SearchQuery = {
   type: 'rent', location_id: locationId('Bonapriso'), min_bedrooms: 2, max_bedrooms: 2, is_furnished: true, max_price: 60000,
+}
+
+/** A blank local map style, so no browser test depends on the real tile server. */
+export const BLANK_MAP_STYLE = { version: 8, sources: {}, layers: [{ id: 'paper', type: 'background', paint: { 'background-color': '#F2EDE5' } }] }
+
+export async function stubMapStyle(page: Page, style: object = BLANK_MAP_STYLE): Promise<void> {
+  await page.route('**/styles/positron', route => route.fulfill({ json: style }))
 }
