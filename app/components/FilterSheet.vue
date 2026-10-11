@@ -104,7 +104,8 @@ function toggleFurnished(): void {
 
 function setPrice(field: 'min_price' | 'max_price', event: Event): void {
   const raw = (event.target as HTMLInputElement).value
-  pending.value[field] = raw === '' ? undefined : Number(raw)
+  const value = Number(raw)
+  pending.value[field] = raw === '' || !Number.isFinite(value) || value < 0 ? undefined : value
 }
 
 function chooseSort(choice: (typeof SORT_CHOICES)[number]): void {
@@ -133,7 +134,7 @@ function apply(): void {
     @show="onShow"
   >
     <template #container="{ closeCallback }">
-      <form ref="body" class="filtersheet__body" @submit.prevent="apply">
+      <form ref="body" class="filtersheet__body" novalidate @submit.prevent="apply">
         <span class="filtersheet__grip" aria-hidden="true" />
         <div class="row-between">
           <h2 id="filtersheet-title">Filtres</h2>

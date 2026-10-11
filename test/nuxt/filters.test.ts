@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { createError, getQuery } from 'h3'
 import { flushPromises } from '@vue/test-utils'
 import { mountSuspended, registerEndpoint } from '@nuxt/test-utils/runtime'
 import FilterBar from '~/components/FilterBar.vue'
@@ -79,11 +80,52 @@ describe('FilterSheet', () => {
   })
 
   it('shows the live count for the pending filters, and a neutral label when it is unknown', async () => {
-    registerEndpoint('/api/listings', () => ({ data: [], meta: { total: 8 } }))
+    registerEndpoint('/api/listings', (event) => {
+      const query = getQuery(event)
+      if (query.property_type_id !== APT || query.per_page !== '1' || query.location_id !== MAKEPE) {
+        throw createError({ statusCode: 404 })
+      }
+      return { data: [], meta: { total: 8 } }
+    })
     await open()
     expect(button('Voir les résultats')).toBeDefined()
     await press('Apartment')
     await vi.waitFor(() => expect(button('Voir 8 logements')).toBeDefined(), { timeout: 2000 })
+  })
+
+  it('words the live count for a sale', async () => {
+    registerEndpoint('/api/listings', (event) => {
+      const query = getQuery(event)
+      if (query.type !== 'sale' || query.per_page !== '1' || query.property_type_id !== APT) {
+        throw createError({ statusCode: 404 })
+      }
+      return { data: [], meta: { total: 3 } }
+    })
+    await open({ ...base, query: { type: 'sale' } })
+    await press('Apartment')
+    await vi.waitFor(() => expect(button('Voir 3 biens à vendre')).toBeDefined(), { timeout: 2000 })
+  })
+
+  const typeInto = async (label: string, value: string) => {
+    const input = dialog()!.querySelector<HTMLInputElement>(`label:has(.visually-hidden) input[placeholder="${label}"]`)!
+    input.value = value
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+    await flushPromises()
+  }
+
+  it('accepts any typed price', async () => {
+    const sheet = await open()
+    expect(dialog()!.querySelector('form')!.hasAttribute('novalidate')).toBe(true)
+    await typeInto('Maximum', '42500')
+    await submit()
+    expect(sheet.emitted('apply')?.at(-1)).toEqual([{ type: 'rent', location_id: MAKEPE, max_price: 42500 }])
+  })
+
+  it('ignores a negative price', async () => {
+    const sheet = await open()
+    await typeInto('Minimum', '-5')
+    await submit()
+    expect(sheet.emitted('apply')?.at(-1)).toEqual([{ type: 'rent', location_id: MAKEPE }])
   })
 
   it('offers "Meublé" only when renting', async () => {
