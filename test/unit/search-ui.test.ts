@@ -16,6 +16,10 @@ describe('bestRelaxations', () => {
     expect(bestRelaxations([suggestion('a', 9), suggestion('b', 5), suggestion('c', 3)]).map(item => item.count)).toEqual([9, 5])
   })
 
+  it('keeps the best two, wherever they are', () => {
+    expect(bestRelaxations([suggestion('a', 3), suggestion('b', 9), suggestion('c', 5)]).map(item => item.count)).toEqual([9, 5])
+  })
+
   it('keeps the input order for a tie', () => {
     expect(bestRelaxations([suggestion('first', 5), suggestion('second', 5), suggestion('third', 5)], 3).map(item => item.label)).toEqual(['first', 'second', 'third'])
   })

@@ -12,7 +12,7 @@ export const firstRentListingOnPage2 = read<ListingPage>('listings/index/rent.p2
 export const firstSaleListing = read<ListingPage>('listings/index/sale.p1.json').data[0]
 export const amenityId = read<{ data: AmenityCategory[] }>('amenities.json').data[0]?.amenities[0]?.id ?? ''
 
-/** A pin of the rent map that is on no page of the rent feed: it can only come from the map endpoint. */
+/** A pin of the rent map that is not on the first page of the rent feed: it can only come from the map endpoint. */
 export const pinOnlyId = ((): string => {
   const onFirstPage = new Set(read<ListingPage>('listings/index/rent.p1.json').data.map(listing => listing.id))
   const id = read<MapResponse>('listings/map/rent.json').data.find(pin => !onFirstPage.has(pin.id))?.id
@@ -58,9 +58,9 @@ export const EMPTY_SEARCH: SearchQuery = {
 }
 
 /**
- * A local map style that needs the worker: one GeoJSON source and a layer
- * drawn from it. A style with no sources never talks to the worker, which is
- * how a missing worker file once went unnoticed.
+ * A local stub style: one shape on a plain ground, so no test depends on the
+ * real tile server. It does not guard the worker: every map starts its worker
+ * whatever its style, so the worker tests in `search.spec.ts` do that.
  */
 export const STUB_MAP_STYLE = {
   version: 8,

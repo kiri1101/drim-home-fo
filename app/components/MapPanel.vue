@@ -16,8 +16,9 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
  *
  * MapLibre finds its worker with a `new URL()` that the bundler cannot see, so
  * the build would not ship it: the worker file is imported as an asset URL and
- * handed over explicitly. Sources are parsed in the worker, so without it the
- * map never fires `load` and draws no pins.
+ * handed over explicitly. Without it the worker request 404s and tile parsing
+ * has nowhere to run off the main thread. `search.spec.ts` checks that the
+ * worker is served and that it runs.
  */
 const props = defineProps<{ pins: MapPin[], center: [number, number], zoom: number, pinsUnavailable?: boolean }>()
 const emit = defineEmits<{ select: [id: string] }>()

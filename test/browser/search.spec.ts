@@ -10,7 +10,7 @@ const pushRoute = (page: Page, path: string) => page.evaluate((to) => {
   return app.$router.push(to)
 }, path)
 
-// Never depend on the real tile server: every test gets a blank local style.
+// Never depend on the real tile server: every test gets a local stub style.
 // A test that needs another answer adds its own route, which takes precedence.
 test.beforeEach(async ({ page }) => {
   await stubMapStyle(page)
@@ -203,6 +203,15 @@ test('the map’s worker file is served as JavaScript', async ({ page }) => {
   const response = await worker
   expect(response.status()).toBe(200)
   expect(response.headers()['content-type']).toMatch(/javascript/)
+})
+
+test('the map’s worker starts and runs', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  const worker = page.waitForEvent('worker', candidate => candidate.url().includes('maplibre-gl-worker'))
+  await page.goto('/recherche?type=rent')
+  // The shipped worker ends with `self.worker = new RS(self)`: that global exists
+  // only once the module was fetched, linked and run.
+  await expect.poll(async () => (await worker).evaluate(() => 'worker' in self)).toBe(true)
 })
 
 test('when the map cannot load, the list still works', async ({ page }) => {
