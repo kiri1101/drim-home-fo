@@ -74,35 +74,41 @@ const MAP_STYLE_STUB = {
 }
 
 /** The map style the build was configured with: the same default as `nuxt.config.ts`. */
-const MAP_STYLE_URL = process.env.NUXT_PUBLIC_MAP_STYLE_URL ?? 'https://tiles.openfreemap.org/styles/positron'
-const MAP_ORIGIN = new URL(MAP_STYLE_URL).origin
+export const MAP_STYLE_URL = process.env.NUXT_PUBLIC_MAP_STYLE_URL ?? 'https://tiles.openfreemap.org/styles/positron'
+export const MAP_ORIGIN = new URL(MAP_STYLE_URL).origin
 
 /**
  * Every browser test runs on this `test`, so none depends on anyone remembering
- * to stub the map: the style is answered locally, and a request that still
- * reaches the map origin (a tile, a sprite, an unstubbed style) fails the test.
- * A test that needs another answer adds its own `page.route`, which Playwright
- * serves before these earlier ones, so it is not counted as reaching the server.
- * `REVIEW_SCREENS=1` is the one mode that loads the real style.
+ * to stub the map. What it guarantees, and no more:
+ *
+ * - the style is answered locally, by a stub;
+ * - every other request to the map origin (a tile, a sprite, a glyph) is refused,
+ *   so no test can reach the real server;
+ * - a request to the map origin made while the test runs also fails it.
+ *
+ * It does not wait for the page to settle: a request made after the test body
+ * ended is refused but not counted. A test that needs another answer adds its
+ * own `page.route`, which Playwright serves before these earlier ones, so that
+ * request is not counted either. `REVIEW_SCREENS=1` bypasses all of this and
+ * loads the real style.
  */
-export const test = base.extend({
-  page: async ({ page }, use) => {
+export const test = base.extend<{ mapRequests: string[] }>({
+  /** The URLs the refused map-origin requests asked for; a test may read and clear it. */
+  mapRequests: async ({}, use) => {
+    await use([])
+  },
+  page: async ({ page, mapRequests }, use) => {
     if (process.env.REVIEW_SCREENS === '1') {
       await use(page)
       return
     }
-    const reached: string[] = []
     await page.route(`${MAP_ORIGIN}/**`, async (route) => {
-      reached.push(route.request().url())
+      mapRequests.push(route.request().url())
       await route.abort()
     })
     await page.route(MAP_STYLE_URL, route => route.fulfill({ json: MAP_STYLE_STUB }))
     await use(page)
-    // A map still starting when the test ends has not asked for its style yet: let the page settle first.
-    if (!page.isClosed()) {
-      await page.waitForLoadState('networkidle')
-    }
-    expect(reached, `The test reached the map server (${MAP_STYLE_URL}); it must stay on the local stub`).toEqual([])
+    expect(mapRequests, `The test reached the map server (${MAP_STYLE_URL}); it must stay on the local stub`).toEqual([])
   },
 })
 

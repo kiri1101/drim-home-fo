@@ -195,8 +195,15 @@ test('on an uncaptured search the map stays silent: the list already explains', 
   expect((await pins).status()).toBe(404)
   await hydrated(page)
   await expect(page.locator('.fixture-notice')).toContainText('n’a pas été capturée')
-  await expect(page.locator('.mappanel')).toBeVisible()
+  await expect(page.locator('.mappanel canvas')).toBeVisible()
   await expect(page.locator('.mappanel__error')).toHaveCount(0)
+})
+
+test('a failed pins request still shows the map’s message', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.route('**/api/listings/map**', route => route.fulfill({ status: 500, json: {} }))
+  await page.goto('/recherche?type=rent')
+  await expect(page.locator('.mappanel__error')).toHaveText('Les annonces n’ont pas pu être placées sur la carte.')
 })
 
 test('the map’s worker file is served as JavaScript', async ({ page }) => {
