@@ -1,6 +1,6 @@
-import { expect, type Page, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
 import { ASCII_APOSTROPHE, BANNED } from '../copy-rules'
-import { EMPTY_SEARCH, firstRentListing, firstSaleListing, searchPath, stubMapStyle, uncapturedPinId } from './support'
+import { collectCspViolations, EMPTY_SEARCH, expect, firstRentListing, firstSaleListing, hydrated, searchPath, test, uncapturedPinId } from './support'
 
 /** The six breakpoints Phase A was reviewed at (spec success criterion 2), keyed by Tailwind name. */
 const WIDTHS: Record<string, number> = { 'lt-sm': 375, sm: 640, md: 768, lg: 1024, xl: 1280, '2xl': 1536 }
@@ -38,24 +38,6 @@ const SCREENS: Record<string, Screen> = {
   'rent-map': { path: '/recherche?type=rent', act: showMap, only: width => width < WIDTHS.xl },
   'outside-demo': { path: `/annonce/${uncapturedPinId}` },
   'not-found': { path: '/nimporte-quoi' },
-}
-
-/** The review run shows the real map style; every other run is independent of the network. */
-test.beforeEach(async ({ page }) => {
-  if (!REVIEW) {
-    await stubMapStyle(page)
-  }
-})
-
-/** A policy violation is a finding: the enforced CSP must stay silent on every page. */
-function watchCsp(page: Page): string[] {
-  const violations: string[] = []
-  page.on('console', (message) => {
-    if (/content security policy|refused to (apply|load|execute|connect)/i.test(message.text())) {
-      violations.push(message.text().slice(0, 200))
-    }
-  })
-  return violations
 }
 
 /**
@@ -102,7 +84,10 @@ async function open(page: Page, screen: Screen, width: number): Promise<void> {
   await page.setViewportSize({ width, height: 900 })
   await page.goto(screen.path)
   await page.waitForLoadState('networkidle')
-  await screen.act?.(page, width)
+  if (screen.act) {
+    await hydrated(page)
+    await screen.act(page, width)
+  }
 }
 
 for (const [name, screen] of Object.entries(SCREENS)) {
@@ -111,7 +96,7 @@ for (const [name, screen] of Object.entries(SCREENS)) {
       continue
     }
     test(`${name} holds at ${breakpoint} (${width}px)`, async ({ page }) => {
-      const violations = watchCsp(page)
+      const violations = await collectCspViolations(page)
       await open(page, screen, width)
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
       expect(overflow, 'horizontal overflow in px').toBeLessThanOrEqual(0)

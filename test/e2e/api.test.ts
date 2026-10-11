@@ -10,6 +10,12 @@ const firstRent = fixture<ListingPage>('listings/index/rent.p1.json').data[0]!
 describe('server routes', async () => {
   await setup({ rootDir: fileURLToPath(new URL('../..', import.meta.url)), server: true })
 
+  it('renders the document in French', async () => {
+    const html = await $fetch<string>('/')
+    // Nuxt may emit a double space before the attribute, so match on whitespace.
+    expect(html).toMatch(/<html\s+lang="fr"/)
+  })
+
   it('serves the rent feed and honours its parameters', async () => {
     const page = await $fetch<ListingPage>('/api/listings', { query: { type: 'rent', per_page: '24' } })
     expect(page.meta.total).toBe(4285)

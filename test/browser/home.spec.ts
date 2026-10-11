@@ -1,5 +1,4 @@
-import { expect, test } from '@playwright/test'
-import { hydrated, locationId, typeId } from './support'
+import { expect, hydrated, locationId, test, typeId, watchMapLibreDownloads } from './support'
 
 test.describe('home, rendered on the server', () => {
   test.use({ javaScriptEnabled: false })
@@ -25,12 +24,14 @@ test.describe('home, rendered on the server', () => {
 
 test('a neighbourhood chip opens that neighbourhood’s rentals', async ({ page }) => {
   await page.goto('/')
+  await hydrated(page)
   await page.getByRole('link', { name: 'Akwa', exact: true }).click()
   await expect(page).toHaveURL(new RegExp(`location_id=${locationId('Akwa')}`))
 })
 
 test('with JavaScript, the form sends only the chosen filters', async ({ page }) => {
   await page.goto('/')
+  await hydrated(page)
   await page.getByRole('combobox', { name: 'Quartier', exact: true }).selectOption({ label: 'Makepe' })
   await page.getByRole('button', { name: 'Rechercher' }).click()
   await expect(page).toHaveURL(/\/recherche\?/)
@@ -42,6 +43,7 @@ test('with JavaScript, the form sends only the chosen filters', async ({ page })
 
 test('the form carries a type, a budget and the buying market', async ({ page }) => {
   await page.goto('/')
+  await hydrated(page)
   await page.getByRole('combobox', { name: 'Quartier', exact: true }).selectOption({ label: 'Makepe' })
   await page.getByText('Acheter', { exact: true }).click()
   await page.getByRole('combobox', { name: 'Type de bien', exact: true }).selectOption({ label: 'Apartment' })
@@ -56,19 +58,7 @@ test('the form carries a type, a budget and the buying market', async ({ page })
 
 test('the home page ships no MapLibre', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
-  const marked: string[] = []
-  page.on('response', async (response) => {
-    const type = response.request().resourceType()
-    if (type === 'script' || type === 'stylesheet') {
-      try {
-        if ((await response.text()).includes('maplibregl-')) {
-          marked.push(response.url())
-        }
-      } catch {
-        // A response that was aborted mid-flight has no body to inspect.
-      }
-    }
-  })
+  const marked = watchMapLibreDownloads(page)
   await page.goto('/')
   await hydrated(page)
   await page.waitForLoadState('networkidle')

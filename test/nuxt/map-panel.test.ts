@@ -100,15 +100,11 @@ beforeEach(() => {
 
 describe('MapPanel', () => {
   it('draws one French-priced pin per listing in view', async () => {
-    created.length = 0
-    failConstruction = false
     await mountSuspended(MapPanel, { props: { pins: [pin('a', '120000.00'), pin('b', '18500000.00')], center: [9.7, 4.05], zoom: 12 } })
     await vi.waitFor(() => expect(created.map(element => element.textContent)).toEqual(['120k', '18,5M']))
   })
 
   it('highlights the pin of the hovered tile', async () => {
-    created.length = 0
-    failConstruction = false
     await mountSuspended(MapPanel, { props: { pins: [pin('a', '120000.00')], center: [9.7, 4.05], zoom: 12 } })
     await vi.waitFor(() => expect(created).toHaveLength(1))
     useHoveredListing().value = 'a'

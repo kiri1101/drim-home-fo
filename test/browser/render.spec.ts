@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './support'
 
 test('the production build serves a French document', async ({ page }) => {
   await page.goto('/')

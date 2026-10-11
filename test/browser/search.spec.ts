@@ -1,20 +1,8 @@
-import { expect, type Page, test } from '@playwright/test'
-import { amenityId, EMPTY_SEARCH, firstRentListingOnPage2, hydrated, locationId, pinOnlyId, searchPath, stubMapStyle, typeId } from './support'
+import type { Page } from '@playwright/test'
+import { amenityId, EMPTY_SEARCH, expect, firstRentListingOnPage2, hydrated, locationId, pinOnlyId, pushRoute, searchPath, test, typeId, watchMapLibreDownloads } from './support'
 
 const heading = (page: Page) => page.getByRole('heading', { level: 2 }).first()
 const isSaleList = (url: URL) => url.pathname === '/api/listings' && url.searchParams.get('type') === 'sale'
-
-/** Pushes a route through the app's own router, as a link click would. */
-const pushRoute = (page: Page, path: string) => page.evaluate((to) => {
-  const app = (window as unknown as { useNuxtApp: () => { $router: { push: (to: string) => Promise<unknown> } } }).useNuxtApp()
-  return app.$router.push(to)
-}, path)
-
-// Never depend on the real tile server: every test gets a local stub style.
-// A test that needs another answer adds its own route, which takes precedence.
-test.beforeEach(async ({ page }) => {
-  await stubMapStyle(page)
-})
 
 test.describe('rendered on the server', () => {
   test.use({ javaScriptEnabled: false })
@@ -33,6 +21,7 @@ test.describe('rendered on the server', () => {
 
 test('switching to buying shows sales, priced without /mois', async ({ page }) => {
   await page.goto('/recherche?type=rent')
+  await hydrated(page)
   await page.getByText('Acheter', { exact: true }).click()
   await expect(heading(page)).toHaveText(/^715\sbiens à vendre$/)
   await expect(page.locator('main')).not.toContainText('mois')
@@ -132,6 +121,7 @@ test('the filter sheet applies a type and a bedroom count', async ({ page }) => 
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto(searchPath({ type: 'rent', location_id: locationId('Makepe') }))
   await expect(heading(page)).toHaveText(/^196\slogements$/)
+  await hydrated(page)
   await page.getByRole('button', { name: /^Filtres/ }).click()
   const sheet = page.getByRole('dialog', { name: 'Filtres' })
   await sheet.getByRole('button', { name: 'Apartment', exact: true }).click()
@@ -145,6 +135,7 @@ test('the filter sheet applies a type and a bedroom count', async ({ page }) => 
 test('a filter chip opens the sheet at its own group', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/recherche?type=rent')
+  await hydrated(page)
   await page.getByRole('button', { name: 'Chambres', exact: true }).click()
   const sheet = page.getByRole('dialog', { name: 'Filtres' })
   await expect(sheet).toBeVisible()
@@ -154,6 +145,7 @@ test('a filter chip opens the sheet at its own group', async ({ page }) => {
 test('Escape closes the sheet and returns focus to the button that opened it', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto('/recherche?type=rent')
+  await hydrated(page)
   const opener = page.getByRole('button', { name: /^Filtres/ })
   await opener.click()
   await page.keyboard.press('Escape')
@@ -225,6 +217,7 @@ test('when the map cannot load, the list still works', async ({ page }) => {
 test('below xl the Carte button swaps the list for the map', async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 900 })
   await page.goto('/recherche?type=rent')
+  await hydrated(page)
   await page.getByRole('button', { name: 'Carte' }).click()
   await expect(page.locator('.mappanel canvas')).toBeVisible()
   // Revealed from display:none, the map must have resized to its box, not stayed 0 × 0.
@@ -239,10 +232,8 @@ test('below xl the Carte button swaps the list for the map', async ({ page }) =>
 test('navigating on the client from a full search into an empty one still offers alternatives', async ({ page }) => {
   await page.goto('/recherche?type=rent')
   await expect(heading(page)).toHaveText(/^4\s285\slogements$/)
-  await page.evaluate((path) => {
-    const app = (window as unknown as { useNuxtApp: () => { $router: { push: (to: string) => Promise<unknown> } } }).useNuxtApp()
-    return app.$router.push(path)
-  }, searchPath(EMPTY_SEARCH))
+  await hydrated(page)
+  await pushRoute(page, searchPath(EMPTY_SEARCH))
   await expect(page.getByRole('link', { name: 'Bonanjo · 6' })).toBeVisible()
   await expect(page.getByRole('link', { name: /^Jusqu’à 90\s000 FCFA · 9 logements$/ })).toBeVisible()
 })
@@ -278,20 +269,8 @@ test('pins come from the map endpoint, for the current filters', async ({ page }
 test('a phone that never opens the map does not download it, then does once asked', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   const requests: string[] = []
-  const marked: string[] = []
+  const marked = watchMapLibreDownloads(page)
   page.on('request', request => requests.push(new URL(request.url()).pathname))
-  page.on('response', async (response) => {
-    const type = response.request().resourceType()
-    if (type === 'script' || type === 'stylesheet') {
-      try {
-        if ((await response.text()).includes('maplibregl-')) {
-          marked.push(response.url())
-        }
-      } catch {
-        // A response that was aborted mid-flight has no body to inspect.
-      }
-    }
-  })
   await page.goto('/recherche?type=rent')
   await hydrated(page)
   await page.waitForLoadState('networkidle')

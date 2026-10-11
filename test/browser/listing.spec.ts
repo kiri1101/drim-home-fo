@@ -1,18 +1,7 @@
-import { expect, test } from '@playwright/test'
-import { detailOf, feedOf, firstRentListing, firstSaleListing, hydrated, imageCountOf, stubMapStyle, uncapturedPinId } from './support'
+import { detailOf, expect, feedOf, firstRentListing, firstSaleListing, hydrated, imageCountOf, pushRoute, test, uncapturedPinId } from './support'
 
 const NOT_FOUND = 'Cette page est introuvable'
 const NOT_CAPTURED = 'Cette annonce n’est pas dans la démonstration'
-
-/** Pushes a route through the app's own router, as a link click would. */
-const pushRoute = (page: import('@playwright/test').Page, path: string) => page.evaluate((to) => {
-  const app = (window as unknown as { useNuxtApp: () => { $router: { push: (to: string) => Promise<unknown> } } }).useNuxtApp()
-  return app.$router.push(to)
-}, path)
-
-test.beforeEach(async ({ page }) => {
-  await stubMapStyle(page)
-})
 
 test.describe('rendered on the server', () => {
   test.use({ javaScriptEnabled: false })

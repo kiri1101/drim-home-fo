@@ -1,6 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
-import { EMPTY_SEARCH, firstRentListing, hydrated, searchPath, stubMapStyle } from './support'
+import { collectCspViolations, EMPTY_SEARCH, expect, firstRentListing, hydrated, searchPath, test } from './support'
 
 const PAGES = ['/', '/recherche?type=rent', searchPath(EMPTY_SEARCH), `/annonce/${firstRentListing.id}`, '/annonce/pas-un-identifiant']
 
@@ -61,24 +60,8 @@ test('a JSON route is not sniffable', async ({ request }) => {
   expect(response.headers()['x-content-type-options']).toBe('nosniff')
 })
 
-/** Records every CSP violation, from the browser's own event and from its console. */
-async function collectViolations(page: Page): Promise<string[]> {
-  const violations: string[] = []
-  page.on('console', (message) => {
-    if (/CSP-VIOLATION|Content Security Policy|Refused to/i.test(message.text())) {
-      violations.push(message.text())
-    }
-  })
-  await page.addInitScript(() => document.addEventListener('securitypolicyviolation', (event) => {
-    console.error(`CSP-VIOLATION ${event.violatedDirective} ${event.blockedURI}`)
-  }))
-  return violations
-}
-
 test('no page violates the policy when used, the map and the dialogs included', async ({ page }) => {
-  const violations = await collectViolations(page)
-  await stubMapStyle(page)
-
+  const violations = await collectCspViolations(page)
   for (const path of PAGES) {
     expect((await page.goto(path))?.status(), path).toBe(statusOf(path))
     await page.waitForLoadState('networkidle')
@@ -110,8 +93,7 @@ test('no page violates the policy when used, the map and the dialogs included', 
 })
 
 test('the map’s worker starts and runs under the enforced policy', async ({ page }) => {
-  const violations = await collectViolations(page)
-  await stubMapStyle(page)
+  const violations = await collectCspViolations(page)
   await page.setViewportSize({ width: 1280, height: 900 })
   const worker = page.waitForEvent('worker', candidate => candidate.url().includes('maplibre-gl-worker'))
   await page.goto('/recherche?type=rent')

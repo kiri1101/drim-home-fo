@@ -1,12 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs'
-import type { Page } from '@playwright/test'
+import { expect, test as base, type Page } from '@playwright/test'
 import type { AmenityCategory, Listing, ListingPage, ListingResponse, LocationNode, MapResponse, PropertyType } from '../../shared/types/api'
 import { neighbourhoods, toRouteQuery, type SearchQuery } from '../../shared/utils/search-query'
 
 const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(`../../fixtures/${path}`, import.meta.url), 'utf8')) as T
 
-export const tree = read<{ data: LocationNode[] }>('locations-tree.json').data
-export const propertyTypes = read<{ data: PropertyType[] }>('property-types.json').data
+const tree = read<{ data: LocationNode[] }>('locations-tree.json').data
+const propertyTypes = read<{ data: PropertyType[] }>('property-types.json').data
 export const firstRentListing = read<ListingPage>('listings/index/rent.p1.json').data[0]
 export const firstRentListingOnPage2 = read<ListingPage>('listings/index/rent.p2.json').data[0]
 export const firstSaleListing = read<ListingPage>('listings/index/sale.p1.json').data[0]
@@ -62,7 +62,7 @@ export const EMPTY_SEARCH: SearchQuery = {
  * real tile server. It does not guard the worker: every map starts its worker
  * whatever its style, so the worker tests in `search.spec.ts` do that.
  */
-export const STUB_MAP_STYLE = {
+const MAP_STYLE_STUB = {
   version: 8,
   sources: {
     ground: { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[[9.5, 3.9], [9.9, 3.9], [9.9, 4.2], [9.5, 4.2], [9.5, 3.9]]] } } },
@@ -73,8 +73,85 @@ export const STUB_MAP_STYLE = {
   ],
 }
 
-export async function stubMapStyle(page: Page, style: object = STUB_MAP_STYLE): Promise<void> {
-  await page.route('**/styles/positron', route => route.fulfill({ json: style }))
+/** The map style the build was configured with: the same default as `nuxt.config.ts`. */
+const MAP_STYLE_URL = process.env.NUXT_PUBLIC_MAP_STYLE_URL ?? 'https://tiles.openfreemap.org/styles/positron'
+const MAP_ORIGIN = new URL(MAP_STYLE_URL).origin
+
+/**
+ * Every browser test runs on this `test`, so none depends on anyone remembering
+ * to stub the map: the style is answered locally, and a request that still
+ * reaches the map origin (a tile, a sprite, an unstubbed style) fails the test.
+ * A test that needs another answer adds its own `page.route`, which Playwright
+ * serves before these earlier ones, so it is not counted as reaching the server.
+ * `REVIEW_SCREENS=1` is the one mode that loads the real style.
+ */
+export const test = base.extend({
+  page: async ({ page }, use) => {
+    if (process.env.REVIEW_SCREENS === '1') {
+      await use(page)
+      return
+    }
+    const reached: string[] = []
+    await page.route(`${MAP_ORIGIN}/**`, async (route) => {
+      reached.push(route.request().url())
+      await route.abort()
+    })
+    await page.route(MAP_STYLE_URL, route => route.fulfill({ json: MAP_STYLE_STUB }))
+    await use(page)
+    // A map still starting when the test ends has not asked for its style yet: let the page settle first.
+    if (!page.isClosed()) {
+      await page.waitForLoadState('networkidle')
+    }
+    expect(reached, `The test reached the map server (${MAP_STYLE_URL}); it must stay on the local stub`).toEqual([])
+  },
+})
+
+export { expect }
+
+/** Pushes a route through the app's own router, as a link click would. */
+export const pushRoute = (page: Page, path: string) => page.evaluate((to) => {
+  const app = (window as unknown as { useNuxtApp: () => { $router: { push: (to: string) => Promise<unknown> } } }).useNuxtApp()
+  return app.$router.push(to)
+}, path)
+
+/**
+ * Collects the names of the scripts and stylesheets that carry MapLibre, as
+ * they download: an empty list means the page shipped no map.
+ */
+export function watchMapLibreDownloads(page: Page): string[] {
+  const marked: string[] = []
+  page.on('response', async (response) => {
+    const type = response.request().resourceType()
+    if (type === 'script' || type === 'stylesheet') {
+      try {
+        if ((await response.text()).includes('maplibregl-')) {
+          marked.push(response.url())
+        }
+      } catch {
+        // A response that was aborted mid-flight has no body to inspect.
+      }
+    }
+  })
+  return marked
+}
+
+/**
+ * Records every CSP violation, from the browser's own event and from its console.
+ * A helper, not part of the fixture: it must run before the first navigation and
+ * only the tests that assert on the policy read it. It is the stronger of the
+ * two collectors the specs used to carry, so the gates see what security sees.
+ */
+export async function collectCspViolations(page: Page): Promise<string[]> {
+  const violations: string[] = []
+  page.on('console', (message) => {
+    if (/CSP-VIOLATION|Content Security Policy|Refused to/i.test(message.text())) {
+      violations.push(message.text().slice(0, 200))
+    }
+  })
+  await page.addInitScript(() => document.addEventListener('securitypolicyviolation', (event) => {
+    console.error(`CSP-VIOLATION ${event.violatedDirective} ${event.blockedURI}`)
+  }))
+  return violations
 }
 
 /** The full detail of a captured listing. */
