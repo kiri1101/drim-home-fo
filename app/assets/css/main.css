@@ -123,7 +123,7 @@
     border: 1px solid var(--color-border-control); border-radius: var(--radius-input);
     background: var(--color-surface); color: var(--color-ink); font-size: var(--text-sm);
   }
-  .input select, .input input { flex: 1; min-width: 0; min-height: 42px; border: 0; background: transparent; font: inherit; color: inherit; }
+  .input select, .input input { flex: 1; min-width: 0; align-self: stretch; margin-block: -1px; min-height: 44px; border: 0; background: transparent; font: inherit; color: inherit; }
   .input select:focus-visible, .input input:focus-visible { outline: none; }
   .input:focus-within { outline: 2px solid var(--color-action); outline-offset: 2px; }
   .masonry { column-count: 3; column-gap: var(--space-3); }

@@ -29,7 +29,7 @@ defineProps<{ variant: 'home' | 'search' }>()
 .topnav{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-3) var(--space-4);background:var(--color-surface);border-bottom:1px solid var(--color-hairline)}
 .topnav--stack{flex-direction:column;align-items:stretch;gap:var(--space-3)}
 .topnav__row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4);width:100%}
-.wordmark{font-family:var(--font-display);font-weight:700;font-size:var(--text-xl);color:inherit;text-decoration:none}
+.wordmark{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-display);font-weight:700;font-size:var(--text-xl);color:inherit;text-decoration:none}
 .nav-links{display:flex;gap:var(--space-4)}
 .nav-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--color-muted);text-decoration:none}
 @media (max-width:767.98px){.nav-links{display:none}}

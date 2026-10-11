@@ -22,7 +22,7 @@ const classes = computed(() => ['chip', { 'chip--on': props.active }])
 </template>
 
 <style scoped>
-.chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-3);border:1px solid var(--color-hairline);border-radius:var(--radius-chip);background:var(--color-surface);color:var(--color-muted);font:inherit;font-size:var(--text-sm);white-space:nowrap;text-decoration:none}
+.chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;min-width:44px;justify-content:center;padding:0 var(--space-3);border:1px solid var(--color-hairline);border-radius:var(--radius-chip);background:var(--color-surface);color:var(--color-muted);font:inherit;font-size:var(--text-sm);white-space:nowrap;text-decoration:none}
 button.chip,a.chip{cursor:pointer}
 .chip--on{background:var(--color-ink);border-color:var(--color-ink);color:var(--color-surface)}
 </style>
