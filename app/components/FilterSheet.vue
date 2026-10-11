@@ -205,8 +205,8 @@ function apply(): void {
 .filtersheet__grip{width:36px;height:4px;border-radius:var(--radius-chip);background:var(--color-hairline);justify-self:center}
 .fgroup{display:grid;gap:var(--space-2);margin:0;padding:0;border:0;min-inline-size:0}
 .fgroup__label{padding:0;font-weight:600;font-size:var(--text-sm)}
-.range{display:flex;align-items:center;gap:var(--space-2)}
-.range .input{flex:1}
+.range{display:flex;align-items:center;gap:var(--space-2);min-width:0}
+.range .input{flex:1;min-width:0}
 .sheet-actions{position:sticky;bottom:0;display:flex;gap:var(--space-3);align-items:center;background:var(--color-surface);padding-block:var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom,0px))}
 .sheet-actions .btn--primary{flex:1}
 </style>
