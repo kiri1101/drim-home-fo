@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import type { Page } from '@playwright/test'
-import type { ListingPage, LocationNode, PropertyType } from '../../shared/types/api'
+import type { AmenityCategory, ListingPage, LocationNode, MapResponse, PropertyType } from '../../shared/types/api'
 import { neighbourhoods, toRouteQuery, type SearchQuery } from '../../shared/utils/search-query'
 
 const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(`../../fixtures/${path}`, import.meta.url), 'utf8')) as T
@@ -8,7 +8,24 @@ const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(`../../fixt
 export const tree = read<{ data: LocationNode[] }>('locations-tree.json').data
 export const propertyTypes = read<{ data: PropertyType[] }>('property-types.json').data
 export const firstRentListing = read<ListingPage>('listings/index/rent.p1.json').data[0]
+export const firstRentListingOnPage2 = read<ListingPage>('listings/index/rent.p2.json').data[0]
 export const firstSaleListing = read<ListingPage>('listings/index/sale.p1.json').data[0]
+export const amenityId = read<{ data: AmenityCategory[] }>('amenities.json').data[0]?.amenities[0]?.id ?? ''
+
+/** A pin of the rent map that is on no page of the rent feed: it can only come from the map endpoint. */
+export const pinOnlyId = ((): string => {
+  const onFirstPage = new Set(read<ListingPage>('listings/index/rent.p1.json').data.map(listing => listing.id))
+  const id = read<MapResponse>('listings/map/rent.json').data.find(pin => !onFirstPage.has(pin.id))?.id
+  if (id === undefined) {
+    throw new Error('Every rent pin is also on the first page')
+  }
+  return id
+})()
+
+/** Resolves once the page has hydrated, so a client-side behaviour can be asserted. */
+export async function hydrated(page: Page): Promise<void> {
+  await page.waitForFunction(() => (window as unknown as { useNuxtApp?: () => { isHydrating?: boolean } }).useNuxtApp?.().isHydrating === false)
+}
 
 export function locationId(name: string): string {
   const hood = neighbourhoods(tree).find(node => node.name === name)

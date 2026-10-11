@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ListingPage, MapResponse, MarketType } from '#shared/types/api'
 import type { SearchQuery } from '#shared/utils/search-query'
-import type { FilterGroup, Suggestion } from '~/utils/search-ui'
+import { bestRelaxations, type FilterGroup, type Suggestion } from '~/utils/search-ui'
 
 /**
  * Four of the six approved screens are this one page: renting, buying, the
@@ -13,18 +13,19 @@ const route = useRoute()
 const query = computed(() => parseSearchQuery(route.query))
 
 const reference = await useReferenceData()
-const { data: page, error } = await useFetch<ListingPage>('/api/listings', {
-  query: computed(() => toFetchQuery({ ...query.value, per_page: FEED_PER_PAGE })),
-})
 
-const notCaptured = computed(() => error.value?.statusCode === 404 && (error.value.data as { data?: { reason?: string } } | undefined)?.data?.reason === 'fixture-not-captured')
-const total = computed(() => page.value?.meta.total ?? 0)
-const isEmpty = computed(() => page.value !== null && page.value !== undefined && total.value === 0)
-const heading = computed(() => resultHeading(total.value, query.value.type))
-const place = computed(() => query.value.location_id === undefined ? 'Tout Douala' : (reference.names.value.locations.get(query.value.location_id) ?? 'Douala'))
+/** One answer to one search: the listings, and the alternatives when there are none. */
+interface SearchResult {
+  /** The query this answer is for — not necessarily the one in the URL right now. */
+  query: SearchQuery
+  page: ListingPage
+  alternatives: { looser: Suggestion[], nearby: Suggestion[] } | null
+}
 
-useSeoMeta({ title: () => `${heading.value} · ${place.value} · DrymHome` })
-
+/**
+ * An alternative is offered only with the count it gives, so one that cannot
+ * be counted is dropped (0) rather than guessed.
+ */
 async function countOf(search: SearchQuery): Promise<number> {
   try {
     return (await $fetch<ListingPage>('/api/listings', { query: toFetchQuery(search) })).meta.total
@@ -33,34 +34,56 @@ async function countOf(search: SearchQuery): Promise<number> {
   }
 }
 
-/**
- * The empty state's alternatives, each with the count it would give.
- *
- * The key carries the result total on purpose. On a client navigation the
- * query (so the key) changes at once, but the listing page for it arrives
- * later; keyed on the query alone, the handler would run against the previous
- * page, see "not empty", and cache `null` for the new query for good.
- */
-const { data: suggestions } = await useAsyncData(() => `empty:${toApiQuery(query.value)}:${page.value?.meta.total ?? 'pending'}`, async () => {
-  if (!isEmpty.value) {
-    return null
-  }
-  const current = query.value
-  const relaxations = relaxationsOf(current)
-  const siblings = current.location_id === undefined ? [] : nearestSiblings(reference.tree.value, current.location_id, 3)
-  const counts = await Promise.all([
-    ...relaxations.map(relaxation => countOf(relaxation.query)),
-    ...siblings.map(hood => countOf(countQuery({ ...current, location_id: hood.id }))),
+/** The empty state's alternatives, each paired with the count it would give. */
+async function alternativesTo(asked: SearchQuery): Promise<{ looser: Suggestion[], nearby: Suggestion[] }> {
+  const siblings = asked.location_id === undefined ? [] : nearestSiblings(reference.tree.value, asked.location_id, 3)
+  const [looser, nearby] = await Promise.all([
+    Promise.all(relaxationsOf(asked).map(async (relaxation): Promise<Suggestion> => ({
+      label: relaxationLabel(relaxation, asked, reference.names.value),
+      count: await countOf(relaxation.query),
+      to: { query: toRouteQuery(relaxation.query) },
+    }))),
+    Promise.all(siblings.map(async (hood): Promise<Suggestion> => ({
+      label: hood.name,
+      count: await countOf(countQuery({ ...asked, location_id: hood.id })),
+      to: { query: toRouteQuery({ ...asked, location_id: hood.id, page: undefined }) },
+    }))),
   ])
-  const looser: Suggestion[] = relaxations
-    .map((relaxation, index) => ({ label: relaxationLabel(relaxation, current, reference.names.value), count: counts[index] ?? 0, to: { query: toRouteQuery(relaxation.query) } }))
-    .filter(item => item.count > 0)
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 2)
-  const nearby: Suggestion[] = siblings
-    .map((hood, index) => ({ label: hood.name, count: counts[relaxations.length + index] ?? 0, to: { query: toRouteQuery({ ...current, location_id: hood.id, page: undefined }) } }))
-    .filter(item => item.count > 0)
-  return { looser, nearby }
+  return { looser: bestRelaxations(looser), nearby: nearby.filter(item => item.count > 0) }
+}
+
+/**
+ * The key is the search itself, so the answer is cached per search. While a new
+ * search loads, Nuxt keeps showing the previous answer; everything that
+ * describes results therefore reads `result.query`, not the URL's query.
+ */
+const { data: result, error, status, refresh } = await useAsyncData<SearchResult>(
+  () => `search:${toApiQuery({ ...query.value, per_page: FEED_PER_PAGE })}`,
+  async () => {
+    const asked = query.value
+    const page = await $fetch<ListingPage>('/api/listings', { query: toFetchQuery({ ...asked, per_page: FEED_PER_PAGE }) })
+    return { query: asked, page, alternatives: page.meta.total === 0 ? await alternativesTo(asked) : null }
+  },
+)
+
+const notCaptured = computed(() => error.value?.statusCode === 404 && (error.value.data as { data?: { reason?: string } } | undefined)?.data?.reason === 'fixture-not-captured')
+const isEmpty = computed(() => result.value?.page.meta.total === 0)
+const heading = computed(() => result.value === undefined || result.value === null ? 'Recherche en cours…' : resultHeading(result.value.page.meta.total, result.value.query.type))
+const place = computed(() => {
+  const shown = result.value?.query
+  if (shown === undefined) {
+    return ''
+  }
+  return shown.location_id === undefined ? 'Tout Douala' : (reference.names.value.locations.get(shown.location_id) ?? 'Douala')
+})
+
+useSeoMeta({ title: () => result.value ? `${heading.value} · ${place.value} · DrymHome` : 'Recherche · DrymHome' })
+
+/** Nuxt does not scroll for a query-only change, so new results would open mid-page. */
+watch(status, (now, before) => {
+  if (import.meta.client && before === 'pending' && now !== 'pending') {
+    window.scrollTo({ top: 0 })
+  }
 })
 
 // Map pins: client-side only, so 500 pins never ride in the HTML payload.
@@ -118,9 +141,9 @@ const location = computed({
   },
 })
 
-const currentPage = computed(() => page.value?.meta.current_page ?? 1)
-const lastPage = computed(() => page.value?.meta.last_page ?? 1)
-const pageLink = (n: number) => ({ query: toRouteQuery({ ...query.value, page: n }) })
+const currentPage = computed(() => result.value?.page.meta.current_page ?? 1)
+const lastPage = computed(() => result.value?.page.meta.last_page ?? 1)
+const pageLink = (n: number) => ({ query: toRouteQuery({ ...(result.value?.query ?? query.value), page: n }) })
 const alertTo = computed(() => `/connexion?redirect=${encodeURIComponent(route.fullPath)}`)
 </script>
 
@@ -133,32 +156,38 @@ const alertTo = computed(() => `/connexion?redirect=${encodeURIComponent(route.f
     <FilterBar :query="query" :names="reference.names.value" @open="openSheet" @type="changeType" />
 
     <main :class="['wrap', 'feed', { 'feed--map': view === 'map' }]">
-      <div class="feed__list">
+      <div class="feed__list" :aria-busy="status === 'pending' ? 'true' : 'false'">
         <FixtureNotice v-if="notCaptured" />
+        <div v-else-if="error" class="search-failure" role="alert">
+          <p>Les annonces n’ont pas pu être chargées.</p>
+          <BaseButton @click="() => refresh()">Réessayer</BaseButton>
+        </div>
         <template v-else>
           <div class="row-between">
             <h2>{{ heading }}</h2>
-            <span class="meta">{{ place }}</span>
+            <span v-if="place" class="meta">{{ place }}</span>
           </div>
 
-          <EmptyState
-            v-if="isEmpty"
-            :type="query.type"
-            :description="describeSearch(query, reference.names.value)"
-            :relaxations="suggestions?.looser ?? []"
-            :neighbours="suggestions?.nearby ?? []"
-            :alert-to="alertTo"
-          />
+          <template v-if="result">
+            <EmptyState
+              v-if="isEmpty"
+              :type="result.query.type"
+              :description="describeSearch(result.query, reference.names.value)"
+              :relaxations="result.alternatives?.looser ?? []"
+              :neighbours="result.alternatives?.nearby ?? []"
+              :alert-to="alertTo"
+            />
 
-          <template v-else>
-            <div class="masonry">
-              <ListingTile v-for="(listing, index) in page?.data ?? []" :key="listing.id" :listing="listing" :eager="index < 4" />
-            </div>
-            <nav v-if="lastPage > 1" class="pager" aria-label="Pagination">
-              <BaseButton v-if="currentPage > 1" :to="pageLink(currentPage - 1)">Page précédente</BaseButton>
-              <span class="meta">Page {{ currentPage }} sur {{ formatAmount(lastPage) }}</span>
-              <BaseButton v-if="currentPage < lastPage" :to="pageLink(currentPage + 1)">Page suivante</BaseButton>
-            </nav>
+            <template v-else>
+              <div class="masonry">
+                <ListingTile v-for="(listing, index) in result.page.data" :key="listing.id" :listing="listing" :eager="index < 4" />
+              </div>
+              <nav v-if="lastPage > 1" class="pager" aria-label="Pagination">
+                <BaseButton v-if="currentPage > 1" :to="pageLink(currentPage - 1)">Page précédente</BaseButton>
+                <span class="meta">Page {{ currentPage }} sur {{ formatAmount(lastPage) }}</span>
+                <BaseButton v-if="currentPage < lastPage" :to="pageLink(currentPage + 1)">Page suivante</BaseButton>
+              </nav>
+            </template>
           </template>
         </template>
       </div>
@@ -190,6 +219,8 @@ const alertTo = computed(() => `/connexion?redirect=${encodeURIComponent(route.f
 <style scoped>
 .feed{display:grid;grid-template-columns:minmax(0,1fr) 38%;gap:var(--space-5);padding-block:var(--space-4)}
 .feed__list{min-width:0}
+.feed__list[aria-busy="true"]{opacity:.6}
+.search-failure{display:grid;gap:var(--space-3);justify-items:start;padding-block:var(--space-5)}
 .feed__list .masonry{margin-top:var(--space-4)}
 .mapcol{position:sticky;top:76px;align-self:start;height:calc(100vh - 160px);height:calc(100dvh - 160px)}
 .mappanel{height:100%;min-height:320px;border-radius:var(--radius-card);border:1px solid var(--color-hairline);background:#F2EDE5}

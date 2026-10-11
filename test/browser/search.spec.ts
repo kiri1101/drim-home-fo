@@ -1,7 +1,14 @@
 import { expect, type Page, test } from '@playwright/test'
-import { EMPTY_SEARCH, locationId, searchPath, stubMapStyle, typeId } from './support'
+import { amenityId, EMPTY_SEARCH, firstRentListingOnPage2, hydrated, locationId, searchPath, stubMapStyle, typeId } from './support'
 
 const heading = (page: Page) => page.getByRole('heading', { level: 2 }).first()
+const isSaleList = (url: URL) => url.pathname === '/api/listings' && url.searchParams.get('type') === 'sale'
+
+/** Pushes a route through the app's own router, as a link click would. */
+const pushRoute = (page: Page, path: string) => page.evaluate((to) => {
+  const app = (window as unknown as { useNuxtApp: () => { $router: { push: (to: string) => Promise<unknown> } } }).useNuxtApp()
+  return app.$router.push(to)
+}, path)
 
 // Never depend on the real tile server: every test gets a blank local style.
 // A test that needs another answer adds its own route, which takes precedence.
@@ -26,12 +33,94 @@ test('switching to buying shows sales, priced without /mois', async ({ page }) =
   await expect(page.locator('main')).not.toContainText('mois')
 })
 
-test('switching market drops the price and furnished filters, keeps the place', async ({ page }) => {
-  await page.goto(searchPath({ type: 'rent', location_id: locationId('Makepe'), max_price: 90000, is_furnished: true }))
+test('switching market keeps the place, type, bedrooms and amenities, and drops the rest', async ({ page }) => {
+  await page.goto(searchPath({
+    type: 'rent', location_id: locationId('Makepe'), property_type_id: typeId('Apartment'), min_bedrooms: 1, max_bedrooms: 3, amenity_ids: [amenityId], max_price: 90000, is_furnished: true, sort_by: 'price', sort_direction: 'asc', page: 2,
+  }))
+  await hydrated(page)
   await page.getByText('Acheter', { exact: true }).click()
   await expect(page).toHaveURL(/type=sale/)
+  for (const kept of [`location_id=${locationId('Makepe')}`, `property_type_id=${typeId('Apartment')}`, 'min_bedrooms=1', 'max_bedrooms=3', `amenity_ids=${amenityId}`]) {
+    await expect(page).toHaveURL(new RegExp(kept))
+  }
+  await expect(page).not.toHaveURL(/max_price=|is_furnished=|sort_by=|sort_direction=|[?&]page=/)
+})
+
+test('choosing a neighbourhood in the location select searches it', async ({ page }) => {
+  await page.goto('/recherche?type=rent')
+  await hydrated(page)
+  await page.getByRole('combobox', { name: 'Quartier', exact: true }).selectOption({ label: 'Makepe' })
   await expect(page).toHaveURL(new RegExp(`location_id=${locationId('Makepe')}`))
-  await expect(page).not.toHaveURL(/max_price=|is_furnished=/)
+  await expect(heading(page)).toHaveText(/^196\slogements$/)
+})
+
+test('a market switch keeps the old results until the new ones arrive', async ({ page }) => {
+  await page.goto('/recherche?type=rent')
+  await hydrated(page)
+  let release = () => {}
+  const gate = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route(isSaleList, async (route) => {
+    await gate
+    await route.continue()
+  })
+  await page.getByText('Acheter', { exact: true }).click()
+  await expect(page.locator('.feed__list')).toHaveAttribute('aria-busy', 'true')
+  await expect(heading(page)).toHaveText(/^4\s285\slogements$/)
+  release()
+  await expect(heading(page)).toHaveText(/^715\sbiens à vendre$/)
+  await expect(page.locator('.feed__list')).toHaveAttribute('aria-busy', 'false')
+})
+
+test('leaving an empty search sends no stray count requests', async ({ page }) => {
+  await page.goto(searchPath(EMPTY_SEARCH))
+  await expect(page.getByRole('link', { name: 'Bonanjo · 6' })).toBeVisible()
+  await hydrated(page)
+  const counts: string[] = []
+  page.on('request', (request) => {
+    const url = new URL(request.url())
+    if (url.pathname === '/api/listings' && url.searchParams.get('per_page') === '1') {
+      counts.push(request.url())
+    }
+  })
+  await page.getByRole('link', { name: 'Bonanjo · 6' }).click()
+  await expect(heading(page)).toHaveText(/^6\slogements$/)
+  expect(counts).toEqual([])
+})
+
+test('a failed search says so and can be retried', async ({ page }) => {
+  await page.goto('/recherche?type=rent')
+  await hydrated(page)
+  await page.route(isSaleList, route => route.fulfill({ status: 500, json: {} }))
+  await page.getByText('Acheter', { exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('Les annonces n’ont pas pu être chargées.')
+  await expect(page.getByRole('heading', { level: 2, name: /^0\s/ })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Aucun bien ne correspond' })).toHaveCount(0)
+  await page.unroute(isSaleList)
+  await page.getByRole('button', { name: 'Réessayer' }).click()
+  await expect(heading(page)).toHaveText(/^715\sbiens à vendre$/)
+})
+
+test('a client-side move into an uncaptured combination shows the notice', async ({ page }) => {
+  await page.goto('/recherche?type=rent')
+  await hydrated(page)
+  await pushRoute(page, '/recherche?type=rent&min_bedrooms=7')
+  await expect(page.locator('.fixture-notice')).toContainText('n’a pas été capturée')
+})
+
+test('the pager opens page 2 at its top', async ({ page }) => {
+  await page.goto('/recherche?type=rent')
+  await hydrated(page)
+  await expect(page.getByText('Page 1 sur 179')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Page précédente' })).toHaveCount(0)
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await page.getByRole('link', { name: 'Page suivante' }).click()
+  await expect(page).toHaveURL(/page=2/)
+  await expect(page.getByText('Page 2 sur 179')).toBeVisible()
+  await expect(page.locator('.tile').first()).toHaveAttribute('href', `/annonce/${firstRentListingOnPage2?.id}`)
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+  await expect(page.getByRole('link', { name: 'Page précédente' })).toBeVisible()
 })
 
 test('the filter sheet applies a type and a bedroom count', async ({ page }) => {
@@ -87,6 +176,9 @@ test('an uncaptured combination says so instead of failing', async ({ page }) =>
   const response = await page.goto('/recherche?type=rent&min_bedrooms=7')
   expect(response?.status()).toBe(200)
   await expect(page.locator('.fixture-notice')).toContainText('n’a pas été capturée')
+  await hydrated(page)
+  await expect(page.locator('.fixture-notice')).toContainText('n’a pas été capturée')
+  expect(await page.title()).not.toMatch(/^0\s/)
 })
 
 test('the map shows pins and follows the hovered tile', async ({ page }) => {
