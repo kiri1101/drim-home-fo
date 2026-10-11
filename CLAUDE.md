@@ -10,7 +10,7 @@ A senior frontend engineer on Nuxt 4, Vue 3 and Tailwind v4. The app is French-f
 
 DrymHome connects home searchers with identity-verified agents in Douala. Rent and sale are peers.
 
-**Pure SaaS: the platform never handles transactional money.** Visit fees are paid directly to the agent. Copy that suggests custody would misstate what the platform is (a regulatory posture, not a style choice), so these terms are banned in every user-facing string: `escrow`, `wallet`, `séquestre`, `paiement sécurisé`, `secure payment`, `fonds protégés`, `protected funds`, `porte-monnaie`, `acompte`, `versement`, `paiement en ligne`, `remboursement garanti`, `nous encaissons`, `caution en ligne`. `design/mockups/verify-copy.mjs` and `test/browser/gates.spec.ts` enforce them. No logo work is in scope.
+**Pure SaaS: the platform never handles transactional money.** Visit fees are paid directly to the agent. Copy that suggests custody would misstate what the platform is (a regulatory posture, not a style choice), so these terms are banned in every user-facing string: `escrow`, `wallet`, `séquestre`, `paiement sécurisé`, `secure payment`, `fonds protégés`, `protected funds`, `porte-monnaie`, `acompte`, `versement`, `paiement en ligne`, `remboursement garanti`, `nous encaissons`, `caution en ligne`. `design/mockups/verify-copy.mjs`, `test/unit/copy.test.ts` and `test/browser/gates.spec.ts` enforce them; the banned list lives in `test/copy-rules.ts`. No logo work is in scope.
 
 ## The design system
 
@@ -23,7 +23,7 @@ DrymHome connects home searchers with identity-verified agents in Douala. Rent a
 
 - Pages fetch only `/api/*` server routes. In Phase B those routes read `fixtures/` through `server/utils/fixtures.ts`; at integration only the route bodies change, so components never learn where data comes from.
 - `shared/utils/search-query.ts` is the single search model: URL, route query and fixture key. A search therefore always means one thing.
-- `formatPrice()` is the only place a price unit is decided, so `/mois` can never attach to a sale price.
+- `formatPrice()` decides the unit of every displayed amount, so `/mois` can never attach to a sale price. The words "par mois" elsewhere are chosen from the market type, in `shared/utils/labels.ts` and the filter sheet; the sale pages in `gates.spec.ts` must contain neither `/mois` nor `par mois`.
 
 ## Stack and pins
 
@@ -58,8 +58,8 @@ Run builds and tests from **Bash**, not PowerShell: PowerShell 5.1 turns stderr 
 
 ## Traps this project has hit
 
-- **MapLibre's worker.** MapLibre 6 finds its worker with a `new URL()` the bundler cannot see, so `MapPanel.vue` imports it with `?url` and calls `setWorkerUrl()`. A missing worker does not stop `load` or the pins, and every map starts one whatever the style, so only the "worker starts and runs" test in `test/browser/search.spec.ts` guards it (#26).
-- **Browser tests never reach the real tile server.** `stubMapStyle(page)` in `test/browser/support.ts` stubs the style, keeping tests offline and deterministic. The one exception is `REVIEW_SCREENS=1`, for the look review.
+- **MapLibre's worker.** MapLibre 6 finds its worker with a `new URL()` the bundler cannot see, so `MapPanel.vue` imports it with `?url` and calls `setWorkerUrl()`. A missing worker does not stop `load` or the pins, and every map starts one whatever the style, so the worker is guarded by the "served as JavaScript" and "starts and runs" tests in `test/browser/search.spec.ts`, and by the "worker runs" check under the enforced policy in `test/browser/security.spec.ts` (#26).
+- **Browser tests never reach the real tile server.** Every spec imports `test` and `expect` from `test/browser/support.ts`, whose `page` fixture stubs the style and fails the test if any request reaches the map origin; a test needing another answer adds its own `page.route`. The one exception is `REVIEW_SCREENS=1`, for the look review.
 - **PrimeVue `Dialog` is used headless** (`FilterSheet`, `PhotoDialog`). It teleports to `<body>`, so tests query the page. It gives no initial focus, so components focus inside `onShow` after `nextTick`. It records the opener just after `show` and restores focus on hide, so focusing synchronously would overwrite the opener.
 - **The search page renders results from `result.query`**, the query the data answers; controls render from the route. On a client change Nuxt seeds a new `useAsyncData` key with the previous data, so the URL's query would describe results it did not produce.
 - **`nuxt-security` decisions** are explicit in `nuxt.config.ts`, each with its reason:

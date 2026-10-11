@@ -189,8 +189,8 @@ contrast gate keeps working, because it parses `:root` out of a file.
 Taken from the classes the mockup already defines, not invented: `BaseButton`,
 `BaseChip`, `SegmentedControl`, `ListingTile`, `PhotoFrame`, `TrustBadge`,
 `TrustScore`, `BaseCard`, `TopNav`, `FilterBar`, `FilterSheet`, `EmptyState`,
-`MapPanel`. PrimeVue unstyled appears only inside `FilterSheet`, for dialog
-focus handling.
+`MapPanel`. PrimeVue unstyled appears only inside `FilterSheet` and `PhotoDialog`, for
+dialog focus handling.
 
 Implementation deviations are recorded in drim-home-fo#9 (PrimeVue 4.5.5 unstyled `Dialog`, also used for the photo viewer; a native select for the neighbourhood field; the +N strip cell; no Surface chip yet).
 

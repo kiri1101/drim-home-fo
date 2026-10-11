@@ -1,12 +1,16 @@
 name: App
 
-# Every gate the app has, on every PR into main. The mockup gates keep their
-# own workflow: they import no dependencies and stay fast.
+# Every gate the app has, on every PR into main, except `fixtures:check`: it
+# needs the backend and a seeded database, so it runs locally. The mockup gates
+# keep their own workflow: they import no dependencies and stay fast.
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   app:

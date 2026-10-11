@@ -122,6 +122,7 @@ for (const [name, screen] of Object.entries(SCREENS)) {
       expect(text.match(ASCII_APOSTROPHE) ?? [], 'ASCII apostrophes').toEqual([])
       if (name === 'sale' || name === 'listing-sale') {
         expect(text).not.toContain('/mois')
+        expect(text).not.toContain('par mois')
       }
       const misuse = await page.evaluate(trust => [...document.querySelectorAll<HTMLElement>('body *')]
         .filter((element) => {

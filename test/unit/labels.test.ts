@@ -31,6 +31,12 @@ describe('the empty state', () => {
     )
   })
 
+  it('words a sale budget without a monthly unit', () => {
+    const sale: SearchQuery = { type: 'sale', max_price: 20000000 }
+    expect(describeSearch(sale, names)).toMatch(/moins de 20\s000\s000 FCFA/)
+    expect(describeSearch(sale, names)).not.toContain('par mois')
+  })
+
   it('says so plainly when there are no criteria at all', () => {
     expect(describeSearch({ type: 'rent' }, names)).toBe('Aucun logement n’est proposé à la location pour le moment.')
     expect(describeSearch({ type: 'sale' }, names)).toBe('Aucun bien n’est proposé à la vente pour le moment.')
