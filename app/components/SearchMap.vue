@@ -17,8 +17,14 @@ const { data, error } = useFetch<MapResponse>('/api/listings/map', {
   server: false,
   lazy: true,
 })
+
+/**
+ * An uncaptured search is explained by the list beside the map; the map stays
+ * empty and silent rather than contradicting it with a failure notice.
+ */
+const pinsUnavailable = computed(() => Boolean(error.value) && !isNotCaptured(error.value))
 </script>
 
 <template>
-  <MapPanel :pins="data?.data ?? NO_PINS" :center="center" :zoom="zoom" :pins-unavailable="Boolean(error)" @select="id => emit('select', id)" />
+  <MapPanel :pins="data?.data ?? NO_PINS" :center="center" :zoom="zoom" :pins-unavailable="pinsUnavailable" @select="id => emit('select', id)" />
 </template>

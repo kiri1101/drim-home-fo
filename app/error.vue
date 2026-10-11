@@ -8,21 +8,8 @@ import type { NuxtError } from '#app'
  */
 const props = defineProps<{ error: NuxtError }>()
 
-/**
- * The detail route marks an uncaptured listing with `reason`. Measured on both
- * the server-rendered and the client path: `error.data` is an object and the
- * marker sits one level down, in its own `data` (the fetch error's body).
- */
-function reasonOf(data: unknown): string | undefined {
-  if (typeof data !== 'object' || data === null) {
-    return undefined
-  }
-  const record = data as { reason?: unknown, data?: unknown }
-  return typeof record.reason === 'string' ? record.reason : reasonOf(record.data)
-}
-
 const notFound = computed(() => props.error.statusCode === 404)
-const notCaptured = computed(() => notFound.value && reasonOf(props.error.data) === 'fixture-not-captured')
+const notCaptured = computed(() => isNotCaptured(props.error))
 const eyebrow = computed(() => notCaptured.value ? 'Données de démonstration' : `Erreur ${props.error.statusCode}`)
 const heading = computed(() => {
   if (notCaptured.value) {

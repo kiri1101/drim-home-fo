@@ -188,6 +188,17 @@ test('the map shows pins and follows the hovered tile', async ({ page }) => {
   await expect(page.locator('.pin--hot')).toHaveCount(1)
 })
 
+test('on an uncaptured search the map stays silent: the list already explains', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  const pins = page.waitForResponse(response => new URL(response.url()).pathname === '/api/listings/map')
+  await page.goto('/recherche?type=rent&min_bedrooms=7')
+  expect((await pins).status()).toBe(404)
+  await hydrated(page)
+  await expect(page.locator('.fixture-notice')).toContainText('n’a pas été capturée')
+  await expect(page.locator('.mappanel')).toBeVisible()
+  await expect(page.locator('.mappanel__error')).toHaveCount(0)
+})
+
 test('the map’s worker file is served as JavaScript', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   const worker = page.waitForResponse(response => /maplibre-gl-worker.*\.mjs/.test(response.url()))

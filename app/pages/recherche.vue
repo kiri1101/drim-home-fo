@@ -66,7 +66,7 @@ const { data: result, error, status, refresh } = await useAsyncData<SearchResult
   },
 )
 
-const notCaptured = computed(() => error.value?.statusCode === 404 && (error.value.data as { data?: { reason?: string } } | undefined)?.data?.reason === 'fixture-not-captured')
+const notCaptured = computed(() => isNotCaptured(error.value))
 const isEmpty = computed(() => result.value?.page.meta.total === 0)
 const heading = computed(() => result.value === undefined || result.value === null ? 'Recherche en cours…' : resultHeading(result.value.page.meta.total, result.value.query.type))
 const place = computed(() => {
