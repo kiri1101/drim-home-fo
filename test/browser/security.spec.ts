@@ -1,11 +1,16 @@
+import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { EMPTY_SEARCH, firstRentListing, hydrated, searchPath, stubMapStyle } from './support'
 
 const PAGES = ['/', '/recherche?type=rent', searchPath(EMPTY_SEARCH), `/annonce/${firstRentListing.id}`, '/annonce/pas-un-identifiant']
 
+const statusOf = (path: string): number => (path === '/annonce/pas-un-identifiant' ? 404 : 200)
+
 test('every page, the error page included, sends the security headers', async ({ request }) => {
   for (const path of PAGES) {
-    const headers = (await request.get(path)).headers()
+    const response = await request.get(path)
+    expect(response.status(), path).toBe(statusOf(path))
+    const headers = response.headers()
     expect(headers['x-content-type-options'], path).toBe('nosniff')
     expect(headers['referrer-policy'], path).toBe('strict-origin-when-cross-origin')
     expect(headers['x-frame-options'], path).toBe('DENY')
@@ -20,6 +25,34 @@ test('every page, the error page included, sends the security headers', async ({
     expect(csp, path).toMatch(/child-src 'self'(;|$)/)
     expect(headers['content-security-policy-report-only'], path).toBeUndefined()
   }
+})
+
+test('no response opens itself to other origins', async ({ request }) => {
+  for (const path of ['/', '/api/property-types']) {
+    expect((await request.get(path)).headers()['access-control-allow-origin'], path).toBeUndefined()
+  }
+})
+
+test('text that looks like markup is not rejected', async ({ request }) => {
+  const response = await request.get('/recherche?type=rent&note=%3Cscript%3Ealert(1)%3C%2Fscript%3E')
+  expect(response.status()).toBe(200)
+})
+
+test('every response carries its own nonce, on the scripts of that response', async ({ request }) => {
+  const nonceOf = (csp: string): string => /'nonce-([^']+)'/.exec(csp)?.[1] ?? ''
+  const first = await request.get('/')
+  const second = await request.get('/')
+  const nonce = nonceOf(first.headers()['content-security-policy'] ?? '')
+  expect(nonce).not.toBe('')
+  expect(nonceOf(second.headers()['content-security-policy'] ?? '')).not.toBe(nonce)
+  const tags = (await first.text()).split('<script').slice(1).map(tag => tag.slice(0, tag.indexOf('>')))
+  expect(tags.some(tag => tag.includes(`nonce="${nonce}"`))).toBe(true)
+})
+
+test('the console stays in the shipped client code', () => {
+  const dir = new URL('../../.output/public/_nuxt/', import.meta.url)
+  const bundles = readdirSync(dir).filter(file => file.endsWith('.js'))
+  expect(bundles.some(file => readFileSync(new URL(file, dir), 'utf8').includes('console.error'))).toBe(true)
 })
 
 test('a JSON route is not sniffable', async ({ request }) => {
@@ -47,7 +80,7 @@ test('no page violates the policy when used, the map and the dialogs included', 
   await stubMapStyle(page)
 
   for (const path of PAGES) {
-    await page.goto(path)
+    expect((await page.goto(path))?.status(), path).toBe(statusOf(path))
     await page.waitForLoadState('networkidle')
   }
 

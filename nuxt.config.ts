@@ -28,11 +28,15 @@ export default defineNuxtConfig({
    * drim-home-fo#6. Every value is explicit: the module's defaults would rate-
    * limit one browser loading a feed of images (150 requests / 5 min), upgrade
    * the browser tests' http:// requests to https://, and set a cross-origin
-   * embedder policy the map does not need. The CSP is enforced, not
+   * embedder policy the map does not need; corsHandler, xssValidator and
+   * removeLoggers are decided below too. The CSP is enforced, not
    * report-only: test/browser/security.spec.ts proves no page violates it.
    */
   security: {
     rateLimiter: false, // rate limiting belongs at the edge and in Laravel
+    corsHandler: false, // the default answers access-control-allow-origin: * everywhere; no cross-origin consumer exists
+    xssValidator: false, // it 400s any text FilterXSS would alter ("Loyer < 100 000"); Vue escapes output, the CSP is enforced, Laravel validates input
+    removeLoggers: false, // the default strips every console.* from the bundles; console is the only diagnostic channel until error tracking exists
     headers: {
       crossOriginEmbedderPolicy: 'unsafe-none',
       crossOriginOpenerPolicy: 'same-origin',
