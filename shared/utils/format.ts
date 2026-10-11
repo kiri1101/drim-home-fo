@@ -11,10 +11,11 @@ export function formatAmount(value: number | string): string {
 export interface FormattedPrice { amount: string, unit: string }
 
 /**
- * Decides the unit of every displayed amount. One tile component renders both
- * markets, so this is where `/mois` could wrongly reach a sale price. The words
- * "par mois" in a label are chosen from the market type in `labels.ts` and the
- * filter sheet, not here.
+ * Decides the unit of every listing price. One tile component renders both
+ * markets, so this is where `/mois` could wrongly reach a sale price. Other
+ * amounts are not routed through here. The words "par mois" in a label are
+ * chosen from the market type in `labels.ts` and the filter sheet, not here;
+ * `test/unit/labels.test.ts` guards them until a captured sale screen shows them.
  */
 export function formatPrice(value: number | string, type: MarketType, symbol = 'FCFA'): FormattedPrice {
   return { amount: formatAmount(value), unit: type === 'rent' ? `${symbol}/mois` : symbol }
