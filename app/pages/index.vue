@@ -40,74 +40,76 @@ async function search(): Promise<void> {
   <div>
     <TopNav variant="home" />
 
-    <section class="hero wrap">
-      <p class="eyebrow">Douala</p>
-      <h1>Trouvez un logement sans mauvaise surprise</h1>
-      <p class="lede">L’identité de chaque agent est vérifiée par une personne. Chaque visite est enregistrée. Les avis viennent uniquement de personnes qui ont visité.</p>
+    <main>
+      <section class="hero wrap">
+        <p class="eyebrow">Douala</p>
+        <h1>Trouvez un logement sans mauvaise surprise</h1>
+        <p class="lede">L’identité de chaque agent est vérifiée par une personne. Chaque visite est enregistrée. Les avis viennent uniquement de personnes qui ont visité.</p>
 
-      <BaseCard as="form" class="searchbar" action="/recherche" method="get" role="search" @submit.prevent="search">
-        <LocationField v-model="form.location_id" :neighbourhoods="hoods" name="location_id" />
-        <SegmentedControl v-model="form.type" name="type" legend="Louer ou acheter" :options="MARKETS" />
-        <label class="input">
-          <span class="visually-hidden">Type de bien</span>
-          <select v-model="form.property_type_id" name="property_type_id">
-            <option value="">Tous les types</option>
-            <option v-for="type in reference.propertyTypes.value" :key="type.id" :value="type.id">{{ type.name }}</option>
-          </select>
-        </label>
-        <label class="input">
-          <span class="visually-hidden">Budget</span>
-          <select v-model="form.max_price" name="max_price">
-            <option value="">Tous budgets</option>
-            <option v-for="budget in BUDGETS[form.type]" :key="budget" :value="String(budget)">Jusqu’à {{ formatAmount(budget) }} FCFA</option>
-          </select>
-        </label>
-        <BaseButton variant="primary" type="submit">Rechercher</BaseButton>
-      </BaseCard>
+        <BaseCard as="form" class="searchbar" action="/recherche" method="get" role="search" @submit.prevent="search">
+          <LocationField v-model="form.location_id" :neighbourhoods="hoods" name="location_id" />
+          <SegmentedControl v-model="form.type" name="type" legend="Louer ou acheter" :options="MARKETS" />
+          <label class="input">
+            <span class="visually-hidden">Type de bien</span>
+            <select v-model="form.property_type_id" name="property_type_id">
+              <option value="">Tous les types</option>
+              <option v-for="type in reference.propertyTypes.value" :key="type.id" :value="type.id">{{ type.name }}</option>
+            </select>
+          </label>
+          <label class="input">
+            <span class="visually-hidden">Budget</span>
+            <select v-model="form.max_price" name="max_price">
+              <option value="">Tous budgets</option>
+              <option v-for="budget in BUDGETS[form.type]" :key="budget" :value="String(budget)">Jusqu’à {{ formatAmount(budget) }} FCFA</option>
+            </select>
+          </label>
+          <BaseButton variant="primary" type="submit">Rechercher</BaseButton>
+        </BaseCard>
 
-      <nav class="chips home-chips" aria-label="Zones les plus recherchées">
-        <BaseChip v-for="hood in chips" :key="hood.id" :to="{ path: '/recherche', query: toRouteQuery({ type: 'rent', location_id: hood.id }) }">{{ hood.name }}</BaseChip>
-      </nav>
-    </section>
+        <nav class="chips home-chips" aria-label="Quartiers populaires">
+          <BaseChip v-for="hood in chips" :key="hood.id" :to="{ path: '/recherche', query: toRouteQuery({ type: 'rent', location_id: hood.id }) }">{{ hood.name }}</BaseChip>
+        </nav>
+      </section>
 
-    <section class="wrap latest" aria-labelledby="latest-title">
-      <div class="row-between">
-        <h2 id="latest-title">Nouveautés cette semaine</h2>
-        <BaseButton variant="ghost" :to="{ path: '/recherche', query: { type: 'rent' } }">Tout voir</BaseButton>
-      </div>
-      <div class="masonry">
-        <ListingTile v-for="(listing, index) in latest?.data ?? []" :key="listing.id" :listing="listing" :eager="index < 2" />
-      </div>
-    </section>
-
-    <section class="triptych" aria-label="Ce que DrymHome vérifie">
-      <div class="wrap triptych__grid">
-        <div>
-          <TrustBadge label="Vérifié" />
-          <h3>Des agents dont l’identité est vérifiée</h3>
-          <p>Une personne contrôle la pièce d’identité de chaque agent avant la mise en ligne de ses annonces.</p>
+      <section class="wrap latest" aria-labelledby="latest-title">
+        <div class="row-between">
+          <h2 id="latest-title">Nouveautés cette semaine</h2>
+          <BaseButton variant="ghost" :to="{ path: '/recherche', query: { type: 'rent' } }">Tout voir</BaseButton>
         </div>
-        <div>
-          <TrustBadge label="Enregistré" />
-          <h3>Des visites enregistrées</h3>
-          <p>Les deux parties confirment que la visite a eu lieu. Les absences comptent dans le score de confiance.</p>
+        <div class="masonry">
+          <ListingTile v-for="(listing, index) in latest?.data ?? []" :key="listing.id" :listing="listing" :eager="index < 2" />
         </div>
-        <div>
-          <TrustBadge label="Authentique" />
-          <h3>Des avis après visite</h3>
-          <p>Seule une personne ayant réellement visité peut laisser un avis sur l’agent.</p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="agents" class="wrap agents-band">
-      <div>
-        <p class="eyebrow">Pour les agents</p>
-        <h2>Publiez vos biens gratuitement</h2>
-        <p class="lede">Préparez vos annonces dès aujourd’hui. Elles passent en ligne une fois votre identité validée.</p>
-      </div>
-      <BaseButton variant="primary" to="/inscription?role=agent">Créer un compte agent</BaseButton>
-    </section>
+      <section class="triptych" aria-label="Ce que DrymHome vérifie">
+        <div class="wrap triptych__grid">
+          <div>
+            <TrustBadge label="Vérifié" />
+            <h3>Des agents dont l’identité est vérifiée</h3>
+            <p>Une personne contrôle la pièce d’identité de chaque agent avant la mise en ligne de ses annonces.</p>
+          </div>
+          <div>
+            <TrustBadge label="Enregistré" />
+            <h3>Des visites enregistrées</h3>
+            <p>Les deux parties confirment que la visite a eu lieu. Les absences comptent dans le score de confiance.</p>
+          </div>
+          <div>
+            <TrustBadge label="Authentique" />
+            <h3>Des avis après visite</h3>
+            <p>Seule une personne ayant réellement visité peut laisser un avis sur l’agent.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="agents" class="wrap agents-band">
+        <div>
+          <p class="eyebrow">Pour les agents</p>
+          <h2>Publiez vos biens gratuitement</h2>
+          <p class="lede">Préparez vos annonces dès aujourd’hui. Elles passent en ligne une fois votre identité validée.</p>
+        </div>
+        <BaseButton variant="primary" to="/inscription?role=agent">Créer un compte agent</BaseButton>
+      </section>
+    </main>
 
     <footer class="footer wrap">
       <span class="wordmark">DrymHome</span>
