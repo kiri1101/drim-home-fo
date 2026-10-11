@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import type { Page } from '@playwright/test'
-import type { AmenityCategory, ListingPage, LocationNode, MapResponse, PropertyType } from '../../shared/types/api'
+import type { AmenityCategory, Listing, ListingPage, ListingResponse, LocationNode, MapResponse, PropertyType } from '../../shared/types/api'
 import { neighbourhoods, toRouteQuery, type SearchQuery } from '../../shared/utils/search-query'
 
 const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(`../../fixtures/${path}`, import.meta.url), 'utf8')) as T
@@ -76,3 +76,18 @@ export const STUB_MAP_STYLE = {
 export async function stubMapStyle(page: Page, style: object = STUB_MAP_STYLE): Promise<void> {
   await page.route('**/styles/positron', route => route.fulfill({ json: style }))
 }
+
+/** The full detail of a captured listing. */
+export const detailOf = (id: string): Listing => read<ListingResponse>(`listings/show/${id}.json`).data
+
+/** The listings of one captured feed page. */
+export const feedOf = (file: string): Listing[] => read<ListingPage>(`listings/index/${file}`).data
+
+/** A rent pin that exists on the map but has no captured detail page: the page must explain it. */
+export const uncapturedPinId = ((): string => {
+  const id = read<MapResponse>('listings/map/rent.json').data.find(pin => !existsSync(new URL(`../../fixtures/listings/show/${pin.id}.json`, import.meta.url)))?.id
+  if (id === undefined) {
+    throw new Error('Every rent pin has a captured detail page')
+  }
+  return id
+})()
