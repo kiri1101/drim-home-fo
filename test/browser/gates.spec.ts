@@ -58,6 +58,46 @@ function watchCsp(page: Page): string[] {
   return violations
 }
 
+/**
+ * What the page-level scrollWidth cannot see: a fixed, teleported dialog scrolls on its own.
+ * 1. No visible control crosses the viewport edge. Exempt: map pins (.pin), which the map clips by design,
+ *    and controls inside a container that scrolls horizontally on purpose (overflow-x auto or scroll
+ *    whose content is wider than its box), such as a chip rail.
+ * 2. An open dialog (visually hidden labels are 1 px boxes by design and are skipped), and every descendant that clips or scrolls, holds its content.
+ */
+async function containmentFindings(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const label = (element: Element, detail: string): string => `${element.tagName.toLowerCase()}.${element.className} "${(element.textContent ?? '').trim().slice(0, 30)}" ${detail}`
+    const scrollsOnPurpose = (element: Element): boolean => {
+      for (let parent = element.parentElement; parent !== null; parent = parent.parentElement) {
+        const { overflowX } = getComputedStyle(parent)
+        if ((overflowX === 'auto' || overflowX === 'scroll') && parent.scrollWidth > parent.clientWidth && parent.closest('[role="dialog"]') === null) {
+          return true
+        }
+      }
+      return false
+    }
+    const findings: string[] = []
+    for (const element of document.querySelectorAll('a, button, input, select, textarea, [role="button"]')) {
+      const box = element.getBoundingClientRect()
+      if (box.width === 0 || box.height === 0 || getComputedStyle(element).visibility === 'hidden' || element.matches('.pin, .visually-hidden') || scrollsOnPurpose(element)) {
+        continue
+      }
+      if (box.left < 0 || box.right > window.innerWidth + 1) {
+        findings.push(label(element, `crosses the viewport: left ${Math.round(box.left)}, right ${Math.round(box.right)} of ${window.innerWidth}`))
+      }
+    }
+    for (const dialog of document.querySelectorAll('[role="dialog"]')) {
+      for (const element of [dialog, ...dialog.querySelectorAll('*')]) {
+        if (!element.matches('.visually-hidden') && (element === dialog || getComputedStyle(element).overflowX !== 'visible') && element.scrollWidth > element.clientWidth + 1) {
+          findings.push(label(element, `holds ${element.scrollWidth}px in a ${element.clientWidth}px box`))
+        }
+      }
+    }
+    return findings
+  })
+}
+
 async function open(page: Page, screen: Screen, width: number): Promise<void> {
   await page.setViewportSize({ width, height: 900 })
   await page.goto(screen.path)
@@ -75,10 +115,11 @@ for (const [name, screen] of Object.entries(SCREENS)) {
       await open(page, screen, width)
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
       expect(overflow, 'horizontal overflow in px').toBeLessThanOrEqual(0)
+      expect(await containmentFindings(page), 'controls outside the viewport, dialogs wider than their box').toEqual([])
       if (REVIEW) {
         await page.waitForLoadState('networkidle')
         await page.waitForTimeout(2000)
-        await page.screenshot({ path: `review-screens/${name}-${breakpoint}.png`, fullPage: true })
+        await page.screenshot({ path: `review-screens/${name}-${breakpoint}.png`, fullPage: name !== 'filters' })
       }
       expect(violations, 'CSP violations').toEqual([])
     })
