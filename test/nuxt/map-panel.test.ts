@@ -1,20 +1,32 @@
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import MapPanel from '~/components/MapPanel.vue'
 import { useHoveredListing } from '~/composables/useHoveredListing'
 import type { MapPin } from '#shared/types/api'
 
 const created: HTMLElement[] = []
+const removed: HTMLElement[] = []
 let failConstruction = false
+let autoLoad = true
+let inView: (lngLat: [number, number]) => boolean = () => true
+let lastMap: { handlers: Map<string, Array<() => void>> } | null = null
+
+/** Fires every handler registered for the event on the most recent map. */
+function emit(event: string): void {
+  lastMap?.handlers.get(event)?.forEach(handler => handler())
+}
 
 vi.mock('maplibre-gl', () => {
   class FakeMap {
-    private handlers = new Map<string, Array<() => void>>()
+    handlers = new Map<string, Array<() => void>>()
     constructor() {
       if (failConstruction) {
         throw new Error('WebGL unavailable')
       }
-      queueMicrotask(() => this.handlers.get('load')?.forEach(handler => handler()))
+      lastMap = this
+      if (autoLoad) {
+        queueMicrotask(() => emit('load'))
+      }
     }
 
     on(event: string, handler: () => void) {
@@ -23,11 +35,7 @@ vi.mock('maplibre-gl', () => {
     }
 
     getBounds() {
-      return { contains: () => true }
-    }
-
-    isStyleLoaded() {
-      return true
+      return { contains: (lngLat: [number, number]) => inView(lngLat) }
     }
 
     resize() {}
@@ -48,7 +56,10 @@ vi.mock('maplibre-gl', () => {
       return this
     }
 
-    remove() {}
+    remove() {
+      removed.push(this.element)
+    }
+
     getElement() {
       return this.element
     }
@@ -58,6 +69,16 @@ vi.mock('maplibre-gl', () => {
 
 const pin = (id: string, price: string): MapPin => ({
   id, lat: '4.05', lng: '9.70', price, currency: 'XAF', type: 'rent', title: 't', bedrooms: 1, is_furnished: false, property_type: 'Apartment', price_label: 'x', image: null,
+})
+
+beforeEach(() => {
+  created.length = 0
+  removed.length = 0
+  failConstruction = false
+  autoLoad = true
+  inView = () => true
+  lastMap = null
+  useHoveredListing().value = null
 })
 
 describe('MapPanel', () => {
@@ -81,5 +102,59 @@ describe('MapPanel', () => {
     failConstruction = true
     const panel = await mountSuspended(MapPanel, { props: { pins: [], center: [9.7, 4.05], zoom: 12 } })
     await vi.waitFor(() => expect(panel.find('.mappanel__error').text()).toBe('La carte n’a pas pu se charger. La liste reste à jour.'))
+  })
+
+  it('re-renders on move and removes the pins that left the view', async () => {
+    const a = { ...pin('a', '120000.00'), lng: '9.70' }
+    const b = { ...pin('b', '18500000.00'), lng: '9.90' }
+    await mountSuspended(MapPanel, { props: { pins: [a, b], center: [9.7, 4.05], zoom: 12 } })
+    await vi.waitFor(() => expect(created).toHaveLength(2))
+    inView = lngLat => lngLat[0] === 9.7
+    emit('moveend')
+    expect(removed).toEqual([created[1]])
+  })
+
+  it('replaces the markers when the pins change', async () => {
+    const wrapper = await mountSuspended(MapPanel, { props: { pins: [pin('a', '120000.00')], center: [9.7, 4.05], zoom: 12 } })
+    await vi.waitFor(() => expect(created).toHaveLength(1))
+    await wrapper.setProps({ pins: [pin('c', '95000.00')] })
+    expect(removed).toEqual([created[0]])
+    expect(created).toHaveLength(2)
+    expect(created[1]?.textContent).toBe('95k')
+  })
+
+  it('highlights a pin created after the hover started', async () => {
+    autoLoad = false
+    useHoveredListing().value = 'a'
+    await mountSuspended(MapPanel, { props: { pins: [pin('a', '120000.00')], center: [9.7, 4.05], zoom: 12 } })
+    await vi.waitFor(() => expect(lastMap).not.toBeNull())
+    emit('load')
+    expect(created[0]?.classList.contains('pin--hot')).toBe(true)
+  })
+
+  it('labels the pin and selects its listing on click', async () => {
+    const wrapper = await mountSuspended(MapPanel, { props: { pins: [pin('a', '120000.00')], center: [9.7, 4.05], zoom: 12 } })
+    await vi.waitFor(() => expect(created).toHaveLength(1))
+    const element = created[0]
+    expect(element?.tagName).toBe('BUTTON')
+    expect(element?.getAttribute('aria-label')).toMatch(/^120\s000 FCFA\/mois, voir l’annonce$/)
+    element?.click()
+    expect(wrapper.emitted('select')).toEqual([['a']])
+  })
+
+  it('treats an error before load as a failed map, and one after as a blip', async () => {
+    autoLoad = false
+    const failing = await mountSuspended(MapPanel, { props: { pins: [], center: [9.7, 4.05], zoom: 12 } })
+    await vi.waitFor(() => expect(lastMap).not.toBeNull())
+    emit('error')
+    await vi.waitFor(() => expect(failing.find('.mappanel__error').exists()).toBe(true))
+
+    lastMap = null
+    const healthy = await mountSuspended(MapPanel, { props: { pins: [], center: [9.7, 4.05], zoom: 12 } })
+    await vi.waitFor(() => expect(lastMap).not.toBeNull())
+    emit('load')
+    emit('error')
+    await healthy.vm.$nextTick()
+    expect(healthy.find('.mappanel__error').exists()).toBe(false)
   })
 })

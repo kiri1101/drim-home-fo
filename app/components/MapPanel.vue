@@ -24,6 +24,7 @@ const failed = ref(false)
 let map: MapLibreMap | null = null
 let MarkerClass: typeof Marker | null = null
 let resizer: ResizeObserver | null = null
+let ready = false
 const markers = new Map<string, Marker>()
 
 function pinElement(pin: MapPin): HTMLElement {
@@ -78,10 +79,16 @@ onMounted(async () => {
       dragRotate: false,
       attributionControl: { compact: true },
     })
-    map.on('load', renderMarkers)
+    map.on('load', () => {
+      ready = true
+      failed.value = false
+      renderMarkers()
+    })
     map.on('moveend', renderMarkers)
+    // A tile that fails after the map is up is not a failed map: only an error
+    // before `load` (the style itself did not arrive) leaves the panel unusable.
     map.on('error', () => {
-      if (map !== null && !map.isStyleLoaded()) {
+      if (!ready) {
         failed.value = true
       }
     })
@@ -113,6 +120,7 @@ onBeforeUnmount(() => {
   resizer?.disconnect()
   map?.remove()
   map = null
+  ready = false
   markers.clear()
 })
 </script>
@@ -127,8 +135,8 @@ onBeforeUnmount(() => {
 <style>
 /* Not scoped: MapLibre creates the pin elements outside Vue's render. */
 .mappanel{position:relative;height:100%;min-height:320px;border-radius:var(--radius-card);border:1px solid var(--color-hairline);overflow:hidden;background:#F2EDE5}
-.mappanel__canvas{position:absolute;inset:0}
+.mappanel .mappanel__canvas{position:absolute;inset:0}
 .mappanel__error{position:absolute;inset:auto var(--space-3) var(--space-3);margin:0;padding:var(--space-2) var(--space-3);border-radius:var(--radius-input);background:var(--color-surface);color:var(--color-ink);font-size:var(--text-sm)}
 .pin{padding:4px var(--space-2);border:0;border-radius:var(--radius-chip);background:var(--color-action);color:var(--color-surface);font:600 var(--text-xs)/1.4 var(--font-ui);font-variant-numeric:tabular-nums;cursor:pointer}
-.pin--hot{background:var(--color-surface);color:var(--color-action);outline:2px solid var(--color-action);position:relative;z-index:1}
+.pin--hot{background:var(--color-surface);color:var(--color-action);outline:2px solid var(--color-action);z-index:1}
 </style>
