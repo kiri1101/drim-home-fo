@@ -7,10 +7,12 @@ import tailwindcss from '@tailwindcss/vite'
  * CSP must list the same origin.
  */
 const mapStyleUrl = process.env.NUXT_PUBLIC_MAP_STYLE_URL ?? 'https://tiles.openfreemap.org/styles/positron'
+const mapOrigin = new URL(mapStyleUrl).origin
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
+  modules: ['nuxt-security'],
   devtools: { enabled: true },
   // Both are required: the plugin compiles Tailwind, the css entry loads the
   // sheet. Either alone produces no CSS and no error.
@@ -22,6 +24,45 @@ export default defineNuxtConfig({
     serverAssets: [{ baseName: 'fixtures', dir: fileURLToPath(new URL('./fixtures', import.meta.url)) }],
   },
   runtimeConfig: { public: { mapStyleUrl } },
+  /*
+   * drim-home-fo#6. Every value is explicit: the module's defaults would rate-
+   * limit one browser loading a feed of images (150 requests / 5 min), upgrade
+   * the browser tests' http:// requests to https://, and set a cross-origin
+   * embedder policy the map does not need. The CSP is enforced, not
+   * report-only: test/browser/security.spec.ts proves no page violates it.
+   */
+  security: {
+    rateLimiter: false, // rate limiting belongs at the edge and in Laravel
+    headers: {
+      crossOriginEmbedderPolicy: 'unsafe-none',
+      crossOriginOpenerPolicy: 'same-origin',
+      crossOriginResourcePolicy: 'same-origin',
+      referrerPolicy: 'strict-origin-when-cross-origin',
+      xFrameOptions: 'DENY',
+      strictTransportSecurity: { maxAge: 31536000, includeSubdomains: true },
+      permissionsPolicy: { camera: [], microphone: [], geolocation: [], 'display-capture': [], fullscreen: [] },
+      contentSecurityPolicy: {
+        'default-src': ["'self'"],
+        'base-uri': ["'none'"],
+        'object-src': ["'none'"],
+        'frame-ancestors': ["'none'"],
+        'form-action': ["'self'"],
+        'script-src': ["'self'", "'strict-dynamic'", "'nonce-{{nonce}}'"],
+        'script-src-attr': ["'none'"],
+        // Inline style attributes (aspect ratios, MapLibre's positioning) need this; script stays strict.
+        'style-src': ["'self'", "'unsafe-inline'"],
+        // The map's sprite and tiles are fetched, not loaded as <img>: no map origin here.
+        'img-src': ["'self'", 'data:', 'blob:'],
+        'font-src': ["'self'"],
+        'connect-src': ["'self'", mapOrigin],
+        // MapLibre's worker is a same-origin module worker (/_nuxt/maplibre-gl-worker.*.mjs);
+        // it only goes through a blob: URL when the worker URL is cross-origin.
+        'worker-src': ["'self'"],
+        'child-src': ["'self'"],
+        'upgrade-insecure-requests': false,
+      },
+    },
+  },
   app: {
     head: {
       htmlAttrs: { lang: 'fr' },
