@@ -27,7 +27,7 @@ export async function readFixture<T>(key: string): Promise<T> {
 }
 
 /** Seeded media have no bytes; point their URLs at the placeholder route. */
-export function localiseMedia<T>(value: T): T {
+function localiseMedia<T>(value: T): T {
   if (typeof value === 'string') {
     return value.replace(MEDIA_ORIGIN, '/fixture-media/m/') as T
   }

@@ -29,6 +29,7 @@ useSeoMeta({ title: () => `${notCaptured.value ? 'Annonce hors démonstration' :
 
 <template>
   <div>
+    <NuxtRouteAnnouncer />
     <TopNav variant="home" />
     <main class="wrap error">
       <p class="eyebrow">{{ eyebrow }}</p>

@@ -103,6 +103,7 @@ test('a malformed listing address is a French 404', async ({ page }) => {
   expect(response?.status()).toBe(404)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(NOT_FOUND)
   await expect(page.locator('main')).toHaveCount(1)
+  await expect(page.locator('.nuxt-route-announcer')).toHaveCount(1)
 })
 
 test('an unknown page is a French 404', async ({ page }) => {
