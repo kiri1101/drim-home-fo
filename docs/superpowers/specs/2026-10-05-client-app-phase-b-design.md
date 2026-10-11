@@ -93,7 +93,7 @@ campaign).
 ### Query pass on the public feed path
 
 Read from `ListingService::search()` and the current indexes. Pagination is
-already correct — filters are SQL, `per_page` is capped at 100, and nothing
+already correct — filters are SQL, `per_page` is capped at 50 (`SearchListingRequest`), and nothing
 loads the whole table. These are the defects found:
 
 | # | Finding | Cost at volume |
@@ -191,6 +191,8 @@ Taken from the classes the mockup already defines, not invented: `BaseButton`,
 `TrustScore`, `BaseCard`, `TopNav`, `FilterBar`, `FilterSheet`, `EmptyState`,
 `MapPanel`. PrimeVue unstyled appears only inside `FilterSheet`, for dialog
 focus handling.
+
+Implementation deviations are recorded in drim-home-fo#9 (PrimeVue 4.5.5 unstyled `Dialog`, also used for the photo viewer; a native select for the neighbourhood field; the +N strip cell; no Surface chip yet).
 
 Price formatting is **one shared function taking market type**. One route means
 one tile component means one place where `/mois` can attach to a sale price —
