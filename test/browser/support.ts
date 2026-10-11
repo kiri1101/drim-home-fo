@@ -91,3 +91,6 @@ export const uncapturedPinId = ((): string => {
   }
   return id
 })()
+
+/** How many photos a captured listing carries. */
+export const imageCountOf = (id: string): number => detailOf(id).property.media.filter(media => media.type === 'image').length

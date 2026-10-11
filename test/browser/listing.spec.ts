@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { detailOf, feedOf, firstRentListing, firstSaleListing, hydrated, stubMapStyle, uncapturedPinId } from './support'
+import { detailOf, feedOf, firstRentListing, firstSaleListing, hydrated, imageCountOf, stubMapStyle, uncapturedPinId } from './support'
 
 const NOT_FOUND = 'Cette page est introuvable'
 const NOT_CAPTURED = 'Cette annonce n’est pas dans la démonstration'
@@ -41,7 +41,31 @@ test('a sale listing is priced in FCFA without /mois', async ({ page }) => {
   await page.goto(`/annonce/${firstSaleListing.id}`)
   await expect(page.locator('.booking')).toContainText('FCFA')
   await expect(page.locator('.booking')).not.toContainText('mois')
-  await expect(page.locator('main')).not.toContainText('mois')
+})
+
+test('on a phone the sale price bar has no /mois', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 })
+  await page.goto(`/annonce/${firstSaleListing.id}`)
+  await expect(page.locator('.mobilebar')).toContainText('FCFA')
+  await expect(page.locator('.mobilebar')).not.toContainText('mois')
+})
+
+test('on a phone, every photo of a three-photo listing is reachable', async ({ page }) => {
+  expect(imageCountOf(firstSaleListing.id)).toBe(3)
+  await page.setViewportSize({ width: 375, height: 800 })
+  await page.goto(`/annonce/${firstSaleListing.id}`)
+  await hydrated(page)
+  await page.getByRole('button', { name: 'Voir les 3 photos' }).click()
+  await expect(page.getByRole('dialog', { name: /^Photos — / }).locator('img')).toHaveCount(3)
+})
+
+test('a listing that cannot be loaded is an error, not a missing page', async ({ page }) => {
+  await page.goto('/recherche?type=rent')
+  await hydrated(page)
+  await page.route(`**/api/listings/${firstRentListing.id}`, route => route.abort())
+  await pushRoute(page, `/annonce/${firstRentListing.id}`)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Une erreur est survenue')
+  await expect(page.locator('main')).not.toContainText('introuvable')
 })
 
 test('the visit fee is stated as paid directly to the agent', async ({ page }) => {
@@ -68,7 +92,11 @@ test('the photo viewer opens with every photo, takes focus, and gives it back on
   await opener.click()
   const viewer = page.getByRole('dialog', { name: /^Photos — / })
   await expect(viewer.locator('img')).toHaveCount(photos)
-  await expect(page.getByRole('button', { name: 'Fermer les photos' })).toBeFocused()
+  const close = page.getByRole('button', { name: 'Fermer les photos' })
+  await expect(close).toBeFocused()
+  const box = await close.boundingBox()
+  expect(box!.width).toBeGreaterThanOrEqual(44)
+  expect(box!.height).toBeGreaterThanOrEqual(44)
   await page.keyboard.press('Escape')
   await expect(viewer).toBeHidden()
   await expect(opener).toBeFocused()

@@ -11,7 +11,8 @@ const id = computed(() => String(route.params.id))
 const { data, error } = await useFetch<ListingResponse>(() => `/api/listings/${id.value}`)
 
 if (error.value !== undefined && error.value !== null) {
-  throw createError({ statusCode: error.value.statusCode ?? 404, statusMessage: 'Annonce introuvable', data: error.value.data, fatal: true })
+  const status = error.value.statusCode ?? 500
+  throw createError({ statusCode: status, statusMessage: status === 404 ? 'Annonce introuvable' : 'Annonce indisponible', data: error.value.data, fatal: true })
 }
 
 const reference = await useReferenceData()
@@ -57,7 +58,7 @@ useSeoMeta({
       <div :class="['gallery', { 'gallery--single': images.length < 3 }]">
         <PhotoFrame class="gallery__hero" :media="images[0]" ratio="auto" sizes="(min-width: 768px) 66vw, 100vw" eager />
         <PhotoFrame v-for="image in images.slice(1, 3)" :key="image.id" :media="image" ratio="auto" sizes="33vw" />
-        <BaseButton v-if="images.length > 3" class="gallery__more" @click="photosOpen = true">Voir les {{ images.length }} photos</BaseButton>
+        <BaseButton v-if="images.length > 1" class="gallery__more" @click="photosOpen = true">Voir les {{ images.length }} photos</BaseButton>
       </div>
 
       <div class="listing">
