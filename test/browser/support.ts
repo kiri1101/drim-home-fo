@@ -57,9 +57,22 @@ export const EMPTY_SEARCH: SearchQuery = {
   type: 'rent', location_id: locationId('Bonapriso'), min_bedrooms: 2, max_bedrooms: 2, is_furnished: true, max_price: 60000,
 }
 
-/** A blank local map style, so no browser test depends on the real tile server. */
-export const BLANK_MAP_STYLE = { version: 8, sources: {}, layers: [{ id: 'paper', type: 'background', paint: { 'background-color': '#F2EDE5' } }] }
+/**
+ * A local map style that needs the worker: one GeoJSON source and a layer
+ * drawn from it. A style with no sources never talks to the worker, which is
+ * how a missing worker file once went unnoticed.
+ */
+export const STUB_MAP_STYLE = {
+  version: 8,
+  sources: {
+    ground: { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[[9.5, 3.9], [9.9, 3.9], [9.9, 4.2], [9.5, 4.2], [9.5, 3.9]]] } } },
+  },
+  layers: [
+    { id: 'paper', type: 'background', paint: { 'background-color': '#F2EDE5' } },
+    { id: 'ground', type: 'fill', source: 'ground', paint: { 'fill-color': '#E9E2D6' } },
+  ],
+}
 
-export async function stubMapStyle(page: Page, style: object = BLANK_MAP_STYLE): Promise<void> {
+export async function stubMapStyle(page: Page, style: object = STUB_MAP_STYLE): Promise<void> {
   await page.route('**/styles/positron', route => route.fulfill({ json: style }))
 }

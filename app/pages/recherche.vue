@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ListingPage, MapResponse, MarketType } from '#shared/types/api'
+import type { ListingPage, MarketType } from '#shared/types/api'
 import type { SearchQuery } from '#shared/utils/search-query'
 import { bestRelaxations, type FilterGroup, type Suggestion } from '~/utils/search-ui'
 
@@ -86,12 +86,6 @@ watch(status, (now, before) => {
   }
 })
 
-// Map pins: client-side only, so 500 pins never ride in the HTML payload.
-const { data: pins } = useFetch<MapResponse>('/api/listings/map', {
-  query: computed(() => toFetchQuery(toMapQuery(query.value))),
-  server: false,
-  lazy: true,
-})
 /**
  * A chosen neighbourhood centres the map on itself. Otherwise the map centres
  * on the neighbourhoods' centroid — the city node sits east of the catalogue,
@@ -112,6 +106,30 @@ const mapCenter = computed<[number, number]>(() => {
 const mapZoom = computed(() => query.value.location_id === undefined ? 12 : 14)
 
 const view = ref<'list' | 'map'>('list')
+
+/**
+ * The map costs a megabyte of script and up to 500 pins, so it is built only
+ * once its column is on screen: at xl and wider from the start, below that on
+ * the first press of "Carte". Once wanted it stays mounted.
+ */
+const mapWanted = ref(false)
+// Mirrors the CSS breakpoint where the map column appears (max-width:1279.98px hides it).
+const wideScreen = import.meta.client ? window.matchMedia('(min-width: 1280px)') : null
+function wantMapIfWide(): void {
+  if (wideScreen?.matches) {
+    mapWanted.value = true
+  }
+}
+wantMapIfWide()
+wideScreen?.addEventListener('change', wantMapIfWide)
+onBeforeUnmount(() => wideScreen?.removeEventListener('change', wantMapIfWide))
+
+function toggleView(): void {
+  view.value = view.value === 'list' ? 'map' : 'list'
+  if (view.value === 'map') {
+    mapWanted.value = true
+  }
+}
 const sheet = reactive<{ open: boolean, focus: FilterGroup | null }>({ open: false, focus: null })
 
 async function go(next: SearchQuery): Promise<void> {
@@ -194,14 +212,15 @@ const alertTo = computed(() => `/connexion?redirect=${encodeURIComponent(route.f
 
       <aside class="mapcol" aria-label="Carte">
         <ClientOnly>
-          <MapPanel :pins="pins?.data ?? []" :center="mapCenter" :zoom="mapZoom" @select="id => navigateTo(`/annonce/${id}`)" />
+          <LazySearchMap v-if="mapWanted" :query="query" :center="mapCenter" :zoom="mapZoom" @select="id => navigateTo(`/annonce/${id}`)" />
+          <div v-else class="mappanel" aria-hidden="true" />
           <template #fallback><div class="mappanel" aria-hidden="true" /></template>
         </ClientOnly>
       </aside>
     </main>
 
     <div class="fabwrap">
-      <BaseButton variant="primary" @click="view = view === 'list' ? 'map' : 'list'">{{ view === 'list' ? 'Carte' : 'Liste' }}</BaseButton>
+      <BaseButton variant="primary" @click="toggleView">{{ view === 'list' ? 'Carte' : 'Liste' }}</BaseButton>
     </div>
 
     <FilterSheet
@@ -230,7 +249,7 @@ const alertTo = computed(() => `/connexion?redirect=${encodeURIComponent(route.f
   .feed{grid-template-columns:1fr}
   .mapcol{display:none}
   .fabwrap{display:flex}
-  .feed--map .feed__list{display:none}
-  .feed--map .mapcol{display:block;position:relative;top:0;height:calc(100vh - 220px);height:calc(100dvh - 220px)}
+  .feed--map .masonry,.feed--map .pager{display:none}
+  .feed--map .mapcol{display:block;position:relative;top:0;height:calc(100vh - 300px);height:calc(100dvh - 300px)}
 }
 </style>

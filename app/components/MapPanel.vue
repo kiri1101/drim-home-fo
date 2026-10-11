@@ -2,6 +2,7 @@
 import type { Map as MapLibreMap, Marker } from 'maplibre-gl'
 import type { MapPin } from '#shared/types/api'
 import 'maplibre-gl/dist/maplibre-gl.css'
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 
 /**
  * WebGL cannot render during SSR, so the map mounts after hydration inside a
@@ -12,8 +13,13 @@ import 'maplibre-gl/dist/maplibre-gl.css'
  * starts hidden and is revealed by the "Carte" button, so it watches its own
  * size: MapLibre only tracks the window, and a map created at zero size
  * stays blank until told to resize.
+ *
+ * MapLibre finds its worker with a `new URL()` that the bundler cannot see, so
+ * the build would not ship it: the worker file is imported as an asset URL and
+ * handed over explicitly. Sources are parsed in the worker, so without it the
+ * map never fires `load` and draws no pins.
  */
-const props = defineProps<{ pins: MapPin[], center: [number, number], zoom: number }>()
+const props = defineProps<{ pins: MapPin[], center: [number, number], zoom: number, pinsUnavailable?: boolean }>()
 const emit = defineEmits<{ select: [id: string] }>()
 
 const { public: { mapStyleUrl } } = useRuntimeConfig()
@@ -68,6 +74,7 @@ onMounted(async () => {
   try {
     const maplibre = await import('maplibre-gl')
     MarkerClass = maplibre.Marker
+    maplibre.setWorkerUrl(workerUrl)
     map = new maplibre.Map({
       container: container.value as HTMLDivElement,
       style: mapStyleUrl,
@@ -101,6 +108,11 @@ onMounted(async () => {
   }
 })
 
+/** Follows a new place by value: a new array with equal values must not undo the user's panning. */
+watch(() => `${props.center[0]},${props.center[1]},${props.zoom}`, () => {
+  map?.jumpTo({ center: props.center, zoom: props.zoom })
+})
+
 watch(() => props.pins, () => {
   markers.forEach(marker => marker.remove())
   markers.clear()
@@ -128,7 +140,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="mappanel">
     <div ref="container" class="mappanel__canvas" role="region" aria-label="Carte des annonces" />
-    <p v-if="failed" class="mappanel__error" role="status">La carte n’a pas pu se charger. La liste reste à jour.</p>
+    <p v-if="failed || pinsUnavailable" class="mappanel__error" role="status">{{ failed ? 'La carte n’a pas pu se charger. La liste reste à jour.' : 'Les annonces n’ont pas pu être placées sur la carte.' }}</p>
   </div>
 </template>
 

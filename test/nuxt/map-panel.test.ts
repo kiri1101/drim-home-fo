@@ -10,6 +10,9 @@ let failConstruction = false
 let autoLoad = true
 let inView: (lngLat: [number, number]) => boolean = () => true
 let lastMap: { handlers: Map<string, Array<() => void>> } | null = null
+let mapsBuilt = 0
+let workerCalls: Array<{ url: unknown, mapsBuiltBefore: number }> = []
+let jumps: Array<{ center: [number, number], zoom: number }> = []
 
 /** Fires every handler registered for the event on the most recent map. */
 function emit(event: string): void {
@@ -24,6 +27,7 @@ vi.mock('maplibre-gl', () => {
         throw new Error('WebGL unavailable')
       }
       lastMap = this
+      mapsBuilt++
       if (autoLoad) {
         queueMicrotask(() => emit('load'))
       }
@@ -39,6 +43,10 @@ vi.mock('maplibre-gl', () => {
     }
 
     resize() {}
+    jumpTo(options: { center: [number, number], zoom: number }) {
+      jumps.push(options)
+    }
+
     remove() {}
   }
   class FakeMarker {
@@ -64,7 +72,13 @@ vi.mock('maplibre-gl', () => {
       return this.element
     }
   }
-  return { Map: FakeMap, Marker: FakeMarker }
+  return {
+    Map: FakeMap,
+    Marker: FakeMarker,
+    setWorkerUrl: (url: unknown) => {
+      workerCalls.push({ url, mapsBuiltBefore: mapsBuilt })
+    },
+  }
 })
 
 const pin = (id: string, price: string): MapPin => ({
@@ -78,6 +92,9 @@ beforeEach(() => {
   autoLoad = true
   inView = () => true
   lastMap = null
+  mapsBuilt = 0
+  workerCalls = []
+  jumps = []
   useHoveredListing().value = null
 })
 
@@ -156,5 +173,38 @@ describe('MapPanel', () => {
     emit('error')
     await healthy.vm.$nextTick()
     expect(healthy.find('.mappanel__error').exists()).toBe(false)
+  })
+
+  it('hands MapLibre its worker once, before the map exists', async () => {
+    await mountSuspended(MapPanel, { props: { pins: [], center: [9.7, 4.05], zoom: 12 } })
+    await vi.waitFor(() => expect(lastMap).not.toBeNull())
+    expect(workerCalls).toHaveLength(1)
+    expect(typeof workerCalls[0]?.url).toBe('string')
+    expect(workerCalls[0]?.url).not.toBe('')
+    expect(workerCalls[0]?.mapsBuiltBefore).toBe(0)
+  })
+
+  it('moves to a new place', async () => {
+    const wrapper = await mountSuspended(MapPanel, { props: { pins: [], center: [9.7, 4.05], zoom: 12 } })
+    await vi.waitFor(() => expect(lastMap).not.toBeNull())
+    await wrapper.setProps({ center: [9.74, 4.07], zoom: 14 })
+    expect(jumps).toEqual([{ center: [9.74, 4.07], zoom: 14 }])
+  })
+
+  it('stays put when the place is the same by value', async () => {
+    const wrapper = await mountSuspended(MapPanel, { props: { pins: [], center: [9.7, 4.05], zoom: 12 } })
+    await vi.waitFor(() => expect(lastMap).not.toBeNull())
+    await wrapper.setProps({ center: [9.7, 4.05] })
+    expect(jumps).toEqual([])
+  })
+
+  it('says the pins could not be placed, unless the map itself failed', async () => {
+    const panel = await mountSuspended(MapPanel, { props: { pins: [], center: [9.7, 4.05], zoom: 12, pinsUnavailable: true } })
+    await vi.waitFor(() => expect(lastMap).not.toBeNull())
+    expect(panel.find('.mappanel__error').text()).toBe('Les annonces n’ont pas pu être placées sur la carte.')
+
+    failConstruction = true
+    const broken = await mountSuspended(MapPanel, { props: { pins: [], center: [9.7, 4.05], zoom: 12, pinsUnavailable: true } })
+    await vi.waitFor(() => expect(broken.find('.mappanel__error').text()).toBe('La carte n’a pas pu se charger. La liste reste à jour.'))
   })
 })

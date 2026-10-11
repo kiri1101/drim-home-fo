@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { locationId, typeId } from './support'
+import { hydrated, locationId, typeId } from './support'
 
 test.describe('home, rendered on the server', () => {
   test.use({ javaScriptEnabled: false })
@@ -52,4 +52,25 @@ test('the form carries a type, a budget and the buying market', async ({ page })
   await expect(page).toHaveURL(/type=sale/)
   await expect(page).toHaveURL(new RegExp(`property_type_id=${typeId('Apartment')}`))
   await expect(page).toHaveURL(/max_price=20000000/)
+})
+
+test('the home page ships no MapLibre', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  const marked: string[] = []
+  page.on('response', async (response) => {
+    const type = response.request().resourceType()
+    if (type === 'script' || type === 'stylesheet') {
+      try {
+        if ((await response.text()).includes('maplibregl-')) {
+          marked.push(response.url())
+        }
+      } catch {
+        // A response that was aborted mid-flight has no body to inspect.
+      }
+    }
+  })
+  await page.goto('/')
+  await hydrated(page)
+  await page.waitForLoadState('networkidle')
+  expect(marked).toEqual([])
 })

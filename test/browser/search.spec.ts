@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-import { amenityId, EMPTY_SEARCH, firstRentListingOnPage2, hydrated, locationId, searchPath, stubMapStyle, typeId } from './support'
+import { amenityId, EMPTY_SEARCH, firstRentListingOnPage2, hydrated, locationId, pinOnlyId, searchPath, stubMapStyle, typeId } from './support'
 
 const heading = (page: Page) => page.getByRole('heading', { level: 2 }).first()
 const isSaleList = (url: URL) => url.pathname === '/api/listings' && url.searchParams.get('type') === 'sale'
@@ -23,6 +23,11 @@ test.describe('rendered on the server', () => {
     await page.goto('/recherche?type=rent')
     await expect(heading(page)).toHaveText(/^4\s285\slogements$/)
     await expect(page.locator('.tile')).toHaveCount(24)
+  })
+
+  test('pins never ride in the server HTML', async ({ page }) => {
+    await page.goto('/recherche?type=rent')
+    expect(await page.content()).not.toContain(pinOnlyId)
   })
 })
 
@@ -191,6 +196,15 @@ test('the map shows pins and follows the hovered tile', async ({ page }) => {
   await expect(page.locator('.pin--hot')).toHaveCount(1)
 })
 
+test('the map’s worker file is served as JavaScript', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  const worker = page.waitForResponse(response => /maplibre-gl-worker.*\.mjs/.test(response.url()))
+  await page.goto('/recherche?type=rent')
+  const response = await worker
+  expect(response.status()).toBe(200)
+  expect(response.headers()['content-type']).toMatch(/javascript/)
+})
+
 test('when the map cannot load, the list still works', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.route('**/styles/positron', route => route.abort())
@@ -207,6 +221,8 @@ test('below xl the Carte button swaps the list for the map', async ({ page }) =>
   // Revealed from display:none, the map must have resized to its box, not stayed 0 × 0.
   expect((await page.locator('.mappanel canvas').boundingBox())?.width ?? 0).toBeGreaterThan(300)
   await expect(page.locator('.tile').first()).toBeHidden()
+  await expect(heading(page)).toHaveText(/^4\s285\slogements$/)
+  await expect(page.locator('.mappanel canvas')).toBeInViewport()
   await page.getByRole('button', { name: 'Liste' }).click()
   await expect(page.locator('.tile').first()).toBeVisible()
 })
@@ -220,4 +236,61 @@ test('navigating on the client from a full search into an empty one still offers
   }, searchPath(EMPTY_SEARCH))
   await expect(page.getByRole('link', { name: 'Bonanjo · 6' })).toBeVisible()
   await expect(page.getByRole('link', { name: /^Jusqu’à 90\s000 FCFA · 9 logements$/ })).toBeVisible()
+})
+
+test('in map view an empty search still says why', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 })
+  await page.goto(searchPath(EMPTY_SEARCH))
+  await hydrated(page)
+  await page.getByRole('button', { name: 'Carte' }).click()
+  await expect(page.getByRole('heading', { name: 'Aucun logement ne correspond' })).toBeVisible()
+})
+
+test('pins come from the map endpoint, for the current filters', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  const isMapRequest = (type: string) => (request: { url: () => string }) => {
+    const url = new URL(request.url())
+    return url.pathname === '/api/listings/map' && url.searchParams.get('type') === type
+  }
+  const rentRequest = page.waitForRequest(isMapRequest('rent'))
+  await page.goto('/recherche?type=rent')
+  await rentRequest
+  await expect(page.locator('.pin').first()).toBeVisible()
+  await expect(page.locator('.pin').first()).toHaveAttribute('aria-label', /\/mois/)
+  const saleRequest = page.waitForRequest(isMapRequest('sale'))
+  await page.getByText('Acheter', { exact: true }).click()
+  await saleRequest
+  await expect.poll(async () => {
+    const labels = await page.locator('.pin').evaluateAll(pins => pins.map(pin => pin.getAttribute('aria-label') ?? ''))
+    return labels.length > 0 && labels.every(label => !label.includes('/mois'))
+  }).toBe(true)
+})
+
+test('a phone that never opens the map does not download it, then does once asked', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 })
+  const requests: string[] = []
+  const marked: string[] = []
+  page.on('request', request => requests.push(new URL(request.url()).pathname))
+  page.on('response', async (response) => {
+    const type = response.request().resourceType()
+    if (type === 'script' || type === 'stylesheet') {
+      try {
+        if ((await response.text()).includes('maplibregl-')) {
+          marked.push(response.url())
+        }
+      } catch {
+        // A response that was aborted mid-flight has no body to inspect.
+      }
+    }
+  })
+  await page.goto('/recherche?type=rent')
+  await hydrated(page)
+  await page.waitForLoadState('networkidle')
+  expect(requests).not.toContain('/api/listings/map')
+  expect(marked).toEqual([])
+
+  await page.getByRole('button', { name: 'Carte' }).click()
+  await expect.poll(() => requests.includes('/api/listings/map')).toBe(true)
+  await expect(page.locator('.pin').first()).toBeVisible()
+  expect(marked.length).toBeGreaterThan(0)
 })
