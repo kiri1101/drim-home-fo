@@ -1,0 +1,161 @@
+{
+  "data": {
+    "available_from": "2026-10-26T00:00:00.000000Z",
+    "country": {
+      "iso_code": "CM",
+      "name": "Cameroon"
+    },
+    "created_at": "2026-10-05T11:40:00.000000Z",
+    "currency": {
+      "decimal_places": 0,
+      "iso_code": "XAF",
+      "symbol": "FCFA"
+    },
+    "id": "260f530b-7b46-5760-a7b8-ad1a3b2470e0",
+    "media": [],
+    "price": "50000.00",
+    "property": {
+      "amenities": [
+        {
+          "id": "3adb449d-9331-568f-9541-b0e3025b4fa1",
+          "name": "Balcon"
+        },
+        {
+          "id": "6ad5782d-5d3d-57a5-b19e-db875054802b",
+          "name": "Parking"
+        }
+      ],
+      "bathrooms": 1,
+      "bedrooms": 0,
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+      "id": "eef46a58-9db8-5c3a-b2f2-64883f064c6a",
+      "is_furnished": false,
+      "location": {
+        "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+        "lat": "4.0435000",
+        "long": "9.6966000",
+        "name": "Akwa",
+        "type": "neighborhood",
+        "type_label": "Neighborhood"
+      },
+      "media": [
+        {
+          "alt_text": "Vue 1",
+          "height": 1200,
+          "id": "4c4f74dd-3eaf-5b35-947e-71299b59fdf9",
+          "is_primary": true,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 413027,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/4c4f74dd-3eaf-5b35-947e-71299b59fdf9/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/4c4f74dd-3eaf-5b35-947e-71299b59fdf9/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/4c4f74dd-3eaf-5b35-947e-71299b59fdf9/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/4c4f74dd-3eaf-5b35-947e-71299b59fdf9/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/4c4f74dd-3eaf-5b35-947e-71299b59fdf9/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/4c4f74dd-3eaf-5b35-947e-71299b59fdf9/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 2",
+          "height": 1600,
+          "id": "cb7225dc-e419-5a7a-b147-39de9874662b",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 1,
+          "size": 2411718,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/cb7225dc-e419-5a7a-b147-39de9874662b/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/cb7225dc-e419-5a7a-b147-39de9874662b/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/cb7225dc-e419-5a7a-b147-39de9874662b/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/cb7225dc-e419-5a7a-b147-39de9874662b/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Vue 3",
+          "height": 1200,
+          "id": "efb4c270-a033-50fd-a77b-25032b516446",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 2,
+          "size": 3931077,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/efb4c270-a033-50fd-a77b-25032b516446/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/efb4c270-a033-50fd-a77b-25032b516446/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/efb4c270-a033-50fd-a77b-25032b516446/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/efb4c270-a033-50fd-a77b-25032b516446/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/efb4c270-a033-50fd-a77b-25032b516446/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/efb4c270-a033-50fd-a77b-25032b516446/800.webp"
+          },
+          "width": 1600
+        }
+      ],
+      "property_type": {
+        "description": "Properties used for manufacturing or warehousing.",
+        "id": "d699572d-e768-5aed-946b-2edf15b549c0",
+        "name": "Industrial"
+      },
+      "size": "90.27",
+      "title": "Entrepôt à Akwa",
+      "toilets": 3,
+      "updated_at": "2026-10-05T12:00:00.000000Z"
+    },
+    "status": "active",
+    "status_label": "Active",
+    "type": "rent",
+    "type_label": "Rent",
+    "updated_at": "2026-10-05T12:00:00.000000Z",
+    "user": {
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "first_name": "Kaylah",
+      "id": "29e00a3a-ec03-51b8-b4ad-2b195cf30d96",
+      "last_name": "Lemke",
+      "profile": {
+        "active_name": "personal",
+        "agency_name": "Wouri Immobilier",
+        "avatar": {
+          "alt_text": "Photo de profil",
+          "height": 800,
+          "id": "2e1c03c9-74d9-5c92-97fd-b62baea0bbb1",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 2427248,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/2e1c03c9-74d9-5c92-97fd-b62baea0bbb1/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/2e1c03c9-74d9-5c92-97fd-b62baea0bbb1/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/2e1c03c9-74d9-5c92-97fd-b62baea0bbb1/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/2e1c03c9-74d9-5c92-97fd-b62baea0bbb1/800.webp"
+          },
+          "width": 800
+        },
+        "bio": null,
+        "country": {
+          "iso_code": "CM",
+          "name": "Cameroon"
+        },
+        "id": "6012788f-f054-5641-a554-06d19f637d9e",
+        "status": "active",
+        "tz": "Africa/Douala",
+        "username": null,
+        "years_experience": null,
+        "zone_coverage": null
+      },
+      "trust": {
+        "score": "81.77"
+      }
+    },
+    "visit_fee": "3000.00"
+  }
+}

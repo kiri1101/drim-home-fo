@@ -1,0 +1,349 @@
+{
+  "data": {
+    "available_from": "2027-01-03T00:00:00.000000Z",
+    "country": {
+      "iso_code": "CM",
+      "name": "Cameroon"
+    },
+    "created_at": "2026-10-05T10:31:00.000000Z",
+    "currency": {
+      "decimal_places": 0,
+      "iso_code": "XAF",
+      "symbol": "FCFA"
+    },
+    "id": "04e2a31c-760d-5329-aba0-107bfda53a8f",
+    "media": [],
+    "price": "24000000.00",
+    "property": {
+      "amenities": [
+        {
+          "id": "9d216253-6799-51e1-8df5-093d3fb27355",
+          "name": "Ascenseur"
+        },
+        {
+          "id": "3adb449d-9331-568f-9541-b0e3025b4fa1",
+          "name": "Balcon"
+        },
+        {
+          "id": "600a7ca2-1f5c-5f71-ae70-4422a0c1d311",
+          "name": "Eau courante"
+        },
+        {
+          "id": "6ad5782d-5d3d-57a5-b19e-db875054802b",
+          "name": "Parking"
+        },
+        {
+          "id": "6286690b-279d-5715-8ef8-9431828771d2",
+          "name": "Piscine"
+        }
+      ],
+      "bathrooms": 2,
+      "bedrooms": 0,
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+      "id": "dc95e926-a36d-5104-ae0b-c9b51bbae79c",
+      "is_furnished": true,
+      "location": {
+        "id": "5dac6380-48f1-5098-8d2c-9756886332b7",
+        "lat": "4.0200000",
+        "long": "9.7900000",
+        "name": "PK14",
+        "type": "neighborhood",
+        "type_label": "Neighborhood"
+      },
+      "media": [
+        {
+          "alt_text": "Vue 4",
+          "height": 1200,
+          "id": "e2dfa017-67f6-5666-8ef5-db5e65c2314e",
+          "is_primary": true,
+          "mime_type": "image/jpeg",
+          "order": 3,
+          "size": 3363292,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/e2dfa017-67f6-5666-8ef5-db5e65c2314e/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/e2dfa017-67f6-5666-8ef5-db5e65c2314e/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/e2dfa017-67f6-5666-8ef5-db5e65c2314e/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/e2dfa017-67f6-5666-8ef5-db5e65c2314e/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/e2dfa017-67f6-5666-8ef5-db5e65c2314e/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/e2dfa017-67f6-5666-8ef5-db5e65c2314e/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 1",
+          "height": 1600,
+          "id": "39397272-cc43-588d-b83e-4091487a6aef",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 1939577,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/39397272-cc43-588d-b83e-4091487a6aef/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/39397272-cc43-588d-b83e-4091487a6aef/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/39397272-cc43-588d-b83e-4091487a6aef/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/39397272-cc43-588d-b83e-4091487a6aef/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Vue 2",
+          "height": 1200,
+          "id": "c2288077-be91-51d2-b3fd-f053dce45658",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 1,
+          "size": 4975474,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/c2288077-be91-51d2-b3fd-f053dce45658/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/c2288077-be91-51d2-b3fd-f053dce45658/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/c2288077-be91-51d2-b3fd-f053dce45658/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/c2288077-be91-51d2-b3fd-f053dce45658/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/c2288077-be91-51d2-b3fd-f053dce45658/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/c2288077-be91-51d2-b3fd-f053dce45658/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 3",
+          "height": 1200,
+          "id": "ebf39f7d-2288-5698-be8f-95faf40dbeb0",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 2,
+          "size": 1853328,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/ebf39f7d-2288-5698-be8f-95faf40dbeb0/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/ebf39f7d-2288-5698-be8f-95faf40dbeb0/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/ebf39f7d-2288-5698-be8f-95faf40dbeb0/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/ebf39f7d-2288-5698-be8f-95faf40dbeb0/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/ebf39f7d-2288-5698-be8f-95faf40dbeb0/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/ebf39f7d-2288-5698-be8f-95faf40dbeb0/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 5",
+          "height": 1600,
+          "id": "260e1330-c552-5ffc-9503-802014920683",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 4,
+          "size": 2140359,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/260e1330-c552-5ffc-9503-802014920683/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/260e1330-c552-5ffc-9503-802014920683/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/260e1330-c552-5ffc-9503-802014920683/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/260e1330-c552-5ffc-9503-802014920683/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Vue 6",
+          "height": 1200,
+          "id": "a1ba86f5-2dc9-5244-8dfc-c42399217f8e",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 5,
+          "size": 3992012,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/a1ba86f5-2dc9-5244-8dfc-c42399217f8e/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/a1ba86f5-2dc9-5244-8dfc-c42399217f8e/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/a1ba86f5-2dc9-5244-8dfc-c42399217f8e/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/a1ba86f5-2dc9-5244-8dfc-c42399217f8e/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/a1ba86f5-2dc9-5244-8dfc-c42399217f8e/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/a1ba86f5-2dc9-5244-8dfc-c42399217f8e/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 7",
+          "height": 1200,
+          "id": "14991e15-d859-558f-9ee4-a89c16c3bea4",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 6,
+          "size": 4754055,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/14991e15-d859-558f-9ee4-a89c16c3bea4/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/14991e15-d859-558f-9ee4-a89c16c3bea4/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/14991e15-d859-558f-9ee4-a89c16c3bea4/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/14991e15-d859-558f-9ee4-a89c16c3bea4/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/14991e15-d859-558f-9ee4-a89c16c3bea4/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/14991e15-d859-558f-9ee4-a89c16c3bea4/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 8",
+          "height": 1200,
+          "id": "57d93ebf-306b-534f-b511-3e37c8272ca7",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 7,
+          "size": 273083,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/57d93ebf-306b-534f-b511-3e37c8272ca7/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/57d93ebf-306b-534f-b511-3e37c8272ca7/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/57d93ebf-306b-534f-b511-3e37c8272ca7/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/57d93ebf-306b-534f-b511-3e37c8272ca7/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/57d93ebf-306b-534f-b511-3e37c8272ca7/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/57d93ebf-306b-534f-b511-3e37c8272ca7/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 9",
+          "height": 1600,
+          "id": "2f0f2bdf-dfaa-528a-a75c-832dde621631",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 8,
+          "size": 498935,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/2f0f2bdf-dfaa-528a-a75c-832dde621631/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/2f0f2bdf-dfaa-528a-a75c-832dde621631/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/2f0f2bdf-dfaa-528a-a75c-832dde621631/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/2f0f2bdf-dfaa-528a-a75c-832dde621631/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Vue 10",
+          "height": 1200,
+          "id": "61fef465-b046-5a03-ab85-28c9d51fd9cc",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 9,
+          "size": 1462193,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/61fef465-b046-5a03-ab85-28c9d51fd9cc/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/61fef465-b046-5a03-ab85-28c9d51fd9cc/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/61fef465-b046-5a03-ab85-28c9d51fd9cc/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/61fef465-b046-5a03-ab85-28c9d51fd9cc/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/61fef465-b046-5a03-ab85-28c9d51fd9cc/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/61fef465-b046-5a03-ab85-28c9d51fd9cc/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 11",
+          "height": 1200,
+          "id": "f406da3f-f908-5646-9d74-6d892417cb1a",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 10,
+          "size": 2828547,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/f406da3f-f908-5646-9d74-6d892417cb1a/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/f406da3f-f908-5646-9d74-6d892417cb1a/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/f406da3f-f908-5646-9d74-6d892417cb1a/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/f406da3f-f908-5646-9d74-6d892417cb1a/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/f406da3f-f908-5646-9d74-6d892417cb1a/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/f406da3f-f908-5646-9d74-6d892417cb1a/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 12",
+          "height": 1200,
+          "id": "489a8d74-96b9-540f-9d6d-f26166707805",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 11,
+          "size": 4439446,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/489a8d74-96b9-540f-9d6d-f26166707805/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/489a8d74-96b9-540f-9d6d-f26166707805/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/489a8d74-96b9-540f-9d6d-f26166707805/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/489a8d74-96b9-540f-9d6d-f26166707805/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/489a8d74-96b9-540f-9d6d-f26166707805/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/489a8d74-96b9-540f-9d6d-f26166707805/800.webp"
+          },
+          "width": 1600
+        }
+      ],
+      "property_type": {
+        "description": "Properties used for business purposes.",
+        "id": "71931eda-e4c4-5b0d-80b5-abc40a9888dc",
+        "name": "Commercial"
+      },
+      "size": "262.58",
+      "title": "Local commercial à PK14, proche des commodités",
+      "toilets": 3,
+      "updated_at": "2026-10-05T12:00:00.000000Z"
+    },
+    "status": "active",
+    "status_label": "Active",
+    "type": "sale",
+    "type_label": "Sale",
+    "updated_at": "2026-10-05T12:00:00.000000Z",
+    "user": {
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "first_name": "Wilton",
+      "id": "9fa5c9c1-8e63-5841-ad20-dd82e7fb37ab",
+      "last_name": "Koelpin",
+      "profile": {
+        "active_name": "personal",
+        "agency_name": "Akwa Prestige Habitat",
+        "avatar": {
+          "alt_text": "Photo de profil",
+          "height": 800,
+          "id": "c7312fc8-bf79-5352-9d54-d5353dbe8d7d",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 4950894,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/c7312fc8-bf79-5352-9d54-d5353dbe8d7d/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/c7312fc8-bf79-5352-9d54-d5353dbe8d7d/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/c7312fc8-bf79-5352-9d54-d5353dbe8d7d/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/c7312fc8-bf79-5352-9d54-d5353dbe8d7d/800.webp"
+          },
+          "width": 800
+        },
+        "bio": null,
+        "country": {
+          "iso_code": "CM",
+          "name": "Cameroon"
+        },
+        "id": "515919ac-1c46-5f5f-8cc9-da01c9f21622",
+        "status": "active",
+        "tz": "Africa/Douala",
+        "username": null,
+        "years_experience": null,
+        "zone_coverage": null
+      },
+      "trust": {
+        "score": "75.55"
+      }
+    },
+    "visit_fee": "3000.00"
+  }
+}

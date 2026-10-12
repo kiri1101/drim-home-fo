@@ -1,0 +1,299 @@
+{
+  "data": {
+    "available_from": null,
+    "country": {
+      "iso_code": "CM",
+      "name": "Cameroon"
+    },
+    "created_at": "2026-10-03T01:03:00.000000Z",
+    "currency": {
+      "decimal_places": 0,
+      "iso_code": "XAF",
+      "symbol": "FCFA"
+    },
+    "id": "7409264f-e391-5f49-91d0-76d99af4d5c8",
+    "media": [],
+    "price": "220000.00",
+    "property": {
+      "amenities": [
+        {
+          "id": "9d216253-6799-51e1-8df5-093d3fb27355",
+          "name": "Ascenseur"
+        },
+        {
+          "id": "600a7ca2-1f5c-5f71-ae70-4422a0c1d311",
+          "name": "Eau courante"
+        },
+        {
+          "id": "6ad5782d-5d3d-57a5-b19e-db875054802b",
+          "name": "Parking"
+        }
+      ],
+      "bathrooms": 2,
+      "bedrooms": 1,
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "description": "Entretien des parties communes compris dans le loyer. Cuisine équipée et rangements dans chaque pièce. Carrelage neuf et peinture refaite récemment.",
+      "id": "64c8e858-a8ae-51f3-9c70-4ea8c6fd9b2f",
+      "is_furnished": false,
+      "location": {
+        "id": "4500cefd-1868-5419-b0c4-b474de205533",
+        "lat": "4.0672000",
+        "long": "9.7341000",
+        "name": "Makepe",
+        "type": "neighborhood",
+        "type_label": "Neighborhood"
+      },
+      "media": [
+        {
+          "alt_text": "Séjour",
+          "height": 1200,
+          "id": "0cb82218-6e15-580b-8c9e-cc65f5fbf475",
+          "is_primary": true,
+          "mime_type": "image/jpeg",
+          "order": 1,
+          "size": 4976093,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/0cb82218-6e15-580b-8c9e-cc65f5fbf475/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/0cb82218-6e15-580b-8c9e-cc65f5fbf475/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/0cb82218-6e15-580b-8c9e-cc65f5fbf475/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/0cb82218-6e15-580b-8c9e-cc65f5fbf475/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/0cb82218-6e15-580b-8c9e-cc65f5fbf475/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/0cb82218-6e15-580b-8c9e-cc65f5fbf475/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Façade",
+          "height": 1600,
+          "id": "4865a65b-0d32-5582-b738-31f6e3d8c6a5",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 219804,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/4865a65b-0d32-5582-b738-31f6e3d8c6a5/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/4865a65b-0d32-5582-b738-31f6e3d8c6a5/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/4865a65b-0d32-5582-b738-31f6e3d8c6a5/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/4865a65b-0d32-5582-b738-31f6e3d8c6a5/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Cuisine",
+          "height": 1200,
+          "id": "4853c981-4b6a-5673-a568-427440e103f6",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 2,
+          "size": 2709204,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/4853c981-4b6a-5673-a568-427440e103f6/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/4853c981-4b6a-5673-a568-427440e103f6/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/4853c981-4b6a-5673-a568-427440e103f6/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/4853c981-4b6a-5673-a568-427440e103f6/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/4853c981-4b6a-5673-a568-427440e103f6/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/4853c981-4b6a-5673-a568-427440e103f6/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Chambre",
+          "height": 1200,
+          "id": "193ac987-3a07-56b0-b338-68838a7d2334",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 3,
+          "size": 2809779,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/193ac987-3a07-56b0-b338-68838a7d2334/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/193ac987-3a07-56b0-b338-68838a7d2334/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/193ac987-3a07-56b0-b338-68838a7d2334/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/193ac987-3a07-56b0-b338-68838a7d2334/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/193ac987-3a07-56b0-b338-68838a7d2334/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/193ac987-3a07-56b0-b338-68838a7d2334/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Salle de bain",
+          "height": 1600,
+          "id": "278c3f28-9400-5af4-85cd-22074fcde38f",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 4,
+          "size": 4687106,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/278c3f28-9400-5af4-85cd-22074fcde38f/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/278c3f28-9400-5af4-85cd-22074fcde38f/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/278c3f28-9400-5af4-85cd-22074fcde38f/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/278c3f28-9400-5af4-85cd-22074fcde38f/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Vue depuis la fenêtre",
+          "height": 1200,
+          "id": "7dc9814c-3821-5e50-8f67-ddb3fccdc1fb",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 5,
+          "size": 658759,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/7dc9814c-3821-5e50-8f67-ddb3fccdc1fb/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/7dc9814c-3821-5e50-8f67-ddb3fccdc1fb/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/7dc9814c-3821-5e50-8f67-ddb3fccdc1fb/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/7dc9814c-3821-5e50-8f67-ddb3fccdc1fb/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/7dc9814c-3821-5e50-8f67-ddb3fccdc1fb/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/7dc9814c-3821-5e50-8f67-ddb3fccdc1fb/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Entrée",
+          "height": 1200,
+          "id": "482e1a38-62c5-54f5-b170-edbe6d0c48c7",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 6,
+          "size": 833914,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/482e1a38-62c5-54f5-b170-edbe6d0c48c7/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/482e1a38-62c5-54f5-b170-edbe6d0c48c7/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/482e1a38-62c5-54f5-b170-edbe6d0c48c7/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/482e1a38-62c5-54f5-b170-edbe6d0c48c7/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/482e1a38-62c5-54f5-b170-edbe6d0c48c7/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/482e1a38-62c5-54f5-b170-edbe6d0c48c7/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Couloir",
+          "height": 1200,
+          "id": "b88dd0e2-251f-50b8-a125-d7cb5fed7a77",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 7,
+          "size": 3031441,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/b88dd0e2-251f-50b8-a125-d7cb5fed7a77/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/b88dd0e2-251f-50b8-a125-d7cb5fed7a77/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/b88dd0e2-251f-50b8-a125-d7cb5fed7a77/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/b88dd0e2-251f-50b8-a125-d7cb5fed7a77/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/b88dd0e2-251f-50b8-a125-d7cb5fed7a77/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/b88dd0e2-251f-50b8-a125-d7cb5fed7a77/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Balcon",
+          "height": 1600,
+          "id": "1a142f93-8e03-5dc0-a264-3db348359925",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 8,
+          "size": 281001,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/1a142f93-8e03-5dc0-a264-3db348359925/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/1a142f93-8e03-5dc0-a264-3db348359925/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/1a142f93-8e03-5dc0-a264-3db348359925/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/1a142f93-8e03-5dc0-a264-3db348359925/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Cour",
+          "height": 1200,
+          "id": "f036471e-be0e-5db4-a0c9-c7f11ddee932",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 9,
+          "size": 2580406,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/f036471e-be0e-5db4-a0c9-c7f11ddee932/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/f036471e-be0e-5db4-a0c9-c7f11ddee932/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/f036471e-be0e-5db4-a0c9-c7f11ddee932/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/f036471e-be0e-5db4-a0c9-c7f11ddee932/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/f036471e-be0e-5db4-a0c9-c7f11ddee932/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/f036471e-be0e-5db4-a0c9-c7f11ddee932/800.webp"
+          },
+          "width": 1600
+        }
+      ],
+      "property_type": {
+        "description": "A self-contained housing unit that occupies only part of a building.",
+        "id": "9244ebb8-580c-5c35-a466-55fff7909a7f",
+        "name": "Apartment"
+      },
+      "size": "213.00",
+      "title": "Appartement à Makepe, proche des commodités",
+      "toilets": 3,
+      "updated_at": "2026-10-05T12:00:00.000000Z"
+    },
+    "status": "active",
+    "status_label": "Active",
+    "type": "rent",
+    "type_label": "Rent",
+    "updated_at": "2026-10-05T12:00:00.000000Z",
+    "user": {
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "first_name": "Rod",
+      "id": "3bb9732d-c156-599d-9ca2-84ff15f72569",
+      "last_name": "Runolfsdottir",
+      "profile": {
+        "active_name": "personal",
+        "agency_name": "Agence du Plateau",
+        "avatar": {
+          "alt_text": "Photo de profil",
+          "height": 800,
+          "id": "e7e6dd6c-c0c3-5470-bdde-2d9285badce9",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 2181619,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/e7e6dd6c-c0c3-5470-bdde-2d9285badce9/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/e7e6dd6c-c0c3-5470-bdde-2d9285badce9/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/e7e6dd6c-c0c3-5470-bdde-2d9285badce9/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/e7e6dd6c-c0c3-5470-bdde-2d9285badce9/800.webp"
+          },
+          "width": 800
+        },
+        "bio": "Studios et chambres pour étudiants et jeunes actifs, visites possibles le week-end.",
+        "country": {
+          "iso_code": "CM",
+          "name": "Cameroon"
+        },
+        "id": "423b78da-6c60-5c1f-91a3-f363d8c09ecc",
+        "status": "active",
+        "tz": "Africa/Douala",
+        "username": null,
+        "years_experience": null,
+        "zone_coverage": null
+      },
+      "trust": null
+    },
+    "visit_fee": "3000.00"
+  }
+}

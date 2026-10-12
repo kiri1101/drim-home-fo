@@ -1,0 +1,38 @@
+{
+  "data": [],
+  "links": {
+    "first": "http://drim-home.test/api/v1/listings?page=1",
+    "last": "http://drim-home.test/api/v1/listings?page=1",
+    "next": null,
+    "prev": null
+  },
+  "meta": {
+    "current_page": 1,
+    "from": null,
+    "last_page": 1,
+    "links": [
+      {
+        "active": false,
+        "label": "&laquo; Previous",
+        "page": null,
+        "url": null
+      },
+      {
+        "active": true,
+        "label": "1",
+        "page": 1,
+        "url": "http://drim-home.test/api/v1/listings?page=1"
+      },
+      {
+        "active": false,
+        "label": "Next &raquo;",
+        "page": null,
+        "url": null
+      }
+    ],
+    "path": "http://drim-home.test/api/v1/listings",
+    "per_page": 24,
+    "to": null,
+    "total": 0
+  }
+}

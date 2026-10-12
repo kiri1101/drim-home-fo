@@ -1,0 +1,2908 @@
+{
+  "data": [
+    {
+      "available_from": "2026-10-09T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T11:57:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "c61da6f3-99c4-58a7-ab10-43530d4cf08f",
+      "price": "80000.00",
+      "property": {
+        "bathrooms": 3,
+        "bedrooms": 2,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Quartier calme, à quelques minutes à pied des commerces. Balcon ou cour selon l’étage, pratique pour sécher le linge. Stationnement possible dans la cour fermée.",
+        "id": "f27fff2f-a429-541a-a87e-a66d96db39b3",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "228e7c4b-eb39-5351-8fa6-f5975f14aa6b",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 4971195,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/228e7c4b-eb39-5351-8fa6-f5975f14aa6b/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/228e7c4b-eb39-5351-8fa6-f5975f14aa6b/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/228e7c4b-eb39-5351-8fa6-f5975f14aa6b/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/228e7c4b-eb39-5351-8fa6-f5975f14aa6b/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/228e7c4b-eb39-5351-8fa6-f5975f14aa6b/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/228e7c4b-eb39-5351-8fa6-f5975f14aa6b/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Cuisine",
+            "height": 1600,
+            "id": "832978db-74bf-5fe3-97c1-aa60b0faf50a",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 849816,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/832978db-74bf-5fe3-97c1-aa60b0faf50a/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/832978db-74bf-5fe3-97c1-aa60b0faf50a/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/832978db-74bf-5fe3-97c1-aa60b0faf50a/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/832978db-74bf-5fe3-97c1-aa60b0faf50a/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "05cdc22f-117a-5909-8ce7-6c8c56084fad",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 1994385,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/05cdc22f-117a-5909-8ce7-6c8c56084fad/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/05cdc22f-117a-5909-8ce7-6c8c56084fad/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/05cdc22f-117a-5909-8ce7-6c8c56084fad/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/05cdc22f-117a-5909-8ce7-6c8c56084fad/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/05cdc22f-117a-5909-8ce7-6c8c56084fad/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/05cdc22f-117a-5909-8ce7-6c8c56084fad/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 5,
+        "property_type": {
+          "description": "A standalone residential building.",
+          "id": "c0108ebb-a0e1-5a3c-a7fb-769f0fd74284",
+          "name": "House"
+        },
+        "size": "27.54",
+        "title": "Maison à Bonapriso, accès facile",
+        "toilets": 2,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Jermey",
+        "id": "1cd1d93d-e39b-5fb0-9714-aac34cbe13b1",
+        "last_name": "Green",
+        "trust": {
+          "score": "64.00"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-10-19T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T11:47:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "6afcc10c-d957-52ac-bec1-2c276c4ec980",
+      "price": "180000.00",
+      "property": {
+        "bathrooms": 3,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+        "id": "bb3ef45c-de2d-56c4-bf30-986c3145e233",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "4e416512-e2b0-50ff-b530-1572b55f4717",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 3695003,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/4e416512-e2b0-50ff-b530-1572b55f4717/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/4e416512-e2b0-50ff-b530-1572b55f4717/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/4e416512-e2b0-50ff-b530-1572b55f4717/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/4e416512-e2b0-50ff-b530-1572b55f4717/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/4e416512-e2b0-50ff-b530-1572b55f4717/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/4e416512-e2b0-50ff-b530-1572b55f4717/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 1",
+            "height": 1600,
+            "id": "29ebf0d1-c7d0-55f8-92e7-6151664d6266",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 3180390,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/29ebf0d1-c7d0-55f8-92e7-6151664d6266/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/29ebf0d1-c7d0-55f8-92e7-6151664d6266/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/29ebf0d1-c7d0-55f8-92e7-6151664d6266/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/29ebf0d1-c7d0-55f8-92e7-6151664d6266/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "003ff2da-ba7c-562e-abf4-d38529750e28",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 1579707,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/003ff2da-ba7c-562e-abf4-d38529750e28/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/003ff2da-ba7c-562e-abf4-d38529750e28/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/003ff2da-ba7c-562e-abf4-d38529750e28/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/003ff2da-ba7c-562e-abf4-d38529750e28/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/003ff2da-ba7c-562e-abf4-d38529750e28/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/003ff2da-ba7c-562e-abf4-d38529750e28/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "Properties used for manufacturing or warehousing.",
+          "id": "d699572d-e768-5aed-946b-2edf15b549c0",
+          "name": "Industrial"
+        },
+        "size": "234.07",
+        "title": "Entrepôt à Bonapriso, proche des commodités",
+        "toilets": 1,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Marisa",
+        "id": "b314cacc-5bd1-5056-97c1-6cd6be4c02ae",
+        "last_name": "Aufderhar",
+        "trust": {
+          "score": "74.18"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-10-29T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T11:37:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "fb71f4e4-7858-5088-9112-35ce010a57c0",
+      "price": "80000.00",
+      "property": {
+        "bathrooms": 1,
+        "bedrooms": 2,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Stationnement possible dans la cour fermée. Quartier calme, à quelques minutes à pied des commerces. Balcon ou cour selon l’étage, pratique pour sécher le linge.",
+        "id": "a980d1c0-6891-5c32-a9ff-87432ca68723",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "ce1eed22-a849-5c0a-8adf-d3bc30b53017",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 907562,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/ce1eed22-a849-5c0a-8adf-d3bc30b53017/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/ce1eed22-a849-5c0a-8adf-d3bc30b53017/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/ce1eed22-a849-5c0a-8adf-d3bc30b53017/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/ce1eed22-a849-5c0a-8adf-d3bc30b53017/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/ce1eed22-a849-5c0a-8adf-d3bc30b53017/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/ce1eed22-a849-5c0a-8adf-d3bc30b53017/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1200,
+            "id": "5736160b-c67e-5156-9f33-363e3ee9a2ed",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 3512351,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/5736160b-c67e-5156-9f33-363e3ee9a2ed/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/5736160b-c67e-5156-9f33-363e3ee9a2ed/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/5736160b-c67e-5156-9f33-363e3ee9a2ed/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/5736160b-c67e-5156-9f33-363e3ee9a2ed/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/5736160b-c67e-5156-9f33-363e3ee9a2ed/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/5736160b-c67e-5156-9f33-363e3ee9a2ed/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "01f28a49-7582-5daf-a07e-77dc9c6291ef",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 4497847,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/01f28a49-7582-5daf-a07e-77dc9c6291ef/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/01f28a49-7582-5daf-a07e-77dc9c6291ef/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/01f28a49-7582-5daf-a07e-77dc9c6291ef/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/01f28a49-7582-5daf-a07e-77dc9c6291ef/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/01f28a49-7582-5daf-a07e-77dc9c6291ef/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/01f28a49-7582-5daf-a07e-77dc9c6291ef/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "A self-contained housing unit that occupies only part of a building.",
+          "id": "9244ebb8-580c-5c35-a466-55fff7909a7f",
+          "name": "Apartment"
+        },
+        "size": "219.94",
+        "title": "Appartement à Bonapriso, accès facile",
+        "toilets": 1,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Adaline",
+        "id": "0f6ae766-c94e-5b9e-821f-270a6fccb096",
+        "last_name": "Lehner",
+        "trust": {
+          "score": "84.00"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-11-08T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T11:27:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "09a59799-5451-5cfe-bd19-8c2b8d6d92f4",
+      "price": "180000.00",
+      "property": {
+        "bathrooms": 2,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+        "id": "e33b3e4d-dce1-5e84-92c3-8defc35cb8e7",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "7ab7693f-be95-5484-b6ce-e0a1f8937e3c",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 3702651,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/7ab7693f-be95-5484-b6ce-e0a1f8937e3c/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/7ab7693f-be95-5484-b6ce-e0a1f8937e3c/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/7ab7693f-be95-5484-b6ce-e0a1f8937e3c/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/7ab7693f-be95-5484-b6ce-e0a1f8937e3c/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/7ab7693f-be95-5484-b6ce-e0a1f8937e3c/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/7ab7693f-be95-5484-b6ce-e0a1f8937e3c/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 1",
+            "height": 1600,
+            "id": "8ac10c07-f2b5-5324-959a-cf1ba85cd247",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 836065,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/8ac10c07-f2b5-5324-959a-cf1ba85cd247/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/8ac10c07-f2b5-5324-959a-cf1ba85cd247/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/8ac10c07-f2b5-5324-959a-cf1ba85cd247/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/8ac10c07-f2b5-5324-959a-cf1ba85cd247/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "a77dfab0-9ace-5c6c-be65-942b1f240e7b",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 3732865,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/a77dfab0-9ace-5c6c-be65-942b1f240e7b/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/a77dfab0-9ace-5c6c-be65-942b1f240e7b/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/a77dfab0-9ace-5c6c-be65-942b1f240e7b/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/a77dfab0-9ace-5c6c-be65-942b1f240e7b/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/a77dfab0-9ace-5c6c-be65-942b1f240e7b/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/a77dfab0-9ace-5c6c-be65-942b1f240e7b/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "Properties used for business purposes.",
+          "id": "71931eda-e4c4-5b0d-80b5-abc40a9888dc",
+          "name": "Commercial"
+        },
+        "size": "253.41",
+        "title": "Local commercial à Bonapriso, proche des commodités",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Toni",
+        "id": "49c7901f-9091-5191-a158-8508db5db0a1",
+        "last_name": "Turcotte",
+        "trust": {
+          "score": "69.33"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-11-18T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T11:17:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "8e53a8cc-703e-5376-90a0-c66338237d0c",
+      "price": "80000.00",
+      "property": {
+        "bathrooms": 3,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Balcon ou cour selon l’étage, pratique pour sécher le linge. Stationnement possible dans la cour fermée. Quartier calme, à quelques minutes à pied des commerces.",
+        "id": "efdf2a0c-d4ea-512e-ad76-654d5e5ba9c9",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "dd8ce7c5-bf6f-5dcf-988c-dea26ff868f1",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 796044,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/dd8ce7c5-bf6f-5dcf-988c-dea26ff868f1/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/dd8ce7c5-bf6f-5dcf-988c-dea26ff868f1/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/dd8ce7c5-bf6f-5dcf-988c-dea26ff868f1/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/dd8ce7c5-bf6f-5dcf-988c-dea26ff868f1/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/dd8ce7c5-bf6f-5dcf-988c-dea26ff868f1/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/dd8ce7c5-bf6f-5dcf-988c-dea26ff868f1/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "09f475e3-3f57-5128-b579-289892612bb7",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 3092653,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/09f475e3-3f57-5128-b579-289892612bb7/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/09f475e3-3f57-5128-b579-289892612bb7/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/09f475e3-3f57-5128-b579-289892612bb7/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/09f475e3-3f57-5128-b579-289892612bb7/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/09f475e3-3f57-5128-b579-289892612bb7/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/09f475e3-3f57-5128-b579-289892612bb7/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Cuisine",
+            "height": 1600,
+            "id": "f73ab23a-796a-58eb-91c8-17a1c6186b7a",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 3337548,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/f73ab23a-796a-58eb-91c8-17a1c6186b7a/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/f73ab23a-796a-58eb-91c8-17a1c6186b7a/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/f73ab23a-796a-58eb-91c8-17a1c6186b7a/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/f73ab23a-796a-58eb-91c8-17a1c6186b7a/800.webp"
+            },
+            "width": 1200
+          }
+        ],
+        "media_count": 5,
+        "property_type": {
+          "description": "A small apartment with a single main room.",
+          "id": "d6cccf7f-b60c-574c-90cf-70e38f10f499",
+          "name": "Studio"
+        },
+        "size": "83.09",
+        "title": "Studio à Bonapriso, accès facile",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Tabitha",
+        "id": "ecc8f156-6236-5c48-a21b-06a382d43585",
+        "last_name": "Murazik",
+        "trust": {
+          "score": "79.03"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-11-28T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T11:07:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "a8706c82-b97c-599d-80f5-baf8e1685cc4",
+      "price": "180000.00",
+      "property": {
+        "bathrooms": 0,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Terrain plat, accessible par une route praticable toute l’année. Bornage récent, documents disponibles à la visite. Adapté à un projet résidentiel ou à un petit immeuble.",
+        "id": "58a312f4-0507-5e9e-a139-82a233742e7e",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "db95541e-6b78-5573-934f-d309c553f33c",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 4349837,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/db95541e-6b78-5573-934f-d309c553f33c/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/db95541e-6b78-5573-934f-d309c553f33c/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/db95541e-6b78-5573-934f-d309c553f33c/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/db95541e-6b78-5573-934f-d309c553f33c/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/db95541e-6b78-5573-934f-d309c553f33c/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/db95541e-6b78-5573-934f-d309c553f33c/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 1",
+            "height": 1600,
+            "id": "7194e8ce-6f97-58be-ba59-108b8e76361d",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 2499785,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/7194e8ce-6f97-58be-ba59-108b8e76361d/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/7194e8ce-6f97-58be-ba59-108b8e76361d/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/7194e8ce-6f97-58be-ba59-108b8e76361d/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/7194e8ce-6f97-58be-ba59-108b8e76361d/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "0f030933-0d0d-557c-93e1-2acf8a117f3a",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 2256208,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/0f030933-0d0d-557c-93e1-2acf8a117f3a/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/0f030933-0d0d-557c-93e1-2acf8a117f3a/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/0f030933-0d0d-557c-93e1-2acf8a117f3a/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/0f030933-0d0d-557c-93e1-2acf8a117f3a/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/0f030933-0d0d-557c-93e1-2acf8a117f3a/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/0f030933-0d0d-557c-93e1-2acf8a117f3a/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "A plot of ground without any buildings.",
+          "id": "ff731177-e169-5905-83bb-0fca51703fd3",
+          "name": "Land"
+        },
+        "size": "80.23",
+        "title": "Terrain à Bonapriso, proche des commodités",
+        "toilets": 0,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Jermey",
+        "id": "1cd1d93d-e39b-5fb0-9714-aac34cbe13b1",
+        "last_name": "Green",
+        "trust": {
+          "score": "64.00"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": null,
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T10:57:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "84e8c73b-1116-5441-b1fa-467ed41c578f",
+      "price": "80000.00",
+      "property": {
+        "bathrooms": 2,
+        "bedrooms": 1,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Quartier calme, à quelques minutes à pied des commerces. Balcon ou cour selon l’étage, pratique pour sécher le linge. Stationnement possible dans la cour fermée.",
+        "id": "7968727f-a419-5cb0-8b00-6905774df78f",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "7603c133-7268-518d-a48c-99aaca712864",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 1172385,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/7603c133-7268-518d-a48c-99aaca712864/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/7603c133-7268-518d-a48c-99aaca712864/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/7603c133-7268-518d-a48c-99aaca712864/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/7603c133-7268-518d-a48c-99aaca712864/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/7603c133-7268-518d-a48c-99aaca712864/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/7603c133-7268-518d-a48c-99aaca712864/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1200,
+            "id": "c0a5224c-3b7e-5714-9099-ffa6334a8d00",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 3801715,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/c0a5224c-3b7e-5714-9099-ffa6334a8d00/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/c0a5224c-3b7e-5714-9099-ffa6334a8d00/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/c0a5224c-3b7e-5714-9099-ffa6334a8d00/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/c0a5224c-3b7e-5714-9099-ffa6334a8d00/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/c0a5224c-3b7e-5714-9099-ffa6334a8d00/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/c0a5224c-3b7e-5714-9099-ffa6334a8d00/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "e49a2eec-7d06-539d-8af6-1c02632919e6",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 1915832,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/e49a2eec-7d06-539d-8af6-1c02632919e6/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/e49a2eec-7d06-539d-8af6-1c02632919e6/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/e49a2eec-7d06-539d-8af6-1c02632919e6/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/e49a2eec-7d06-539d-8af6-1c02632919e6/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/e49a2eec-7d06-539d-8af6-1c02632919e6/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/e49a2eec-7d06-539d-8af6-1c02632919e6/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "A single room within a shared building.",
+          "id": "2255a8b0-61f2-5788-b816-943bacb90e74",
+          "name": "Room"
+        },
+        "size": "34.63",
+        "title": "Chambre à Bonapriso, accès facile",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Marisa",
+        "id": "b314cacc-5bd1-5056-97c1-6cd6be4c02ae",
+        "last_name": "Aufderhar",
+        "trust": {
+          "score": "74.18"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-12-28T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T10:37:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "1ecd5130-bd62-56b6-9c59-022eb521b2b1",
+      "price": "80000.00",
+      "property": {
+        "bathrooms": 3,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+        "id": "b8943fbb-b1b9-5b0c-9d34-95dd637f6171",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "84b854ed-9aed-5edb-8c68-a9de068729f8",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 2371965,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/84b854ed-9aed-5edb-8c68-a9de068729f8/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/84b854ed-9aed-5edb-8c68-a9de068729f8/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/84b854ed-9aed-5edb-8c68-a9de068729f8/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/84b854ed-9aed-5edb-8c68-a9de068729f8/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/84b854ed-9aed-5edb-8c68-a9de068729f8/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/84b854ed-9aed-5edb-8c68-a9de068729f8/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 3",
+            "height": 1600,
+            "id": "e1f7cff7-825e-55da-b3ea-7a0c25452705",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 2123347,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/e1f7cff7-825e-55da-b3ea-7a0c25452705/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/e1f7cff7-825e-55da-b3ea-7a0c25452705/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/e1f7cff7-825e-55da-b3ea-7a0c25452705/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/e1f7cff7-825e-55da-b3ea-7a0c25452705/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "2e25381d-2d10-5704-95fa-6a2b7e1c0103",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 4202088,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/2e25381d-2d10-5704-95fa-6a2b7e1c0103/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/2e25381d-2d10-5704-95fa-6a2b7e1c0103/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/2e25381d-2d10-5704-95fa-6a2b7e1c0103/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/2e25381d-2d10-5704-95fa-6a2b7e1c0103/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/2e25381d-2d10-5704-95fa-6a2b7e1c0103/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/2e25381d-2d10-5704-95fa-6a2b7e1c0103/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 5,
+        "property_type": {
+          "description": "Properties used for manufacturing or warehousing.",
+          "id": "d699572d-e768-5aed-946b-2edf15b549c0",
+          "name": "Industrial"
+        },
+        "size": "121.51",
+        "title": "Entrepôt à Bonapriso, accès facile",
+        "toilets": 1,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Toni",
+        "id": "49c7901f-9091-5191-a158-8508db5db0a1",
+        "last_name": "Turcotte",
+        "trust": {
+          "score": "69.33"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-10-09T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T10:27:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "609914e0-f304-5cf0-9b39-4435cd2794bf",
+      "price": "180000.00",
+      "property": {
+        "bathrooms": 2,
+        "bedrooms": 4,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Entretien des parties communes compris dans le loyer. Cuisine équipée et rangements dans chaque pièce. Carrelage neuf et peinture refaite récemment.",
+        "id": "df65f1b5-0a46-59d1-9a29-95270d0b8363",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "0330079f-cb99-53e3-a4d3-341a3f0e3ac6",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 1946964,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/0330079f-cb99-53e3-a4d3-341a3f0e3ac6/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/0330079f-cb99-53e3-a4d3-341a3f0e3ac6/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/0330079f-cb99-53e3-a4d3-341a3f0e3ac6/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/0330079f-cb99-53e3-a4d3-341a3f0e3ac6/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/0330079f-cb99-53e3-a4d3-341a3f0e3ac6/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/0330079f-cb99-53e3-a4d3-341a3f0e3ac6/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1600,
+            "id": "50e9ddf7-c7fc-5090-85d2-25e42843a648",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 1559767,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/50e9ddf7-c7fc-5090-85d2-25e42843a648/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/50e9ddf7-c7fc-5090-85d2-25e42843a648/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/50e9ddf7-c7fc-5090-85d2-25e42843a648/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/50e9ddf7-c7fc-5090-85d2-25e42843a648/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "510a9652-771c-5856-ba77-6efb73692af7",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 3744251,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/510a9652-771c-5856-ba77-6efb73692af7/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/510a9652-771c-5856-ba77-6efb73692af7/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/510a9652-771c-5856-ba77-6efb73692af7/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/510a9652-771c-5856-ba77-6efb73692af7/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/510a9652-771c-5856-ba77-6efb73692af7/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/510a9652-771c-5856-ba77-6efb73692af7/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "A self-contained housing unit that occupies only part of a building.",
+          "id": "9244ebb8-580c-5c35-a466-55fff7909a7f",
+          "name": "Apartment"
+        },
+        "size": "162.55",
+        "title": "Appartement à Bonapriso, proche des commodités",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Tabitha",
+        "id": "ecc8f156-6236-5c48-a21b-06a382d43585",
+        "last_name": "Murazik",
+        "trust": {
+          "score": "79.03"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-10-19T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T10:17:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "fd5f1c6e-13e8-53f4-858a-f4e901baa9a5",
+      "price": "80000.00",
+      "property": {
+        "bathrooms": 1,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+        "id": "281dd45a-c429-50d7-a141-e07934cb9638",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "f8754185-a9ff-57e5-b86b-0a06ff2c1426",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 2340911,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/f8754185-a9ff-57e5-b86b-0a06ff2c1426/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/f8754185-a9ff-57e5-b86b-0a06ff2c1426/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/f8754185-a9ff-57e5-b86b-0a06ff2c1426/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/f8754185-a9ff-57e5-b86b-0a06ff2c1426/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/f8754185-a9ff-57e5-b86b-0a06ff2c1426/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/f8754185-a9ff-57e5-b86b-0a06ff2c1426/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 1",
+            "height": 1200,
+            "id": "dd54c448-ed0d-52f9-a70d-af8b4b0a39c3",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 3239486,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/dd54c448-ed0d-52f9-a70d-af8b4b0a39c3/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/dd54c448-ed0d-52f9-a70d-af8b4b0a39c3/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/dd54c448-ed0d-52f9-a70d-af8b4b0a39c3/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/dd54c448-ed0d-52f9-a70d-af8b4b0a39c3/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/dd54c448-ed0d-52f9-a70d-af8b4b0a39c3/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/dd54c448-ed0d-52f9-a70d-af8b4b0a39c3/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "47631d43-b720-500e-977b-dc660f4a27f8",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 171849,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/47631d43-b720-500e-977b-dc660f4a27f8/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/47631d43-b720-500e-977b-dc660f4a27f8/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/47631d43-b720-500e-977b-dc660f4a27f8/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/47631d43-b720-500e-977b-dc660f4a27f8/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/47631d43-b720-500e-977b-dc660f4a27f8/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/47631d43-b720-500e-977b-dc660f4a27f8/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "Properties used for business purposes.",
+          "id": "71931eda-e4c4-5b0d-80b5-abc40a9888dc",
+          "name": "Commercial"
+        },
+        "size": "241.02",
+        "title": "Local commercial à Bonapriso, accès facile",
+        "toilets": 1,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Jermey",
+        "id": "1cd1d93d-e39b-5fb0-9714-aac34cbe13b1",
+        "last_name": "Green",
+        "trust": {
+          "score": "64.00"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-10-29T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T10:07:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "a5dfbe80-e496-5c41-ba73-e5884f2f8a8e",
+      "price": "180000.00",
+      "property": {
+        "bathrooms": 1,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Carrelage neuf et peinture refaite récemment. Entretien des parties communes compris dans le loyer. Cuisine équipée et rangements dans chaque pièce.",
+        "id": "61c64b89-dbff-566c-bf1d-acccc28d3a92",
+        "is_furnished": true,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "fd665520-9a41-5d58-b704-abac3d6e5b45",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 1892635,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/fd665520-9a41-5d58-b704-abac3d6e5b45/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/fd665520-9a41-5d58-b704-abac3d6e5b45/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/fd665520-9a41-5d58-b704-abac3d6e5b45/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/fd665520-9a41-5d58-b704-abac3d6e5b45/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/fd665520-9a41-5d58-b704-abac3d6e5b45/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/fd665520-9a41-5d58-b704-abac3d6e5b45/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1600,
+            "id": "222478ac-9ba5-531f-b16a-c9b5345aeb53",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 4889650,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/222478ac-9ba5-531f-b16a-c9b5345aeb53/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/222478ac-9ba5-531f-b16a-c9b5345aeb53/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/222478ac-9ba5-531f-b16a-c9b5345aeb53/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/222478ac-9ba5-531f-b16a-c9b5345aeb53/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "a20560fc-fa7a-5bfe-bd5f-b3af8742914f",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 4058511,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/a20560fc-fa7a-5bfe-bd5f-b3af8742914f/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/a20560fc-fa7a-5bfe-bd5f-b3af8742914f/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/a20560fc-fa7a-5bfe-bd5f-b3af8742914f/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/a20560fc-fa7a-5bfe-bd5f-b3af8742914f/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/a20560fc-fa7a-5bfe-bd5f-b3af8742914f/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/a20560fc-fa7a-5bfe-bd5f-b3af8742914f/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "A small apartment with a single main room.",
+          "id": "d6cccf7f-b60c-574c-90cf-70e38f10f499",
+          "name": "Studio"
+        },
+        "size": "48.71",
+        "title": "Studio à Bonapriso, proche des commodités",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Marisa",
+        "id": "b314cacc-5bd1-5056-97c1-6cd6be4c02ae",
+        "last_name": "Aufderhar",
+        "trust": {
+          "score": "74.18"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-11-08T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T09:57:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "c9439634-240a-5b59-94da-f4aaa0b50c10",
+      "price": "80000.00",
+      "property": {
+        "bathrooms": 0,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Terrain plat, accessible par une route praticable toute l’année. Bornage récent, documents disponibles à la visite. Adapté à un projet résidentiel ou à un petit immeuble.",
+        "id": "e30ea517-f9b9-5b18-94ef-6fc6565e427a",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "41969c5e-6556-5c92-9b6b-90584f4d4924",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 4255462,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/41969c5e-6556-5c92-9b6b-90584f4d4924/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/41969c5e-6556-5c92-9b6b-90584f4d4924/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/41969c5e-6556-5c92-9b6b-90584f4d4924/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/41969c5e-6556-5c92-9b6b-90584f4d4924/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/41969c5e-6556-5c92-9b6b-90584f4d4924/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/41969c5e-6556-5c92-9b6b-90584f4d4924/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "f27492cd-7f58-5093-8945-5230057b0942",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 2502951,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/f27492cd-7f58-5093-8945-5230057b0942/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/f27492cd-7f58-5093-8945-5230057b0942/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/f27492cd-7f58-5093-8945-5230057b0942/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/f27492cd-7f58-5093-8945-5230057b0942/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/f27492cd-7f58-5093-8945-5230057b0942/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/f27492cd-7f58-5093-8945-5230057b0942/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 3",
+            "height": 1600,
+            "id": "bba9aa2d-6732-53b6-82d2-2a03c25263a7",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 1732017,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/bba9aa2d-6732-53b6-82d2-2a03c25263a7/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/bba9aa2d-6732-53b6-82d2-2a03c25263a7/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/bba9aa2d-6732-53b6-82d2-2a03c25263a7/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/bba9aa2d-6732-53b6-82d2-2a03c25263a7/800.webp"
+            },
+            "width": 1200
+          }
+        ],
+        "media_count": 5,
+        "property_type": {
+          "description": "A plot of ground without any buildings.",
+          "id": "ff731177-e169-5905-83bb-0fca51703fd3",
+          "name": "Land"
+        },
+        "size": "106.57",
+        "title": "Terrain à Bonapriso, accès facile",
+        "toilets": 0,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Adaline",
+        "id": "0f6ae766-c94e-5b9e-821f-270a6fccb096",
+        "last_name": "Lehner",
+        "trust": {
+          "score": "84.00"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-11-18T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T09:47:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "8d6018f7-1cd6-5c0d-925d-476ee83ff676",
+      "price": "180000.00",
+      "property": {
+        "bathrooms": 1,
+        "bedrooms": 1,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Cuisine équipée et rangements dans chaque pièce. Carrelage neuf et peinture refaite récemment. Entretien des parties communes compris dans le loyer.",
+        "id": "12ac27c9-21a6-5060-9323-d2d6a5e2c160",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "57c8f6d7-7920-5fc3-a82f-c72170333276",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 4931097,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/57c8f6d7-7920-5fc3-a82f-c72170333276/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/57c8f6d7-7920-5fc3-a82f-c72170333276/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/57c8f6d7-7920-5fc3-a82f-c72170333276/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/57c8f6d7-7920-5fc3-a82f-c72170333276/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/57c8f6d7-7920-5fc3-a82f-c72170333276/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/57c8f6d7-7920-5fc3-a82f-c72170333276/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1600,
+            "id": "4fcd5f01-4e23-59bb-b16d-d22406d52f49",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 3308573,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/4fcd5f01-4e23-59bb-b16d-d22406d52f49/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/4fcd5f01-4e23-59bb-b16d-d22406d52f49/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/4fcd5f01-4e23-59bb-b16d-d22406d52f49/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/4fcd5f01-4e23-59bb-b16d-d22406d52f49/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "a72ff0c8-07d2-5b76-a1a9-95c6364fbcb2",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 1863166,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/a72ff0c8-07d2-5b76-a1a9-95c6364fbcb2/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/a72ff0c8-07d2-5b76-a1a9-95c6364fbcb2/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/a72ff0c8-07d2-5b76-a1a9-95c6364fbcb2/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/a72ff0c8-07d2-5b76-a1a9-95c6364fbcb2/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/a72ff0c8-07d2-5b76-a1a9-95c6364fbcb2/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/a72ff0c8-07d2-5b76-a1a9-95c6364fbcb2/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "A single room within a shared building.",
+          "id": "2255a8b0-61f2-5788-b816-943bacb90e74",
+          "name": "Room"
+        },
+        "size": "191.88",
+        "title": "Chambre à Bonapriso, proche des commodités",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Toni",
+        "id": "49c7901f-9091-5191-a158-8508db5db0a1",
+        "last_name": "Turcotte",
+        "trust": {
+          "score": "69.33"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-11-28T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T09:37:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "ae52a32f-9546-5422-9fc4-26c0ce49f000",
+      "price": "80000.00",
+      "property": {
+        "bathrooms": 1,
+        "bedrooms": 5,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Stationnement possible dans la cour fermée. Quartier calme, à quelques minutes à pied des commerces. Balcon ou cour selon l’étage, pratique pour sécher le linge.",
+        "id": "fd3d3bb1-505f-55df-b9b5-73a87c664d32",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "7397346c-9d69-5ceb-b011-547641bf2987",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 1454541,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/7397346c-9d69-5ceb-b011-547641bf2987/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/7397346c-9d69-5ceb-b011-547641bf2987/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/7397346c-9d69-5ceb-b011-547641bf2987/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/7397346c-9d69-5ceb-b011-547641bf2987/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/7397346c-9d69-5ceb-b011-547641bf2987/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/7397346c-9d69-5ceb-b011-547641bf2987/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1200,
+            "id": "fdabd921-eb31-5b66-896a-e3327cb464c8",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 4205101,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/fdabd921-eb31-5b66-896a-e3327cb464c8/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/fdabd921-eb31-5b66-896a-e3327cb464c8/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/fdabd921-eb31-5b66-896a-e3327cb464c8/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/fdabd921-eb31-5b66-896a-e3327cb464c8/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/fdabd921-eb31-5b66-896a-e3327cb464c8/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/fdabd921-eb31-5b66-896a-e3327cb464c8/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "6ab1a32d-555e-52c2-9e95-8545b940cab8",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 1854945,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/6ab1a32d-555e-52c2-9e95-8545b940cab8/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/6ab1a32d-555e-52c2-9e95-8545b940cab8/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/6ab1a32d-555e-52c2-9e95-8545b940cab8/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/6ab1a32d-555e-52c2-9e95-8545b940cab8/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/6ab1a32d-555e-52c2-9e95-8545b940cab8/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/6ab1a32d-555e-52c2-9e95-8545b940cab8/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "A standalone residential building.",
+          "id": "c0108ebb-a0e1-5a3c-a7fb-769f0fd74284",
+          "name": "House"
+        },
+        "size": "91.75",
+        "title": "Maison à Bonapriso, accès facile",
+        "toilets": 1,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Tabitha",
+        "id": "ecc8f156-6236-5c48-a21b-06a382d43585",
+        "last_name": "Murazik",
+        "trust": {
+          "score": "79.03"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": null,
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T09:27:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "e68cbe19-f5d1-56dc-8c84-35c0eca3e981",
+      "price": "180000.00",
+      "property": {
+        "bathrooms": 2,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+        "id": "bc60116a-fff7-5923-931f-3ac37052c820",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "e543f534-2dae-5e44-b958-a0795cb89b94",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 2789217,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/e543f534-2dae-5e44-b958-a0795cb89b94/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/e543f534-2dae-5e44-b958-a0795cb89b94/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/e543f534-2dae-5e44-b958-a0795cb89b94/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/e543f534-2dae-5e44-b958-a0795cb89b94/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/e543f534-2dae-5e44-b958-a0795cb89b94/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/e543f534-2dae-5e44-b958-a0795cb89b94/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 1",
+            "height": 1600,
+            "id": "bec9cc95-9672-5588-a1ee-6436e940720d",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 2742378,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/bec9cc95-9672-5588-a1ee-6436e940720d/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/bec9cc95-9672-5588-a1ee-6436e940720d/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/bec9cc95-9672-5588-a1ee-6436e940720d/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/bec9cc95-9672-5588-a1ee-6436e940720d/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "75034fdb-45ec-5008-b861-6954913c3ba9",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 1210030,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/75034fdb-45ec-5008-b861-6954913c3ba9/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/75034fdb-45ec-5008-b861-6954913c3ba9/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/75034fdb-45ec-5008-b861-6954913c3ba9/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/75034fdb-45ec-5008-b861-6954913c3ba9/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/75034fdb-45ec-5008-b861-6954913c3ba9/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/75034fdb-45ec-5008-b861-6954913c3ba9/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "Properties used for manufacturing or warehousing.",
+          "id": "d699572d-e768-5aed-946b-2edf15b549c0",
+          "name": "Industrial"
+        },
+        "size": "146.09",
+        "title": "Entrepôt à Bonapriso, proche des commodités",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Jermey",
+        "id": "1cd1d93d-e39b-5fb0-9714-aac34cbe13b1",
+        "last_name": "Green",
+        "trust": {
+          "score": "64.00"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-12-28T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T09:07:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "f70752dd-445e-5dc9-853e-b51d3cb8d7ea",
+      "price": "180000.00",
+      "property": {
+        "bathrooms": 2,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+        "id": "f1cc8327-7286-5944-bb05-b9dc9d1a0bb4",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "4e4d3984-d936-57df-9d4f-a01a09a7553a",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 4854383,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/4e4d3984-d936-57df-9d4f-a01a09a7553a/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/4e4d3984-d936-57df-9d4f-a01a09a7553a/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/4e4d3984-d936-57df-9d4f-a01a09a7553a/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/4e4d3984-d936-57df-9d4f-a01a09a7553a/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/4e4d3984-d936-57df-9d4f-a01a09a7553a/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/4e4d3984-d936-57df-9d4f-a01a09a7553a/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 1",
+            "height": 1600,
+            "id": "f71ebc94-67c6-5a71-8105-3d7749dc7c4e",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 1973422,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/f71ebc94-67c6-5a71-8105-3d7749dc7c4e/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/f71ebc94-67c6-5a71-8105-3d7749dc7c4e/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/f71ebc94-67c6-5a71-8105-3d7749dc7c4e/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/f71ebc94-67c6-5a71-8105-3d7749dc7c4e/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "2aadc245-1a62-5cff-9d4c-b3654e7ee43b",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 2706970,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/2aadc245-1a62-5cff-9d4c-b3654e7ee43b/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/2aadc245-1a62-5cff-9d4c-b3654e7ee43b/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/2aadc245-1a62-5cff-9d4c-b3654e7ee43b/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/2aadc245-1a62-5cff-9d4c-b3654e7ee43b/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/2aadc245-1a62-5cff-9d4c-b3654e7ee43b/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/2aadc245-1a62-5cff-9d4c-b3654e7ee43b/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "Properties used for business purposes.",
+          "id": "71931eda-e4c4-5b0d-80b5-abc40a9888dc",
+          "name": "Commercial"
+        },
+        "size": "159.10",
+        "title": "Local commercial à Bonapriso, proche des commodités",
+        "toilets": 1,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Adaline",
+        "id": "0f6ae766-c94e-5b9e-821f-270a6fccb096",
+        "last_name": "Lehner",
+        "trust": {
+          "score": "84.00"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-10-09T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T08:57:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "491be830-3cfa-51b6-8e27-402ec88d3fb3",
+      "price": "80000.00",
+      "property": {
+        "bathrooms": 2,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Quartier calme, à quelques minutes à pied des commerces. Balcon ou cour selon l’étage, pratique pour sécher le linge. Stationnement possible dans la cour fermée.",
+        "id": "7bb81972-63a7-58e5-8bda-8bd38089c2d5",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "3405bc9d-04b0-5486-8b08-99fce0fd1173",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 1392279,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/3405bc9d-04b0-5486-8b08-99fce0fd1173/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/3405bc9d-04b0-5486-8b08-99fce0fd1173/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/3405bc9d-04b0-5486-8b08-99fce0fd1173/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/3405bc9d-04b0-5486-8b08-99fce0fd1173/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/3405bc9d-04b0-5486-8b08-99fce0fd1173/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/3405bc9d-04b0-5486-8b08-99fce0fd1173/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1200,
+            "id": "46f7ff16-abe9-5627-8d14-7369decf6b7a",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 4708811,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/46f7ff16-abe9-5627-8d14-7369decf6b7a/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/46f7ff16-abe9-5627-8d14-7369decf6b7a/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/46f7ff16-abe9-5627-8d14-7369decf6b7a/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/46f7ff16-abe9-5627-8d14-7369decf6b7a/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/46f7ff16-abe9-5627-8d14-7369decf6b7a/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/46f7ff16-abe9-5627-8d14-7369decf6b7a/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "28fdca0d-5033-559e-876c-80679cbf9bcb",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 4108076,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/28fdca0d-5033-559e-876c-80679cbf9bcb/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/28fdca0d-5033-559e-876c-80679cbf9bcb/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/28fdca0d-5033-559e-876c-80679cbf9bcb/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/28fdca0d-5033-559e-876c-80679cbf9bcb/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/28fdca0d-5033-559e-876c-80679cbf9bcb/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/28fdca0d-5033-559e-876c-80679cbf9bcb/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "A small apartment with a single main room.",
+          "id": "d6cccf7f-b60c-574c-90cf-70e38f10f499",
+          "name": "Studio"
+        },
+        "size": "144.46",
+        "title": "Studio à Bonapriso, accès facile",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Toni",
+        "id": "49c7901f-9091-5191-a158-8508db5db0a1",
+        "last_name": "Turcotte",
+        "trust": {
+          "score": "69.33"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-10-19T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T08:47:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "0452e0f9-c663-511f-a4ce-b2b01860f0c3",
+      "price": "180000.00",
+      "property": {
+        "bathrooms": 0,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Terrain plat, accessible par une route praticable toute l’année. Bornage récent, documents disponibles à la visite. Adapté à un projet résidentiel ou à un petit immeuble.",
+        "id": "7834b3b9-d62c-5e7d-9e5d-fec9b063473f",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "b2bfd092-20b0-538b-a515-8b7e51160c6d",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 4801851,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/b2bfd092-20b0-538b-a515-8b7e51160c6d/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/b2bfd092-20b0-538b-a515-8b7e51160c6d/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/b2bfd092-20b0-538b-a515-8b7e51160c6d/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/b2bfd092-20b0-538b-a515-8b7e51160c6d/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/b2bfd092-20b0-538b-a515-8b7e51160c6d/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/b2bfd092-20b0-538b-a515-8b7e51160c6d/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 1",
+            "height": 1600,
+            "id": "87ae1984-4189-5120-bdfc-aa418387c8f9",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 273448,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/87ae1984-4189-5120-bdfc-aa418387c8f9/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/87ae1984-4189-5120-bdfc-aa418387c8f9/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/87ae1984-4189-5120-bdfc-aa418387c8f9/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/87ae1984-4189-5120-bdfc-aa418387c8f9/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "14af8a67-2044-5e98-9189-a25730febc68",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 792908,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/14af8a67-2044-5e98-9189-a25730febc68/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/14af8a67-2044-5e98-9189-a25730febc68/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/14af8a67-2044-5e98-9189-a25730febc68/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/14af8a67-2044-5e98-9189-a25730febc68/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/14af8a67-2044-5e98-9189-a25730febc68/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/14af8a67-2044-5e98-9189-a25730febc68/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "A plot of ground without any buildings.",
+          "id": "ff731177-e169-5905-83bb-0fca51703fd3",
+          "name": "Land"
+        },
+        "size": "273.13",
+        "title": "Terrain à Bonapriso, proche des commodités",
+        "toilets": 0,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Tabitha",
+        "id": "ecc8f156-6236-5c48-a21b-06a382d43585",
+        "last_name": "Murazik",
+        "trust": {
+          "score": "79.03"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-10-29T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T08:37:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "5689f0a2-ad21-59d0-801f-68699a43c256",
+      "price": "80000.00",
+      "property": {
+        "bathrooms": 1,
+        "bedrooms": 1,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Stationnement possible dans la cour fermée. Quartier calme, à quelques minutes à pied des commerces. Balcon ou cour selon l’étage, pratique pour sécher le linge.",
+        "id": "76086bfc-cd65-5e66-8e95-5679cd4dcc29",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "2ca71d14-0c9b-5791-9fb4-83ac0fbb8635",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 2176732,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/2ca71d14-0c9b-5791-9fb4-83ac0fbb8635/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/2ca71d14-0c9b-5791-9fb4-83ac0fbb8635/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/2ca71d14-0c9b-5791-9fb4-83ac0fbb8635/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/2ca71d14-0c9b-5791-9fb4-83ac0fbb8635/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/2ca71d14-0c9b-5791-9fb4-83ac0fbb8635/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/2ca71d14-0c9b-5791-9fb4-83ac0fbb8635/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "beeced4b-2916-5f84-873b-57a8191f1b76",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 3381165,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/beeced4b-2916-5f84-873b-57a8191f1b76/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/beeced4b-2916-5f84-873b-57a8191f1b76/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/beeced4b-2916-5f84-873b-57a8191f1b76/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/beeced4b-2916-5f84-873b-57a8191f1b76/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/beeced4b-2916-5f84-873b-57a8191f1b76/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/beeced4b-2916-5f84-873b-57a8191f1b76/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Cuisine",
+            "height": 1600,
+            "id": "ff07d067-2893-5f6b-a842-3f7e752fd837",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 333864,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/ff07d067-2893-5f6b-a842-3f7e752fd837/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/ff07d067-2893-5f6b-a842-3f7e752fd837/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/ff07d067-2893-5f6b-a842-3f7e752fd837/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/ff07d067-2893-5f6b-a842-3f7e752fd837/800.webp"
+            },
+            "width": 1200
+          }
+        ],
+        "media_count": 5,
+        "property_type": {
+          "description": "A single room within a shared building.",
+          "id": "2255a8b0-61f2-5788-b816-943bacb90e74",
+          "name": "Room"
+        },
+        "size": "289.10",
+        "title": "Chambre à Bonapriso, accès facile",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Jermey",
+        "id": "1cd1d93d-e39b-5fb0-9714-aac34cbe13b1",
+        "last_name": "Green",
+        "trust": {
+          "score": "64.00"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-11-08T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T08:27:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "bf03c219-4c3c-5bea-85a1-ad0d0fa2c1dd",
+      "price": "180000.00",
+      "property": {
+        "bathrooms": 3,
+        "bedrooms": 3,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Entretien des parties communes compris dans le loyer. Cuisine équipée et rangements dans chaque pièce. Carrelage neuf et peinture refaite récemment.",
+        "id": "c503f2ee-08ee-5143-b552-5d0f1f0b4615",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "c89f5d07-0bb5-552b-99cd-67b676a0258c",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 4874019,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/c89f5d07-0bb5-552b-99cd-67b676a0258c/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/c89f5d07-0bb5-552b-99cd-67b676a0258c/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/c89f5d07-0bb5-552b-99cd-67b676a0258c/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/c89f5d07-0bb5-552b-99cd-67b676a0258c/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/c89f5d07-0bb5-552b-99cd-67b676a0258c/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/c89f5d07-0bb5-552b-99cd-67b676a0258c/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1600,
+            "id": "d9edb0d1-6db6-50a2-919b-120e141dfedf",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 972596,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/d9edb0d1-6db6-50a2-919b-120e141dfedf/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/d9edb0d1-6db6-50a2-919b-120e141dfedf/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/d9edb0d1-6db6-50a2-919b-120e141dfedf/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/d9edb0d1-6db6-50a2-919b-120e141dfedf/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "50aa5433-bd60-5286-a003-d1e2991d614f",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 4773506,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/50aa5433-bd60-5286-a003-d1e2991d614f/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/50aa5433-bd60-5286-a003-d1e2991d614f/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/50aa5433-bd60-5286-a003-d1e2991d614f/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/50aa5433-bd60-5286-a003-d1e2991d614f/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/50aa5433-bd60-5286-a003-d1e2991d614f/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/50aa5433-bd60-5286-a003-d1e2991d614f/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "A standalone residential building.",
+          "id": "c0108ebb-a0e1-5a3c-a7fb-769f0fd74284",
+          "name": "House"
+        },
+        "size": "262.58",
+        "title": "Maison à Bonapriso, proche des commodités",
+        "toilets": 1,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Marisa",
+        "id": "b314cacc-5bd1-5056-97c1-6cd6be4c02ae",
+        "last_name": "Aufderhar",
+        "trust": {
+          "score": "74.18"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-11-18T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T08:17:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "1ae30a17-eec2-5dc9-9075-5a1b3fdcf4ac",
+      "price": "80000.00",
+      "property": {
+        "bathrooms": 1,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+        "id": "ef1228f6-04cc-5d40-a81a-a60c65d6bb02",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "53bc482d-be12-5deb-9a81-edfde5171fd9",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 796077,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/53bc482d-be12-5deb-9a81-edfde5171fd9/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/53bc482d-be12-5deb-9a81-edfde5171fd9/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/53bc482d-be12-5deb-9a81-edfde5171fd9/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/53bc482d-be12-5deb-9a81-edfde5171fd9/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/53bc482d-be12-5deb-9a81-edfde5171fd9/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/53bc482d-be12-5deb-9a81-edfde5171fd9/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 1",
+            "height": 1200,
+            "id": "674994ce-04dc-5ec9-bf16-f6c3f5340e18",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 3331145,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/674994ce-04dc-5ec9-bf16-f6c3f5340e18/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/674994ce-04dc-5ec9-bf16-f6c3f5340e18/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/674994ce-04dc-5ec9-bf16-f6c3f5340e18/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/674994ce-04dc-5ec9-bf16-f6c3f5340e18/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/674994ce-04dc-5ec9-bf16-f6c3f5340e18/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/674994ce-04dc-5ec9-bf16-f6c3f5340e18/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "f1555e8b-f1ea-5c13-a7d4-908175224c7f",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 2807463,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/f1555e8b-f1ea-5c13-a7d4-908175224c7f/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/f1555e8b-f1ea-5c13-a7d4-908175224c7f/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/f1555e8b-f1ea-5c13-a7d4-908175224c7f/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/f1555e8b-f1ea-5c13-a7d4-908175224c7f/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/f1555e8b-f1ea-5c13-a7d4-908175224c7f/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/f1555e8b-f1ea-5c13-a7d4-908175224c7f/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "Properties used for manufacturing or warehousing.",
+          "id": "d699572d-e768-5aed-946b-2edf15b549c0",
+          "name": "Industrial"
+        },
+        "size": "98.98",
+        "title": "Entrepôt à Bonapriso, accès facile",
+        "toilets": 2,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Adaline",
+        "id": "0f6ae766-c94e-5b9e-821f-270a6fccb096",
+        "last_name": "Lehner",
+        "trust": {
+          "score": "84.00"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-11-28T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T08:07:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "116ece43-8556-57cf-86bf-e32c5fe8db91",
+      "price": "180000.00",
+      "property": {
+        "bathrooms": 3,
+        "bedrooms": 4,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Carrelage neuf et peinture refaite récemment. Entretien des parties communes compris dans le loyer. Cuisine équipée et rangements dans chaque pièce.",
+        "id": "1aba8160-6394-56a1-8d2f-2df6d197a303",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "8e7005d4-2ac5-5cc9-a523-5bbb0f26adda",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 880057,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/8e7005d4-2ac5-5cc9-a523-5bbb0f26adda/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/8e7005d4-2ac5-5cc9-a523-5bbb0f26adda/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/8e7005d4-2ac5-5cc9-a523-5bbb0f26adda/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/8e7005d4-2ac5-5cc9-a523-5bbb0f26adda/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/8e7005d4-2ac5-5cc9-a523-5bbb0f26adda/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/8e7005d4-2ac5-5cc9-a523-5bbb0f26adda/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1600,
+            "id": "ed67b7d4-c4b0-5947-970d-a42bff58c127",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 2634040,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/ed67b7d4-c4b0-5947-970d-a42bff58c127/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/ed67b7d4-c4b0-5947-970d-a42bff58c127/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/ed67b7d4-c4b0-5947-970d-a42bff58c127/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/ed67b7d4-c4b0-5947-970d-a42bff58c127/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "832a26a0-2d1c-5210-9968-9fe92d29b1a5",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 821781,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/832a26a0-2d1c-5210-9968-9fe92d29b1a5/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/832a26a0-2d1c-5210-9968-9fe92d29b1a5/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/832a26a0-2d1c-5210-9968-9fe92d29b1a5/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/832a26a0-2d1c-5210-9968-9fe92d29b1a5/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/832a26a0-2d1c-5210-9968-9fe92d29b1a5/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/832a26a0-2d1c-5210-9968-9fe92d29b1a5/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "A self-contained housing unit that occupies only part of a building.",
+          "id": "9244ebb8-580c-5c35-a466-55fff7909a7f",
+          "name": "Apartment"
+        },
+        "size": "242.29",
+        "title": "Appartement à Bonapriso, proche des commodités",
+        "toilets": 2,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Toni",
+        "id": "49c7901f-9091-5191-a158-8508db5db0a1",
+        "last_name": "Turcotte",
+        "trust": {
+          "score": "69.33"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": null,
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T07:57:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "c30b00b1-165c-55c5-8e91-6d21f38197f3",
+      "price": "80000.00",
+      "property": {
+        "bathrooms": 1,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+        "id": "4202d8eb-0d90-542f-b269-31b1bc9552ba",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "87d4a470-cb80-5e72-abe0-4833d2dac9e5",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 462175,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/87d4a470-cb80-5e72-abe0-4833d2dac9e5/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/87d4a470-cb80-5e72-abe0-4833d2dac9e5/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/87d4a470-cb80-5e72-abe0-4833d2dac9e5/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/87d4a470-cb80-5e72-abe0-4833d2dac9e5/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/87d4a470-cb80-5e72-abe0-4833d2dac9e5/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/87d4a470-cb80-5e72-abe0-4833d2dac9e5/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 3",
+            "height": 1600,
+            "id": "a6690f51-9759-5c73-885a-396c9d0baab0",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 262661,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/a6690f51-9759-5c73-885a-396c9d0baab0/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/a6690f51-9759-5c73-885a-396c9d0baab0/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/a6690f51-9759-5c73-885a-396c9d0baab0/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/a6690f51-9759-5c73-885a-396c9d0baab0/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "fe5dd85f-e09d-5edf-b57d-effc4551d4dd",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 4083564,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/fe5dd85f-e09d-5edf-b57d-effc4551d4dd/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/fe5dd85f-e09d-5edf-b57d-effc4551d4dd/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/fe5dd85f-e09d-5edf-b57d-effc4551d4dd/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/fe5dd85f-e09d-5edf-b57d-effc4551d4dd/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/fe5dd85f-e09d-5edf-b57d-effc4551d4dd/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/fe5dd85f-e09d-5edf-b57d-effc4551d4dd/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 5,
+        "property_type": {
+          "description": "Properties used for business purposes.",
+          "id": "71931eda-e4c4-5b0d-80b5-abc40a9888dc",
+          "name": "Commercial"
+        },
+        "size": "135.66",
+        "title": "Local commercial à Bonapriso, accès facile",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Tabitha",
+        "id": "ecc8f156-6236-5c48-a21b-06a382d43585",
+        "last_name": "Murazik",
+        "trust": {
+          "score": "79.03"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-12-28T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T07:37:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "67e57cae-1127-5e52-8d7c-d3f4498def24",
+      "price": "80000.00",
+      "property": {
+        "bathrooms": 0,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Terrain plat, accessible par une route praticable toute l’année. Bornage récent, documents disponibles à la visite. Adapté à un projet résidentiel ou à un petit immeuble.",
+        "id": "999ddf88-3fdb-5f5f-ba4b-3677bf0b85b8",
+        "is_furnished": false,
+        "location": {
+          "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+          "lat": "4.0208000",
+          "long": "9.6964000",
+          "name": "Bonapriso",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "f056bb67-1bd3-56e1-83c2-ece21614c35b",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 1059984,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/f056bb67-1bd3-56e1-83c2-ece21614c35b/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/f056bb67-1bd3-56e1-83c2-ece21614c35b/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/f056bb67-1bd3-56e1-83c2-ece21614c35b/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/f056bb67-1bd3-56e1-83c2-ece21614c35b/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/f056bb67-1bd3-56e1-83c2-ece21614c35b/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/f056bb67-1bd3-56e1-83c2-ece21614c35b/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 1",
+            "height": 1200,
+            "id": "3476fc17-f49c-5877-a788-c04b12e5c7f5",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 1805635,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/3476fc17-f49c-5877-a788-c04b12e5c7f5/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/3476fc17-f49c-5877-a788-c04b12e5c7f5/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/3476fc17-f49c-5877-a788-c04b12e5c7f5/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/3476fc17-f49c-5877-a788-c04b12e5c7f5/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/3476fc17-f49c-5877-a788-c04b12e5c7f5/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/3476fc17-f49c-5877-a788-c04b12e5c7f5/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "5b598f97-7150-5fd7-ba07-5dd496056739",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 2119962,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/5b598f97-7150-5fd7-ba07-5dd496056739/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/5b598f97-7150-5fd7-ba07-5dd496056739/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/5b598f97-7150-5fd7-ba07-5dd496056739/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/5b598f97-7150-5fd7-ba07-5dd496056739/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/5b598f97-7150-5fd7-ba07-5dd496056739/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/5b598f97-7150-5fd7-ba07-5dd496056739/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 6,
+        "property_type": {
+          "description": "A plot of ground without any buildings.",
+          "id": "ff731177-e169-5905-83bb-0fca51703fd3",
+          "name": "Land"
+        },
+        "size": "101.47",
+        "title": "Terrain à Bonapriso, accès facile",
+        "toilets": 0,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Marisa",
+        "id": "b314cacc-5bd1-5056-97c1-6cd6be4c02ae",
+        "last_name": "Aufderhar",
+        "trust": {
+          "score": "74.18"
+        }
+      },
+      "visit_fee": "3000.00"
+    }
+  ],
+  "links": {
+    "first": "http://drim-home.test/api/v1/listings?page=1",
+    "last": "http://drim-home.test/api/v1/listings?page=18",
+    "next": "http://drim-home.test/api/v1/listings?page=2",
+    "prev": null
+  },
+  "meta": {
+    "current_page": 1,
+    "from": 1,
+    "last_page": 18,
+    "links": [
+      {
+        "active": false,
+        "label": "&laquo; Previous",
+        "page": null,
+        "url": null
+      },
+      {
+        "active": true,
+        "label": "1",
+        "page": 1,
+        "url": "http://drim-home.test/api/v1/listings?page=1"
+      },
+      {
+        "active": false,
+        "label": "2",
+        "page": 2,
+        "url": "http://drim-home.test/api/v1/listings?page=2"
+      },
+      {
+        "active": false,
+        "label": "3",
+        "page": 3,
+        "url": "http://drim-home.test/api/v1/listings?page=3"
+      },
+      {
+        "active": false,
+        "label": "4",
+        "page": 4,
+        "url": "http://drim-home.test/api/v1/listings?page=4"
+      },
+      {
+        "active": false,
+        "label": "5",
+        "page": 5,
+        "url": "http://drim-home.test/api/v1/listings?page=5"
+      },
+      {
+        "active": false,
+        "label": "6",
+        "page": 6,
+        "url": "http://drim-home.test/api/v1/listings?page=6"
+      },
+      {
+        "active": false,
+        "label": "7",
+        "page": 7,
+        "url": "http://drim-home.test/api/v1/listings?page=7"
+      },
+      {
+        "active": false,
+        "label": "8",
+        "page": 8,
+        "url": "http://drim-home.test/api/v1/listings?page=8"
+      },
+      {
+        "active": false,
+        "label": "9",
+        "page": 9,
+        "url": "http://drim-home.test/api/v1/listings?page=9"
+      },
+      {
+        "active": false,
+        "label": "10",
+        "page": 10,
+        "url": "http://drim-home.test/api/v1/listings?page=10"
+      },
+      {
+        "active": false,
+        "label": "...",
+        "url": null
+      },
+      {
+        "active": false,
+        "label": "17",
+        "page": 17,
+        "url": "http://drim-home.test/api/v1/listings?page=17"
+      },
+      {
+        "active": false,
+        "label": "18",
+        "page": 18,
+        "url": "http://drim-home.test/api/v1/listings?page=18"
+      },
+      {
+        "active": false,
+        "label": "Next &raquo;",
+        "page": 2,
+        "url": "http://drim-home.test/api/v1/listings?page=2"
+      }
+    ],
+    "path": "http://drim-home.test/api/v1/listings",
+    "per_page": 24,
+    "to": 24,
+    "total": 429
+  }
+}

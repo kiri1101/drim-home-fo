@@ -1,0 +1,216 @@
+{
+  "data": {
+    "available_from": "2026-12-28T00:00:00.000000Z",
+    "country": {
+      "iso_code": "CM",
+      "name": "Cameroon"
+    },
+    "created_at": "2026-10-05T07:37:00.000000Z",
+    "currency": {
+      "decimal_places": 0,
+      "iso_code": "XAF",
+      "symbol": "FCFA"
+    },
+    "id": "67e57cae-1127-5e52-8d7c-d3f4498def24",
+    "media": [],
+    "price": "80000.00",
+    "property": {
+      "amenities": [
+        {
+          "id": "3adb449d-9331-568f-9541-b0e3025b4fa1",
+          "name": "Balcon"
+        },
+        {
+          "id": "bf640977-9021-58ee-85d6-2c997040f6e0",
+          "name": "Caméras"
+        },
+        {
+          "id": "ed03a2ad-b5c7-508d-9d7a-d198be9f515a",
+          "name": "Gardien"
+        },
+        {
+          "id": "6286690b-279d-5715-8ef8-9431828771d2",
+          "name": "Piscine"
+        },
+        {
+          "id": "4dc766e7-90b2-53bf-9cb8-cbd49c7e90ee",
+          "name": "Portail automatique"
+        }
+      ],
+      "bathrooms": 0,
+      "bedrooms": 0,
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "description": "Terrain plat, accessible par une route praticable toute l’année. Bornage récent, documents disponibles à la visite. Adapté à un projet résidentiel ou à un petit immeuble.",
+      "id": "999ddf88-3fdb-5f5f-ba4b-3677bf0b85b8",
+      "is_furnished": false,
+      "location": {
+        "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+        "lat": "4.0208000",
+        "long": "9.6964000",
+        "name": "Bonapriso",
+        "type": "neighborhood",
+        "type_label": "Neighborhood"
+      },
+      "media": [
+        {
+          "alt_text": "Vue 4",
+          "height": 1200,
+          "id": "f056bb67-1bd3-56e1-83c2-ece21614c35b",
+          "is_primary": true,
+          "mime_type": "image/jpeg",
+          "order": 3,
+          "size": 1059984,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/f056bb67-1bd3-56e1-83c2-ece21614c35b/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/f056bb67-1bd3-56e1-83c2-ece21614c35b/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/f056bb67-1bd3-56e1-83c2-ece21614c35b/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/f056bb67-1bd3-56e1-83c2-ece21614c35b/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/f056bb67-1bd3-56e1-83c2-ece21614c35b/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/f056bb67-1bd3-56e1-83c2-ece21614c35b/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 1",
+          "height": 1200,
+          "id": "3476fc17-f49c-5877-a788-c04b12e5c7f5",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 1805635,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/3476fc17-f49c-5877-a788-c04b12e5c7f5/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/3476fc17-f49c-5877-a788-c04b12e5c7f5/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/3476fc17-f49c-5877-a788-c04b12e5c7f5/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/3476fc17-f49c-5877-a788-c04b12e5c7f5/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/3476fc17-f49c-5877-a788-c04b12e5c7f5/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/3476fc17-f49c-5877-a788-c04b12e5c7f5/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 2",
+          "height": 1200,
+          "id": "5b598f97-7150-5fd7-ba07-5dd496056739",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 1,
+          "size": 2119962,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/5b598f97-7150-5fd7-ba07-5dd496056739/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/5b598f97-7150-5fd7-ba07-5dd496056739/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/5b598f97-7150-5fd7-ba07-5dd496056739/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/5b598f97-7150-5fd7-ba07-5dd496056739/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/5b598f97-7150-5fd7-ba07-5dd496056739/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/5b598f97-7150-5fd7-ba07-5dd496056739/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 3",
+          "height": 1600,
+          "id": "74bca05c-d3f8-585d-946b-99ea4d98a1b5",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 2,
+          "size": 1488725,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/74bca05c-d3f8-585d-946b-99ea4d98a1b5/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/74bca05c-d3f8-585d-946b-99ea4d98a1b5/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/74bca05c-d3f8-585d-946b-99ea4d98a1b5/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/74bca05c-d3f8-585d-946b-99ea4d98a1b5/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Vue 5",
+          "height": 1200,
+          "id": "03b80b04-5657-5cdf-b8c6-7373da360e20",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 4,
+          "size": 4869162,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/03b80b04-5657-5cdf-b8c6-7373da360e20/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/03b80b04-5657-5cdf-b8c6-7373da360e20/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/03b80b04-5657-5cdf-b8c6-7373da360e20/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/03b80b04-5657-5cdf-b8c6-7373da360e20/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/03b80b04-5657-5cdf-b8c6-7373da360e20/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/03b80b04-5657-5cdf-b8c6-7373da360e20/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 6",
+          "height": 1200,
+          "id": "9fffdb79-0fd4-567a-8e14-2c650a1d186d",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 5,
+          "size": 3215944,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/9fffdb79-0fd4-567a-8e14-2c650a1d186d/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/9fffdb79-0fd4-567a-8e14-2c650a1d186d/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/9fffdb79-0fd4-567a-8e14-2c650a1d186d/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/9fffdb79-0fd4-567a-8e14-2c650a1d186d/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/9fffdb79-0fd4-567a-8e14-2c650a1d186d/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/9fffdb79-0fd4-567a-8e14-2c650a1d186d/800.webp"
+          },
+          "width": 1600
+        }
+      ],
+      "property_type": {
+        "description": "A plot of ground without any buildings.",
+        "id": "ff731177-e169-5905-83bb-0fca51703fd3",
+        "name": "Land"
+      },
+      "size": "101.47",
+      "title": "Terrain à Bonapriso, accès facile",
+      "toilets": 0,
+      "updated_at": "2026-10-05T12:00:00.000000Z"
+    },
+    "status": "active",
+    "status_label": "Active",
+    "type": "rent",
+    "type_label": "Rent",
+    "updated_at": "2026-10-05T12:00:00.000000Z",
+    "user": {
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "first_name": "Marisa",
+      "id": "b314cacc-5bd1-5056-97c1-6cd6be4c02ae",
+      "last_name": "Aufderhar",
+      "profile": {
+        "active_name": "personal",
+        "agency_name": "Wouri Immobilier",
+        "avatar": null,
+        "bio": "Bureaux, commerces et entrepôts : je connais chaque zone d’activité de la ville.",
+        "country": {
+          "iso_code": "CM",
+          "name": "Cameroon"
+        },
+        "id": "a32cd789-7cf6-54fb-8870-f5f96996d3ec",
+        "status": "active",
+        "tz": "Africa/Douala",
+        "username": null,
+        "years_experience": null,
+        "zone_coverage": null
+      },
+      "trust": {
+        "score": "74.18"
+      }
+    },
+    "visit_fee": "3000.00"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "data": {
+    "available_from": "2026-11-16T00:00:00.000000Z",
+    "country": {
+      "iso_code": "CM",
+      "name": "Cameroon"
+    },
+    "created_at": "2026-10-05T09:49:00.000000Z",
+    "currency": {
+      "decimal_places": 0,
+      "iso_code": "XAF",
+      "symbol": "FCFA"
+    },
+    "id": "b7e3e2e1-8376-5d65-8a17-70e18f7c1485",
+    "media": [],
+    "price": "160000.00",
+    "property": {
+      "amenities": [
+        {
+          "id": "3adb449d-9331-568f-9541-b0e3025b4fa1",
+          "name": "Balcon"
+        },
+        {
+          "id": "bf640977-9021-58ee-85d6-2c997040f6e0",
+          "name": "Caméras"
+        },
+        {
+          "id": "ed03a2ad-b5c7-508d-9d7a-d198be9f515a",
+          "name": "Gardien"
+        },
+        {
+          "id": "6286690b-279d-5715-8ef8-9431828771d2",
+          "name": "Piscine"
+        },
+        {
+          "id": "4dc766e7-90b2-53bf-9cb8-cbd49c7e90ee",
+          "name": "Portail automatique"
+        }
+      ],
+      "bathrooms": 3,
+      "bedrooms": 0,
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+      "id": "85ad1c21-ab40-5131-8e5c-26722663b110",
+      "is_furnished": false,
+      "location": {
+        "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+        "lat": "4.0282000",
+        "long": "9.6897000",
+        "name": "Bonanjo",
+        "type": "neighborhood",
+        "type_label": "Neighborhood"
+      },
+      "media": [
+        {
+          "alt_text": "Visite en vidéo",
+          "height": null,
+          "id": "d6311c49-c4f8-5bcb-bcf5-3c5295753a25",
+          "is_primary": true,
+          "mime_type": "video/mp4",
+          "order": 0,
+          "size": 44077005,
+          "type": "video",
+          "url": "properties/85ad1c21-ab40-5131-8e5c-26722663b110/0.mp4",
+          "variants": [],
+          "width": null
+        },
+        {
+          "alt_text": "Vue 2",
+          "height": 1200,
+          "id": "ac144323-8578-517e-b53c-ac51d31b0fd2",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 1,
+          "size": 373422,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/ac144323-8578-517e-b53c-ac51d31b0fd2/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/ac144323-8578-517e-b53c-ac51d31b0fd2/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/ac144323-8578-517e-b53c-ac51d31b0fd2/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/ac144323-8578-517e-b53c-ac51d31b0fd2/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/ac144323-8578-517e-b53c-ac51d31b0fd2/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/ac144323-8578-517e-b53c-ac51d31b0fd2/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 3",
+          "height": 1600,
+          "id": "8f31f996-3816-598c-9412-fab873db3c46",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 2,
+          "size": 1012758,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/8f31f996-3816-598c-9412-fab873db3c46/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/8f31f996-3816-598c-9412-fab873db3c46/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/8f31f996-3816-598c-9412-fab873db3c46/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/8f31f996-3816-598c-9412-fab873db3c46/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Vue 4",
+          "height": 1200,
+          "id": "2794c167-a510-523a-80f0-abd25be76b8b",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 3,
+          "size": 103874,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/2794c167-a510-523a-80f0-abd25be76b8b/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/2794c167-a510-523a-80f0-abd25be76b8b/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/2794c167-a510-523a-80f0-abd25be76b8b/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/2794c167-a510-523a-80f0-abd25be76b8b/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/2794c167-a510-523a-80f0-abd25be76b8b/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/2794c167-a510-523a-80f0-abd25be76b8b/800.webp"
+          },
+          "width": 1600
+        }
+      ],
+      "property_type": {
+        "description": "Properties used for business purposes.",
+        "id": "71931eda-e4c4-5b0d-80b5-abc40a9888dc",
+        "name": "Commercial"
+      },
+      "size": "229.19",
+      "title": "Local commercial à Bonanjo, accès facile",
+      "toilets": 2,
+      "updated_at": "2026-10-05T12:00:00.000000Z"
+    },
+    "status": "active",
+    "status_label": "Active",
+    "type": "rent",
+    "type_label": "Rent",
+    "updated_at": "2026-10-05T12:00:00.000000Z",
+    "user": {
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "first_name": "Garrison",
+      "id": "eed0311d-3143-5ef6-9058-8023589893e8",
+      "last_name": "Conroy",
+      "profile": {
+        "active_name": "personal",
+        "agency_name": "Wouri Immobilier",
+        "avatar": {
+          "alt_text": "Photo de profil",
+          "height": 800,
+          "id": "cd24ccc4-9581-53bd-a060-b9c05a0e71bb",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 151468,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/cd24ccc4-9581-53bd-a060-b9c05a0e71bb/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/cd24ccc4-9581-53bd-a060-b9c05a0e71bb/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/cd24ccc4-9581-53bd-a060-b9c05a0e71bb/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/cd24ccc4-9581-53bd-a060-b9c05a0e71bb/800.webp"
+          },
+          "width": 800
+        },
+        "bio": "Location et vente de maisons familiales dans les quartiers résidentiels de Douala.",
+        "country": {
+          "iso_code": "CM",
+          "name": "Cameroon"
+        },
+        "id": "9daa0580-d9af-5d0c-a0cf-715786b76bae",
+        "status": "active",
+        "tz": "Africa/Douala",
+        "username": null,
+        "years_experience": null,
+        "zone_coverage": null
+      },
+      "trust": {
+        "score": "67.59"
+      }
+    },
+    "visit_fee": "3000.00"
+  }
+}

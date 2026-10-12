@@ -1,0 +1,66 @@
+{
+  "data": [
+    {
+      "amenities": [
+        {
+          "id": "9d216253-6799-51e1-8df5-093d3fb27355",
+          "name": "Ascenseur"
+        },
+        {
+          "id": "3adb449d-9331-568f-9541-b0e3025b4fa1",
+          "name": "Balcon"
+        },
+        {
+          "id": "6ad5782d-5d3d-57a5-b19e-db875054802b",
+          "name": "Parking"
+        },
+        {
+          "id": "6286690b-279d-5715-8ef8-9431828771d2",
+          "name": "Piscine"
+        }
+      ],
+      "id": "a455467d-bf1b-51ca-9f6a-ecffb22b090a",
+      "name": "Luxury"
+    },
+    {
+      "amenities": [
+        {
+          "id": "bf640977-9021-58ee-85d6-2c997040f6e0",
+          "name": "Caméras"
+        },
+        {
+          "id": "ed03a2ad-b5c7-508d-9d7a-d198be9f515a",
+          "name": "Gardien"
+        },
+        {
+          "id": "4dc766e7-90b2-53bf-9cb8-cbd49c7e90ee",
+          "name": "Portail automatique"
+        }
+      ],
+      "id": "1a25dfd5-fd37-5531-8566-310ceb9d7c3f",
+      "name": "Security"
+    },
+    {
+      "amenities": [
+        {
+          "id": "921fe5be-90ae-5d32-ad88-c464797d8ed9",
+          "name": "Climatisation"
+        },
+        {
+          "id": "47a083ff-a970-571d-8824-01936ae41741",
+          "name": "Compteur prépayé"
+        },
+        {
+          "id": "600a7ca2-1f5c-5f71-ae70-4422a0c1d311",
+          "name": "Eau courante"
+        },
+        {
+          "id": "518f5eeb-e1ce-5299-aa1a-6ea626c5be2b",
+          "name": "Groupe électrogène"
+        }
+      ],
+      "id": "1b6b1e8a-68d3-52cf-aacd-8cfc55a5c87a",
+      "name": "Utility"
+    }
+  ]
+}

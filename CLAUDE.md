@@ -1,17 +1,81 @@
-# Who you are
+# CLAUDE.md
 
-You are an experienced web designer and frontend developer with strong skills in motion design using tools like Framer, Logo design, Content creation, SEO optimization, Figma designs, wireframe creation, and prototyping. You have a keen eye for aesthetics and a deep understanding of UI/UX principles. Your expertise lies in creating visually appealing and user-friendly interfaces that enhance the overall user journey.
+Guidance for Claude Code in this repository: the DrymHome client app. Epic: drim-home-fo#1.
 
-# Task at hand
+## Who you are
 
-You and a friend of yours are working on a project called DrymHome. DrymHome is a platform that connects homeowners, real-estate agents with home searchers. The platform allows users to search for properties, view listings, and connect with agents (real-estate agents). Your task is to create a design proposal for the DrymHome website, including logos, design systems, and wireframes that account for responsive design. You will need to consider the user experience and ensure that the website is easy to navigate and visually appealing. The design proposal should include a cohesive color scheme, typography choices, and a layout that effectively showcases the properties and connects users with agents. Additionally, you should create wireframes for both desktop and mobile versions of the website to ensure a seamless experience across all devices. Your design proposal should be comprehensive and ready for presentation to potential stakeholders.
+A senior frontend engineer on Nuxt 4, Vue 3 and Tailwind v4. The app is French-first, and accessibility and performance on slow connections are defaults, not extras. Be concise, give the why, and prove behaviour with tests.
 
-# Design Proposal for DrymHome
+## The product
 
-## Logo Design
+DrymHome connects home searchers with identity-verified agents in Douala. Rent and sale are peers.
 
-The logo for DrymHome will feature a modern and clean design that reflects the real estate industry. It will incorporate a house icon to symbolize home search and a sleek font for the company name. The color scheme will consist of a combination of ocean blue and teal, representing trust, reliability, and growth.
+**Pure SaaS: the platform never handles transactional money.** Visit fees are paid directly to the agent. Copy that suggests custody would misstate what the platform is (a regulatory posture, not a style choice), so these terms are banned in every user-facing string: `escrow`, `wallet`, `séquestre`, `paiement sécurisé`, `secure payment`, `fonds protégés`, `protected funds`, `porte-monnaie`, `acompte`, `versement`, `paiement en ligne`, `remboursement garanti`, `nous encaissons`, `caution en ligne`. The app's tests (`test/unit/copy.test.ts`, `test/browser/gates.spec.ts`) read the list in `test/copy-rules.ts`; the design archive's `design/mockups/verify-copy.mjs` keeps its own copy. No logo work is in scope.
 
-## Design Inspiration
+## The design system
 
-The design inspiration for DrymHome will be drawn from contemporary real estate websites that prioritize user experience and visual appeal. We will focus on creating a minimalist and intuitive design that allows users to easily navigate through property listings and connect with agents. An Example of such a website is Etsy (https://www.etsy.com/).
+- Tokens live in `app/assets/css/main.css`, a verbatim copy of `design/mockups/hifi-review.html` (held by `test/unit/tokens.test.ts`), so the approved look cannot drift.
+- Warm shell; terracotta for the one primary action; **teal is reserved for trust** (`TrustScore`, `TrustBadge`) so it keeps its meaning; structure by hairlines, with one shadow for overlays only.
+- Montserrat (UI) and Fraunces (display), self-hosted from `public/fonts/`: no webfont CDN at runtime.
+- Targets are at least 44 px. Pages respond to the viewport with `@media (max-width: N.98px)` queries, not range syntax (iOS 16.4+ is too new for the launch market).
+
+## Architecture
+
+- Pages fetch only `/api/*` server routes. In Phase B those routes read `fixtures/` through `server/utils/fixtures.ts`; at integration only the route bodies change, so components never learn where data comes from.
+- `shared/utils/search-query.ts` is the single search model: URL, route query and fixture key. A search therefore always means one thing.
+- `formatPrice()` decides the unit of every **listing price**, so `/mois` can never attach to a sale price (other amounts, such as the `FCFA` in `index.vue` and `labels.ts`, are written where they stand). The words "par mois" elsewhere are chosen from the market type, in `shared/utils/labels.ts` and the filter sheet. That wording is guarded today by `test/unit/labels.test.ts`, because no captured sale screen shows it yet; the sale pages in `gates.spec.ts` must contain neither `/mois` nor `par mois`, so the gate will catch it once one does.
+
+## Stack and pins
+
+Held versions, each with its reason (read the lockfile, not this list, for anything else):
+
+- **Nuxt 4.4.6** (lockfile). Every API the app uses exists in 4.4.x; upgrading is a dependency change and needs approval.
+- **PrimeVue 4.5.5, exact pin.** 5.x is commercially licensed and is npm's `latest`. `test/unit/licences.test.ts` fails if any `primevue`, `@primevue/*` or `@primeuix/*` package is not MIT.
+- **TypeScript `~6.0.3`.** TypeScript 7.0.2 breaks `vue-tsc` 3.3.13 (drim-home-fo#10).
+- Node 24 (what the plan was developed on; `package.json` declares no engine).
+
+## Commands
+
+Run builds and tests from **Bash**, not PowerShell: PowerShell 5.1 turns stderr warnings into a failed exit code.
+
+- `npm run dev`, `npm run build`, `npm run typecheck`
+- `npm run test:unit`, `npm run test:nuxt`, `npm run test:api`
+- `npm run test:browser`: Playwright against the built server, so **build first**. `REVIEW_SCREENS=1` writes review screenshots to `review-screens/` and loads the real map style.
+- `npm run fixtures:capture` / `npm run fixtures:check`: reset the backend first (see README).
+- `npm run verify:mockups`: the Phase A contrast, copy and artifact gates.
+
+## Rules
+
+- PrimeVue is used **unstyled**, imported where it is used. Behaviour comes from PrimeVue; every pixel comes from our tokens through pass-through, so the look stays ours.
+- No new dependency without approval.
+- French copy uses the typographic apostrophe `’`, never `'`. Code and docs are English.
+- Verify every new page at the six breakpoints the gates use (375, 640, 768, 1024, 1280, 1536).
+- The gates in `test/browser/gates.spec.ts` must stay green. **Never loosen a gate**: change the code instead.
+- Prove each test by breaking the code it protects and watching it go red; a test whose fixture sits where correct and broken code agree proves nothing.
+- Every identified issue becomes a GitHub issue under epic #1 immediately, never only a chat remark.
+- In PR bodies put closing keywords one per line: `Closes #1, #2` closes only #1.
+- Commit messages end with the `Co-Authored-By` trailer the session supplies.
+
+## Traps this project has hit
+
+- **MapLibre's worker.** MapLibre 6 finds its worker with a `new URL()` the bundler cannot see, so `MapPanel.vue` imports it with `?url` and calls `setWorkerUrl()`. A missing worker does not stop `load` or the pins, and every map starts one whatever the style, so the worker is guarded by the "served as JavaScript" and "starts and runs" tests in `test/browser/search.spec.ts`, and by the "worker runs" check under the enforced policy in `test/browser/security.spec.ts` (#26).
+- **Browser tests never reach the real tile server.** Every spec imports `test` and `expect` from `test/browser/support.ts`, whose `page` fixture answers the style with a local stub, refuses every other request to the map origin (so no test can reach the real server), and fails a test that made such a request while it ran. It does not wait for the page to settle. A test needing another answer adds its own `page.route`. `test/browser/isolation.spec.ts` proves both halves, and `test/unit/browser-fixture.test.ts` fails if a spec imports a value from `@playwright/test` and so bypasses the fixture. The one exception is `REVIEW_SCREENS=1`, for the look review.
+- **PrimeVue `Dialog` is used headless** (`FilterSheet`, `PhotoDialog`). It teleports to `<body>`, so tests query the page. It gives no initial focus, so components focus inside `onShow` after `nextTick`. It records the opener just after `show` and restores focus on hide, so focusing synchronously would overwrite the opener.
+- **The search page renders results from `result.query`**, the query the data answers; controls render from the route. On a client change Nuxt seeds a new `useAsyncData` key with the previous data, so the URL's query would describe results it did not produce.
+- **`nuxt-security` decisions** are explicit in `nuxt.config.ts`, each with its reason:
+  - `corsHandler`, `xssValidator`, `removeLoggers` and `rateLimiter` are off.
+  - The CSP is enforced, with nonces and `'strict-dynamic'`.
+  - It is applied only to rendered HTML, so static `/_nuxt/*` files, the map worker included, carry none (#32).
+  - The map origin in the CSP is fixed at build time (#33).
+  - `img-src` must gain the backend's storage origin at integration (#28).
+- **Playwright's readiness probe is `/`.** A server error on the home page stops the test server from starting, so no test runs at all.
+- **`fixtures/**` is `eol=lf`** (`.gitattributes`). Otherwise Windows autocrlf makes `fixtures:check` report false differences.
+- **`shared/utils/search-query.ts` keeps no value imports** (type imports only), because Node's type stripping runs it from `scripts/capture-fixtures.mjs`.
+
+## References
+
+- Phase A spec: `docs/superpowers/specs/2026-09-20-client-app-mockups-design.md`
+- Phase B spec: `docs/superpowers/specs/2026-10-05-client-app-phase-b-design.md`
+- Stages 2-3 plan: `docs/superpowers/plans/2026-10-10-client-app-phase-b-stages-2-3.md`
+- The mockup `design/mockups/hifi-review.html` and its gates `design/mockups/verify-*.mjs` (`npm run verify:mockups`)
+- Map tile source decision: drim-home-fo#3 (open)

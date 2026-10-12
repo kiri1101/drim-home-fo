@@ -1,0 +1,2902 @@
+{
+  "data": [
+    {
+      "available_from": null,
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "fb81b561-9bf6-5fb0-bb0a-4b907608cc68",
+      "price": "15000000.00",
+      "property": {
+        "bathrooms": 1,
+        "bedrooms": 1,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Lumineux et bien ventilé, avec de grandes ouvertures sur l’extérieur. Accès fermé et gardien présent la nuit. Visite possible en semaine et le samedi matin.",
+        "id": "245ef74d-09f1-5307-b0a6-06d9ecbcdf3c",
+        "is_furnished": false,
+        "location": {
+          "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+          "lat": "4.0435000",
+          "long": "9.6966000",
+          "name": "Akwa",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Façade",
+            "height": 1200,
+            "id": "612d2854-19b1-5f32-88dc-172913dd8abc",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 4338951,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/612d2854-19b1-5f32-88dc-172913dd8abc/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/612d2854-19b1-5f32-88dc-172913dd8abc/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/612d2854-19b1-5f32-88dc-172913dd8abc/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/612d2854-19b1-5f32-88dc-172913dd8abc/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/612d2854-19b1-5f32-88dc-172913dd8abc/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/612d2854-19b1-5f32-88dc-172913dd8abc/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1600,
+            "id": "b4ae1213-3a25-5be5-8b17-1f0245df7dd7",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 3804686,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/b4ae1213-3a25-5be5-8b17-1f0245df7dd7/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/b4ae1213-3a25-5be5-8b17-1f0245df7dd7/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/b4ae1213-3a25-5be5-8b17-1f0245df7dd7/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/b4ae1213-3a25-5be5-8b17-1f0245df7dd7/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Cuisine",
+            "height": 1200,
+            "id": "7b4e04ca-63fb-5956-afe2-1deae0e77ae0",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 4969186,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/7b4e04ca-63fb-5956-afe2-1deae0e77ae0/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/7b4e04ca-63fb-5956-afe2-1deae0e77ae0/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/7b4e04ca-63fb-5956-afe2-1deae0e77ae0/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/7b4e04ca-63fb-5956-afe2-1deae0e77ae0/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/7b4e04ca-63fb-5956-afe2-1deae0e77ae0/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/7b4e04ca-63fb-5956-afe2-1deae0e77ae0/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 3,
+        "property_type": {
+          "description": "A single room within a shared building.",
+          "id": "2255a8b0-61f2-5788-b816-943bacb90e74",
+          "name": "Room"
+        },
+        "size": "157.18",
+        "title": "Chambre à Akwa",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Karlee",
+        "id": "3403e374-7ba5-5b8d-b652-6d71da2e07f1",
+        "last_name": "Hahn",
+        "trust": {
+          "score": "61.37"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-11-15T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T05:20:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "37a44509-1f9f-5dc1-84fe-3a75c03de457",
+      "price": "15000000.00",
+      "property": {
+        "bathrooms": 3,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Accès fermé et gardien présent la nuit. Visite possible en semaine et le samedi matin. Lumineux et bien ventilé, avec de grandes ouvertures sur l’extérieur.",
+        "id": "6b6b3bc8-ff3f-5642-8809-572ed5747869",
+        "is_furnished": false,
+        "location": {
+          "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+          "lat": "4.0435000",
+          "long": "9.6966000",
+          "name": "Akwa",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Façade",
+            "height": 1200,
+            "id": "a361140d-d3ac-598f-855b-5a5f69036c84",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 4216543,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/a361140d-d3ac-598f-855b-5a5f69036c84/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/a361140d-d3ac-598f-855b-5a5f69036c84/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/a361140d-d3ac-598f-855b-5a5f69036c84/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/a361140d-d3ac-598f-855b-5a5f69036c84/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/a361140d-d3ac-598f-855b-5a5f69036c84/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/a361140d-d3ac-598f-855b-5a5f69036c84/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1600,
+            "id": "67be1b3c-7b94-59c9-8582-4d9bfc8b92a5",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 826073,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/67be1b3c-7b94-59c9-8582-4d9bfc8b92a5/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/67be1b3c-7b94-59c9-8582-4d9bfc8b92a5/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/67be1b3c-7b94-59c9-8582-4d9bfc8b92a5/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/67be1b3c-7b94-59c9-8582-4d9bfc8b92a5/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Cuisine",
+            "height": 1200,
+            "id": "0a39d352-18f1-5247-9a26-ac1280210bd8",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 2681622,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/0a39d352-18f1-5247-9a26-ac1280210bd8/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/0a39d352-18f1-5247-9a26-ac1280210bd8/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/0a39d352-18f1-5247-9a26-ac1280210bd8/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/0a39d352-18f1-5247-9a26-ac1280210bd8/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/0a39d352-18f1-5247-9a26-ac1280210bd8/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/0a39d352-18f1-5247-9a26-ac1280210bd8/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 3,
+        "property_type": {
+          "description": "A small apartment with a single main room.",
+          "id": "d6cccf7f-b60c-574c-90cf-70e38f10f499",
+          "name": "Studio"
+        },
+        "size": "214.42",
+        "title": "Studio à Akwa",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Karlee",
+        "id": "3403e374-7ba5-5b8d-b652-6d71da2e07f1",
+        "last_name": "Hahn",
+        "trust": {
+          "score": "61.37"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-12-25T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-04T22:40:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "b98cae06-b8a6-5d0c-9643-cd2ea87dbb2e",
+      "price": "15000000.00",
+      "property": {
+        "bathrooms": 1,
+        "bedrooms": 4,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Visite possible en semaine et le samedi matin. Lumineux et bien ventilé, avec de grandes ouvertures sur l’extérieur. Accès fermé et gardien présent la nuit.",
+        "id": "5ffc34a2-6cea-5556-ab7c-5df3ec828c99",
+        "is_furnished": true,
+        "location": {
+          "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+          "lat": "4.0435000",
+          "long": "9.6966000",
+          "name": "Akwa",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Façade",
+            "height": 1200,
+            "id": "7e58b2aa-6d1e-5c95-a3cc-d1a0a10906f5",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 4949968,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/7e58b2aa-6d1e-5c95-a3cc-d1a0a10906f5/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/7e58b2aa-6d1e-5c95-a3cc-d1a0a10906f5/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/7e58b2aa-6d1e-5c95-a3cc-d1a0a10906f5/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/7e58b2aa-6d1e-5c95-a3cc-d1a0a10906f5/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/7e58b2aa-6d1e-5c95-a3cc-d1a0a10906f5/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/7e58b2aa-6d1e-5c95-a3cc-d1a0a10906f5/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1600,
+            "id": "ea9b8629-df3b-5305-a484-022702bc845c",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 3105816,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/ea9b8629-df3b-5305-a484-022702bc845c/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/ea9b8629-df3b-5305-a484-022702bc845c/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/ea9b8629-df3b-5305-a484-022702bc845c/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/ea9b8629-df3b-5305-a484-022702bc845c/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Cuisine",
+            "height": 1200,
+            "id": "d6160c61-0c9f-5ab1-810e-c27b64c45fab",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 3953702,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/d6160c61-0c9f-5ab1-810e-c27b64c45fab/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/d6160c61-0c9f-5ab1-810e-c27b64c45fab/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/d6160c61-0c9f-5ab1-810e-c27b64c45fab/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/d6160c61-0c9f-5ab1-810e-c27b64c45fab/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/d6160c61-0c9f-5ab1-810e-c27b64c45fab/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/d6160c61-0c9f-5ab1-810e-c27b64c45fab/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 3,
+        "property_type": {
+          "description": "A self-contained housing unit that occupies only part of a building.",
+          "id": "9244ebb8-580c-5c35-a466-55fff7909a7f",
+          "name": "Apartment"
+        },
+        "size": "203.98",
+        "title": "Appartement à Akwa",
+        "toilets": 2,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Karlee",
+        "id": "3403e374-7ba5-5b8d-b652-6d71da2e07f1",
+        "last_name": "Hahn",
+        "trust": {
+          "score": "61.37"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-11-05T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-04T16:00:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "565a8d65-4116-558c-ae3e-054c45555904",
+      "price": "15000000.00",
+      "property": {
+        "bathrooms": 2,
+        "bedrooms": 2,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Lumineux et bien ventilé, avec de grandes ouvertures sur l’extérieur. Accès fermé et gardien présent la nuit. Visite possible en semaine et le samedi matin.",
+        "id": "28697e59-97c1-563b-a6e7-7199cb7f441d",
+        "is_furnished": false,
+        "location": {
+          "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+          "lat": "4.0435000",
+          "long": "9.6966000",
+          "name": "Akwa",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Façade",
+            "height": 1200,
+            "id": "c2b74875-4267-5891-955f-959505c56d31",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 253501,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/c2b74875-4267-5891-955f-959505c56d31/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/c2b74875-4267-5891-955f-959505c56d31/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/c2b74875-4267-5891-955f-959505c56d31/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/c2b74875-4267-5891-955f-959505c56d31/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/c2b74875-4267-5891-955f-959505c56d31/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/c2b74875-4267-5891-955f-959505c56d31/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1600,
+            "id": "0b0ab07b-cb97-5586-8807-44031797884e",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 249174,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/0b0ab07b-cb97-5586-8807-44031797884e/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/0b0ab07b-cb97-5586-8807-44031797884e/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/0b0ab07b-cb97-5586-8807-44031797884e/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/0b0ab07b-cb97-5586-8807-44031797884e/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Cuisine",
+            "height": 1200,
+            "id": "a4884037-747e-5296-a5e7-51125b747231",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 3294958,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/a4884037-747e-5296-a5e7-51125b747231/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/a4884037-747e-5296-a5e7-51125b747231/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/a4884037-747e-5296-a5e7-51125b747231/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/a4884037-747e-5296-a5e7-51125b747231/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/a4884037-747e-5296-a5e7-51125b747231/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/a4884037-747e-5296-a5e7-51125b747231/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 3,
+        "property_type": {
+          "description": "A standalone residential building.",
+          "id": "c0108ebb-a0e1-5a3c-a7fb-769f0fd74284",
+          "name": "House"
+        },
+        "size": "248.59",
+        "title": "Maison à Akwa",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Karlee",
+        "id": "3403e374-7ba5-5b8d-b652-6d71da2e07f1",
+        "last_name": "Hahn",
+        "trust": {
+          "score": "61.37"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-12-15T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-04T09:20:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "21e152d9-f3f4-5bb4-a366-8365306328ad",
+      "price": "15000000.00",
+      "property": {
+        "bathrooms": 0,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Terrain plat, accessible par une route praticable toute l’année. Bornage récent, documents disponibles à la visite. Adapté à un projet résidentiel ou à un petit immeuble.",
+        "id": "959eda2b-2f5a-5a5f-942e-03813df8450c",
+        "is_furnished": false,
+        "location": {
+          "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+          "lat": "4.0435000",
+          "long": "9.6966000",
+          "name": "Akwa",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 1",
+            "height": 1200,
+            "id": "83d98f4b-7cb8-572a-bd99-4d7b884c88c5",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 3622373,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/83d98f4b-7cb8-572a-bd99-4d7b884c88c5/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/83d98f4b-7cb8-572a-bd99-4d7b884c88c5/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/83d98f4b-7cb8-572a-bd99-4d7b884c88c5/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/83d98f4b-7cb8-572a-bd99-4d7b884c88c5/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/83d98f4b-7cb8-572a-bd99-4d7b884c88c5/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/83d98f4b-7cb8-572a-bd99-4d7b884c88c5/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1600,
+            "id": "268c7c6b-5bcc-5cbe-8ea9-2fa47719acbd",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 3016868,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/268c7c6b-5bcc-5cbe-8ea9-2fa47719acbd/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/268c7c6b-5bcc-5cbe-8ea9-2fa47719acbd/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/268c7c6b-5bcc-5cbe-8ea9-2fa47719acbd/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/268c7c6b-5bcc-5cbe-8ea9-2fa47719acbd/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 3",
+            "height": 1200,
+            "id": "c4c54889-e533-5e13-83e9-53ea78504616",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 4399407,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/c4c54889-e533-5e13-83e9-53ea78504616/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/c4c54889-e533-5e13-83e9-53ea78504616/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/c4c54889-e533-5e13-83e9-53ea78504616/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/c4c54889-e533-5e13-83e9-53ea78504616/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/c4c54889-e533-5e13-83e9-53ea78504616/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/c4c54889-e533-5e13-83e9-53ea78504616/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 3,
+        "property_type": {
+          "description": "A plot of ground without any buildings.",
+          "id": "ff731177-e169-5905-83bb-0fca51703fd3",
+          "name": "Land"
+        },
+        "size": "64.41",
+        "title": "Terrain à Akwa",
+        "toilets": 0,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Karlee",
+        "id": "3403e374-7ba5-5b8d-b652-6d71da2e07f1",
+        "last_name": "Hahn",
+        "trust": {
+          "score": "61.37"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-10-26T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-04T02:40:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "271960aa-92e4-5eaf-9d16-5030ea588a03",
+      "price": "15000000.00",
+      "property": {
+        "bathrooms": 1,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+        "id": "8ce74dbf-00ae-5328-a01a-24958786ad23",
+        "is_furnished": false,
+        "location": {
+          "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+          "lat": "4.0435000",
+          "long": "9.6966000",
+          "name": "Akwa",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 1",
+            "height": 1200,
+            "id": "fa36a22c-3fc4-5633-8856-e333e2891e0a",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 1815300,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/fa36a22c-3fc4-5633-8856-e333e2891e0a/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/fa36a22c-3fc4-5633-8856-e333e2891e0a/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/fa36a22c-3fc4-5633-8856-e333e2891e0a/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/fa36a22c-3fc4-5633-8856-e333e2891e0a/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/fa36a22c-3fc4-5633-8856-e333e2891e0a/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/fa36a22c-3fc4-5633-8856-e333e2891e0a/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1600,
+            "id": "6d0d0616-9cd1-554a-99f0-4b00e7b30a24",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 2530284,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/6d0d0616-9cd1-554a-99f0-4b00e7b30a24/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/6d0d0616-9cd1-554a-99f0-4b00e7b30a24/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/6d0d0616-9cd1-554a-99f0-4b00e7b30a24/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/6d0d0616-9cd1-554a-99f0-4b00e7b30a24/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 3",
+            "height": 1200,
+            "id": "42a44f7f-9360-5327-8dc2-3cb9b56e03b4",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 1706282,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/42a44f7f-9360-5327-8dc2-3cb9b56e03b4/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/42a44f7f-9360-5327-8dc2-3cb9b56e03b4/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/42a44f7f-9360-5327-8dc2-3cb9b56e03b4/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/42a44f7f-9360-5327-8dc2-3cb9b56e03b4/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/42a44f7f-9360-5327-8dc2-3cb9b56e03b4/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/42a44f7f-9360-5327-8dc2-3cb9b56e03b4/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 3,
+        "property_type": {
+          "description": "Properties used for business purposes.",
+          "id": "71931eda-e4c4-5b0d-80b5-abc40a9888dc",
+          "name": "Commercial"
+        },
+        "size": "267.11",
+        "title": "Local commercial à Akwa",
+        "toilets": 1,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Karlee",
+        "id": "3403e374-7ba5-5b8d-b652-6d71da2e07f1",
+        "last_name": "Hahn",
+        "trust": {
+          "score": "61.37"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-12-05T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-03T20:00:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "970c977e-4f5b-5bfc-8154-1069853ac8f7",
+      "price": "15000000.00",
+      "property": {
+        "bathrooms": 3,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+        "id": "7b252d2d-66ff-55f5-b0f4-fe6bd63977b5",
+        "is_furnished": true,
+        "location": {
+          "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+          "lat": "4.0435000",
+          "long": "9.6966000",
+          "name": "Akwa",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 1",
+            "height": 1200,
+            "id": "97799aaa-63bf-5357-98d5-6a711fe9a251",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 2049618,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/97799aaa-63bf-5357-98d5-6a711fe9a251/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/97799aaa-63bf-5357-98d5-6a711fe9a251/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/97799aaa-63bf-5357-98d5-6a711fe9a251/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/97799aaa-63bf-5357-98d5-6a711fe9a251/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/97799aaa-63bf-5357-98d5-6a711fe9a251/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/97799aaa-63bf-5357-98d5-6a711fe9a251/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1600,
+            "id": "b6946319-f0fd-5d94-81b1-77a9cd5053fc",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 1670188,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/b6946319-f0fd-5d94-81b1-77a9cd5053fc/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/b6946319-f0fd-5d94-81b1-77a9cd5053fc/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/b6946319-f0fd-5d94-81b1-77a9cd5053fc/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/b6946319-f0fd-5d94-81b1-77a9cd5053fc/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 3",
+            "height": 1200,
+            "id": "ed4d0efc-c40a-5755-9d35-fdb7b3bffcfe",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 3347498,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/ed4d0efc-c40a-5755-9d35-fdb7b3bffcfe/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/ed4d0efc-c40a-5755-9d35-fdb7b3bffcfe/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/ed4d0efc-c40a-5755-9d35-fdb7b3bffcfe/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/ed4d0efc-c40a-5755-9d35-fdb7b3bffcfe/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/ed4d0efc-c40a-5755-9d35-fdb7b3bffcfe/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/ed4d0efc-c40a-5755-9d35-fdb7b3bffcfe/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 3,
+        "property_type": {
+          "description": "Properties used for manufacturing or warehousing.",
+          "id": "d699572d-e768-5aed-946b-2edf15b549c0",
+          "name": "Industrial"
+        },
+        "size": "278.63",
+        "title": "Entrepôt à Akwa",
+        "toilets": 1,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Karlee",
+        "id": "3403e374-7ba5-5b8d-b652-6d71da2e07f1",
+        "last_name": "Hahn",
+        "trust": {
+          "score": "61.37"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-11-25T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-02T18:40:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "7dcbc255-3b14-56ec-b5f9-9f12168ead35",
+      "price": "15000000.00",
+      "property": {
+        "bathrooms": 3,
+        "bedrooms": 1,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Visite possible en semaine et le samedi matin. Lumineux et bien ventilé, avec de grandes ouvertures sur l’extérieur. Accès fermé et gardien présent la nuit.",
+        "id": "e1dc883e-4e57-5849-a7c9-91d5cb4f8da8",
+        "is_furnished": false,
+        "location": {
+          "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+          "lat": "4.0435000",
+          "long": "9.6966000",
+          "name": "Akwa",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Façade",
+            "height": 1200,
+            "id": "0d8cff84-c34c-5a52-9521-536ee450bd3f",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 3098910,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/0d8cff84-c34c-5a52-9521-536ee450bd3f/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/0d8cff84-c34c-5a52-9521-536ee450bd3f/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/0d8cff84-c34c-5a52-9521-536ee450bd3f/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/0d8cff84-c34c-5a52-9521-536ee450bd3f/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/0d8cff84-c34c-5a52-9521-536ee450bd3f/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/0d8cff84-c34c-5a52-9521-536ee450bd3f/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1600,
+            "id": "49b5dd42-67b1-5ba1-be7c-f59ae63296ee",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 2269877,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/49b5dd42-67b1-5ba1-be7c-f59ae63296ee/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/49b5dd42-67b1-5ba1-be7c-f59ae63296ee/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/49b5dd42-67b1-5ba1-be7c-f59ae63296ee/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/49b5dd42-67b1-5ba1-be7c-f59ae63296ee/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Cuisine",
+            "height": 1200,
+            "id": "b163ec88-e166-584c-adf8-23cf94ae7be8",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 4184931,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/b163ec88-e166-584c-adf8-23cf94ae7be8/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/b163ec88-e166-584c-adf8-23cf94ae7be8/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/b163ec88-e166-584c-adf8-23cf94ae7be8/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/b163ec88-e166-584c-adf8-23cf94ae7be8/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/b163ec88-e166-584c-adf8-23cf94ae7be8/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/b163ec88-e166-584c-adf8-23cf94ae7be8/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 3,
+        "property_type": {
+          "description": "A single room within a shared building.",
+          "id": "2255a8b0-61f2-5788-b816-943bacb90e74",
+          "name": "Room"
+        },
+        "size": "16.82",
+        "title": "Chambre à Akwa",
+        "toilets": 2,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Kaylah",
+        "id": "29e00a3a-ec03-51b8-b4ad-2b195cf30d96",
+        "last_name": "Lemke",
+        "trust": {
+          "score": "81.77"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": null,
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-02T12:00:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "f13e0e19-a360-5daf-b8ff-e0c1451b279b",
+      "price": "15000000.00",
+      "property": {
+        "bathrooms": 2,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Lumineux et bien ventilé, avec de grandes ouvertures sur l’extérieur. Accès fermé et gardien présent la nuit. Visite possible en semaine et le samedi matin.",
+        "id": "75b11cb7-5bf2-513c-a5c3-a266d9d2d964",
+        "is_furnished": false,
+        "location": {
+          "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+          "lat": "4.0435000",
+          "long": "9.6966000",
+          "name": "Akwa",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Façade",
+            "height": 1200,
+            "id": "3cdae67d-faa5-5693-9c7a-fa7044e86171",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 190801,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/3cdae67d-faa5-5693-9c7a-fa7044e86171/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/3cdae67d-faa5-5693-9c7a-fa7044e86171/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/3cdae67d-faa5-5693-9c7a-fa7044e86171/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/3cdae67d-faa5-5693-9c7a-fa7044e86171/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/3cdae67d-faa5-5693-9c7a-fa7044e86171/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/3cdae67d-faa5-5693-9c7a-fa7044e86171/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1600,
+            "id": "32965683-7fb6-5dc1-afae-5de28054c8ca",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 1980667,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/32965683-7fb6-5dc1-afae-5de28054c8ca/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/32965683-7fb6-5dc1-afae-5de28054c8ca/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/32965683-7fb6-5dc1-afae-5de28054c8ca/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/32965683-7fb6-5dc1-afae-5de28054c8ca/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Cuisine",
+            "height": 1200,
+            "id": "5cdbc846-1b83-5642-88aa-d2e7f3e90bbb",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 3158589,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/5cdbc846-1b83-5642-88aa-d2e7f3e90bbb/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/5cdbc846-1b83-5642-88aa-d2e7f3e90bbb/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/5cdbc846-1b83-5642-88aa-d2e7f3e90bbb/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/5cdbc846-1b83-5642-88aa-d2e7f3e90bbb/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/5cdbc846-1b83-5642-88aa-d2e7f3e90bbb/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/5cdbc846-1b83-5642-88aa-d2e7f3e90bbb/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 3,
+        "property_type": {
+          "description": "A small apartment with a single main room.",
+          "id": "d6cccf7f-b60c-574c-90cf-70e38f10f499",
+          "name": "Studio"
+        },
+        "size": "144.89",
+        "title": "Studio à Akwa",
+        "toilets": 1,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Kaylah",
+        "id": "29e00a3a-ec03-51b8-b4ad-2b195cf30d96",
+        "last_name": "Lemke",
+        "trust": {
+          "score": "81.77"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-11-15T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-02T05:20:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "52d012e4-332f-5e1c-9087-82b572c6a034",
+      "price": "15000000.00",
+      "property": {
+        "bathrooms": 2,
+        "bedrooms": 2,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Accès fermé et gardien présent la nuit. Visite possible en semaine et le samedi matin. Lumineux et bien ventilé, avec de grandes ouvertures sur l’extérieur.",
+        "id": "efd48e8d-0ed1-567c-94d9-45207718a85a",
+        "is_furnished": true,
+        "location": {
+          "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+          "lat": "4.0435000",
+          "long": "9.6966000",
+          "name": "Akwa",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Façade",
+            "height": 1200,
+            "id": "284c4049-634f-5193-a87e-7478f0c2995e",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 1006115,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/284c4049-634f-5193-a87e-7478f0c2995e/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/284c4049-634f-5193-a87e-7478f0c2995e/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/284c4049-634f-5193-a87e-7478f0c2995e/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/284c4049-634f-5193-a87e-7478f0c2995e/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/284c4049-634f-5193-a87e-7478f0c2995e/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/284c4049-634f-5193-a87e-7478f0c2995e/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1600,
+            "id": "8170e2e7-e18b-5f7a-b51e-ecd0885c1597",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 814249,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/8170e2e7-e18b-5f7a-b51e-ecd0885c1597/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/8170e2e7-e18b-5f7a-b51e-ecd0885c1597/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/8170e2e7-e18b-5f7a-b51e-ecd0885c1597/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/8170e2e7-e18b-5f7a-b51e-ecd0885c1597/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Cuisine",
+            "height": 1200,
+            "id": "937b30ee-21a9-5c5d-a9be-57240c52b301",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 3210089,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/937b30ee-21a9-5c5d-a9be-57240c52b301/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/937b30ee-21a9-5c5d-a9be-57240c52b301/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/937b30ee-21a9-5c5d-a9be-57240c52b301/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/937b30ee-21a9-5c5d-a9be-57240c52b301/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/937b30ee-21a9-5c5d-a9be-57240c52b301/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/937b30ee-21a9-5c5d-a9be-57240c52b301/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 3,
+        "property_type": {
+          "description": "A self-contained housing unit that occupies only part of a building.",
+          "id": "9244ebb8-580c-5c35-a466-55fff7909a7f",
+          "name": "Apartment"
+        },
+        "size": "97.12",
+        "title": "Appartement à Akwa",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Kaylah",
+        "id": "29e00a3a-ec03-51b8-b4ad-2b195cf30d96",
+        "last_name": "Lemke",
+        "trust": {
+          "score": "81.77"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": null,
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T10:39:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "8bf26a77-a687-53ea-922e-ef3d5a7a9867",
+      "price": "16000000.00",
+      "property": {
+        "bathrooms": 0,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Terrain plat, accessible par une route praticable toute l’année. Bornage récent, documents disponibles à la visite. Adapté à un projet résidentiel ou à un petit immeuble.",
+        "id": "aa6f9c26-6c55-500e-8953-8b98f1e17406",
+        "is_furnished": false,
+        "location": {
+          "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+          "lat": "4.0282000",
+          "long": "9.6897000",
+          "name": "Bonanjo",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "d45c40f2-6983-5f07-9e0c-fb0b91c1e65d",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 2294426,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/d45c40f2-6983-5f07-9e0c-fb0b91c1e65d/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/d45c40f2-6983-5f07-9e0c-fb0b91c1e65d/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/d45c40f2-6983-5f07-9e0c-fb0b91c1e65d/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/d45c40f2-6983-5f07-9e0c-fb0b91c1e65d/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/d45c40f2-6983-5f07-9e0c-fb0b91c1e65d/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/d45c40f2-6983-5f07-9e0c-fb0b91c1e65d/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 1",
+            "height": 1600,
+            "id": "ee3bfbb1-3a21-5409-8a58-3963f9c6ed23",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 1622335,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/ee3bfbb1-3a21-5409-8a58-3963f9c6ed23/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/ee3bfbb1-3a21-5409-8a58-3963f9c6ed23/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/ee3bfbb1-3a21-5409-8a58-3963f9c6ed23/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/ee3bfbb1-3a21-5409-8a58-3963f9c6ed23/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "96735f0d-cd44-5e66-ac48-e1e2102c5ed8",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 2305285,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/96735f0d-cd44-5e66-ac48-e1e2102c5ed8/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/96735f0d-cd44-5e66-ac48-e1e2102c5ed8/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/96735f0d-cd44-5e66-ac48-e1e2102c5ed8/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/96735f0d-cd44-5e66-ac48-e1e2102c5ed8/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/96735f0d-cd44-5e66-ac48-e1e2102c5ed8/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/96735f0d-cd44-5e66-ac48-e1e2102c5ed8/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 4,
+        "property_type": {
+          "description": "A plot of ground without any buildings.",
+          "id": "ff731177-e169-5905-83bb-0fca51703fd3",
+          "name": "Land"
+        },
+        "size": "261.67",
+        "title": "Terrain à Bonanjo, proche des commodités",
+        "toilets": 0,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Garrison",
+        "id": "eed0311d-3143-5ef6-9058-8023589893e8",
+        "last_name": "Conroy",
+        "trust": {
+          "score": "67.59"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-11-06T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T03:59:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "c1bca73d-56ac-586e-bed5-1fa8331f6283",
+      "price": "16000000.00",
+      "property": {
+        "bathrooms": 3,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+        "id": "a526771a-a3af-5c80-ad27-db295d17ae7e",
+        "is_furnished": true,
+        "location": {
+          "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+          "lat": "4.0282000",
+          "long": "9.6897000",
+          "name": "Bonanjo",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "10f8dc96-5b1c-5347-b910-4a3e3c9cb565",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 4369978,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/10f8dc96-5b1c-5347-b910-4a3e3c9cb565/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/10f8dc96-5b1c-5347-b910-4a3e3c9cb565/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/10f8dc96-5b1c-5347-b910-4a3e3c9cb565/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/10f8dc96-5b1c-5347-b910-4a3e3c9cb565/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/10f8dc96-5b1c-5347-b910-4a3e3c9cb565/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/10f8dc96-5b1c-5347-b910-4a3e3c9cb565/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 1",
+            "height": 1600,
+            "id": "757e2d23-f39d-550b-a902-a7c82dee6404",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 4909436,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/757e2d23-f39d-550b-a902-a7c82dee6404/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/757e2d23-f39d-550b-a902-a7c82dee6404/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/757e2d23-f39d-550b-a902-a7c82dee6404/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/757e2d23-f39d-550b-a902-a7c82dee6404/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "f9149b2d-bc2f-5935-a9fe-413f508530c7",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 2646176,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/f9149b2d-bc2f-5935-a9fe-413f508530c7/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/f9149b2d-bc2f-5935-a9fe-413f508530c7/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/f9149b2d-bc2f-5935-a9fe-413f508530c7/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/f9149b2d-bc2f-5935-a9fe-413f508530c7/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/f9149b2d-bc2f-5935-a9fe-413f508530c7/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/f9149b2d-bc2f-5935-a9fe-413f508530c7/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 4,
+        "property_type": {
+          "description": "Properties used for business purposes.",
+          "id": "71931eda-e4c4-5b0d-80b5-abc40a9888dc",
+          "name": "Commercial"
+        },
+        "size": "269.92",
+        "title": "Local commercial à Bonanjo, proche des commodités",
+        "toilets": 1,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Garrison",
+        "id": "eed0311d-3143-5ef6-9058-8023589893e8",
+        "last_name": "Conroy",
+        "trust": {
+          "score": "67.59"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-12-16T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-04T21:19:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "488f0290-f377-577c-9a06-0035c55e9c3f",
+      "price": "16000000.00",
+      "property": {
+        "bathrooms": 2,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+        "id": "c0ac65b6-36df-5cf9-8b89-5409bb89f732",
+        "is_furnished": false,
+        "location": {
+          "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+          "lat": "4.0282000",
+          "long": "9.6897000",
+          "name": "Bonanjo",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "6be96396-7fe3-56e6-852e-f1726b7476bc",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 3796258,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/6be96396-7fe3-56e6-852e-f1726b7476bc/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/6be96396-7fe3-56e6-852e-f1726b7476bc/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/6be96396-7fe3-56e6-852e-f1726b7476bc/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/6be96396-7fe3-56e6-852e-f1726b7476bc/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/6be96396-7fe3-56e6-852e-f1726b7476bc/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/6be96396-7fe3-56e6-852e-f1726b7476bc/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 1",
+            "height": 1600,
+            "id": "cdf3a4dd-75a8-576e-9e45-8cd2266e5016",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 3579629,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/cdf3a4dd-75a8-576e-9e45-8cd2266e5016/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/cdf3a4dd-75a8-576e-9e45-8cd2266e5016/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/cdf3a4dd-75a8-576e-9e45-8cd2266e5016/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/cdf3a4dd-75a8-576e-9e45-8cd2266e5016/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "140cc68c-929c-5bf9-92ea-4afba9d1f50e",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 1207301,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/140cc68c-929c-5bf9-92ea-4afba9d1f50e/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/140cc68c-929c-5bf9-92ea-4afba9d1f50e/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/140cc68c-929c-5bf9-92ea-4afba9d1f50e/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/140cc68c-929c-5bf9-92ea-4afba9d1f50e/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/140cc68c-929c-5bf9-92ea-4afba9d1f50e/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/140cc68c-929c-5bf9-92ea-4afba9d1f50e/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 4,
+        "property_type": {
+          "description": "Properties used for manufacturing or warehousing.",
+          "id": "d699572d-e768-5aed-946b-2edf15b549c0",
+          "name": "Industrial"
+        },
+        "size": "226.26",
+        "title": "Entrepôt à Bonanjo, proche des commodités",
+        "toilets": 1,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Garrison",
+        "id": "eed0311d-3143-5ef6-9058-8023589893e8",
+        "last_name": "Conroy",
+        "trust": {
+          "score": "67.59"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-12-06T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-03T19:59:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "059c5b98-d4d3-53d7-9659-c8fa36a818f1",
+      "price": "16000000.00",
+      "property": {
+        "bathrooms": 3,
+        "bedrooms": 1,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Cuisine équipée et rangements dans chaque pièce. Carrelage neuf et peinture refaite récemment. Entretien des parties communes compris dans le loyer.",
+        "id": "854a2db1-771e-5a31-9e61-a8687a3589e6",
+        "is_furnished": false,
+        "location": {
+          "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+          "lat": "4.0282000",
+          "long": "9.6897000",
+          "name": "Bonanjo",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "3ecfd66f-804e-5561-bf9e-0f411d7ad9f0",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 2201887,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/3ecfd66f-804e-5561-bf9e-0f411d7ad9f0/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/3ecfd66f-804e-5561-bf9e-0f411d7ad9f0/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/3ecfd66f-804e-5561-bf9e-0f411d7ad9f0/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/3ecfd66f-804e-5561-bf9e-0f411d7ad9f0/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/3ecfd66f-804e-5561-bf9e-0f411d7ad9f0/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/3ecfd66f-804e-5561-bf9e-0f411d7ad9f0/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1600,
+            "id": "088e5f96-11da-535e-9859-bc35fcf79da7",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 1064879,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/088e5f96-11da-535e-9859-bc35fcf79da7/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/088e5f96-11da-535e-9859-bc35fcf79da7/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/088e5f96-11da-535e-9859-bc35fcf79da7/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/088e5f96-11da-535e-9859-bc35fcf79da7/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "46c4e462-82b6-52c0-bb61-2550824ffb20",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 282741,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/46c4e462-82b6-52c0-bb61-2550824ffb20/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/46c4e462-82b6-52c0-bb61-2550824ffb20/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/46c4e462-82b6-52c0-bb61-2550824ffb20/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/46c4e462-82b6-52c0-bb61-2550824ffb20/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/46c4e462-82b6-52c0-bb61-2550824ffb20/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/46c4e462-82b6-52c0-bb61-2550824ffb20/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 4,
+        "property_type": {
+          "description": "A single room within a shared building.",
+          "id": "2255a8b0-61f2-5788-b816-943bacb90e74",
+          "name": "Room"
+        },
+        "size": "236.07",
+        "title": "Chambre à Bonanjo, proche des commodités",
+        "toilets": 1,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Demond",
+        "id": "83df200b-8bbb-5fe1-93c3-b932c29f8c3b",
+        "last_name": "Ziemann",
+        "trust": {
+          "score": "62.74"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-10-17T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-03T13:19:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "d004c856-b11e-5f34-b4a0-8bc71915a1c8",
+      "price": "16000000.00",
+      "property": {
+        "bathrooms": 2,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Carrelage neuf et peinture refaite récemment. Entretien des parties communes compris dans le loyer. Cuisine équipée et rangements dans chaque pièce.",
+        "id": "cf3b512f-9644-5904-82da-9bc02b2615dc",
+        "is_furnished": false,
+        "location": {
+          "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+          "lat": "4.0282000",
+          "long": "9.6897000",
+          "name": "Bonanjo",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "722cb3fa-980e-5019-9e23-419a60445fa1",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 2527428,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/722cb3fa-980e-5019-9e23-419a60445fa1/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/722cb3fa-980e-5019-9e23-419a60445fa1/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/722cb3fa-980e-5019-9e23-419a60445fa1/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/722cb3fa-980e-5019-9e23-419a60445fa1/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/722cb3fa-980e-5019-9e23-419a60445fa1/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/722cb3fa-980e-5019-9e23-419a60445fa1/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1600,
+            "id": "b43d4676-8151-533b-b593-4d7f14b5f180",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 2430504,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/b43d4676-8151-533b-b593-4d7f14b5f180/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/b43d4676-8151-533b-b593-4d7f14b5f180/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/b43d4676-8151-533b-b593-4d7f14b5f180/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/b43d4676-8151-533b-b593-4d7f14b5f180/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "833e8462-ef8e-5a37-bcb5-150c58d57645",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 4433775,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/833e8462-ef8e-5a37-bcb5-150c58d57645/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/833e8462-ef8e-5a37-bcb5-150c58d57645/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/833e8462-ef8e-5a37-bcb5-150c58d57645/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/833e8462-ef8e-5a37-bcb5-150c58d57645/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/833e8462-ef8e-5a37-bcb5-150c58d57645/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/833e8462-ef8e-5a37-bcb5-150c58d57645/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 4,
+        "property_type": {
+          "description": "A small apartment with a single main room.",
+          "id": "d6cccf7f-b60c-574c-90cf-70e38f10f499",
+          "name": "Studio"
+        },
+        "size": "174.55",
+        "title": "Studio à Bonanjo, proche des commodités",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Demond",
+        "id": "83df200b-8bbb-5fe1-93c3-b932c29f8c3b",
+        "last_name": "Ziemann",
+        "trust": {
+          "score": "62.74"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-11-26T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-03T06:39:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "736f2391-d58d-53b3-b4a9-66381440d4a5",
+      "price": "16000000.00",
+      "property": {
+        "bathrooms": 2,
+        "bedrooms": 2,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Entretien des parties communes compris dans le loyer. Cuisine équipée et rangements dans chaque pièce. Carrelage neuf et peinture refaite récemment.",
+        "id": "6a8fc492-30f1-5be7-afe9-028030357125",
+        "is_furnished": false,
+        "location": {
+          "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+          "lat": "4.0282000",
+          "long": "9.6897000",
+          "name": "Bonanjo",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "cfe45331-0bad-5db8-8757-1772afb228e0",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 4908451,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/cfe45331-0bad-5db8-8757-1772afb228e0/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/cfe45331-0bad-5db8-8757-1772afb228e0/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/cfe45331-0bad-5db8-8757-1772afb228e0/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/cfe45331-0bad-5db8-8757-1772afb228e0/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/cfe45331-0bad-5db8-8757-1772afb228e0/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/cfe45331-0bad-5db8-8757-1772afb228e0/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1600,
+            "id": "96ccf969-ad11-5fbb-b5d2-3c9ae27b2b01",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 3923057,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/96ccf969-ad11-5fbb-b5d2-3c9ae27b2b01/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/96ccf969-ad11-5fbb-b5d2-3c9ae27b2b01/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/96ccf969-ad11-5fbb-b5d2-3c9ae27b2b01/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/96ccf969-ad11-5fbb-b5d2-3c9ae27b2b01/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "5d677eac-9171-5be5-a07e-6b79bf94af05",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 365357,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/5d677eac-9171-5be5-a07e-6b79bf94af05/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/5d677eac-9171-5be5-a07e-6b79bf94af05/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/5d677eac-9171-5be5-a07e-6b79bf94af05/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/5d677eac-9171-5be5-a07e-6b79bf94af05/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/5d677eac-9171-5be5-a07e-6b79bf94af05/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/5d677eac-9171-5be5-a07e-6b79bf94af05/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 4,
+        "property_type": {
+          "description": "A self-contained housing unit that occupies only part of a building.",
+          "id": "9244ebb8-580c-5c35-a466-55fff7909a7f",
+          "name": "Apartment"
+        },
+        "size": "122.24",
+        "title": "Appartement à Bonanjo, proche des commodités",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Demond",
+        "id": "83df200b-8bbb-5fe1-93c3-b932c29f8c3b",
+        "last_name": "Ziemann",
+        "trust": {
+          "score": "62.74"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-10-03T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-02T23:59:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "d6d099dd-d833-5086-92de-759e4de1caa0",
+      "price": "16000000.00",
+      "property": {
+        "bathrooms": 3,
+        "bedrooms": 1,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Cuisine équipée et rangements dans chaque pièce. Carrelage neuf et peinture refaite récemment. Entretien des parties communes compris dans le loyer.",
+        "id": "57ad743c-d484-5705-bcc5-9a3364a7273a",
+        "is_furnished": false,
+        "location": {
+          "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+          "lat": "4.0282000",
+          "long": "9.6897000",
+          "name": "Bonanjo",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "2f504013-da45-5f9e-a403-f4322d27418f",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 3195307,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/2f504013-da45-5f9e-a403-f4322d27418f/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/2f504013-da45-5f9e-a403-f4322d27418f/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/2f504013-da45-5f9e-a403-f4322d27418f/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/2f504013-da45-5f9e-a403-f4322d27418f/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/2f504013-da45-5f9e-a403-f4322d27418f/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/2f504013-da45-5f9e-a403-f4322d27418f/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1600,
+            "id": "05479b92-82d1-5d92-bd36-a7ebf78decf6",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 1271159,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/05479b92-82d1-5d92-bd36-a7ebf78decf6/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/05479b92-82d1-5d92-bd36-a7ebf78decf6/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/05479b92-82d1-5d92-bd36-a7ebf78decf6/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/05479b92-82d1-5d92-bd36-a7ebf78decf6/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "1bb47b9c-1f16-5a5e-ae4f-74d6b0d1a8ce",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 2045287,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/1bb47b9c-1f16-5a5e-ae4f-74d6b0d1a8ce/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/1bb47b9c-1f16-5a5e-ae4f-74d6b0d1a8ce/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/1bb47b9c-1f16-5a5e-ae4f-74d6b0d1a8ce/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/1bb47b9c-1f16-5a5e-ae4f-74d6b0d1a8ce/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/1bb47b9c-1f16-5a5e-ae4f-74d6b0d1a8ce/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/1bb47b9c-1f16-5a5e-ae4f-74d6b0d1a8ce/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 4,
+        "property_type": {
+          "description": "A standalone residential building.",
+          "id": "c0108ebb-a0e1-5a3c-a7fb-769f0fd74284",
+          "name": "House"
+        },
+        "size": "227.51",
+        "title": "Maison à Bonanjo, proche des commodités",
+        "toilets": 2,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Demond",
+        "id": "83df200b-8bbb-5fe1-93c3-b932c29f8c3b",
+        "last_name": "Ziemann",
+        "trust": {
+          "score": "62.74"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-11-16T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-02T17:19:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "0821caf3-3fdd-5329-aa1d-e6799edad591",
+      "price": "16000000.00",
+      "property": {
+        "bathrooms": 0,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Terrain plat, accessible par une route praticable toute l’année. Bornage récent, documents disponibles à la visite. Adapté à un projet résidentiel ou à un petit immeuble.",
+        "id": "de5f7d8b-c81f-5ab3-a1e4-4f0c49899549",
+        "is_furnished": false,
+        "location": {
+          "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+          "lat": "4.0282000",
+          "long": "9.6897000",
+          "name": "Bonanjo",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "89ebda9d-6aff-5dd8-99f7-fbed8a58fcff",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 3492169,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/89ebda9d-6aff-5dd8-99f7-fbed8a58fcff/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/89ebda9d-6aff-5dd8-99f7-fbed8a58fcff/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/89ebda9d-6aff-5dd8-99f7-fbed8a58fcff/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/89ebda9d-6aff-5dd8-99f7-fbed8a58fcff/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/89ebda9d-6aff-5dd8-99f7-fbed8a58fcff/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/89ebda9d-6aff-5dd8-99f7-fbed8a58fcff/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 1",
+            "height": 1600,
+            "id": "9f38496b-c261-590a-b524-decb224530c3",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 1499396,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/9f38496b-c261-590a-b524-decb224530c3/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/9f38496b-c261-590a-b524-decb224530c3/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/9f38496b-c261-590a-b524-decb224530c3/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/9f38496b-c261-590a-b524-decb224530c3/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "f2a95a94-c407-5e88-9ac2-135a9d79df90",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 4633298,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/f2a95a94-c407-5e88-9ac2-135a9d79df90/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/f2a95a94-c407-5e88-9ac2-135a9d79df90/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/f2a95a94-c407-5e88-9ac2-135a9d79df90/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/f2a95a94-c407-5e88-9ac2-135a9d79df90/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/f2a95a94-c407-5e88-9ac2-135a9d79df90/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/f2a95a94-c407-5e88-9ac2-135a9d79df90/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 4,
+        "property_type": {
+          "description": "A plot of ground without any buildings.",
+          "id": "ff731177-e169-5905-83bb-0fca51703fd3",
+          "name": "Land"
+        },
+        "size": "39.53",
+        "title": "Terrain à Bonanjo, proche des commodités",
+        "toilets": 0,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Demond",
+        "id": "83df200b-8bbb-5fe1-93c3-b932c29f8c3b",
+        "last_name": "Ziemann",
+        "trust": {
+          "score": "62.74"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": null,
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-02T10:39:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "fb4dcf86-4c94-56ad-ac02-d87947690685",
+      "price": "16000000.00",
+      "property": {
+        "bathrooms": 2,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+        "id": "b6805397-d64f-5a46-9713-858b5f6f731e",
+        "is_furnished": false,
+        "location": {
+          "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+          "lat": "4.0282000",
+          "long": "9.6897000",
+          "name": "Bonanjo",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "66de26a0-dbe3-5a23-b72e-af4b4b5bf0d2",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 1457711,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/66de26a0-dbe3-5a23-b72e-af4b4b5bf0d2/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/66de26a0-dbe3-5a23-b72e-af4b4b5bf0d2/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/66de26a0-dbe3-5a23-b72e-af4b4b5bf0d2/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/66de26a0-dbe3-5a23-b72e-af4b4b5bf0d2/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/66de26a0-dbe3-5a23-b72e-af4b4b5bf0d2/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/66de26a0-dbe3-5a23-b72e-af4b4b5bf0d2/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 1",
+            "height": 1600,
+            "id": "7933765c-e155-5cac-9b98-912bf1174a84",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 4563204,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/7933765c-e155-5cac-9b98-912bf1174a84/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/7933765c-e155-5cac-9b98-912bf1174a84/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/7933765c-e155-5cac-9b98-912bf1174a84/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/7933765c-e155-5cac-9b98-912bf1174a84/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "13c3f364-347e-54e1-82ac-71303cfbc4a4",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 493471,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/13c3f364-347e-54e1-82ac-71303cfbc4a4/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/13c3f364-347e-54e1-82ac-71303cfbc4a4/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/13c3f364-347e-54e1-82ac-71303cfbc4a4/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/13c3f364-347e-54e1-82ac-71303cfbc4a4/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/13c3f364-347e-54e1-82ac-71303cfbc4a4/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/13c3f364-347e-54e1-82ac-71303cfbc4a4/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 4,
+        "property_type": {
+          "description": "Properties used for business purposes.",
+          "id": "71931eda-e4c4-5b0d-80b5-abc40a9888dc",
+          "name": "Commercial"
+        },
+        "size": "240.94",
+        "title": "Local commercial à Bonanjo, proche des commodités",
+        "toilets": 1,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Demond",
+        "id": "83df200b-8bbb-5fe1-93c3-b932c29f8c3b",
+        "last_name": "Ziemann",
+        "trust": {
+          "score": "62.74"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-11-06T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-02T03:59:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "7c613ef2-0cdd-5651-8ba2-4551c934c990",
+      "price": "16000000.00",
+      "property": {
+        "bathrooms": 1,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+        "id": "f8c2ad8f-3bb2-5804-b3e5-de7648628bf8",
+        "is_furnished": false,
+        "location": {
+          "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+          "lat": "4.0282000",
+          "long": "9.6897000",
+          "name": "Bonanjo",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 4",
+            "height": 1200,
+            "id": "afa64b0f-edc0-5010-89ba-71cb4aa969bf",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 4384172,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/afa64b0f-edc0-5010-89ba-71cb4aa969bf/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/afa64b0f-edc0-5010-89ba-71cb4aa969bf/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/afa64b0f-edc0-5010-89ba-71cb4aa969bf/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/afa64b0f-edc0-5010-89ba-71cb4aa969bf/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/afa64b0f-edc0-5010-89ba-71cb4aa969bf/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/afa64b0f-edc0-5010-89ba-71cb4aa969bf/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 1",
+            "height": 1600,
+            "id": "d04ea1b1-1b23-5fd7-a5f4-b63a58acb464",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 1645137,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/d04ea1b1-1b23-5fd7-a5f4-b63a58acb464/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/d04ea1b1-1b23-5fd7-a5f4-b63a58acb464/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/d04ea1b1-1b23-5fd7-a5f4-b63a58acb464/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/d04ea1b1-1b23-5fd7-a5f4-b63a58acb464/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "ff7eccc7-e3ad-5872-84ee-96cb1471004f",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 2150224,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/ff7eccc7-e3ad-5872-84ee-96cb1471004f/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/ff7eccc7-e3ad-5872-84ee-96cb1471004f/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/ff7eccc7-e3ad-5872-84ee-96cb1471004f/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/ff7eccc7-e3ad-5872-84ee-96cb1471004f/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/ff7eccc7-e3ad-5872-84ee-96cb1471004f/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/ff7eccc7-e3ad-5872-84ee-96cb1471004f/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 4,
+        "property_type": {
+          "description": "Properties used for manufacturing or warehousing.",
+          "id": "d699572d-e768-5aed-946b-2edf15b549c0",
+          "name": "Industrial"
+        },
+        "size": "185.76",
+        "title": "Entrepôt à Bonanjo, proche des commodités",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Demond",
+        "id": "83df200b-8bbb-5fe1-93c3-b932c29f8c3b",
+        "last_name": "Ziemann",
+        "trust": {
+          "score": "62.74"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": null,
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-04T21:18:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "8e21dbe1-4860-5e16-9cec-4d3182da132b",
+      "price": "17000000.00",
+      "property": {
+        "bathrooms": 2,
+        "bedrooms": 1,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Proche d’un axe de taxis et des écoles du quartier. Groupe électrogène partagé pour les coupures. Eau courante et compteur prépayé au nom du locataire.",
+        "id": "40c2d536-7ee8-5674-ba4f-82341b2a59b6",
+        "is_furnished": false,
+        "location": {
+          "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+          "lat": "4.0435000",
+          "long": "9.6966000",
+          "name": "Akwa",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "cc25a6e2-0b5f-5096-92e4-82e7314af553",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 285358,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/cc25a6e2-0b5f-5096-92e4-82e7314af553/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/cc25a6e2-0b5f-5096-92e4-82e7314af553/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/cc25a6e2-0b5f-5096-92e4-82e7314af553/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/cc25a6e2-0b5f-5096-92e4-82e7314af553/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/cc25a6e2-0b5f-5096-92e4-82e7314af553/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/cc25a6e2-0b5f-5096-92e4-82e7314af553/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1200,
+            "id": "e88dfd1b-de8e-59ea-8d09-a8f4a924d838",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 4994728,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/e88dfd1b-de8e-59ea-8d09-a8f4a924d838/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/e88dfd1b-de8e-59ea-8d09-a8f4a924d838/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/e88dfd1b-de8e-59ea-8d09-a8f4a924d838/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/e88dfd1b-de8e-59ea-8d09-a8f4a924d838/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/e88dfd1b-de8e-59ea-8d09-a8f4a924d838/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/e88dfd1b-de8e-59ea-8d09-a8f4a924d838/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Cuisine",
+            "height": 1200,
+            "id": "b90867bc-9bd7-55ae-8ade-ed5eb3458757",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 3110867,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/b90867bc-9bd7-55ae-8ade-ed5eb3458757/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/b90867bc-9bd7-55ae-8ade-ed5eb3458757/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/b90867bc-9bd7-55ae-8ade-ed5eb3458757/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/b90867bc-9bd7-55ae-8ade-ed5eb3458757/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/b90867bc-9bd7-55ae-8ade-ed5eb3458757/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/b90867bc-9bd7-55ae-8ade-ed5eb3458757/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 5,
+        "property_type": {
+          "description": "A single room within a shared building.",
+          "id": "2255a8b0-61f2-5788-b816-943bacb90e74",
+          "name": "Room"
+        },
+        "size": "179.62",
+        "title": "Chambre à Akwa, rue calme",
+        "toilets": 1,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Durward",
+        "id": "2f40b8d9-e3da-5e8b-938e-671f0269f8b1",
+        "last_name": "Schneider",
+        "trust": {
+          "score": "68.00"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-10-28T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-04T14:38:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "ae4f9954-02a6-5538-8f2e-39127b805038",
+      "price": "17000000.00",
+      "property": {
+        "bathrooms": 2,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Groupe électrogène partagé pour les coupures. Eau courante et compteur prépayé au nom du locataire. Proche d’un axe de taxis et des écoles du quartier.",
+        "id": "e732949a-60cf-59c6-976f-1365ed69bf7e",
+        "is_furnished": false,
+        "location": {
+          "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+          "lat": "4.0435000",
+          "long": "9.6966000",
+          "name": "Akwa",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "4ef0a0f6-5a5b-5734-b419-9c407dedc3fb",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 567679,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/4ef0a0f6-5a5b-5734-b419-9c407dedc3fb/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/4ef0a0f6-5a5b-5734-b419-9c407dedc3fb/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/4ef0a0f6-5a5b-5734-b419-9c407dedc3fb/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/4ef0a0f6-5a5b-5734-b419-9c407dedc3fb/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/4ef0a0f6-5a5b-5734-b419-9c407dedc3fb/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/4ef0a0f6-5a5b-5734-b419-9c407dedc3fb/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1200,
+            "id": "d40045dd-86cb-54dc-8361-28ced12f7ec4",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 4267288,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/d40045dd-86cb-54dc-8361-28ced12f7ec4/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/d40045dd-86cb-54dc-8361-28ced12f7ec4/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/d40045dd-86cb-54dc-8361-28ced12f7ec4/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/d40045dd-86cb-54dc-8361-28ced12f7ec4/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/d40045dd-86cb-54dc-8361-28ced12f7ec4/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/d40045dd-86cb-54dc-8361-28ced12f7ec4/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Cuisine",
+            "height": 1200,
+            "id": "48ee254d-f521-57d6-aa88-cc8dc12f76fd",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 977530,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/48ee254d-f521-57d6-aa88-cc8dc12f76fd/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/48ee254d-f521-57d6-aa88-cc8dc12f76fd/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/48ee254d-f521-57d6-aa88-cc8dc12f76fd/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/48ee254d-f521-57d6-aa88-cc8dc12f76fd/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/48ee254d-f521-57d6-aa88-cc8dc12f76fd/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/48ee254d-f521-57d6-aa88-cc8dc12f76fd/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 5,
+        "property_type": {
+          "description": "A small apartment with a single main room.",
+          "id": "d6cccf7f-b60c-574c-90cf-70e38f10f499",
+          "name": "Studio"
+        },
+        "size": "115.94",
+        "title": "Studio à Akwa, rue calme",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Durward",
+        "id": "2f40b8d9-e3da-5e8b-938e-671f0269f8b1",
+        "last_name": "Schneider",
+        "trust": {
+          "score": "68.00"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-12-07T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-04T07:58:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "a0772cda-f3f4-59fb-bdfd-ead8d40d97f2",
+      "price": "17000000.00",
+      "property": {
+        "bathrooms": 1,
+        "bedrooms": 1,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Eau courante et compteur prépayé au nom du locataire. Proche d’un axe de taxis et des écoles du quartier. Groupe électrogène partagé pour les coupures.",
+        "id": "7077d940-2236-5d68-90f5-87e0af1c7632",
+        "is_furnished": false,
+        "location": {
+          "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+          "lat": "4.0435000",
+          "long": "9.6966000",
+          "name": "Akwa",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "fda9acdb-3683-5598-9ca2-c8c2de8ee7b4",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 2394954,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/fda9acdb-3683-5598-9ca2-c8c2de8ee7b4/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/fda9acdb-3683-5598-9ca2-c8c2de8ee7b4/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/fda9acdb-3683-5598-9ca2-c8c2de8ee7b4/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/fda9acdb-3683-5598-9ca2-c8c2de8ee7b4/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/fda9acdb-3683-5598-9ca2-c8c2de8ee7b4/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/fda9acdb-3683-5598-9ca2-c8c2de8ee7b4/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1200,
+            "id": "e1cad7b9-7f1c-5ba7-8146-6893246318c1",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 149555,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/e1cad7b9-7f1c-5ba7-8146-6893246318c1/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/e1cad7b9-7f1c-5ba7-8146-6893246318c1/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/e1cad7b9-7f1c-5ba7-8146-6893246318c1/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/e1cad7b9-7f1c-5ba7-8146-6893246318c1/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/e1cad7b9-7f1c-5ba7-8146-6893246318c1/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/e1cad7b9-7f1c-5ba7-8146-6893246318c1/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Cuisine",
+            "height": 1200,
+            "id": "7de75ab7-d7fe-53e6-8d65-0f90ded7eb7e",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 1303818,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/7de75ab7-d7fe-53e6-8d65-0f90ded7eb7e/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/7de75ab7-d7fe-53e6-8d65-0f90ded7eb7e/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/7de75ab7-d7fe-53e6-8d65-0f90ded7eb7e/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/7de75ab7-d7fe-53e6-8d65-0f90ded7eb7e/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/7de75ab7-d7fe-53e6-8d65-0f90ded7eb7e/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/7de75ab7-d7fe-53e6-8d65-0f90ded7eb7e/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 5,
+        "property_type": {
+          "description": "A self-contained housing unit that occupies only part of a building.",
+          "id": "9244ebb8-580c-5c35-a466-55fff7909a7f",
+          "name": "Apartment"
+        },
+        "size": "41.05",
+        "title": "Appartement à Akwa, rue calme",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Durward",
+        "id": "2f40b8d9-e3da-5e8b-938e-671f0269f8b1",
+        "last_name": "Schneider",
+        "trust": {
+          "score": "68.00"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-10-18T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-04T01:18:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "fe51a9fb-4b34-5493-b37a-a68f900d9afc",
+      "price": "17000000.00",
+      "property": {
+        "bathrooms": 2,
+        "bedrooms": 5,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Proche d’un axe de taxis et des écoles du quartier. Groupe électrogène partagé pour les coupures. Eau courante et compteur prépayé au nom du locataire.",
+        "id": "130a08b4-ab67-5f38-b024-f7fd0b6cf536",
+        "is_furnished": false,
+        "location": {
+          "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+          "lat": "4.0435000",
+          "long": "9.6966000",
+          "name": "Akwa",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "4fc04719-b02e-51c2-8343-23017d16f15f",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 4583267,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/4fc04719-b02e-51c2-8343-23017d16f15f/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/4fc04719-b02e-51c2-8343-23017d16f15f/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/4fc04719-b02e-51c2-8343-23017d16f15f/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/4fc04719-b02e-51c2-8343-23017d16f15f/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/4fc04719-b02e-51c2-8343-23017d16f15f/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/4fc04719-b02e-51c2-8343-23017d16f15f/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1200,
+            "id": "f8395656-69c9-5b0a-9c92-d2f52f21cf86",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 1202152,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/f8395656-69c9-5b0a-9c92-d2f52f21cf86/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/f8395656-69c9-5b0a-9c92-d2f52f21cf86/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/f8395656-69c9-5b0a-9c92-d2f52f21cf86/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/f8395656-69c9-5b0a-9c92-d2f52f21cf86/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/f8395656-69c9-5b0a-9c92-d2f52f21cf86/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/f8395656-69c9-5b0a-9c92-d2f52f21cf86/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Cuisine",
+            "height": 1200,
+            "id": "ae8dc7f7-022b-5fa5-9882-7cfb2bfa3f77",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 2,
+            "size": 779473,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/ae8dc7f7-022b-5fa5-9882-7cfb2bfa3f77/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/ae8dc7f7-022b-5fa5-9882-7cfb2bfa3f77/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/ae8dc7f7-022b-5fa5-9882-7cfb2bfa3f77/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/ae8dc7f7-022b-5fa5-9882-7cfb2bfa3f77/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/ae8dc7f7-022b-5fa5-9882-7cfb2bfa3f77/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/ae8dc7f7-022b-5fa5-9882-7cfb2bfa3f77/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 5,
+        "property_type": {
+          "description": "A standalone residential building.",
+          "id": "c0108ebb-a0e1-5a3c-a7fb-769f0fd74284",
+          "name": "House"
+        },
+        "size": "44.85",
+        "title": "Maison à Akwa, rue calme",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "sale",
+      "type_label": "Sale",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Durward",
+        "id": "2f40b8d9-e3da-5e8b-938e-671f0269f8b1",
+        "last_name": "Schneider",
+        "trust": {
+          "score": "68.00"
+        }
+      },
+      "visit_fee": "3000.00"
+    }
+  ],
+  "links": {
+    "first": "http://drim-home.test/api/v1/listings?page=1",
+    "last": "http://drim-home.test/api/v1/listings?page=30",
+    "next": "http://drim-home.test/api/v1/listings?page=2",
+    "prev": null
+  },
+  "meta": {
+    "current_page": 1,
+    "from": 1,
+    "last_page": 30,
+    "links": [
+      {
+        "active": false,
+        "label": "&laquo; Previous",
+        "page": null,
+        "url": null
+      },
+      {
+        "active": true,
+        "label": "1",
+        "page": 1,
+        "url": "http://drim-home.test/api/v1/listings?page=1"
+      },
+      {
+        "active": false,
+        "label": "2",
+        "page": 2,
+        "url": "http://drim-home.test/api/v1/listings?page=2"
+      },
+      {
+        "active": false,
+        "label": "3",
+        "page": 3,
+        "url": "http://drim-home.test/api/v1/listings?page=3"
+      },
+      {
+        "active": false,
+        "label": "4",
+        "page": 4,
+        "url": "http://drim-home.test/api/v1/listings?page=4"
+      },
+      {
+        "active": false,
+        "label": "5",
+        "page": 5,
+        "url": "http://drim-home.test/api/v1/listings?page=5"
+      },
+      {
+        "active": false,
+        "label": "6",
+        "page": 6,
+        "url": "http://drim-home.test/api/v1/listings?page=6"
+      },
+      {
+        "active": false,
+        "label": "7",
+        "page": 7,
+        "url": "http://drim-home.test/api/v1/listings?page=7"
+      },
+      {
+        "active": false,
+        "label": "8",
+        "page": 8,
+        "url": "http://drim-home.test/api/v1/listings?page=8"
+      },
+      {
+        "active": false,
+        "label": "9",
+        "page": 9,
+        "url": "http://drim-home.test/api/v1/listings?page=9"
+      },
+      {
+        "active": false,
+        "label": "10",
+        "page": 10,
+        "url": "http://drim-home.test/api/v1/listings?page=10"
+      },
+      {
+        "active": false,
+        "label": "...",
+        "url": null
+      },
+      {
+        "active": false,
+        "label": "29",
+        "page": 29,
+        "url": "http://drim-home.test/api/v1/listings?page=29"
+      },
+      {
+        "active": false,
+        "label": "30",
+        "page": 30,
+        "url": "http://drim-home.test/api/v1/listings?page=30"
+      },
+      {
+        "active": false,
+        "label": "Next &raquo;",
+        "page": 2,
+        "url": "http://drim-home.test/api/v1/listings?page=2"
+      }
+    ],
+    "path": "http://drim-home.test/api/v1/listings",
+    "per_page": 24,
+    "to": 24,
+    "total": 715
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "data": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+              "lat": "4.0435000",
+              "listing_count": 1500,
+              "lng": "9.6966000",
+              "name": "Akwa",
+              "type": "neighborhood"
+            },
+            {
+              "id": "a3c98f7c-3d19-5d8f-b35a-963e06d4106b",
+              "lat": "4.0530000",
+              "listing_count": 221,
+              "lng": "9.7364000",
+              "name": "Bepanda",
+              "type": "neighborhood"
+            },
+            {
+              "id": "e0e3cb38-1228-5afb-97d6-0f8c037f1701",
+              "lat": "4.0652000",
+              "listing_count": 221,
+              "lng": "9.6674000",
+              "name": "Bonaberi",
+              "type": "neighborhood"
+            },
+            {
+              "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+              "lat": "4.0282000",
+              "listing_count": 500,
+              "lng": "9.6897000",
+              "name": "Bonanjo",
+              "type": "neighborhood"
+            },
+            {
+              "id": "d5da94da-f64f-54e6-a9e4-c7aeb9093b4f",
+              "lat": "4.0208000",
+              "listing_count": 500,
+              "lng": "9.6964000",
+              "name": "Bonapriso",
+              "type": "neighborhood"
+            },
+            {
+              "id": "926498b8-f64f-5d5d-9acf-8ab7787f6403",
+              "lat": "4.0583000",
+              "listing_count": 500,
+              "lng": "9.7053000",
+              "name": "Deido",
+              "type": "neighborhood"
+            },
+            {
+              "id": "d8581927-7d24-53f0-a41c-4987985367ec",
+              "lat": "4.0592000",
+              "listing_count": 224,
+              "lng": "9.7530000",
+              "name": "Kotto",
+              "type": "neighborhood"
+            },
+            {
+              "id": "602f4100-07b4-5774-a851-a6c94e12ee3c",
+              "lat": "4.0689000",
+              "listing_count": 223,
+              "lng": "9.7500000",
+              "name": "Logpom",
+              "type": "neighborhood"
+            },
+            {
+              "id": "4500cefd-1868-5419-b0c4-b474de205533",
+              "lat": "4.0672000",
+              "listing_count": 224,
+              "lng": "9.7341000",
+              "name": "Makepe",
+              "type": "neighborhood"
+            },
+            {
+              "id": "8982667c-3bed-589f-95b2-1a4dd15463bd",
+              "lat": "4.0615000",
+              "listing_count": 222,
+              "lng": "9.7250000",
+              "name": "Ndokotti",
+              "type": "neighborhood"
+            },
+            {
+              "id": "4e1d66f4-1b81-57b3-929a-eedbea85689a",
+              "lat": "4.0321000",
+              "listing_count": 220,
+              "lng": "9.7160000",
+              "name": "New Bell",
+              "type": "neighborhood"
+            },
+            {
+              "id": "5dac6380-48f1-5098-8d2c-9756886332b7",
+              "lat": "4.0200000",
+              "listing_count": 223,
+              "lng": "9.7900000",
+              "name": "PK14",
+              "type": "neighborhood"
+            },
+            {
+              "id": "8e1ca99f-c3a6-523e-a70f-0ab59d6651ce",
+              "lat": "4.0275000",
+              "listing_count": 222,
+              "lng": "9.7750000",
+              "name": "Yassa",
+              "type": "neighborhood"
+            }
+          ],
+          "id": "35f32803-c6b8-5459-becc-f272dbeee3f6",
+          "lat": "4.0511000",
+          "listing_count": 5000,
+          "lng": "9.7679000",
+          "name": "Douala",
+          "type": "city"
+        }
+      ],
+      "id": "17d70990-3122-52f2-b7eb-b1807162bdca",
+      "lat": null,
+      "listing_count": 5000,
+      "lng": null,
+      "name": "Cameroon",
+      "type": "country"
+    }
+  ]
+}

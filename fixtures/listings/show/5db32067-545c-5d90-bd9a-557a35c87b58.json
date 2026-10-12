@@ -1,0 +1,152 @@
+{
+  "data": {
+    "available_from": "2026-11-15T00:00:00.000000Z",
+    "country": {
+      "iso_code": "CM",
+      "name": "Cameroon"
+    },
+    "created_at": "2026-10-05T09:50:00.000000Z",
+    "currency": {
+      "decimal_places": 0,
+      "iso_code": "XAF",
+      "symbol": "FCFA"
+    },
+    "id": "5db32067-545c-5d90-bd9a-557a35c87b58",
+    "media": [],
+    "price": "65000000.00",
+    "property": {
+      "amenities": [
+        {
+          "id": "9d216253-6799-51e1-8df5-093d3fb27355",
+          "name": "Ascenseur"
+        },
+        {
+          "id": "3adb449d-9331-568f-9541-b0e3025b4fa1",
+          "name": "Balcon"
+        },
+        {
+          "id": "600a7ca2-1f5c-5f71-ae70-4422a0c1d311",
+          "name": "Eau courante"
+        },
+        {
+          "id": "6ad5782d-5d3d-57a5-b19e-db875054802b",
+          "name": "Parking"
+        }
+      ],
+      "bathrooms": 0,
+      "bedrooms": 0,
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "description": "Terrain plat, accessible par une route praticable toute l’année. Bornage récent, documents disponibles à la visite. Adapté à un projet résidentiel ou à un petit immeuble.",
+      "id": "08369f65-bf99-5510-b112-3ae625c84c36",
+      "is_furnished": false,
+      "location": {
+        "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+        "lat": "4.0435000",
+        "long": "9.6966000",
+        "name": "Akwa",
+        "type": "neighborhood",
+        "type_label": "Neighborhood"
+      },
+      "media": [
+        {
+          "alt_text": "Vue 1",
+          "height": 1200,
+          "id": "97f40283-0702-559f-8f68-5af16f74bc2a",
+          "is_primary": true,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 954650,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/97f40283-0702-559f-8f68-5af16f74bc2a/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/97f40283-0702-559f-8f68-5af16f74bc2a/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/97f40283-0702-559f-8f68-5af16f74bc2a/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/97f40283-0702-559f-8f68-5af16f74bc2a/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/97f40283-0702-559f-8f68-5af16f74bc2a/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/97f40283-0702-559f-8f68-5af16f74bc2a/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 2",
+          "height": 1200,
+          "id": "3ee2fb52-0506-5fb8-bbda-c4d7b71df93e",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 1,
+          "size": 3572895,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/3ee2fb52-0506-5fb8-bbda-c4d7b71df93e/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/3ee2fb52-0506-5fb8-bbda-c4d7b71df93e/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/3ee2fb52-0506-5fb8-bbda-c4d7b71df93e/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/3ee2fb52-0506-5fb8-bbda-c4d7b71df93e/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/3ee2fb52-0506-5fb8-bbda-c4d7b71df93e/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/3ee2fb52-0506-5fb8-bbda-c4d7b71df93e/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue 3",
+          "height": 1200,
+          "id": "2b2f3c36-61e1-58cb-bd52-a24d5fa60720",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 2,
+          "size": 2748922,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/2b2f3c36-61e1-58cb-bd52-a24d5fa60720/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/2b2f3c36-61e1-58cb-bd52-a24d5fa60720/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/2b2f3c36-61e1-58cb-bd52-a24d5fa60720/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/2b2f3c36-61e1-58cb-bd52-a24d5fa60720/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/2b2f3c36-61e1-58cb-bd52-a24d5fa60720/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/2b2f3c36-61e1-58cb-bd52-a24d5fa60720/800.webp"
+          },
+          "width": 1600
+        }
+      ],
+      "property_type": {
+        "description": "A plot of ground without any buildings.",
+        "id": "ff731177-e169-5905-83bb-0fca51703fd3",
+        "name": "Land"
+      },
+      "size": "267.41",
+      "title": "Terrain à Akwa, rue calme",
+      "toilets": 0,
+      "updated_at": "2026-10-05T12:00:00.000000Z"
+    },
+    "status": "active",
+    "status_label": "Active",
+    "type": "sale",
+    "type_label": "Sale",
+    "updated_at": "2026-10-05T12:00:00.000000Z",
+    "user": {
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "first_name": "Prince",
+      "id": "1a5b52f3-73ad-5ef6-8af5-75df5357d302",
+      "last_name": "Daugherty",
+      "profile": {
+        "active_name": "personal",
+        "agency_name": "Agence du Plateau",
+        "avatar": null,
+        "bio": null,
+        "country": {
+          "iso_code": "CM",
+          "name": "Cameroon"
+        },
+        "id": "d70bb2e9-c7e4-52e7-aa40-4149a538391e",
+        "status": "active",
+        "tz": "Africa/Douala",
+        "username": null,
+        "years_experience": null,
+        "zone_coverage": null
+      },
+      "trust": null
+    },
+    "visit_fee": "3000.00"
+  }
+}

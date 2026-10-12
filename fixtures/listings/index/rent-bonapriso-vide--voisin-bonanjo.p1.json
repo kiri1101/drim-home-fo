@@ -1,0 +1,731 @@
+{
+  "data": [
+    {
+      "available_from": "2026-12-06T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-04T19:59:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "482ea2fd-d399-5aee-9f95-4a6fbe9d8b64",
+      "price": "60000.00",
+      "property": {
+        "bathrooms": 3,
+        "bedrooms": 2,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Cuisine équipée et rangements dans chaque pièce. Carrelage neuf et peinture refaite récemment. Entretien des parties communes compris dans le loyer.",
+        "id": "fde271a5-53e1-56ab-a6c2-ff5a86d2469c",
+        "is_furnished": true,
+        "location": {
+          "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+          "lat": "4.0282000",
+          "long": "9.6897000",
+          "name": "Bonanjo",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "83136b23-b8d5-53f0-9c6a-6739598ff819",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 157448,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/83136b23-b8d5-53f0-9c6a-6739598ff819/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/83136b23-b8d5-53f0-9c6a-6739598ff819/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/83136b23-b8d5-53f0-9c6a-6739598ff819/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/83136b23-b8d5-53f0-9c6a-6739598ff819/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/83136b23-b8d5-53f0-9c6a-6739598ff819/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/83136b23-b8d5-53f0-9c6a-6739598ff819/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1600,
+            "id": "774dd821-f03a-5da4-aa4d-05fa3e0624b1",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 573586,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/774dd821-f03a-5da4-aa4d-05fa3e0624b1/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/774dd821-f03a-5da4-aa4d-05fa3e0624b1/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/774dd821-f03a-5da4-aa4d-05fa3e0624b1/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/774dd821-f03a-5da4-aa4d-05fa3e0624b1/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "31b809f4-374c-5f73-b4b5-d5c13859eaf1",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 3535649,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/31b809f4-374c-5f73-b4b5-d5c13859eaf1/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/31b809f4-374c-5f73-b4b5-d5c13859eaf1/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/31b809f4-374c-5f73-b4b5-d5c13859eaf1/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/31b809f4-374c-5f73-b4b5-d5c13859eaf1/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/31b809f4-374c-5f73-b4b5-d5c13859eaf1/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/31b809f4-374c-5f73-b4b5-d5c13859eaf1/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 4,
+        "property_type": {
+          "description": "A self-contained housing unit that occupies only part of a building.",
+          "id": "9244ebb8-580c-5c35-a466-55fff7909a7f",
+          "name": "Apartment"
+        },
+        "size": "133.69",
+        "title": "Appartement à Bonanjo, proche des commodités",
+        "toilets": 2,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Michale",
+        "id": "0d0944aa-ace6-5f22-9289-8227477c5c04",
+        "last_name": "Hilpert",
+        "trust": {
+          "score": "72.00"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": null,
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-04T10:39:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "b76d579c-79d2-5179-824f-bd436b802eaf",
+      "price": "60000.00",
+      "property": {
+        "bathrooms": 1,
+        "bedrooms": 2,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Entretien des parties communes compris dans le loyer. Cuisine équipée et rangements dans chaque pièce. Carrelage neuf et peinture refaite récemment.",
+        "id": "0c30bb68-df37-5bc5-b425-0669f3fd62b9",
+        "is_furnished": true,
+        "location": {
+          "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+          "lat": "4.0282000",
+          "long": "9.6897000",
+          "name": "Bonanjo",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "838ebeb4-f0a1-5fec-b12c-98a7aec56654",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 4752032,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/838ebeb4-f0a1-5fec-b12c-98a7aec56654/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/838ebeb4-f0a1-5fec-b12c-98a7aec56654/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/838ebeb4-f0a1-5fec-b12c-98a7aec56654/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/838ebeb4-f0a1-5fec-b12c-98a7aec56654/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/838ebeb4-f0a1-5fec-b12c-98a7aec56654/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/838ebeb4-f0a1-5fec-b12c-98a7aec56654/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1600,
+            "id": "bb177725-ff8c-5a20-84d4-5d5cdf9b2aff",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 1213963,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/bb177725-ff8c-5a20-84d4-5d5cdf9b2aff/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/bb177725-ff8c-5a20-84d4-5d5cdf9b2aff/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/bb177725-ff8c-5a20-84d4-5d5cdf9b2aff/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/bb177725-ff8c-5a20-84d4-5d5cdf9b2aff/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "ec2f5bf8-e1a4-5ab0-aefa-f1b1f17c2f4c",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 1944029,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/ec2f5bf8-e1a4-5ab0-aefa-f1b1f17c2f4c/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/ec2f5bf8-e1a4-5ab0-aefa-f1b1f17c2f4c/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/ec2f5bf8-e1a4-5ab0-aefa-f1b1f17c2f4c/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/ec2f5bf8-e1a4-5ab0-aefa-f1b1f17c2f4c/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/ec2f5bf8-e1a4-5ab0-aefa-f1b1f17c2f4c/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/ec2f5bf8-e1a4-5ab0-aefa-f1b1f17c2f4c/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 4,
+        "property_type": {
+          "description": "A self-contained housing unit that occupies only part of a building.",
+          "id": "9244ebb8-580c-5c35-a466-55fff7909a7f",
+          "name": "Apartment"
+        },
+        "size": "142.52",
+        "title": "Appartement à Bonanjo, proche des commodités",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Wilbert",
+        "id": "a50cd288-c437-58f5-9369-2a6b502374c8",
+        "last_name": "Ebert",
+        "trust": null
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-10-03T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-04T05:59:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "199f4661-e933-52de-8e80-7b469075e63b",
+      "price": "60000.00",
+      "property": {
+        "bathrooms": 3,
+        "bedrooms": 2,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Cuisine équipée et rangements dans chaque pièce. Carrelage neuf et peinture refaite récemment. Entretien des parties communes compris dans le loyer.",
+        "id": "146384ec-ac91-5fd4-bb54-55c2cf875603",
+        "is_furnished": true,
+        "location": {
+          "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+          "lat": "4.0282000",
+          "long": "9.6897000",
+          "name": "Bonanjo",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "e2fbc146-b5ac-59b2-809d-cccb5385e3fb",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 4136564,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/e2fbc146-b5ac-59b2-809d-cccb5385e3fb/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/e2fbc146-b5ac-59b2-809d-cccb5385e3fb/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/e2fbc146-b5ac-59b2-809d-cccb5385e3fb/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/e2fbc146-b5ac-59b2-809d-cccb5385e3fb/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/e2fbc146-b5ac-59b2-809d-cccb5385e3fb/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/e2fbc146-b5ac-59b2-809d-cccb5385e3fb/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1600,
+            "id": "5aef1b6b-6596-5e22-a3f4-657a77b74c8a",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 890973,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/5aef1b6b-6596-5e22-a3f4-657a77b74c8a/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/5aef1b6b-6596-5e22-a3f4-657a77b74c8a/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/5aef1b6b-6596-5e22-a3f4-657a77b74c8a/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/5aef1b6b-6596-5e22-a3f4-657a77b74c8a/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "84695a78-56cd-5016-86a5-be8d21c21114",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 4866545,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/84695a78-56cd-5016-86a5-be8d21c21114/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/84695a78-56cd-5016-86a5-be8d21c21114/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/84695a78-56cd-5016-86a5-be8d21c21114/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/84695a78-56cd-5016-86a5-be8d21c21114/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/84695a78-56cd-5016-86a5-be8d21c21114/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/84695a78-56cd-5016-86a5-be8d21c21114/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 4,
+        "property_type": {
+          "description": "A self-contained housing unit that occupies only part of a building.",
+          "id": "9244ebb8-580c-5c35-a466-55fff7909a7f",
+          "name": "Apartment"
+        },
+        "size": "287.37",
+        "title": "Appartement à Bonanjo, proche des commodités",
+        "toilets": 1,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Demond",
+        "id": "83df200b-8bbb-5fe1-93c3-b932c29f8c3b",
+        "last_name": "Ziemann",
+        "trust": {
+          "score": "62.74"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-12-16T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-03T18:19:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "78bd5495-9ae5-5871-819f-fa1aace2fb64",
+      "price": "60000.00",
+      "property": {
+        "bathrooms": 1,
+        "bedrooms": 2,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Carrelage neuf et peinture refaite récemment. Entretien des parties communes compris dans le loyer. Cuisine équipée et rangements dans chaque pièce.",
+        "id": "1d64a8ac-3ecd-5e0d-802e-be8768f7bf6b",
+        "is_furnished": true,
+        "location": {
+          "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+          "lat": "4.0282000",
+          "long": "9.6897000",
+          "name": "Bonanjo",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "8619d0d0-b979-5a62-9c01-c9afdb9bc2fd",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 551992,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/8619d0d0-b979-5a62-9c01-c9afdb9bc2fd/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/8619d0d0-b979-5a62-9c01-c9afdb9bc2fd/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/8619d0d0-b979-5a62-9c01-c9afdb9bc2fd/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/8619d0d0-b979-5a62-9c01-c9afdb9bc2fd/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/8619d0d0-b979-5a62-9c01-c9afdb9bc2fd/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/8619d0d0-b979-5a62-9c01-c9afdb9bc2fd/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1600,
+            "id": "ebdb2c05-ef23-58d7-a66b-cc8fa569b35f",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 4487093,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/ebdb2c05-ef23-58d7-a66b-cc8fa569b35f/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/ebdb2c05-ef23-58d7-a66b-cc8fa569b35f/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/ebdb2c05-ef23-58d7-a66b-cc8fa569b35f/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/ebdb2c05-ef23-58d7-a66b-cc8fa569b35f/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "3223747b-ee51-5954-a89f-d3c4e7f96b8a",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 1490879,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/3223747b-ee51-5954-a89f-d3c4e7f96b8a/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/3223747b-ee51-5954-a89f-d3c4e7f96b8a/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/3223747b-ee51-5954-a89f-d3c4e7f96b8a/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/3223747b-ee51-5954-a89f-d3c4e7f96b8a/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/3223747b-ee51-5954-a89f-d3c4e7f96b8a/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/3223747b-ee51-5954-a89f-d3c4e7f96b8a/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 4,
+        "property_type": {
+          "description": "A self-contained housing unit that occupies only part of a building.",
+          "id": "9244ebb8-580c-5c35-a466-55fff7909a7f",
+          "name": "Apartment"
+        },
+        "size": "298.71",
+        "title": "Appartement à Bonanjo, proche des commodités",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Demond",
+        "id": "83df200b-8bbb-5fe1-93c3-b932c29f8c3b",
+        "last_name": "Ziemann",
+        "trust": {
+          "score": "62.74"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-12-16T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-02T21:19:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "af100fe4-031b-521b-b9c5-3c53e58252fb",
+      "price": "60000.00",
+      "property": {
+        "bathrooms": 2,
+        "bedrooms": 2,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Carrelage neuf et peinture refaite récemment. Entretien des parties communes compris dans le loyer. Cuisine équipée et rangements dans chaque pièce.",
+        "id": "1c8447fe-e566-54c8-b057-e001274ea7a7",
+        "is_furnished": true,
+        "location": {
+          "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+          "lat": "4.0282000",
+          "long": "9.6897000",
+          "name": "Bonanjo",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "2034056b-4bae-598e-82cb-0229ff58c907",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 1790139,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/2034056b-4bae-598e-82cb-0229ff58c907/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/2034056b-4bae-598e-82cb-0229ff58c907/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/2034056b-4bae-598e-82cb-0229ff58c907/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/2034056b-4bae-598e-82cb-0229ff58c907/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/2034056b-4bae-598e-82cb-0229ff58c907/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/2034056b-4bae-598e-82cb-0229ff58c907/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1600,
+            "id": "337e5bd5-14f0-55c5-9afa-17d4bc8e69de",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 3000729,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/337e5bd5-14f0-55c5-9afa-17d4bc8e69de/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/337e5bd5-14f0-55c5-9afa-17d4bc8e69de/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/337e5bd5-14f0-55c5-9afa-17d4bc8e69de/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/337e5bd5-14f0-55c5-9afa-17d4bc8e69de/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "064acffb-5b7a-597a-9f3a-6846eb12c3e2",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 4233154,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/064acffb-5b7a-597a-9f3a-6846eb12c3e2/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/064acffb-5b7a-597a-9f3a-6846eb12c3e2/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/064acffb-5b7a-597a-9f3a-6846eb12c3e2/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/064acffb-5b7a-597a-9f3a-6846eb12c3e2/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/064acffb-5b7a-597a-9f3a-6846eb12c3e2/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/064acffb-5b7a-597a-9f3a-6846eb12c3e2/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 4,
+        "property_type": {
+          "description": "A self-contained housing unit that occupies only part of a building.",
+          "id": "9244ebb8-580c-5c35-a466-55fff7909a7f",
+          "name": "Apartment"
+        },
+        "size": "286.01",
+        "title": "Appartement à Bonanjo, proche des commodités",
+        "toilets": 2,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Michale",
+        "id": "0d0944aa-ace6-5f22-9289-8227477c5c04",
+        "last_name": "Hilpert",
+        "trust": {
+          "score": "72.00"
+        }
+      },
+      "visit_fee": "3000.00"
+    },
+    {
+      "available_from": "2026-12-06T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-02T16:59:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "4039be3b-4214-5bab-ba45-c48a137d8fa2",
+      "price": "60000.00",
+      "property": {
+        "bathrooms": 1,
+        "bedrooms": 2,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Cuisine équipée et rangements dans chaque pièce. Carrelage neuf et peinture refaite récemment. Entretien des parties communes compris dans le loyer.",
+        "id": "b5490bf4-ee15-57cf-a5a0-aec34653a1e5",
+        "is_furnished": true,
+        "location": {
+          "id": "22a6e1ba-a785-50ee-915c-607e66a62622",
+          "lat": "4.0282000",
+          "long": "9.6897000",
+          "name": "Bonanjo",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Chambre",
+            "height": 1200,
+            "id": "9405e410-d2a8-53ef-bed5-f599fbebb65d",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 3,
+            "size": 4167332,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/9405e410-d2a8-53ef-bed5-f599fbebb65d/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/9405e410-d2a8-53ef-bed5-f599fbebb65d/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/9405e410-d2a8-53ef-bed5-f599fbebb65d/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/9405e410-d2a8-53ef-bed5-f599fbebb65d/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/9405e410-d2a8-53ef-bed5-f599fbebb65d/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/9405e410-d2a8-53ef-bed5-f599fbebb65d/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Façade",
+            "height": 1600,
+            "id": "e9a0a2d0-19f7-57f8-92a5-d2f942101bdb",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 3048284,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/e9a0a2d0-19f7-57f8-92a5-d2f942101bdb/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/e9a0a2d0-19f7-57f8-92a5-d2f942101bdb/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/e9a0a2d0-19f7-57f8-92a5-d2f942101bdb/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/e9a0a2d0-19f7-57f8-92a5-d2f942101bdb/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Séjour",
+            "height": 1200,
+            "id": "3a0025e2-34f9-5879-ab21-ed1c0b309e45",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 215963,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/3a0025e2-34f9-5879-ab21-ed1c0b309e45/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/3a0025e2-34f9-5879-ab21-ed1c0b309e45/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/3a0025e2-34f9-5879-ab21-ed1c0b309e45/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/3a0025e2-34f9-5879-ab21-ed1c0b309e45/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/3a0025e2-34f9-5879-ab21-ed1c0b309e45/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/3a0025e2-34f9-5879-ab21-ed1c0b309e45/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 4,
+        "property_type": {
+          "description": "A standalone residential building.",
+          "id": "c0108ebb-a0e1-5a3c-a7fb-769f0fd74284",
+          "name": "House"
+        },
+        "size": "267.80",
+        "title": "Maison à Bonanjo, proche des commodités",
+        "toilets": 2,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Wilbert",
+        "id": "a50cd288-c437-58f5-9369-2a6b502374c8",
+        "last_name": "Ebert",
+        "trust": null
+      },
+      "visit_fee": "3000.00"
+    }
+  ],
+  "links": {
+    "first": "http://drim-home.test/api/v1/listings?page=1",
+    "last": "http://drim-home.test/api/v1/listings?page=1",
+    "next": null,
+    "prev": null
+  },
+  "meta": {
+    "current_page": 1,
+    "from": 1,
+    "last_page": 1,
+    "links": [
+      {
+        "active": false,
+        "label": "&laquo; Previous",
+        "page": null,
+        "url": null
+      },
+      {
+        "active": true,
+        "label": "1",
+        "page": 1,
+        "url": "http://drim-home.test/api/v1/listings?page=1"
+      },
+      {
+        "active": false,
+        "label": "Next &raquo;",
+        "page": null,
+        "url": null
+      }
+    ],
+    "path": "http://drim-home.test/api/v1/listings",
+    "per_page": 24,
+    "to": 6,
+    "total": 6
+  }
+}

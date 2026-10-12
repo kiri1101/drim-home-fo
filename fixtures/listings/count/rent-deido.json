@@ -1,0 +1,224 @@
+{
+  "data": [
+    {
+      "available_from": "2026-10-11T00:00:00.000000Z",
+      "country": {
+        "iso_code": "CM",
+        "name": "Cameroon"
+      },
+      "created_at": "2026-10-05T11:55:00.000000Z",
+      "currency": {
+        "decimal_places": 0,
+        "iso_code": "XAF",
+        "symbol": "FCFA"
+      },
+      "id": "87e833f3-5f90-5dda-918b-b5a62252f2df",
+      "price": "100000.00",
+      "property": {
+        "bathrooms": 3,
+        "bedrooms": 0,
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "description": "Grande façade visible depuis la route, fort passage. Arrivée électrique triphasée et point d’eau. Accès facile pour les livraisons, stationnement à proximité.",
+        "id": "db0c86b2-3d97-5ba3-99eb-ecbfcd5e6eff",
+        "is_furnished": true,
+        "location": {
+          "id": "926498b8-f64f-5d5d-9acf-8ab7787f6403",
+          "lat": "4.0583000",
+          "long": "9.7053000",
+          "name": "Deido",
+          "type": "neighborhood",
+          "type_label": "Neighborhood"
+        },
+        "media": [
+          {
+            "alt_text": "Vue 8",
+            "height": 1200,
+            "id": "d04bc4af-5b89-57db-9523-636810568045",
+            "is_primary": true,
+            "mime_type": "image/jpeg",
+            "order": 7,
+            "size": 1117068,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/d04bc4af-5b89-57db-9523-636810568045/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/d04bc4af-5b89-57db-9523-636810568045/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/d04bc4af-5b89-57db-9523-636810568045/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/d04bc4af-5b89-57db-9523-636810568045/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/d04bc4af-5b89-57db-9523-636810568045/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/d04bc4af-5b89-57db-9523-636810568045/800.webp"
+            },
+            "width": 1600
+          },
+          {
+            "alt_text": "Vue 1",
+            "height": 1600,
+            "id": "c17b437c-16e9-5c0a-b061-47c0cd735078",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 0,
+            "size": 4150372,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "400.jpg": "https://drim-home.test/storage/m/c17b437c-16e9-5c0a-b061-47c0cd735078/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/c17b437c-16e9-5c0a-b061-47c0cd735078/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/c17b437c-16e9-5c0a-b061-47c0cd735078/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/c17b437c-16e9-5c0a-b061-47c0cd735078/800.webp"
+            },
+            "width": 1200
+          },
+          {
+            "alt_text": "Vue 2",
+            "height": 1200,
+            "id": "7641eb89-6f90-5b2d-a616-3c7bf98eeace",
+            "is_primary": false,
+            "mime_type": "image/jpeg",
+            "order": 1,
+            "size": 904519,
+            "type": "image",
+            "url": null,
+            "variants": {
+              "1600.jpg": "https://drim-home.test/storage/m/7641eb89-6f90-5b2d-a616-3c7bf98eeace/1600.jpg",
+              "1600.webp": "https://drim-home.test/storage/m/7641eb89-6f90-5b2d-a616-3c7bf98eeace/1600.webp",
+              "400.jpg": "https://drim-home.test/storage/m/7641eb89-6f90-5b2d-a616-3c7bf98eeace/400.jpg",
+              "400.webp": "https://drim-home.test/storage/m/7641eb89-6f90-5b2d-a616-3c7bf98eeace/400.webp",
+              "800.jpg": "https://drim-home.test/storage/m/7641eb89-6f90-5b2d-a616-3c7bf98eeace/800.jpg",
+              "800.webp": "https://drim-home.test/storage/m/7641eb89-6f90-5b2d-a616-3c7bf98eeace/800.webp"
+            },
+            "width": 1600
+          }
+        ],
+        "media_count": 8,
+        "property_type": {
+          "description": "Properties used for business purposes.",
+          "id": "71931eda-e4c4-5b0d-80b5-abc40a9888dc",
+          "name": "Commercial"
+        },
+        "size": "207.78",
+        "title": "Local commercial à Deido, proche des commodités",
+        "toilets": 3,
+        "updated_at": "2026-10-05T12:00:00.000000Z"
+      },
+      "status": "active",
+      "status_label": "Active",
+      "type": "rent",
+      "type_label": "Rent",
+      "updated_at": "2026-10-05T12:00:00.000000Z",
+      "user": {
+        "created_at": "2026-10-05T12:00:00.000000Z",
+        "first_name": "Prince",
+        "id": "1a5b52f3-73ad-5ef6-8af5-75df5357d302",
+        "last_name": "Daugherty",
+        "trust": null
+      },
+      "visit_fee": "3000.00"
+    }
+  ],
+  "links": {
+    "first": "http://drim-home.test/api/v1/listings?page=1",
+    "last": "http://drim-home.test/api/v1/listings?page=429",
+    "next": "http://drim-home.test/api/v1/listings?page=2",
+    "prev": null
+  },
+  "meta": {
+    "current_page": 1,
+    "from": 1,
+    "last_page": 429,
+    "links": [
+      {
+        "active": false,
+        "label": "&laquo; Previous",
+        "page": null,
+        "url": null
+      },
+      {
+        "active": true,
+        "label": "1",
+        "page": 1,
+        "url": "http://drim-home.test/api/v1/listings?page=1"
+      },
+      {
+        "active": false,
+        "label": "2",
+        "page": 2,
+        "url": "http://drim-home.test/api/v1/listings?page=2"
+      },
+      {
+        "active": false,
+        "label": "3",
+        "page": 3,
+        "url": "http://drim-home.test/api/v1/listings?page=3"
+      },
+      {
+        "active": false,
+        "label": "4",
+        "page": 4,
+        "url": "http://drim-home.test/api/v1/listings?page=4"
+      },
+      {
+        "active": false,
+        "label": "5",
+        "page": 5,
+        "url": "http://drim-home.test/api/v1/listings?page=5"
+      },
+      {
+        "active": false,
+        "label": "6",
+        "page": 6,
+        "url": "http://drim-home.test/api/v1/listings?page=6"
+      },
+      {
+        "active": false,
+        "label": "7",
+        "page": 7,
+        "url": "http://drim-home.test/api/v1/listings?page=7"
+      },
+      {
+        "active": false,
+        "label": "8",
+        "page": 8,
+        "url": "http://drim-home.test/api/v1/listings?page=8"
+      },
+      {
+        "active": false,
+        "label": "9",
+        "page": 9,
+        "url": "http://drim-home.test/api/v1/listings?page=9"
+      },
+      {
+        "active": false,
+        "label": "10",
+        "page": 10,
+        "url": "http://drim-home.test/api/v1/listings?page=10"
+      },
+      {
+        "active": false,
+        "label": "...",
+        "url": null
+      },
+      {
+        "active": false,
+        "label": "428",
+        "page": 428,
+        "url": "http://drim-home.test/api/v1/listings?page=428"
+      },
+      {
+        "active": false,
+        "label": "429",
+        "page": 429,
+        "url": "http://drim-home.test/api/v1/listings?page=429"
+      },
+      {
+        "active": false,
+        "label": "Next &raquo;",
+        "page": 2,
+        "url": "http://drim-home.test/api/v1/listings?page=2"
+      }
+    ],
+    "path": "http://drim-home.test/api/v1/listings",
+    "per_page": 1,
+    "to": 1,
+    "total": 429
+  }
+}

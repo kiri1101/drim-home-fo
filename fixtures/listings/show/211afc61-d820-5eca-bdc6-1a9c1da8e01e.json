@@ -1,0 +1,163 @@
+{
+  "data": {
+    "available_from": "2026-11-25T00:00:00.000000Z",
+    "country": {
+      "iso_code": "CM",
+      "name": "Cameroon"
+    },
+    "created_at": "2026-10-05T11:10:00.000000Z",
+    "currency": {
+      "decimal_places": 0,
+      "iso_code": "XAF",
+      "symbol": "FCFA"
+    },
+    "id": "211afc61-d820-5eca-bdc6-1a9c1da8e01e",
+    "media": [],
+    "price": "150000.00",
+    "property": {
+      "amenities": [
+        {
+          "id": "9d216253-6799-51e1-8df5-093d3fb27355",
+          "name": "Ascenseur"
+        },
+        {
+          "id": "6ad5782d-5d3d-57a5-b19e-db875054802b",
+          "name": "Parking"
+        }
+      ],
+      "bathrooms": 2,
+      "bedrooms": 0,
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "description": "Eau courante et compteur prépayé au nom du locataire. Proche d’un axe de taxis et des écoles du quartier. Groupe électrogène partagé pour les coupures.",
+      "id": "f18e6d88-b2c4-57de-a6c7-57dda8d4632c",
+      "is_furnished": false,
+      "location": {
+        "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+        "lat": "4.0435000",
+        "long": "9.6966000",
+        "name": "Akwa",
+        "type": "neighborhood",
+        "type_label": "Neighborhood"
+      },
+      "media": [
+        {
+          "alt_text": "Façade",
+          "height": 1200,
+          "id": "5e311320-76cf-5592-8b44-e7ccd3598d5c",
+          "is_primary": true,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 3476056,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/5e311320-76cf-5592-8b44-e7ccd3598d5c/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/5e311320-76cf-5592-8b44-e7ccd3598d5c/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/5e311320-76cf-5592-8b44-e7ccd3598d5c/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/5e311320-76cf-5592-8b44-e7ccd3598d5c/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/5e311320-76cf-5592-8b44-e7ccd3598d5c/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/5e311320-76cf-5592-8b44-e7ccd3598d5c/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Séjour",
+          "height": 1200,
+          "id": "7c822f53-0291-5f86-8443-cffb070a149d",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 1,
+          "size": 4526211,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/7c822f53-0291-5f86-8443-cffb070a149d/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/7c822f53-0291-5f86-8443-cffb070a149d/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/7c822f53-0291-5f86-8443-cffb070a149d/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/7c822f53-0291-5f86-8443-cffb070a149d/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/7c822f53-0291-5f86-8443-cffb070a149d/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/7c822f53-0291-5f86-8443-cffb070a149d/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Cuisine",
+          "height": 1200,
+          "id": "b3347cd5-cea7-59a5-a2ec-aebca7625de2",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 2,
+          "size": 2810252,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/b3347cd5-cea7-59a5-a2ec-aebca7625de2/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/b3347cd5-cea7-59a5-a2ec-aebca7625de2/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/b3347cd5-cea7-59a5-a2ec-aebca7625de2/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/b3347cd5-cea7-59a5-a2ec-aebca7625de2/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/b3347cd5-cea7-59a5-a2ec-aebca7625de2/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/b3347cd5-cea7-59a5-a2ec-aebca7625de2/800.webp"
+          },
+          "width": 1600
+        }
+      ],
+      "property_type": {
+        "description": "A small apartment with a single main room.",
+        "id": "d6cccf7f-b60c-574c-90cf-70e38f10f499",
+        "name": "Studio"
+      },
+      "size": "153.93",
+      "title": "Studio à Akwa, rue calme",
+      "toilets": 3,
+      "updated_at": "2026-10-05T12:00:00.000000Z"
+    },
+    "status": "active",
+    "status_label": "Active",
+    "type": "rent",
+    "type_label": "Rent",
+    "updated_at": "2026-10-05T12:00:00.000000Z",
+    "user": {
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "first_name": "Karlee",
+      "id": "3403e374-7ba5-5b8d-b652-6d71da2e07f1",
+      "last_name": "Hahn",
+      "profile": {
+        "active_name": "personal",
+        "agency_name": "Akwa Prestige Habitat",
+        "avatar": {
+          "alt_text": "Photo de profil",
+          "height": 800,
+          "id": "f9e3b006-5063-5ad7-9ab1-cb09859c4fea",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 1552970,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/f9e3b006-5063-5ad7-9ab1-cb09859c4fea/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/f9e3b006-5063-5ad7-9ab1-cb09859c4fea/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/f9e3b006-5063-5ad7-9ab1-cb09859c4fea/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/f9e3b006-5063-5ad7-9ab1-cb09859c4fea/800.webp"
+          },
+          "width": 800
+        },
+        "bio": "Je vous accompagne de la première visite à la remise des clés, sans frais cachés.",
+        "country": {
+          "iso_code": "CM",
+          "name": "Cameroon"
+        },
+        "id": "adf19624-c08a-5eff-ae36-97c16b18eda3",
+        "status": "active",
+        "tz": "Africa/Douala",
+        "username": null,
+        "years_experience": null,
+        "zone_coverage": null
+      },
+      "trust": {
+        "score": "61.37"
+      }
+    },
+    "visit_fee": "3000.00"
+  }
+}

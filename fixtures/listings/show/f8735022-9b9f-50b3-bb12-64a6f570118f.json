@@ -1,0 +1,213 @@
+{
+  "data": {
+    "available_from": "2026-12-29T00:00:00.000000Z",
+    "country": {
+      "iso_code": "CM",
+      "name": "Cameroon"
+    },
+    "created_at": "2026-10-05T10:36:00.000000Z",
+    "currency": {
+      "decimal_places": 0,
+      "iso_code": "XAF",
+      "symbol": "FCFA"
+    },
+    "id": "f8735022-9b9f-50b3-bb12-64a6f570118f",
+    "media": [],
+    "price": "90000.00",
+    "property": {
+      "amenities": [],
+      "bathrooms": 2,
+      "bedrooms": 1,
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "description": "Lumineux et bien ventilé, avec de grandes ouvertures sur l’extérieur. Accès fermé et gardien présent la nuit. Visite possible en semaine et le samedi matin.",
+      "id": "f7eaa35b-1799-56b5-bb0f-07014f8ba589",
+      "is_furnished": true,
+      "location": {
+        "id": "f0444f04-7bec-5101-aed9-128cfd9c40b5",
+        "lat": "4.0435000",
+        "long": "9.6966000",
+        "name": "Akwa",
+        "type": "neighborhood",
+        "type_label": "Neighborhood"
+      },
+      "media": [
+        {
+          "alt_text": "Façade",
+          "height": 1200,
+          "id": "7c532854-7099-511e-8947-edb432561c24",
+          "is_primary": true,
+          "mime_type": "image/jpeg",
+          "order": 0,
+          "size": 204643,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/7c532854-7099-511e-8947-edb432561c24/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/7c532854-7099-511e-8947-edb432561c24/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/7c532854-7099-511e-8947-edb432561c24/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/7c532854-7099-511e-8947-edb432561c24/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/7c532854-7099-511e-8947-edb432561c24/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/7c532854-7099-511e-8947-edb432561c24/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Séjour",
+          "height": 1600,
+          "id": "7b2289d9-4976-5658-a83b-e79c280dd940",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 1,
+          "size": 2946635,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/7b2289d9-4976-5658-a83b-e79c280dd940/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/7b2289d9-4976-5658-a83b-e79c280dd940/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/7b2289d9-4976-5658-a83b-e79c280dd940/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/7b2289d9-4976-5658-a83b-e79c280dd940/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Cuisine",
+          "height": 1200,
+          "id": "a7ade851-6c19-57b9-9c4d-992b98005ef0",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 2,
+          "size": 2485577,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/a7ade851-6c19-57b9-9c4d-992b98005ef0/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/a7ade851-6c19-57b9-9c4d-992b98005ef0/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/a7ade851-6c19-57b9-9c4d-992b98005ef0/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/a7ade851-6c19-57b9-9c4d-992b98005ef0/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/a7ade851-6c19-57b9-9c4d-992b98005ef0/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/a7ade851-6c19-57b9-9c4d-992b98005ef0/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Chambre",
+          "height": 1200,
+          "id": "408c75c8-0783-5d05-9917-3de66bcbde12",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 3,
+          "size": 2812321,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/408c75c8-0783-5d05-9917-3de66bcbde12/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/408c75c8-0783-5d05-9917-3de66bcbde12/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/408c75c8-0783-5d05-9917-3de66bcbde12/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/408c75c8-0783-5d05-9917-3de66bcbde12/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/408c75c8-0783-5d05-9917-3de66bcbde12/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/408c75c8-0783-5d05-9917-3de66bcbde12/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Salle de bain",
+          "height": 1200,
+          "id": "b59903f2-8cc7-57ed-ab24-2214dc0cb329",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 4,
+          "size": 1593166,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/b59903f2-8cc7-57ed-ab24-2214dc0cb329/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/b59903f2-8cc7-57ed-ab24-2214dc0cb329/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/b59903f2-8cc7-57ed-ab24-2214dc0cb329/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/b59903f2-8cc7-57ed-ab24-2214dc0cb329/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/b59903f2-8cc7-57ed-ab24-2214dc0cb329/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/b59903f2-8cc7-57ed-ab24-2214dc0cb329/800.webp"
+          },
+          "width": 1600
+        },
+        {
+          "alt_text": "Vue depuis la fenêtre",
+          "height": 1600,
+          "id": "1bcbdf58-36b9-58b6-99ab-1f150af85528",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 5,
+          "size": 4188863,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "400.jpg": "https://drim-home.test/storage/m/1bcbdf58-36b9-58b6-99ab-1f150af85528/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/1bcbdf58-36b9-58b6-99ab-1f150af85528/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/1bcbdf58-36b9-58b6-99ab-1f150af85528/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/1bcbdf58-36b9-58b6-99ab-1f150af85528/800.webp"
+          },
+          "width": 1200
+        },
+        {
+          "alt_text": "Entrée",
+          "height": 1200,
+          "id": "9d8178dc-8a46-5441-8eb4-8447f536fa5a",
+          "is_primary": false,
+          "mime_type": "image/jpeg",
+          "order": 6,
+          "size": 4859411,
+          "type": "image",
+          "url": null,
+          "variants": {
+            "1600.jpg": "https://drim-home.test/storage/m/9d8178dc-8a46-5441-8eb4-8447f536fa5a/1600.jpg",
+            "1600.webp": "https://drim-home.test/storage/m/9d8178dc-8a46-5441-8eb4-8447f536fa5a/1600.webp",
+            "400.jpg": "https://drim-home.test/storage/m/9d8178dc-8a46-5441-8eb4-8447f536fa5a/400.jpg",
+            "400.webp": "https://drim-home.test/storage/m/9d8178dc-8a46-5441-8eb4-8447f536fa5a/400.webp",
+            "800.jpg": "https://drim-home.test/storage/m/9d8178dc-8a46-5441-8eb4-8447f536fa5a/800.jpg",
+            "800.webp": "https://drim-home.test/storage/m/9d8178dc-8a46-5441-8eb4-8447f536fa5a/800.webp"
+          },
+          "width": 1600
+        }
+      ],
+      "property_type": {
+        "description": "A single room within a shared building.",
+        "id": "2255a8b0-61f2-5788-b816-943bacb90e74",
+        "name": "Room"
+      },
+      "size": "61.09",
+      "title": "Chambre à Akwa",
+      "toilets": 2,
+      "updated_at": "2026-10-05T12:00:00.000000Z"
+    },
+    "status": "active",
+    "status_label": "Active",
+    "type": "rent",
+    "type_label": "Rent",
+    "updated_at": "2026-10-05T12:00:00.000000Z",
+    "user": {
+      "created_at": "2026-10-05T12:00:00.000000Z",
+      "first_name": "Jammie",
+      "id": "2819e36a-ad16-52c9-ac6c-f27cb5a447d7",
+      "last_name": "Witting",
+      "profile": {
+        "active_name": "personal",
+        "agency_name": "Bonapriso Résidences",
+        "avatar": null,
+        "bio": "Agent immobilier à Douala depuis plus de dix ans, spécialisé dans les appartements meublés.",
+        "country": {
+          "iso_code": "CM",
+          "name": "Cameroon"
+        },
+        "id": "63a8cfb9-c530-5344-9da7-eb6a9bf637fd",
+        "status": "active",
+        "tz": "Africa/Douala",
+        "username": null,
+        "years_experience": null,
+        "zone_coverage": null
+      },
+      "trust": {
+        "score": "70.70"
+      }
+    },
+    "visit_fee": "3000.00"
+  }
+}
