@@ -29,8 +29,10 @@ DrymHome connects home searchers with identity-verified agents in Douala. Rent a
 
 Held versions, each with its reason (read the lockfile, not this list, for anything else):
 
-- **Nuxt 4.4.6** (lockfile). Every API the app uses exists in 4.4.x; upgrading is a dependency change and needs approval.
-- **PrimeVue 4.5.5, exact pin.** 5.x is commercially licensed and is npm's `latest`. `test/unit/licences.test.ts` fails if any `primevue`, `@primevue/*` or `@primeuix/*` package is not MIT.
+- **Nuxt 4.6.1** (lockfile), with Vite 8. The app is written for Nuxt 4: `test/unit/framework-pin.test.ts` fails if the range leaves the 4.x line. Moving to a new minor is a dependency change: it needs approval and the full suite, browser tests included.
+- **Vue `^3.5.43` and Vue Router `^5.4.0`.** These are the minimums Nuxt 4.6 itself requires. A lower range lets npm install a second, nested copy of Vue, and two Vue instances break reactivity.
+- **PrimeVue 4.5.5, exact pin.** 5.x is commercially licensed and is npm's `latest`. `test/unit/licences.test.ts` fails if any `primevue`, `primeicons`, `@primevue/*` or `@primeuix/*` package is not MIT.
+- **PrimeIcons 7.0.0, exact pin.** 8.x is under the same commercial PrimeUI licence and requires a licence key; 7.0.0 is the last MIT release. The same test holds this pin.
 - **TypeScript `~6.0.3`.** TypeScript 7.0.2 breaks `vue-tsc` 3.3.13 (drim-home-fo#10).
 - Node 24 (what the plan was developed on; `package.json` declares no engine).
 
@@ -48,6 +50,7 @@ Run builds and tests from **Bash**, not PowerShell: PowerShell 5.1 turns stderr 
 
 - PrimeVue is used **unstyled**, imported where it is used. Behaviour comes from PrimeVue; every pixel comes from our tokens through pass-through, so the look stays ours.
 - No new dependency without approval.
+- **Never run `npm audit fix --force`.** With `--force` npm may pick any version outside the vulnerable range, a lower major included: it once rewrote `nuxt` to `^3.7.4` and the dev server stopped starting (#40). Use plain `npm audit fix` on a branch, then run the full suite.
 - French copy uses the typographic apostrophe `’`, never `'`. Code and docs are English.
 - Verify every new page at the six breakpoints the gates use (375, 640, 768, 1024, 1280, 1536).
 - The gates in `test/browser/gates.spec.ts` must stay green. **Never loosen a gate**: change the code instead.
@@ -71,6 +74,10 @@ Run builds and tests from **Bash**, not PowerShell: PowerShell 5.1 turns stderr 
 - **Playwright's readiness probe is `/`.** A server error on the home page stops the test server from starting, so no test runs at all.
 - **`fixtures/**` is `eol=lf`** (`.gitattributes`). Otherwise Windows autocrlf makes `fixtures:check` report false differences.
 - **`shared/utils/search-query.ts` keeps no value imports** (type imports only), because Node's type stripping runs it from `scripts/capture-fixtures.mjs`.
+- **`npm audit` still reports three packages, and each has a reason** (measured 2026-10-12, #40). None of them is in `.output`: they are development and build tooling.
+  - `simple-git`, through `@nuxt/devtools`: the patched 4.x has no default export, and DevTools 3.4 imports one. An `overrides` entry makes `nuxt dev` fail on start; it was tried and removed. Re-check when `@nuxt/devtools` 4 is stable.
+  - `braces` and `node-forge`: both are on their latest release, so no patched version exists yet.
+- **A `node_modules` folder in a parent directory hides a broken install.** Node resolves upwards, so a missing package is silently taken from there, and the error then names a path outside the project. If a stack trace does, look for one.
 
 ## References
 
