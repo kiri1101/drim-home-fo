@@ -27,6 +27,15 @@ const showMap = async (page: Page): Promise<void> => {
   await expect(page.locator('.mappanel canvas')).toBeVisible()
 }
 
+/** The search pages have no inline links, so their menu button is there at every width. */
+const openMenu = async (page: Page): Promise<void> => {
+  await page.getByRole('button', { name: 'Ouvrir le menu', exact: true }).click()
+  const menu = page.getByRole('dialog', { name: 'Menu', exact: true })
+  await expect(menu).toBeVisible()
+  // It slides in: judge it once Vue has removed the enter-transition classes, not mid-slide.
+  await expect(menu).not.toHaveClass(/p-drawer-enter/)
+}
+
 const SCREENS: Record<string, Screen> = {
   home: { path: '/' },
   rent: { path: '/recherche?type=rent' },
@@ -36,6 +45,7 @@ const SCREENS: Record<string, Screen> = {
   'listing-sale': { path: `/annonce/${firstSaleListing.id}` },
   filters: { path: '/recherche?type=rent', act: openFilters },
   'rent-map': { path: '/recherche?type=rent', act: showMap, only: width => width < WIDTHS.xl },
+  'menu': { path: '/recherche?type=rent', act: openMenu },
   'outside-demo': { path: `/annonce/${uncapturedPinId}` },
   'not-found': { path: '/nimporte-quoi' },
 }
@@ -104,7 +114,7 @@ for (const [name, screen] of Object.entries(SCREENS)) {
       if (REVIEW) {
         await page.waitForLoadState('networkidle')
         await page.waitForTimeout(2000)
-        await page.screenshot({ path: `review-screens/${name}-${breakpoint}.png`, fullPage: name !== 'filters' })
+        await page.screenshot({ path: `review-screens/${name}-${breakpoint}.png`, fullPage: !['filters', 'menu'].includes(name) })
       }
       expect(violations, 'CSP violations').toEqual([])
     })

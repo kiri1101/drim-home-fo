@@ -3,7 +3,8 @@
  * Home: identity, the three destinations and the account actions on one row.
  * Search and listing pages: identity and account on top, the place being
  * searched on its own full-width row underneath (the default slot) — there the
- * search field is the page's subject, not a nav item.
+ * search field is the page's subject, not a nav item. Wherever the links are
+ * not shown, the menu button beside the wordmark (NavMenu) opens them.
  */
 defineProps<{ variant: "home" | "search" }>();
 </script>
@@ -11,7 +12,12 @@ defineProps<{ variant: "home" | "search" }>();
 <template>
   <header :class="['topnav', { 'topnav--stack': variant === 'search' }]">
     <div class="flex justify-between w-full">
-      <NuxtLink to="/" class="wordmark">DrymHome</NuxtLink>
+      <div class="topnav__brand">
+        <span :class="['topnav__menu', { 'topnav__menu--always': variant === 'search' }]">
+          <NavMenu />
+        </span>
+        <NuxtLink to="/" class="wordmark">DrymHome</NuxtLink>
+      </div>
 
       <nav class="topnav__row gap-6">
         <div
@@ -57,6 +63,18 @@ defineProps<{ variant: "home" | "search" }>();
   flex-wrap: wrap;
   align-items: center;
 }
+.topnav__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+/* The menu button stands in for the links wherever they are not shown: below md on the home page, at every width on the search pages, which have none. */
+.topnav__menu {
+  display: none;
+}
+.topnav__menu--always {
+  display: inline-flex;
+}
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -80,6 +98,9 @@ defineProps<{ variant: "home" | "search" }>();
 @media (max-width: 767.98px) {
   .nav-links {
     display: none;
+  }
+  .topnav__menu {
+    display: inline-flex;
   }
 }
 @media (max-width: 639.98px) {

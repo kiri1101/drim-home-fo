@@ -9,7 +9,8 @@ test.describe('home, rendered on the server', () => {
     await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible()
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Trouvez un logement sans mauvaise surprise')
     await expect(page.locator('.tile')).toHaveCount(8)
-    await expect(page.locator('.tile .score').first()).toHaveText(/^Confiance \d+$/)
+    // The template puts the text on its own line, so the span carries edge whitespace.
+    await expect(page.locator('.tile .score').first()).toHaveText(/^\s*Confiance \d+\s*$/)
   })
 
   // Every field needs JavaScript, so the button alone is pressed: it opens the default search, rentals across Douala.

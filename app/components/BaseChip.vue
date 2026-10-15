@@ -78,11 +78,6 @@ const classes = computed(() => ["chip", { "chip--on": props.active }]);
     content-visibility,
     overlay,
     pointer-events;
-  transition-timing-function: var(
-    linear,
-    var(--default-transition-timing-function)
-  );
-  transition-duration: var(200ms, var(--default-transition-duration));
   &:hover {
     background: var(--color-action);
     color: var(--color-surface);
