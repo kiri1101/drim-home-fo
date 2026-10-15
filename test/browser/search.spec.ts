@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { amenityId, EMPTY_SEARCH, expect, firstRentListingOnPage2, hydrated, locationId, pinOnlyId, pushRoute, searchPath, test, typeId, watchMapLibreDownloads } from './support'
+import { amenityId, choose, EMPTY_SEARCH, expect, firstRentListingOnPage2, hydrated, locationId, pinOnlyId, pushRoute, searchPath, test, typeId, watchMapLibreDownloads } from './support'
 
 const heading = (page: Page) => page.getByRole('heading', { level: 2 }).first()
 const isSaleList = (url: URL) => url.pathname === '/api/listings' && url.searchParams.get('type') === 'sale'
@@ -43,9 +43,17 @@ test('switching market keeps the place, type, bedrooms and amenities, and drops 
 test('choosing a neighbourhood in the location select searches it', async ({ page }) => {
   await page.goto('/recherche?type=rent')
   await hydrated(page)
-  await page.getByRole('combobox', { name: 'Quartier', exact: true }).selectOption({ label: 'Makepe' })
+  await choose(page, 'Quartier', 'Makepe')
   await expect(page).toHaveURL(new RegExp(`location_id=${locationId('Makepe')}`))
   await expect(heading(page)).toHaveText(/^196\slogements$/)
+})
+
+// Nothing in the top nav stretches the field, so here it shows the height it has on its own.
+test('in the top nav, the location field is as tall as the button beside the wordmark', async ({ page }) => {
+  await page.goto('/recherche?type=rent')
+  const field = await page.locator('.topnav .input').boundingBox()
+  const button = await page.getByRole('link', { name: 'Se connecter' }).boundingBox()
+  expect(field!.height, 'height of the location field, in px').toBeGreaterThanOrEqual(button!.height)
 })
 
 test('a market switch keeps the old results until the new ones arrive', async ({ page }) => {
