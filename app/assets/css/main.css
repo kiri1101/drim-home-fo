@@ -263,19 +263,19 @@
     border: 0;
   }
 
-  @media (min-width: 768px) and (max-width: 1024px) {
+  @media (max-width: 1023.98px) {
     .masonry {
       column-count: 4;
     }
   }
 
-  @media (min-width: 640px) and (max-width: 768px) {
+  @media (max-width: 767.98px) {
     .masonry {
       column-count: 3;
     }
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 639.98px) {
     .masonry {
       column-count: 2;
       column-gap: var(--space-2);
