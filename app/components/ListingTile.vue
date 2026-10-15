@@ -160,10 +160,5 @@ function leave(): void {
   .tile-wrap {
     margin-bottom: var(--space-2);
   }
-
-  .tile__save {
-    width: 36px;
-    height: 36px;
-  }
 }
 </style>

@@ -92,7 +92,9 @@ defineProps<{ variant: "home" | "search" }>();
 .nav-links a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
+  min-width: 44px;
   text-decoration: none;
 }
 @media (max-width: 767.98px) {

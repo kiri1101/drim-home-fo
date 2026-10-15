@@ -17,7 +17,10 @@ DrymHome connects home searchers with identity-verified agents in Douala. Rent a
 - Tokens live in `app/assets/css/main.css`, a verbatim copy of `design/mockups/hifi-review.html` (held by `test/unit/tokens.test.ts`), so the approved look cannot drift.
 - Warm shell; terracotta for the one primary action; **teal is reserved for trust** (`TrustScore`, `TrustBadge`) so it keeps its meaning; structure by hairlines, with one shadow for overlays only.
 - Montserrat (UI) and Fraunces (display), self-hosted from `public/fonts/`: no webfont CDN at runtime.
-- Targets are at least 44 px. Pages respond to the viewport with `@media (max-width: N.98px)` queries, not range syntax (iOS 16.4+ is too new for the launch market).
+- **Touch targets are at least 44 px below lg (1024 px), where the screen is most likely touch. From lg up the compact sizes stay, because a mouse is precise** (fo#44).
+  - Controls take their height from `--tap-control` (35 px from lg up) and `--tap-chip` (25 px from lg up), set once in `main.css`, never from a fixed number.
+  - The gates check 375 and 768 px; `targets.spec.ts` pins the switch on each side of 1024 px.
+- Pages respond to the viewport with `@media (max-width: N.98px)` queries, not range syntax (iOS 16.4+ is too new for the launch market).
 
 ## Architecture
 

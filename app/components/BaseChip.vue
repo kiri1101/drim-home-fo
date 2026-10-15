@@ -40,7 +40,7 @@ const classes = computed(() => ["chip", { "chip--on": props.active }]);
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: 25px;
+  min-height: var(--tap-chip);
   min-width: 44px;
   justify-content: center;
   padding: 0 var(--space-3);

@@ -38,7 +38,7 @@ const classes = computed(() => [
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 35px;
+  min-height: var(--tap-control);
   padding: 0 var(--space-4);
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-input);

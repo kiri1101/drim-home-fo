@@ -49,7 +49,7 @@ const PT = { pcToggleButton: { root: { class: "segmented__option" } } };
   flex: 1 1 0;
   align-items: center;
   justify-content: center;
-  min-height: 35px;
+  min-height: var(--tap-control);
   padding: 0 var(--space-4);
   border-radius: 0;
   font-size: var(--text-sm);

@@ -72,6 +72,8 @@ test('an agent without a trust score shows no score', async ({ page }) => {
 })
 
 test('the photo viewer opens with every photo, takes focus, and gives it back on Escape', async ({ page }) => {
+  // Its close button is a touch target, so the viewer is judged at phone width (fo#44).
+  await page.setViewportSize({ width: 375, height: 800 })
   const listing = detailOf(firstRentListing.id)
   const photos = listing.property.media.filter(media => media.type === 'image').length
   expect(photos).toBeGreaterThan(3)

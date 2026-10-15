@@ -145,22 +145,25 @@ for (const [name, screen] of Object.entries(SCREENS)) {
     })
   }
 
-  test(`${name}: every touch target is at least 44 px on a phone`, async ({ page }) => {
-    await open(page, screen, WIDTHS['lt-sm'])
-    /**
-     * Map pins (.pin) and links inside running text (p a) are exempt: they are not tap-sized by design.
-     * A visually hidden radio is tapped through its label, so the label is what is measured.
-     */
-    const small = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('a, button, select, input, [role="button"]')]
-      .filter(element => !element.matches('.pin, p a, input[type="hidden"]'))
-      .filter((element) => {
-        const box = element.getBoundingClientRect()
-        const style = getComputedStyle(element)
-        return box.width > 0 && box.height > 0 && style.visibility !== 'hidden'
-      })
-      .map(element => ({ element, box: ((element.matches('.visually-hidden') ? (element as HTMLInputElement).labels?.[0] : undefined) ?? element).getBoundingClientRect() }))
-      .filter(({ box }) => box.width < 43.99 || box.height < 43.99)
-      .map(({ element, box }) => `${element.tagName.toLowerCase()}.${element.className} "${(element.textContent ?? '').trim().slice(0, 30)}" ${Math.round(box.width)}x${Math.round(box.height)}`))
-    expect(small, 'targets under 44 x 44').toEqual([])
-  })
+  // Below lg every control is a touch target (fo#44): a phone and a tablet.
+  for (const width of [WIDTHS['lt-sm'], WIDTHS.md].filter(width => screen.only?.(width) ?? true)) {
+    test(`${name}: every touch target is at least 44 px at ${width}px`, async ({ page }) => {
+      await open(page, screen, width)
+      /**
+       * Map pins (.pin) and links inside running text (p a) are exempt: they are not tap-sized by design.
+       * A visually hidden radio is tapped through its label, so the label is what is measured.
+       */
+      const small = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('a, button, select, input, [role="button"]')]
+        .filter(element => !element.matches('.pin, p a, input[type="hidden"]'))
+        .filter((element) => {
+          const box = element.getBoundingClientRect()
+          const style = getComputedStyle(element)
+          return box.width > 0 && box.height > 0 && style.visibility !== 'hidden'
+        })
+        .map(element => ({ element, box: ((element.matches('.visually-hidden') ? (element as HTMLInputElement).labels?.[0] : undefined) ?? element).getBoundingClientRect() }))
+        .filter(({ box }) => box.width < 43.99 || box.height < 43.99)
+        .map(({ element, box }) => `${element.tagName.toLowerCase()}.${element.className} "${(element.textContent ?? '').trim().slice(0, 30)}" ${Math.round(box.width)}x${Math.round(box.height)}`))
+      expect(small, 'targets under 44 x 44').toEqual([])
+    })
+  }
 }
