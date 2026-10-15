@@ -1,31 +1,69 @@
 <script setup lang="ts">
+import SelectButton from "primevue/selectbutton";
+
 /**
- * Renting and buying are peers, so both stay visible (Phase A). Built on
- * native radios: arrow keys move between options and a GET form submits the
- * value with no JavaScript.
+ * Renting and buying are peers, so both stay visible (Phase A). PrimeVue's
+ * SelectButton, unstyled: a labelled group of toggle buttons, one of them
+ * always pressed. It needs JavaScript, so it takes no part in a plain GET
+ * form.
  */
-const model = defineModel<string>({ required: true })
+const model = defineModel<string>({ required: true });
 
 defineProps<{
-  name: string
-  legend: string
-  options: Array<{ value: string, label: string }>
-}>()
+  legend: string;
+  options: Array<{ value: string; label: string }>;
+}>();
+
+const PT = { pcToggleButton: { root: { class: "segmented__option" } } };
 </script>
 
 <template>
-  <fieldset class="segmented">
-    <legend class="visually-hidden">{{ legend }}</legend>
-    <label v-for="option in options" :key="option.value" :class="{ 'is-on': model === option.value }">
-      <input v-model="model" type="radio" :name="name" :value="option.value" class="visually-hidden">
-      {{ option.label }}
-    </label>
-  </fieldset>
+  <SelectButton
+    v-model="model"
+    :options="options"
+    optionLabel="label"
+    optionValue="value"
+    :allowEmpty="false"
+    :aria-label="legend"
+    class="segmented"
+    :pt="PT"
+  />
 </template>
 
 <style scoped>
-.segmented{display:inline-flex;flex:none;margin:0;padding:0;min-inline-size:0;border:1px solid var(--color-border-control);border-radius:var(--radius-input);overflow:hidden;background:var(--color-surface)}
-.segmented label{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--space-4);font-size:var(--text-sm);color:var(--color-muted);white-space:nowrap;cursor:pointer}
-.segmented label.is-on{background:var(--color-ink);color:var(--color-surface);font-weight:600}
-.segmented label:has(input:focus-visible){outline:2px solid var(--color-action);outline-offset:-2px}
+.segmented {
+  display: inline-flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-input);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+/* PrimeVue renders the buttons, so they carry no scope attribute of ours: :deep reaches them. */
+.segmented :deep(.segmented__option) {
+  display: inline-flex;
+  /* Equal shares when a parent stretches the control (the home search bar on a phone). */
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-control);
+  padding: 0 var(--space-4);
+  border-radius: 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.segmented :deep(.segmented__option[aria-pressed="true"]) {
+  background: var(--color-ink);
+  color: var(--color-surface);
+  font-weight: 600;
+}
+.segmented :deep(.segmented__option:focus-visible) {
+  outline: 2px solid var(--color-action);
+  outline-offset: -2px;
+}
 </style>

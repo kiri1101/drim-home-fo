@@ -17,7 +17,10 @@ DrymHome connects home searchers with identity-verified agents in Douala. Rent a
 - Tokens live in `app/assets/css/main.css`, a verbatim copy of `design/mockups/hifi-review.html` (held by `test/unit/tokens.test.ts`), so the approved look cannot drift.
 - Warm shell; terracotta for the one primary action; **teal is reserved for trust** (`TrustScore`, `TrustBadge`) so it keeps its meaning; structure by hairlines, with one shadow for overlays only.
 - Montserrat (UI) and Fraunces (display), self-hosted from `public/fonts/`: no webfont CDN at runtime.
-- Targets are at least 44 px. Pages respond to the viewport with `@media (max-width: N.98px)` queries, not range syntax (iOS 16.4+ is too new for the launch market).
+- **Touch targets are at least 44 px below lg (1024 px), where the screen is most likely touch. From lg up the compact sizes stay, because a mouse is precise** (fo#44).
+  - Controls take their height from `--tap-control` (35 px from lg up) and `--tap-chip` (25 px from lg up), set once in `main.css`, never from a fixed number.
+  - The gates check 375 and 768 px; `targets.spec.ts` pins the switch on each side of 1024 px.
+- Pages respond to the viewport with `@media (max-width: N.98px)` queries, not range syntax (iOS 16.4+ is too new for the launch market).
 
 ## Architecture
 
@@ -48,7 +51,8 @@ Run builds and tests from **Bash**, not PowerShell: PowerShell 5.1 turns stderr 
 
 ## Rules
 
-- PrimeVue is used **unstyled**, imported where it is used. Behaviour comes from PrimeVue; every pixel comes from our tokens through pass-through, so the look stays ours.
+- **Build on PrimeVue components; do not hand-make them.** For anything interactive, such as a select, toggle, dialog, drawer, menu, popover or tabs, use the PrimeVue 4.5.5 component, so its events, states, ARIA attributes, keyboard handling and focus management come wired. It is used **unstyled** and imported where it is used. Behaviour comes from PrimeVue; every pixel comes from our tokens, through `pt` classes and CSS, so the look stays ours. Never load a PrimeVue theme. Examples: `Input/InputSelect.vue` (`Select`), `SegmentedControl.vue` (`SelectButton`), `NavMenu.vue` (`Drawer` and `Button`).
+- **Icons come from PrimeIcons** (`<i class="pi pi-…" aria-hidden="true">`). Use an inline SVG only when PrimeIcons has no suitable icon. An icon-only control carries an `aria-label`, because the icon itself is hidden from screen readers.
 - No new dependency without approval.
 - **Never run `npm audit fix --force`.** With `--force` npm may pick any version outside the vulnerable range, a lower major included: it once rewrote `nuxt` to `^3.7.4` and the dev server stopped starting (#40). Use plain `npm audit fix` on a branch, then run the full suite.
 - French copy uses the typographic apostrophe `’`, never `'`. Code and docs are English.
@@ -64,6 +68,11 @@ Run builds and tests from **Bash**, not PowerShell: PowerShell 5.1 turns stderr 
 - **MapLibre's worker.** MapLibre 6 finds its worker with a `new URL()` the bundler cannot see, so `MapPanel.vue` imports it with `?url` and calls `setWorkerUrl()`. A missing worker does not stop `load` or the pins, and every map starts one whatever the style, so the worker is guarded by the "served as JavaScript" and "starts and runs" tests in `test/browser/search.spec.ts`, and by the "worker runs" check under the enforced policy in `test/browser/security.spec.ts` (#26).
 - **Browser tests never reach the real tile server.** Every spec imports `test` and `expect` from `test/browser/support.ts`, whose `page` fixture answers the style with a local stub, refuses every other request to the map origin (so no test can reach the real server), and fails a test that made such a request while it ran. It does not wait for the page to settle. A test needing another answer adds its own `page.route`. `test/browser/isolation.spec.ts` proves both halves, and `test/unit/browser-fixture.test.ts` fails if a spec imports a value from `@playwright/test` and so bypasses the fixture. The one exception is `REVIEW_SCREENS=1`, for the look review.
 - **PrimeVue `Dialog` is used headless** (`FilterSheet`, `PhotoDialog`). It teleports to `<body>`, so tests query the page. It gives no initial focus, so components focus inside `onShow` after `nextTick`. It records the opener just after `show` and restores focus on hide, so focusing synchronously would overwrite the opener.
+- **PrimeVue `Drawer` behaves differently from `Dialog`** (`NavMenu`).
+  - It focuses its own close button when it opens.
+  - It does **not** give focus back to the button that opened it, so `NavMenu` does that on `after-hide`.
+  - Its close button's label defaults to PrimeVue's English locale ("Close"), so `close-button-props` passes the French one.
+  - In unstyled mode it still runs its `p-drawer` transition, so the slide-in is styled through those class names.
 - **The search page renders results from `result.query`**, the query the data answers; controls render from the route. On a client change Nuxt seeds a new `useAsyncData` key with the previous data, so the URL's query would describe results it did not produce.
 - **`nuxt-security` decisions** are explicit in `nuxt.config.ts`, each with its reason:
   - `corsHandler`, `xssValidator`, `removeLoggers` and `rateLimiter` are off.

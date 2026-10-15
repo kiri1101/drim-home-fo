@@ -27,7 +27,7 @@ const count = computed(() => activeFilterCount(props.query))
 <template>
   <div class="filterbar">
     <div class="wrap filters">
-      <SegmentedControl :model-value="query.type" name="type" legend="Type d’annonce" :options="MARKETS" @update:model-value="emit('type', $event as MarketType)" />
+      <SegmentedControl :model-value="query.type" legend="Type d’annonce" :options="MARKETS" @update:model-value="emit('type', $event as MarketType)" />
       <BaseChip :active="query.property_type_id !== undefined" aria-haspopup="dialog" @click="emit('open', 'property_type')">{{ typeChip }}</BaseChip>
       <BaseChip :active="query.min_price !== undefined || query.max_price !== undefined" aria-haspopup="dialog" @click="emit('open', 'price')">{{ priceChipLabel(query) }}</BaseChip>
       <BaseChip :active="query.min_bedrooms !== undefined || query.max_bedrooms !== undefined" aria-haspopup="dialog" @click="emit('open', 'bedrooms')">{{ bedroomsChip }}</BaseChip>

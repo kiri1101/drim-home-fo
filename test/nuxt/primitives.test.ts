@@ -35,18 +35,24 @@ describe('BaseChip', () => {
 describe('SegmentedControl', () => {
   const options = [{ value: 'rent', label: 'Louer' }, { value: 'sale', label: 'Acheter' }]
 
-  it('is a radio group, so the keyboard and a plain form submit both work', async () => {
-    const control = await mountSuspended(SegmentedControl, { props: { modelValue: 'rent', name: 'type', legend: 'Type d’annonce', options } })
-    const radios = control.findAll('input[type="radio"]')
-    expect(radios).toHaveLength(2)
-    expect(radios.map(r => r.attributes('name'))).toEqual(['type', 'type'])
-    expect((radios[0]!.element as HTMLInputElement).checked).toBe(true)
-    expect(control.find('label.is-on').text()).toBe('Louer')
+  it('is a labelled group of toggle buttons, with the chosen one pressed', async () => {
+    const control = await mountSuspended(SegmentedControl, { props: { modelValue: 'rent', legend: 'Type d’annonce', options } })
+    expect(control.attributes('role')).toBe('group')
+    expect(control.attributes('aria-label')).toBe('Type d’annonce')
+    const buttons = control.findAll('button')
+    expect(buttons.map(b => b.text())).toEqual(['Louer', 'Acheter'])
+    expect(buttons.map(b => b.attributes('aria-pressed'))).toEqual(['true', 'false'])
   })
 
   it('emits the chosen value', async () => {
-    const control = await mountSuspended(SegmentedControl, { props: { modelValue: 'rent', name: 'type', legend: 'Type d’annonce', options } })
-    await control.findAll('input[type="radio"]')[1]!.setValue(true)
+    const control = await mountSuspended(SegmentedControl, { props: { modelValue: 'rent', legend: 'Type d’annonce', options } })
+    await control.findAll('button')[1]!.trigger('click')
     expect(control.emitted('update:modelValue')?.at(-1)).toEqual(['sale'])
+  })
+
+  it('cannot be emptied: pressing the chosen option changes nothing', async () => {
+    const control = await mountSuspended(SegmentedControl, { props: { modelValue: 'rent', legend: 'Type d’annonce', options } })
+    await control.findAll('button')[0]!.trigger('click')
+    expect(control.emitted('update:modelValue')).toBeUndefined()
   })
 })

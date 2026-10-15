@@ -27,6 +27,12 @@ export async function hydrated(page: Page): Promise<void> {
   await page.waitForFunction(() => (window as unknown as { useNuxtApp?: () => { isHydrating?: boolean } }).useNuxtApp?.().isHydrating === false)
 }
 
+/** Picks an option in one of the app's selects, which are listboxes (PrimeVue's Select), not native selects. */
+export async function choose(page: Page, field: string, option: string | RegExp): Promise<void> {
+  await page.getByRole('combobox', { name: field, exact: true }).click()
+  await page.getByRole('option', { name: option, exact: true }).click()
+}
+
 export function locationId(name: string): string {
   const hood = neighbourhoods(tree).find(node => node.name === name)
   if (!hood) {
