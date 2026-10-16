@@ -11,7 +11,7 @@ describe('upstreamFailure', () => {
   })
 
   it('ignores a wait that is not a positive whole number', () => {
-    for (const retryAfter of ['0', '-3', '1.5', 'soon', '']) {
+    for (const retryAfter of ['0', '-3', '1.5', 'soon', '', '1e2', '0x11', '+5', ' 17 ']) {
       expect(upstreamFailure(failed(429, { retry_after: retryAfter }))?.retryAfter, retryAfter).toBeNull()
     }
   })
