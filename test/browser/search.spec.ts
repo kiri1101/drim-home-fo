@@ -287,3 +287,11 @@ test('a combination the fixtures never held now answers, with the empty state wh
   expect(response?.status()).toBe(200)
   await expect(page.getByRole('heading', { name: 'Aucun logement ne correspond' })).toBeVisible()
 })
+
+test('the empty state's looser searches keep the chosen sort', async ({ page }) => {
+  await page.goto(searchPath({ ...EMPTY_SEARCH, sort_by: 'price', sort_direction: 'asc' }))
+  const looser = page.getByRole('link', { name: /^Jusqu’à 90s000 FCFA/ })
+  await expect(looser).toHaveAttribute('href', /sort_by=price/)
+  await expect(looser).toHaveAttribute('href', /sort_direction=asc/)
+  await expect(looser).not.toHaveAttribute('href', /per_page=/)
+})

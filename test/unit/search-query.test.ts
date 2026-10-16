@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { LocationNode } from '../../shared/types/api'
 import {
-  activeFilterCount, compactQuery, countQuery, findLocation, fixtureKeys, nearestSiblings, parseSearchQuery, relaxationsOf,
+  activeFilterCount, compactQuery, countQuery, findLocation, fixtureKeys, nearestSiblings, looserSearch, parseSearchQuery, relaxationsOf,
   toApiQuery, toFetchQuery, toMapQuery, toRouteQuery, topNeighbourhoods, widenPrice,
 } from '../../shared/utils/search-query'
 
@@ -124,6 +124,29 @@ describe('counts and relaxations', () => {
       ['furnished', `location_id=${A}&max_bedrooms=2&max_price=60000&min_bedrooms=2&per_page=1&type=rent`],
       ['price', `is_furnished=1&location_id=${A}&max_bedrooms=2&max_price=90000&min_bedrooms=2&per_page=1&type=rent`],
     ])
+  })
+
+  it('relaxes all the amenities as one, so the empty state counts at most five relaxations (#28 item 2)', () => {
+    const asked = parseSearchQuery({
+      type: 'rent', location_id: A, property_type_id: B, min_bedrooms: '2', max_bedrooms: '2', is_furnished: '1', max_price: '60000',
+      amenity_ids: [C, '2b1e0f0e-5d9d-4b6a-9b8a-0c7d0a1b2c3d', '6f4c8a2e-1b3d-4e5f-8a9b-0c1d2e3f4a5b', '9a8b7c6d-5e4f-4a3b-9c2d-1e0f2a3b4c5d'],
+    })
+    const relaxations = relaxationsOf(asked)
+    expect(relaxations.map(relaxation => relaxation.kind)).toEqual(['property_type', 'bedrooms', 'furnished', 'price', 'amenity'])
+    expect(relaxations.at(-1)!.query.amenity_ids).toBeUndefined()
+    expect(relaxations.at(-1)!.amenityId).toBeUndefined()
+  })
+
+  it('names the amenity when only one was asked for', () => {
+    const relaxation = relaxationsOf(parseSearchQuery({ type: 'rent', amenity_ids: [C] })).at(-1)!
+    expect(relaxation.kind).toBe('amenity')
+    expect(relaxation.amenityId).toBe(C)
+  })
+
+  it('links a looser search with the sort the visitor chose, as a page URL (#28 item 4)', () => {
+    const asked = parseSearchQuery({ type: 'rent', max_price: '60000', sort_by: 'price', sort_direction: 'asc' })
+    const looser = looserSearch(relaxationsOf(asked)[0]!, asked)
+    expect(looser).toEqual({ type: 'rent', max_price: 90000, sort_by: 'price', sort_direction: 'asc' })
   })
 
   it('widens a price by half, to two significant figures', () => {

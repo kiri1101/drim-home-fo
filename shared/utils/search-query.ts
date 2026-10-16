@@ -282,10 +282,23 @@ export function relaxationsOf(query: SearchQuery): Relaxation[] {
   } else if (query.min_price !== undefined) {
     out.push({ kind: 'price', query: compactQuery({ ...base, min_price: undefined }) })
   }
-  for (const id of query.amenity_ids ?? []) {
-    out.push({ kind: 'amenity', amenityId: id, query: compactQuery({ ...base, amenity_ids: query.amenity_ids?.filter(other => other !== id) }) })
+  // All the amenities as one relaxation, never one per amenity: the empty
+  // state counts each relaxation, and a hand-written URL can carry any number
+  // of amenities (#28 item 2). That caps the counts at five relaxations plus
+  // three neighbourhoods.
+  const amenities = query.amenity_ids ?? []
+  if (amenities.length > 0) {
+    out.push({ kind: 'amenity', amenityId: amenities.length === 1 ? amenities[0] : undefined, query: compactQuery({ ...base, amenity_ids: undefined }) })
   }
   return out
+}
+
+/**
+ * Where a looser-search link goes: the relaxed search as a page URL, with the
+ * visitor's sort kept and the counting page size dropped (#28 item 4).
+ */
+export function looserSearch(relaxation: Relaxation, asked: SearchQuery): SearchQuery {
+  return compactQuery({ ...relaxation.query, per_page: undefined, sort_by: asked.sort_by, sort_direction: asked.sort_direction })
 }
 
 export function findLocation(tree: LocationNode[], id: string, parent: LocationNode | null = null): { node: LocationNode, parent: LocationNode | null } | null {

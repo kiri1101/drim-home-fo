@@ -58,7 +58,7 @@ async function alternativesTo(
         async (relaxation): Promise<Suggestion> => ({
           label: relaxationLabel(relaxation, asked, reference.names.value),
           count: await countOf(relaxation.query),
-          to: { query: toRouteQuery(relaxation.query) },
+          to: { query: toRouteQuery(looserSearch(relaxation, asked)) },
         }),
       ),
     ),

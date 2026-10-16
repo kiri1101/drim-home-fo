@@ -47,6 +47,11 @@ describe('the empty state', () => {
       .toBe('Vous cherchez : meublé. Aucune annonce ne correspond à ce critère aujourd’hui.')
   })
 
+  it('names several relaxed amenities as one choice', () => {
+    const asked: SearchQuery = { type: 'rent', amenity_ids: ['a', 'b'] }
+    expect(relaxationLabel(relaxationsOf(asked).at(-1)!, asked, names)).toBe('Sans les équipements choisis')
+  })
+
   it('names each relaxation', () => {
     expect(relaxationsOf(empty).map(r => relaxationLabel(r, empty, names)))
       // Guillemets carry no-break spaces so they never wrap away from their words.
