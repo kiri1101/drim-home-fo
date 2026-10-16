@@ -549,9 +549,9 @@ Add these two methods directly after `configureRateLimiting()`:
      * The ceiling still stops a client that drops cookies, which would
      * otherwise get a fresh device id, and a fresh budget, on every request.
      *
-     * The ceiling comes first on purpose. ThrottleRequests stamps each limit's
-     * X-RateLimit-* headers in turn, so the last limit's headers win, and
-     * they should describe the visitor's own budget.
+     * ThrottleRequests reports the X-RateLimit-* headers of whichever limit
+     * has the fewest attempts left (corrected during execution: order does not
+     * matter), so a visitor sees the budget that will stop them first.
      *
      * @return list<Limit>
      */
@@ -643,7 +643,7 @@ Expected: all pass. `applies the 60/min baseline limiter to authenticated reques
 | Replace `Str::lower($device)` with `$device` | `counts one device whatever the case of its id` |
 | Remove the `$user !== null` branch | `limits a signed-in user per account, not per address` |
 | Remove `->middleware('throttle:public')` | every case of `throttles every public read with the public limiter` |
-| Swap the two limits in `visitorLimits()` | `applies the 60/min baseline limiter…` in `RateLimitTest` (header becomes 1000) |
+| Remove the visitor limit from `visitorLimits()` (corrected during execution: header order does not matter, Laravel keeps the limit with the fewest attempts left) | `applies the 60/min baseline limiter…` in `RateLimitTest` (header becomes 1000) |
 
 - [ ] **Step 8: Commit**
 
@@ -1935,7 +1935,7 @@ The client app moves from captured fixtures to this API, through its Nuxt server
   - A LAN or a carrier-grade NAT puts many people behind one IP. Guests are therefore limited per device, using the `X-Device-Id` the Nuxt server sends, believed only from a trusted proxy and only as a UUID.
   - Every request also counts against a 1,000/min per-IP ceiling, which stops clients that drop cookies.
   - A new `public` limiter (120/min) covers every public read; `api` stays at 60/min.
-  - The ceiling is listed first so the response headers describe the visitor's own budget.
+  - The `X-RateLimit-*` headers describe whichever budget is closer to running out: Laravel keeps the headers of the limit with the fewest attempts left.
 - **Redis** is the cache and rate-limiter store, through phpredis. Tests use Redis databases 14 and 15.
 - **The catalogue cache.**
   - The feed (first five pages), the map, single listings and the tree are cached for 60 s; property types and amenities for an hour.
