@@ -109,6 +109,47 @@ const {
   },
 );
 
+const failure = computed(() => upstreamFailure(error.value));
+
+/*
+ * Rendered on the server, a failed search answers with its own status so a
+ * crawler never indexes an error as a page (#28 item 1): 429 with how long to
+ * wait when the visitor is throttled, otherwise 503 with Retry-After: 30.
+ */
+if (import.meta.server && failure.value !== null) {
+  const throttled = failure.value.status === 429;
+  setResponseStatus(useRequestEvent()!, throttled ? 429 : 503);
+  useResponseHeader("Retry-After").value = String(
+    throttled ? (failure.value.retryAfter ?? 60) : 30,
+  );
+}
+
+/**
+ * The last page, when the answer is for a page past it: an old link to page 9
+ * of a search that has since shrunk to 6. A blank grid helps nobody (#28 item 3).
+ */
+function lastPageIfPastTheEnd(answer: SearchResult | null | undefined): number | null {
+  if (!answer) {
+    return null;
+  }
+  const { total, last_page } = answer.page.meta;
+  return total > 0 && (answer.query.page ?? 1) > last_page ? last_page : null;
+}
+
+const redirectTo = lastPageIfPastTheEnd(result.value);
+if (redirectTo !== null) {
+  await navigateTo(
+    { query: toRouteQuery({ ...result.value!.query, page: redirectTo }) },
+    { redirectCode: 302, replace: true },
+  );
+}
+watch(result, (answer) => {
+  const last = lastPageIfPastTheEnd(answer);
+  if (last !== null) {
+    void navigateTo({ query: toRouteQuery({ ...answer!.query, page: last }) }, { replace: true });
+  }
+});
+
 const notCaptured = computed(() => isNotCaptured(error.value));
 const isEmpty = computed(() => result.value?.page.meta.total === 0);
 const heading = computed(() =>
@@ -273,7 +314,10 @@ const alertTo = computed(
       >
         <FixtureNotice v-if="notCaptured" />
         <div v-else-if="error" class="search-failure" role="alert">
-          <p>Les annonces n’ont pas pu être chargées.</p>
+          <p v-if="failure?.status === 429">
+            Trop de recherches en peu de temps. Réessayez dans {{ failure.retryAfter ?? 60 }} secondes.
+          </p>
+          <p v-else>Les annonces n’ont pas pu être chargées.</p>
           <BaseButton @click="() => refresh()">Réessayer</BaseButton>
         </div>
         <template v-else>

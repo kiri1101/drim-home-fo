@@ -155,4 +155,37 @@ describe('server routes, on the live Laravel', async () => {
     expect(response.headers.get('retry-after')).toBe('17')
     expect((await response.json()).data).toEqual({ message: 'Too Many Attempts.', retry_after: '17' })
   })
+
+  it('answers a failed search page 503 with Retry-After: 30, so crawlers never index it (#28 item 1)', async () => {
+    upstream.fail('/api/v1/listings', 'error-500')
+    const response = await fetch('/recherche?type=rent')
+    expect(response.status).toBe(503)
+    expect(response.headers.get('retry-after')).toBe('30')
+    expect(await response.text()).toContain('Les annonces n’ont pas pu être chargées.')
+  })
+
+  it('answers a throttled search page 429 with Laravel\'s Retry-After, and says when to retry', async () => {
+    upstream.fail('/api/v1/listings', 'throttled')
+    const response = await fetch('/recherche?type=rent')
+    expect(response.status).toBe(429)
+    expect(response.headers.get('retry-after')).toBe('17')
+    expect(await response.text()).toContain('Réessayez dans 17 secondes.')
+  })
+
+  it('waits 60 seconds when a rate limit names no Retry-After', async () => {
+    upstream.fail('/api/v1/listings', 'throttled-bare')
+    const response = await fetch('/recherche?type=rent')
+    expect(response.status).toBe(429)
+    expect(response.headers.get('retry-after')).toBe('60')
+  })
+
+  it('sends a page past the last one to the last page (#28 item 3)', async () => {
+    const last = (await direct<ListingPage>('/listings?per_page=24&type=rent')).meta.last_page
+    const response = await fetch('/recherche?type=rent&page=9999', { redirect: 'manual' })
+    const location = new URL(response.headers.get('location') ?? '', 'http://localhost')
+    expect(response.status).toBe(302)
+    expect(location.pathname).toBe('/recherche')
+    expect(location.searchParams.get('page')).toBe(String(last))
+    expect(location.searchParams.get('type')).toBe('rent')
+  })
 })
