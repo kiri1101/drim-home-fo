@@ -754,7 +754,7 @@ In `.github/workflows/tests.yml`, job `tests`:
 
 ```yaml
       redis:
-        image: redis:7
+        image: redis:8
         ports:
           - 6379:6379
         options: >-
@@ -801,7 +801,7 @@ git add phpunit.xml .env.example .github/workflows/tests.yml tests/Feature/Perfo
 git commit -m "chore(cache): Redis as the cache and rate-limiter store
 
 phpredis, no new Composer dependency. Tests get Redis databases 14/15 of
-their own; CI gets a redis:7 service and the extension.
+their own; CI gets a redis:8 service and the extension.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
@@ -1965,7 +1965,7 @@ Insert at the same place in `prodLog.md`:
 
 ### Pre-deployment checklist
 
-1. Install Redis 7 and `php8.4-redis` on the server. Without the extension the app cannot boot with `CACHE_STORE=redis`.
+1. Install Redis 8 and `php8.4-redis` on the server. Without the extension the app cannot boot with `CACHE_STORE=redis`.
 2. Set:
    - `CACHE_STORE=redis` and the `REDIS_*` connection variables.
    - `TRUSTED_PROXIES`: the Nuxt server's address and any reverse proxy in front of Laravel, comma-separated. **Never `*`.**
@@ -5309,7 +5309,7 @@ jobs:
           --health-timeout 5s
           --health-retries 5
       redis:
-        image: redis:7
+        image: redis:8
         ports:
           - 6379:6379
         options: >-

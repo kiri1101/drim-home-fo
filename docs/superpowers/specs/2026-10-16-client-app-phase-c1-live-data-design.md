@@ -125,10 +125,12 @@ Added 2026-10-16 at the user's request, during planning. The catalogue will be l
 ### Redis
 
 **Redis becomes the cache store, and with it the rate limiter's store.**
-- **Locally:** Laragon's Redis 5.0.14, already running on `127.0.0.1:6379`.
+- **Locally:** Redis 8.10, the official build from packages.redis.io, running in WSL2 (Ubuntu) on `127.0.0.1:6379`. WSL forwards localhost, so PHP reaches it at that address.
+  - This was amended during execution, at the user's request. It replaced Laragon's Redis 5.0.14, an unmaintained Windows port; Redis publishes no current Windows builds.
+  - Laragon's own Redis is switched off, and a hidden logon task ("WSL Redis keep-alive") keeps the distro running.
   - PHP lacks the phpredis extension today. The fix is the official Windows build, `php_redis-6.3.0-8.4-ts-vs17-x64` from downloads.php.net, enabled in Laragon's `php.ini`.
-- **In CI:** a `redis:7` service, and `redis` in setup-php's extension list, in both the backend's CI and the client's.
-- **In production:** `php8.4-redis` and Redis 7, set up in the deployment phase.
+- **In CI:** a `redis:8` service, and `redis` in setup-php's extension list, in both the backend's CI and the client's.
+- **In production:** `php8.4-redis` and Redis 8, set up in the deployment phase. The whole stack is aligned on Redis 8.
 - **Why phpredis rather than predis:**
   - it is a C extension;
   - it adds no Composer dependency;
@@ -360,7 +362,7 @@ The client workflow `.github/workflows/app.yml`.
 **Branch matching.** If the backend has a branch with the same name as the client branch under test, CI checks that out. Otherwise it uses `main`. Paired work is therefore tested together before either side merges.
 
 **Bringing the backend up:**
-- Postgres 16 and Redis 7 as services, with PHP 8.4 and the extensions the backend's own CI uses, plus `redis`. Composer dependencies are cached.
+- Postgres 16 and Redis 8 as services, with PHP 8.4 and the extensions the backend's own CI uses, plus `redis`. Composer dependencies are cached.
 - `.env` from `.env.example`, with CI overrides:
   - `TRUSTED_PROXIES=127.0.0.1`;
   - raised rate limits;
