@@ -262,17 +262,23 @@ They count database queries rather than measure time. A query count is the same 
 
 The demo catalogue gets **real stock photos**, decided 2026-10-16.
 
-**Source and licence.**
-- The source is **Pexels**: free for commercial use, no attribution required. Its rules forbid only reselling the photos unaltered or implying the photographer endorses us.
+**Source and licence.** Amended 2026-10-16, during execution: Pexels had paused new API keys, and the user chose Openverse.
+- The source is **Openverse** (`api.openverse.org`), WordPress's open catalogue of Flickr and Wikimedia Commons images. It needs no key, and it reaches photos of real Cameroonian buildings on Commons.
+- **Only licences that allow commercial use and modification:** CC0, the Public Domain Mark, CC BY and CC BY-SA.
+- **What the licences ask:**
+  - CC BY and CC BY-SA require the creator, the source, the licence, and a note of changes. The resized copies of CC BY-SA photos stay under CC BY-SA.
+  - Candidates under CC BY or CC BY-SA without a named creator are dropped.
+- **Why not Pexels:** its key issuance was paused.
 - **Why not Unsplash:** its licence forbids building a "similar or competing service", which is murkier for a property site.
-- **Credits:** `database/seeders/demo-photos/CREDITS.md` records each photo's source URL, photographer and licence. A test fails if any photo in the folder has no credit.
+- **Why not Pixabay:** it needs an account key, and whether its key issuance is open could not be confirmed.
+- **Credits:** `database/seeders/demo-photos/CREDITS.md` records each photo's source URL, creator and licence, and the changes made. A test fails if any photo in the folder lacks a credit, or a CC BY photo lacks its creator.
 
 **The set.** About 80 photos, chosen to fit Douala and the seven property types:
 - interiors shared by the residential types: living rooms, bedrooms, kitchens, bathrooms;
 - exteriors per type: apartment blocks, houses and villas, small buildings for studios and rooms, plots of land, commercial and industrial premises.
 
 **Curation.**
-- It goes through the Pexels API, using a free API key the user provides.
+- It goes through the Openverse API, which needs no key. Anonymous calls are rate limited, so the curation scripts pace themselves.
 - **Before anything is committed**, the user approves a contact sheet of the candidates. How the photos look is the user's call.
 
 **Agent avatars stay as initials.** The demo seed creates no avatar photos.
@@ -392,7 +398,7 @@ The README's "Running the app" covers:
 - The demo seed creates no avatars.
 - devLog and prodLog entries.
 
-**Why two backend PRs:** the photos wait on the user's Pexels key and their approval of the contact sheet. The cache and the throttle do not, so they need not wait.
+**Why two backend PRs:** the photos wait on the user's approval of the contact sheet. The cache and the throttle do not, so they need not wait.
 
 Email links stay as they are; C2 changes them.
 
@@ -411,7 +417,7 @@ It merges after both backend PRs, and its PR body closes drim-home-fo#28. A clie
 **What the user provides:**
 - phpredis enabled in Laragon's PHP 8.4 (or approval for the plan to do it);
 - the deploy key (added to the backend as a deploy key, and to the client as the secret);
-- a free Pexels API key;
+- approval of the photo source (Openverse, decided 2026-10-16, after Pexels paused its keys);
 - approval of the photo contact sheet before it is committed.
 
 ## Success criteria
@@ -447,7 +453,7 @@ It merges after both backend PRs, and its PR body closes drim-home-fo#28. A clie
 | Guests are rate-limited per device, with a per-IP ceiling | Shared IPs, from LANs and carrier-grade NAT, must not block innocent visitors. The ceiling still stops clients that drop cookies |
 | The device cookie is `__Host-drym_did`, `SameSite=Lax` | It grants nothing in C1, so it carries no CSRF risk. The prefix blocks cookie tossing from subdomains |
 | CSRF defences land in C2, with the first state-changing request | They are: `SameSite=Lax` on the session cookie, no state change on `GET`, an `Origin` / `Sec-Fetch-Site` check on every state-changing request, JSON-only bodies for actions, the `__Host-` prefix, and the enforced CSP. CSRF tokens are left out: they add a dependency and little protection on top of the others |
-| Real stock photos from Pexels, shared through a pool with `pool_key` | Convincing demos without hundreds of thousands of files, guarded so demo data cannot reach production |
+| Real, openly licensed photos (Openverse; Pexels at first, until its keys were paused), shared through a pool with `pool_key` | Convincing demos without hundreds of thousands of files, guarded so demo data cannot reach production |
 | No stock portraits as agent avatars | A real person's face must not represent a fictional agent |
 | A read-only deploy key for the backend checkout | Scoped to one repository, no user account, no expiry |
 | The public read routes get their own limiter, `public`, at 120 a minute | They had no throttle at all. One search page fans out into several requests, so it needs more than the signed-in baseline |

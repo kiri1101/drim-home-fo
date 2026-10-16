@@ -6,7 +6,7 @@
 
 **Architecture:** Three PRs, in order.
 1. **Backend "visitor and cache"** (`drim-home`, branch `feat/c1-visitor-cache`). Laravel trusts `X-Forwarded-For` and `X-Device-Id` only from `TRUSTED_PROXIES`. It limits guests per device, under a per-IP ceiling. It caches the public catalogue on Redis, under version keys that writes bump after commit.
-2. **Backend "demo photos"** (`drim-home`, branch `feat/c1-demo-photos`). A nullable `media.pool_key` lets about 37,500 demo media rows share 80 Pexels photos. `demo:photos` builds their variants with the production pipeline.
+2. **Backend "demo photos"** (`drim-home`, branch `feat/c1-demo-photos`). A nullable `media.pool_key` lets about 37,500 demo media rows share 82 openly licensed photos (Openverse). `demo:photos` builds their variants with the production pipeline.
 3. **Client** (`drim-home-fo`, branch `feat/c1-live-data`). `laravel()` and a visitor middleware in the Nuxt server, with the six routes switched from fixtures to Laravel. It also adds the error statuses, the drim-home-fo#28 fixes, retires the fixtures, takes the browser tests' data from a live snapshot, and runs CI against a seeded Laravel.
 
 **Tech Stack:**
@@ -2363,20 +2363,23 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 ---
 
-### Task B8: The demo photo set (Pexels), approved by the user
+### Task B8: The demo photo set (Openverse), approved by the user
 
-⚠️ **Two checkpoints belong to the user:**
-1. A free Pexels API key, from https://www.pexels.com/api/new/.
-2. Approval of the contact sheet before anything is committed (spec §4). How the photos look is the user's call.
+**Source (the user's decision, 2026-10-16):** Pexels has paused new API keys, so the photos come from **Openverse** (`api.openverse.org`), WordPress's open catalogue of Flickr and Wikimedia Commons images.
+- It needs no key; anonymous calls are rate limited, so the scripts pace themselves.
+- Only licences that allow both commercial use and modification are kept: CC0, the Public Domain Mark, CC BY and CC BY-SA (`license_type=commercial,modification`).
+- CC BY and CC BY-SA require attribution and a note of changes. `CREDITS.md` gives both for every photo, and a test enforces it.
+
+⚠️ **One checkpoint belongs to the user:** approving the contact sheet before anything is committed (spec §4). How the photos look is the user's call.
 
 **Files:**
-- Create: `database/seeders/demo-photos/*.jpg` (82 photos, each with its longest side ≤ 1600 px and ≤ about 170 KB)
+- Create: `database/seeders/demo-photos/*.jpg` (82 photos, longest side ≤ 1600 px, ≤ about 170 KB each)
 - Create: `database/seeders/demo-photos/manifest.json` and `database/seeders/demo-photos/CREDITS.md`
 - Test: `tests/Feature/Media/DemoPhotoCreditsTest.php`
-- Throwaway, not committed: `pexels-candidates.php` and `pexels-build-pool.php` in the scratchpad.
+- Throwaway, not committed: `openverse-candidates.php` and `openverse-build-pool.php` in the scratchpad (`C:\Users\jtuku\AppData\Local\Temp\claude\D--laragon-www-drim-home\7e7a3585-3b0e-4ae9-bc10-49a184e38247\scratchpad\`).
 
 **Interfaces:**
-- Produces, for Task B9: `manifest.json`, an object keyed by pool key (`kitchen-03`), each value shaped `{category, width, height, pexels_id, source, photographer, photographer_url, licence, licence_url}`.
+- Produces, for Task B9: `manifest.json`, an object keyed by pool key (`kitchen-03`), each value shaped `{category, width, height, openverse_id, title, source, photographer, photographer_url, licence, licence_url}`.
 - Categories and how many photos each keeps:
 
 | Category | Photos |
@@ -2395,74 +2398,76 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 | `hallway` | 4 |
 | `view` | 3 |
 
-- [ ] **Step 1: Ask the user for the key**
+- [ ] **Step 1: Write the candidate script**
 
-The user saves the key in `%USERPROFILE%\.pexels_api_key`, outside every repository. Never commit it, echo it or paste it into a file in a repository.
-
-- [ ] **Step 2: Write the candidate script**
-
-Write `pexels-candidates.php` in the scratchpad (`C:\Users\jtuku\AppData\Local\Temp\claude\D--laragon-www-drim-home\7e7a3585-3b0e-4ae9-bc10-49a184e38247\scratchpad\`):
+Write `openverse-candidates.php` in the scratchpad:
 
 ```php
 <?php
 
 // Phase C1 curation helper, throwaway (not committed).
-// Usage: php pexels-candidates.php <out-dir>
+// Usage: php openverse-candidates.php <out-dir>
 // Writes <out-dir>/candidates.json and <out-dir>/contact-sheet.html.
+// Openverse needs no key. Anonymous calls are rate limited, so the script waits between them.
 
 declare(strict_types=1);
 
-$key = trim((string) @file_get_contents((string) getenv('USERPROFILE').'/.pexels_api_key'));
-if ($key === '') {
-    fwrite(STDERR, "Save the Pexels API key in %USERPROFILE%\\.pexels_api_key first.\n");
-    exit(1);
-}
 $out = $argv[1] ?? '';
 if ($out === '' || ! is_dir($out)) {
-    fwrite(STDERR, "usage: php pexels-candidates.php <existing out-dir>\n");
+    fwrite(STDERR, "usage: php openverse-candidates.php <existing out-dir>\n");
     exit(1);
 }
 
-/** category => [photos kept, search queries, orientation]. Twice as many candidates are fetched. */
+const USER_AGENT = 'DrymHome demo-catalogue curation (dev only; contact: repository owner)';
+
+/** category => [photos kept, search queries, aspect ratio]. About three candidates per photo kept are fetched. */
 $categories = [
-    'exterior-apartment' => [8, ['apartment building africa', 'residential building tropical city'], 'landscape'],
-    'exterior-house' => [8, ['house africa', 'villa tropical garden'], 'landscape'],
-    'exterior-small' => [5, ['small house africa', 'modest house street'], 'landscape'],
-    'land' => [8, ['empty land plot', 'vacant lot tropical'], 'landscape'],
-    'commercial' => [8, ['shop front africa', 'small office building'], 'landscape'],
-    'industrial' => [6, ['warehouse exterior', 'industrial building'], 'landscape'],
-    'living' => [8, ['living room interior', 'apartment living room'], 'landscape'],
-    'bedroom' => [8, ['bedroom interior', 'simple bedroom'], 'portrait'],
-    'kitchen' => [6, ['kitchen interior', 'small apartment kitchen'], 'landscape'],
-    'bathroom' => [6, ['bathroom interior', 'small bathroom'], 'portrait'],
-    'balcony' => [4, ['apartment balcony', 'balcony view'], 'landscape'],
-    'hallway' => [4, ['hallway interior', 'house entrance hall'], 'portrait'],
-    'view' => [3, ['city view from window', 'tropical city skyline'], 'landscape'],
+    'exterior-apartment' => [8, ['apartment building Douala', 'apartment building Africa', 'residential building tropical'], 'wide'],
+    'exterior-house' => [8, ['house Cameroon', 'villa Africa', 'house tropical garden'], 'wide'],
+    'exterior-small' => [5, ['small house Africa', 'modest house street Africa'], 'wide'],
+    'land' => [8, ['empty plot land Africa', 'vacant lot', 'land for sale'], 'wide'],
+    'commercial' => [8, ['shop front Africa', 'office building Douala', 'storefront street'], 'wide'],
+    'industrial' => [6, ['warehouse exterior', 'industrial building Africa'], 'wide'],
+    'living' => [8, ['living room interior', 'apartment living room'], 'wide'],
+    'bedroom' => [8, ['bedroom interior', 'simple bedroom'], 'tall'],
+    'kitchen' => [6, ['kitchen interior', 'small kitchen'], 'wide'],
+    'bathroom' => [6, ['bathroom interior', 'small bathroom'], 'tall'],
+    'balcony' => [4, ['apartment balcony', 'balcony'], 'wide'],
+    'hallway' => [4, ['hallway interior', 'house entrance'], 'tall'],
+    'view' => [3, ['Douala city view', 'city view from window'], 'wide'],
 ];
 
-function search(string $key, string $query, string $orientation, int $perPage): array
+/** @return list<array<string, mixed>> */
+function search(string $query, string $aspect, int $pageSize): array
 {
-    $curl = curl_init('https://api.pexels.com/v1/search?'.http_build_query([
-        'query' => $query, 'orientation' => $orientation, 'per_page' => $perPage, 'size' => 'large',
+    $curl = curl_init('https://api.openverse.org/v1/images/?'.http_build_query([
+        'q' => $query,
+        'license_type' => 'commercial,modification',
+        'category' => 'photograph',
+        'aspect_ratio' => $aspect,
+        'size' => 'large',
+        'page_size' => $pageSize,
     ]));
-    curl_setopt_array($curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_HTTPHEADER => ["Authorization: {$key}"], CURLOPT_TIMEOUT => 30]);
+    curl_setopt_array($curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 30, CURLOPT_USERAGENT => USER_AGENT]);
     $body = curl_exec($curl);
     $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
     curl_close($curl);
+    sleep(4); // stay well under the anonymous rate limit
     if ($status !== 200 || ! is_string($body)) {
-        throw new RuntimeException("Pexels answered {$status} for '{$query}'.");
+        throw new RuntimeException("Openverse answered {$status} for '{$query}'.");
     }
 
-    return json_decode($body, true, flags: JSON_THROW_ON_ERROR)['photos'];
+    return json_decode($body, true, flags: JSON_THROW_ON_ERROR)['results'];
 }
 
 $candidates = [];
-foreach ($categories as $category => [$keep, $queries, $orientation]) {
+foreach ($categories as $category => [$keep, $queries, $aspect]) {
     $seen = [];
-    $perQuery = (int) ceil($keep * 2 / count($queries));
+    $perQuery = (int) min(20, ceil($keep * 3 / count($queries)));
     foreach ($queries as $query) {
-        foreach (search($key, $query, $orientation, $perQuery) as $photo) {
-            if (isset($seen[$photo['id']])) {
+        foreach (search($query, $aspect, $perQuery) as $photo) {
+            $attributionRequired = in_array($photo['license'], ['by', 'by-sa'], true);
+            if (isset($seen[$photo['id']]) || ($attributionRequired && trim((string) $photo['creator']) === '')) {
                 continue;
             }
             $seen[$photo['id']] = true;
@@ -2472,7 +2477,7 @@ foreach ($categories as $category => [$keep, $queries, $orientation]) {
     }
 }
 
-file_put_contents("{$out}/candidates.json", json_encode($candidates, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
+file_put_contents("{$out}/candidates.json", json_encode($candidates, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
 
 $sections = '';
 foreach ($categories as $category => [$keep]) {
@@ -2483,51 +2488,54 @@ foreach ($categories as $category => [$keep]) {
         }
         $photo = $candidate['photo'];
         $tiles .= sprintf(
-            '<figure><a href="%s"><img src="%s" alt="%s" loading="lazy"></a><figcaption><b>%s</b> · %d×%d · %s</figcaption></figure>',
-            htmlspecialchars($photo['url']), htmlspecialchars($photo['src']['medium']), htmlspecialchars((string) $photo['alt']),
-            $id, $photo['width'], $photo['height'], htmlspecialchars($photo['photographer']),
+            '<figure><a href="%s"><img src="%s" alt="%s" loading="lazy"></a><figcaption><b>%s</b> · %s · %s</figcaption></figure>',
+            htmlspecialchars((string) $photo['foreign_landing_url']), htmlspecialchars((string) $photo['thumbnail']),
+            htmlspecialchars((string) $photo['title']), $id, strtoupper((string) $photo['license']),
+            htmlspecialchars((string) ($photo['creator'] ?: 'unknown')),
         );
     }
     $sections .= "<h2>{$category} <small>(keep {$keep})</small></h2><div class=\"grid\">{$tiles}</div>";
 }
 file_put_contents("{$out}/contact-sheet.html", '<!doctype html><meta charset="utf-8"><title>DrymHome demo photos</title>'
     .'<style>body{font:14px system-ui;margin:24px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}'
-    .'img{width:100%;height:160px;object-fit:cover;border-radius:6px}figure{margin:0}figcaption{font-size:12px}</style>'
-    .'<h1>Demo photo candidates</h1><p>Reply with the ids to drop. The first remaining ones in each category are kept.</p>'.$sections);
+    .'img{width:100%;height:160px;object-fit:cover;border-radius:6px;background:#eee}figure{margin:0}figcaption{font-size:12px}</style>'
+    .'<h1>Demo photo candidates</h1><p>Reply with the ids to drop: renders, faces, anything that does not look like Douala. The first remaining ones in each category are kept.</p>'.$sections);
 
 echo count($candidates)." candidates written to {$out}\n";
 ```
 
-- [ ] **Step 3: Run it, and send the user the contact sheet**
+- [ ] **Step 2: Run it, and send the user the contact sheet**
 
 ```bash
 sp="/c/Users/jtuku/AppData/Local/Temp/claude/D--laragon-www-drim-home/7e7a3585-3b0e-4ae9-bc10-49a184e38247/scratchpad"
-mkdir -p "$sp/pexels" && php "$sp/pexels-candidates.php" "$sp/pexels"
+mkdir -p "$sp/openverse" && php "$sp/openverse-candidates.php" "$sp/openverse"
 ```
 
-Expected: about 160 candidates. Give the user the full path `C:\Users\jtuku\AppData\Local\Temp\claude\D--laragon-www-drim-home\7e7a3585-3b0e-4ae9-bc10-49a184e38247\scratchpad\pexels\contact-sheet.html` to open in their browser.
+Expected: about 240 candidates, and about two minutes of waiting for the rate limit. Give the user the full path `C:\Users\jtuku\AppData\Local\Temp\claude\D--laragon-www-drim-home\7e7a3585-3b0e-4ae9-bc10-49a184e38247\scratchpad\openverse\contact-sheet.html` to open in their browser.
 
-**Stop and wait** for the user's reply: the ids to drop, or "all good". If a category runs short after the drops, rerun Step 2 for that category with other queries the user suggests.
+**Stop and wait** for the user's reply: the ids to drop, or "all good". If a category runs short after the drops, rerun the script for that category with other queries the user suggests.
 
-- [ ] **Step 4: Write the build script**
+- [ ] **Step 3: Write the build script**
 
-Write `pexels-build-pool.php` in the scratchpad:
+Write `openverse-build-pool.php` in the scratchpad:
 
 ```php
 <?php
 
 // Phase C1 curation helper, throwaway (not committed).
-// Usage: php pexels-build-pool.php <candidates.json> <dropped-ids, comma-separated or "-"> <repo>/database/seeders/demo-photos
-// Keeps the first N approved candidates per category, then writes {key}.jpg
+// Usage: php openverse-build-pool.php <candidates.json> <dropped-ids, comma-separated or "-"> <repo>/database/seeders/demo-photos
+// Keeps the first N approved candidates per category that download cleanly, then writes {key}.jpg
 // (longest side ≤ 1600 px, ≤ ~170 KB), manifest.json and CREDITS.md.
 
 declare(strict_types=1);
 
 [$script, $candidatesFile, $droppedList, $target] = $argv + [null, '', '-', ''];
 if (! is_file($candidatesFile) || ! is_dir($target)) {
-    fwrite(STDERR, "usage: php pexels-build-pool.php <candidates.json> <dropped-ids|-> <target-dir>\n");
+    fwrite(STDERR, "usage: php openverse-build-pool.php <candidates.json> <dropped-ids|-> <target-dir>\n");
     exit(1);
 }
+
+const USER_AGENT = 'DrymHome demo-catalogue curation (dev only; contact: repository owner)';
 
 $keep = [
     'exterior-apartment' => 8, 'exterior-house' => 8, 'exterior-small' => 5, 'land' => 8, 'commercial' => 8,
@@ -2540,10 +2548,11 @@ $candidates = json_decode((string) file_get_contents($candidatesFile), true, fla
 function download(string $url): string
 {
     $curl = curl_init($url);
-    curl_setopt_array($curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_TIMEOUT => 60]);
+    curl_setopt_array($curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_TIMEOUT => 60, CURLOPT_USERAGENT => USER_AGENT]);
     $bytes = curl_exec($curl);
     $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
     curl_close($curl);
+    sleep(1);
     if ($status !== 200 || ! is_string($bytes)) {
         throw new RuntimeException("Download failed ({$status}): {$url}");
     }
@@ -2554,7 +2563,7 @@ function download(string $url): string
 /** Longest side at most 1600 px; JPEG quality lowered until the file is at most ~170 KB. */
 function fit(string $bytes): array
 {
-    $image = imagecreatefromstring($bytes) ?: throw new RuntimeException('Undecodable image.');
+    $image = @imagecreatefromstring($bytes) ?: throw new RuntimeException('Undecodable image.');
     [$width, $height] = [imagesx($image), imagesy($image)];
     $scale = min(1, 1600 / max($width, $height));
     if ($scale < 1) {
@@ -2573,6 +2582,17 @@ function fit(string $bytes): array
     return [$jpeg, $width, $height];
 }
 
+function licenceName(string $code, string $version): string
+{
+    return match ($code) {
+        'cc0' => "CC0 {$version}",
+        'pdm' => "Public Domain Mark {$version}",
+        'by' => "CC BY {$version}",
+        'by-sa' => "CC BY-SA {$version}",
+        default => throw new RuntimeException("Unexpected licence {$code}"),
+    };
+}
+
 $manifest = [];
 foreach ($keep as $category => $count) {
     $approved = array_filter(
@@ -2580,27 +2600,36 @@ foreach ($keep as $category => $count) {
         fn (array $candidate, string $id): bool => $candidate['category'] === $category && ! in_array($id, $dropped, true),
         ARRAY_FILTER_USE_BOTH,
     );
-    if (count($approved) < $count) {
-        throw new RuntimeException("{$category}: only ".count($approved)." approved candidates, {$count} needed.");
-    }
     $n = 0;
-    foreach (array_slice($approved, 0, $count) as $candidate) {
+    foreach ($approved as $id => $candidate) {
+        if ($n === $count) {
+            break;
+        }
         $photo = $candidate['photo'];
+        try {
+            [$jpeg, $width, $height] = fit(download($photo['url']));
+        } catch (RuntimeException $failure) {
+            echo "skipped {$id}: {$failure->getMessage()}\n";
+            continue;
+        }
         $key = sprintf('%s-%02d', $category, ++$n);
-        [$jpeg, $width, $height] = fit(download($photo['src']['large2x']));
         file_put_contents("{$target}/{$key}.jpg", $jpeg);
         $manifest[$key] = [
             'category' => $category,
             'width' => $width,
             'height' => $height,
-            'pexels_id' => $photo['id'],
-            'source' => $photo['url'],
-            'photographer' => $photo['photographer'],
-            'photographer_url' => $photo['photographer_url'],
-            'licence' => 'Pexels License',
-            'licence_url' => 'https://www.pexels.com/license/',
+            'openverse_id' => $photo['id'],
+            'title' => (string) $photo['title'],
+            'source' => $photo['foreign_landing_url'],
+            'photographer' => trim((string) $photo['creator']) ?: 'Unknown',
+            'photographer_url' => $photo['creator_url'] ?: null,
+            'licence' => licenceName($photo['license'], (string) $photo['license_version']),
+            'licence_url' => $photo['license_url'],
         ];
-        echo "{$key} {$width}x{$height} ".round(strlen($jpeg) / 1024)." KB\n";
+        echo "{$key} {$width}x{$height} ".round(strlen($jpeg) / 1024)." KB ({$manifest[$key]['licence']})\n";
+    }
+    if ($n < $count) {
+        throw new RuntimeException("{$category}: only {$n} usable approved candidates, {$count} needed.");
     }
 }
 ksort($manifest);
@@ -2608,36 +2637,40 @@ file_put_contents("{$target}/manifest.json", json_encode($manifest, JSON_PRETTY_
 
 $rows = '';
 foreach ($manifest as $key => $photo) {
-    $rows .= "| `{$key}` | [{$photo['photographer']}]({$photo['photographer_url']}) | {$photo['source']} |\n";
+    $creator = $photo['photographer_url'] ? "[{$photo['photographer']}]({$photo['photographer_url']})" : $photo['photographer'];
+    $title = str_replace('|', '\\|', $photo['title']);
+    $rows .= "| `{$key}` | {$title} | {$creator} | [{$photo['licence']}]({$photo['licence_url']}) | {$photo['source']} |\n";
 }
 file_put_contents("{$target}/CREDITS.md", <<<MD
 # Demo photo credits
 
-Stock photos for the **dev-only** demo catalogue (`php artisan demo:seed`). They are never deployed: `app:verify-production-safety` fails on any media row that points at them.
+Openly licensed photos for the **dev-only** demo catalogue (`php artisan demo:seed`). They are never deployed: `app:verify-production-safety` fails on any media row that points at them.
 
-All photos come from [Pexels](https://www.pexels.com) under the [Pexels License](https://www.pexels.com/license/): free for commercial use, no attribution required. Credit is given anyway. The licence forbids selling the photos unaltered and implying that a photographer endorses DrymHome, and this catalogue does neither.
+They were found through [Openverse](https://openverse.org) and come from its sources (Flickr, Wikimedia Commons). Only licences that allow commercial use and modification were kept: CC0, the Public Domain Mark, CC BY and CC BY-SA. Each photo below is credited with its creator, its source and its licence, as CC BY and CC BY-SA require.
 
-Each file was resized so its longest side is at most 1,600 px, and re-encoded as JPEG. `manifest.json` holds the same data in machine-readable form, with each photo's dimensions.
+**Changes made:** every photo was resized so that its longest side is at most 1,600 px, and re-encoded as JPEG. The copies of CC BY-SA photos are shared under that same licence. `manifest.json` holds the same data in machine-readable form, with each photo's dimensions.
 
-| Pool key | Photographer | Source |
-|---|---|---|
+| Pool key | Title | Creator | Licence | Source |
+|---|---|---|---|---|
 {$rows}
 MD);
 echo count($manifest)." photos written.\n";
 ```
 
-- [ ] **Step 5: Build the pool from the approved candidates**
+- [ ] **Step 4: Build the pool from the approved candidates**
 
 ```bash
 sp="/c/Users/jtuku/AppData/Local/Temp/claude/D--laragon-www-drim-home/7e7a3585-3b0e-4ae9-bc10-49a184e38247/scratchpad"
 mkdir -p /d/laragon/www/drim-home/database/seeders/demo-photos
-php "$sp/pexels-build-pool.php" "$sp/pexels/candidates.json" "<ids the user dropped, comma-separated, or ->" /d/laragon/www/drim-home/database/seeders/demo-photos
+php "$sp/openverse-build-pool.php" "$sp/openverse/candidates.json" "<ids the user dropped, comma-separated, or ->" /d/laragon/www/drim-home/database/seeders/demo-photos
 du -sh /d/laragon/www/drim-home/database/seeders/demo-photos
 ```
 
 Expected: `82 photos written.` and about 12 MB in total.
 
-- [ ] **Step 6: Write the credits test**
+If a category throws because too few approved candidates downloaded cleanly, show the user that category's next candidates, or rerun Step 1 with other queries, and repeat.
+
+- [ ] **Step 5: Write the credits test**
 
 Create `tests/Feature/Media/DemoPhotoCreditsTest.php`:
 
@@ -2647,9 +2680,10 @@ Create `tests/Feature/Media/DemoPhotoCreditsTest.php`:
 declare(strict_types=1);
 
 /*
- * The demo photo pool (Phase C1, spec §4): every photo is credited, every
- * credited photo exists, and every file stays small enough that the
- * repository can carry the set.
+ * The demo photo pool (Phase C1, spec §4). Every photo is credited with its
+ * creator, source and licence (CC BY and CC BY-SA require it), every credited
+ * photo exists, and every file stays small enough for the repository to
+ * carry the set.
  */
 
 $directory = dirname(__DIR__, 3).'/database/seeders/demo-photos';
@@ -2665,11 +2699,16 @@ it('credits every photo in the pool, and pools only photos it credits', function
     expect($files)->toBe($keys)->and($files)->not->toBeEmpty();
 
     foreach ($manifest as $key => $photo) {
-        expect($photo['source'])->toStartWith('https://www.pexels.com/photo/')
-            ->and($photo['licence'])->toBe('Pexels License')
+        expect($photo['source'])->toStartWith('https://')
+            ->and($photo['licence'])->toMatch('/^(CC0|Public Domain Mark|CC BY|CC BY-SA) \d\.\d$/')
+            ->and($photo['licence_url'])->toStartWith('https://creativecommons.org/')
             ->and($photo['photographer'])->not->toBe('')
             ->and($credits)->toContain("`{$key}`")
             ->and($credits)->toContain($photo['source']);
+
+        if (str_starts_with($photo['licence'], 'CC BY')) {
+            expect($photo['photographer'])->not->toBe('Unknown', "{$key} needs its creator credited");
+        }
     }
 });
 
@@ -2690,17 +2729,23 @@ it('keeps every photo within 1,600 px and 200 KB, at the size the manifest state
 Run: `php artisan test --compact tests/Feature/Media/DemoPhotoCreditsTest.php`
 Expected: 2 passed.
 
-Mutation proof: delete one line of `CREDITS.md`, and the first test fails. Change one `width` in `manifest.json`, and the second fails. Restore both.
+Mutation proof:
+1. Delete one row of `CREDITS.md`: the first test fails.
+2. Set one CC BY photo's `photographer` to `Unknown`: the first test fails.
+3. Change one `width` in `manifest.json`: the second test fails.
 
-- [ ] **Step 7: Commit**
+Restore all three.
+
+- [ ] **Step 6: Commit**
 
 ```bash
 git add database/seeders/demo-photos tests/Feature/Media/DemoPhotoCreditsTest.php
-git commit -m "feat(demo): 82 Pexels photos for the demo catalogue, credited
+git commit -m "feat(demo): 82 openly licensed photos for the demo catalogue, credited
 
-Chosen from a contact sheet the user approved. Longest side ≤ 1600 px, about
-150 KB each, Pexels License; CREDITS.md and manifest.json record source,
-photographer and dimensions.
+Found through Openverse (Flickr, Wikimedia Commons) and chosen from a contact
+sheet the user approved. CC0, public domain, CC BY or CC BY-SA only; each
+credited with creator, source and licence. Longest side ≤ 1600 px, about
+150 KB each.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
@@ -2850,7 +2895,7 @@ namespace Database\Seeders\Support;
 use RuntimeException;
 
 /**
- * The demo catalogue's stock photos (Phase C1, spec §4): 82 Pexels photos in
+ * The demo catalogue's stock photos (Phase C1, spec §4): 82 openly licensed photos (Openverse: CC0, public domain, CC BY, CC BY-SA) in
  * `database/seeders/demo-photos/`, shared by every demo media row through
  * `media.pool_key`.
  *
@@ -2881,13 +2926,13 @@ final class DemoPhotoPool
     /** Non-residential types show their own kind of place at every position ("Vue 1", "Vue 2"…). */
     private const WHOLE_TYPE = ['Land' => 'land', 'Commercial' => 'commercial', 'Industrial' => 'industrial'];
 
-    /** @var array<string, array{category: string, width: int, height: int, pexels_id: int, source: string, photographer: string, photographer_url: string, licence: string, licence_url: string}>|null */
+    /** @var array<string, array{category: string, width: int, height: int, openverse_id: string, title: string, source: string, photographer: string, photographer_url: string|null, licence: string, licence_url: string}>|null */
     private static ?array $photos = null;
 
     /**
      * Every pool photo, keyed by pool key (`kitchen-03`).
      *
-     * @return array<string, array{category: string, width: int, height: int, pexels_id: int, source: string, photographer: string, photographer_url: string, licence: string, licence_url: string}>
+     * @return array<string, array{category: string, width: int, height: int, openverse_id: string, title: string, source: string, photographer: string, photographer_url: string|null, licence: string, licence_url: string}>
      */
     public static function photos(): array
     {
@@ -3209,7 +3254,7 @@ The client app leaves its fixtures for this API, and the fixtures' placeholder i
 
 ### What
 
-- **The pool.** 82 Pexels photos (Pexels License, credited in `CREDITS.md`), committed under `database/seeders/demo-photos/`.
+- **The pool.** 82 openly licensed photos found through Openverse (CC0, public domain, CC BY, CC BY-SA; each credited with creator, source and licence in `CREDITS.md`), committed under `database/seeders/demo-photos/`.
   - `media.pool_key` points a demo row at one of them.
   - `variantPath()` resolves a pooled row to `demo/{key}/{w}.{fmt}`.
   - `demo:photos` builds the variants with the production ladder and encoder, keeping existing files. `demo:seed` runs it.
@@ -3255,7 +3300,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 git push -u origin feat/c1-demo-photos
 gh pr create --base main --title "Phase C1: real demo photos through a shared pool" --body "$(cat <<'EOF'
 ## Summary
-- 82 Pexels photos (Pexels License, credited), chosen by the user from a contact sheet.
+- 82 openly licensed photos from Openverse (CC0, public domain, CC BY, CC BY-SA; each credited), chosen by the user from a contact sheet.
 - `media.pool_key` lets the ~37,500 demo media rows share them. `demo:photos` builds their variants with the production pipeline.
 - Guards: concealing a pooled row never moves the pool; `app:verify-production-safety` fails on any pooled row; a test pins that deleting one never deletes the pool (keep it when fixing #202).
 - The demo seed creates no avatars.
