@@ -70,7 +70,8 @@ Each part reuses C1's data path; C2 adds the token in one place.
   - **Why the `__Host-` prefix:** it forces `Secure`, `Path=/` and no `Domain`, so a sibling subdomain cannot plant or overwrite the cookie.
   - **Why the cookie carries no CSRF risk:** it grants nothing, and every C1 route only reads public data. A forged cross-site request could at most spend that visitor's own rate-limit budget.
 - **Server-rendered pages.** They call our own `/api/*` routes through **`useRequestFetch()`**, so cookies and the visitor context reach the internal call (drim-home-fo#28, item 7). A bare `$fetch` would make the internal call look like it came from the Nuxt server itself.
-  - **The plan's first task verifies** that the context survives the internal call. If it does not, the identity travels in headers instead, which the middleware accepts only from the Nuxt server itself.
+  - **Verified while planning: the context does not survive the internal call.** Nitro hands an in-process call only `_platform` and `waitUntil`, and the call has no socket, so no IP.
+  - The identity therefore travels in headers. The outer request writes the visitor into its own headers, which `useRequestFetch()` forwards, with a random key generated per process. The inner request believes them only with that key, and copies a visitor sends are stripped first.
 
 **Caching.**
 - The location tree, property types and amenities change rarely and every page needs them. They are cached in the Nuxt server for **10 minutes**, stale-while-revalidate (`defineCachedEventHandler`).
@@ -163,11 +164,11 @@ The public catalogue is cached in Laravel, for every caller: the Nuxt server, th
 - **Why not delete entries:** a write would have to know every key it affects, such as every filter combination a listing appears in. That is unknowable.
 
 **What bumps the listings version:**
-- model events (saved, deleted, restored) on listings, properties, media and locations;
+- model events (`saved` and `deleted`) on listings, properties, media and locations. `saved` also covers a soft-delete `restore()`;
 - explicit bumps where no model event fires:
   - the bulk archive in `UserModerationService` (a suspended agent's listings);
-  - the raw `UPDATE` in `ListingTakedownService` (listings returned to draft);
-  - the amenity `sync()` in `PropertyService`.
+  - the raw `UPDATE` in `ListingTakedownService` (listings returned to draft).
+- The amenity `sync()` in `PropertyService` needs no bump of its own (found during planning). `update()` always saves the property, and Eloquent fires `saved` even for a model with nothing dirty.
 
 **What bumps the reference version:** model events on property types, amenities and amenity categories.
 
@@ -211,7 +212,7 @@ They count database queries rather than measure time. A query count is the same 
 - No resource in a listing payload reads the viewer.
 - On the client:
   - the reference routes are served from the Nuxt cache;
-  - an empty search makes at most 6 count requests.
+  - an empty search makes at most 8 count requests.
 
 ### Left to the deployment phase
 
@@ -250,7 +251,7 @@ They count database queries rather than measure time. A query count is the same 
 - This is the interim error tracking #28 item 5 asks for, until a tracker exists.
 
 **Search-page fixes.**
-- **Bounded fan-out (#28 item 2).** The empty state relaxes all amenities as one suggestion instead of one per amenity. That caps it at 3 relaxations plus 3 neighbourhoods, so at most 6 count requests, whatever the URL holds.
+- **Bounded fan-out (#28 item 2).** The empty state relaxes all amenities as one suggestion instead of one per amenity. That leaves one relaxation per filter kind (type, bedrooms, furnished, price, amenities: at most 5) plus 3 neighbourhoods, so at most 8 count requests, whatever the URL holds. (The first draft said 6; it miscounted the kinds.)
 - **Sort kept (#28 item 4).** Relaxation links keep the user's sort, as the neighbour links already do.
 
 **The rest of #28.**
@@ -433,7 +434,7 @@ It merges after both backend PRs, and its PR body closes drim-home-fo#28. A clie
 
 **The guest country fence.** Locally and in CI, Laravel sees `127.0.0.1`, so a guest gets no inferred country. This should give the same unfenced catalogue the fixtures were captured from. The plan checks it before relying on it.
 
-**The visitor context and `useRequestFetch()`.** The plan proves the context survives the internal call (Section 1), or switches to the header fallback.
+**The visitor context and `useRequestFetch()`.** Settled while planning: the context does not survive, so the header handoff in Section 1 is used. An e2e test proves the visitor reaches Laravel from a server-rendered page.
 
 **How long `demo:seed` takes on a CI runner.** The plan measures it, and uses the database-dump cache if seeding dominates.
 
