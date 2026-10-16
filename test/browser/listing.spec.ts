@@ -1,7 +1,6 @@
-import { detailOf, expect, feedOf, firstRentListing, firstSaleListing, hydrated, imageCountOf, pushRoute, test, uncapturedPinId } from './support'
+import { detailOf, expect, feedOf, firstRentListing, firstSaleListing, hydrated, imageCountOf, pushRoute, pinOnlyId, test } from './support'
 
 const NOT_FOUND = 'Cette page est introuvable'
-const NOT_CAPTURED = 'Cette annonce n’est pas dans la démonstration'
 
 test.describe('rendered on the server', () => {
   test.use({ javaScriptEnabled: false })
@@ -14,15 +13,6 @@ test.describe('rendered on the server', () => {
     await expect(page.locator('.agentcard')).toContainText(`${listing.user.first_name} ${listing.user.last_name.charAt(0)}.`)
     await expect(page.locator('main')).toHaveCount(1)
     await expect(page.locator('main').getByRole('heading', { level: 1 })).toHaveCount(1)
-  })
-
-  test('a listing outside the demo says so', async ({ page }) => {
-    const response = await page.goto(`/annonce/${uncapturedPinId}`)
-    expect(response?.status()).toBe(404)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(NOT_CAPTURED)
-    await expect(page.locator('main')).toHaveCount(1)
-    await expect(page.locator('main').getByRole('heading', { level: 1 })).toHaveCount(1)
-    await expect(page.getByRole('link', { name: 'Voir toutes les annonces' }).or(page.getByRole('button', { name: 'Voir toutes les annonces' }))).toBeVisible()
   })
 })
 
@@ -115,15 +105,6 @@ test('an unknown page is a French 404', async ({ page }) => {
   await expect(page.locator('main')).toHaveCount(1)
 })
 
-test('a listing outside the demo says so when reached from the client', async ({ page }) => {
-  await page.goto('/recherche?type=rent')
-  await hydrated(page)
-  await pushRoute(page, `/annonce/${uncapturedPinId}`)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(NOT_CAPTURED)
-  await page.getByRole('button', { name: 'Voir toutes les annonces' }).click()
-  await expect(page).toHaveURL(/\/recherche$/)
-})
-
 test('a map pin opens a listing address', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/recherche?type=rent')
@@ -134,5 +115,11 @@ test('a map pin opens a listing address', async ({ page }) => {
   const box = await pin.boundingBox()
   await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2)
   await expect(page).toHaveURL(/\/annonce\/[0-9a-f-]{36}$/)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+})
+
+test('a listing reached only from the map opens', async ({ page }) => {
+  const response = await page.goto(`/annonce/${pinOnlyId}`)
+  expect(response?.status()).toBe(200)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 })

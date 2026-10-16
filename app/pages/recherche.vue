@@ -15,6 +15,8 @@ import {
  */
 const route = useRoute();
 const query = computed(() => parseSearchQuery(route.query));
+/** On the server, this forwards the visitor's cookie and identity into our own /api calls (#28 item 7). */
+const requestFetch = useRequestFetch();
 
 const reference = await useReferenceData();
 
@@ -33,7 +35,7 @@ interface SearchResult {
 async function countOf(search: SearchQuery): Promise<number> {
   try {
     return (
-      await $fetch<ListingPage>("/api/listings", {
+      await requestFetch<ListingPage>("/api/listings", {
         query: toFetchQuery(search),
       })
     ).meta.total;
@@ -96,7 +98,7 @@ const {
   () => `search:${toApiQuery({ ...query.value, per_page: FEED_PER_PAGE })}`,
   async () => {
     const asked = query.value;
-    const page = await $fetch<ListingPage>("/api/listings", {
+    const page = await requestFetch<ListingPage>("/api/listings", {
       query: toFetchQuery({ ...asked, per_page: FEED_PER_PAGE }),
     });
     return {

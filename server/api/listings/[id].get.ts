@@ -5,5 +5,5 @@ export default defineEventHandler((event) => {
   if (!isUuid(id)) {
     throw createError({ statusCode: 404, statusMessage: 'Listing not found' })
   }
-  return readFixture<ListingResponse>(fixtureKeys.listing(id))
+  return laravel<ListingResponse>(event, `/listings/${id}`)
 })

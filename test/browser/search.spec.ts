@@ -104,13 +104,6 @@ test('a failed search says so and can be retried', async ({ page }) => {
   await expect(heading(page)).toHaveText(/^715\sbiens à vendre$/)
 })
 
-test('a client-side move into an uncaptured combination shows the notice', async ({ page }) => {
-  await page.goto('/recherche?type=rent')
-  await hydrated(page)
-  await pushRoute(page, '/recherche?type=rent&min_bedrooms=7')
-  await expect(page.locator('.fixture-notice')).toContainText('n’a pas été capturée')
-})
-
 test('the pager opens page 2 at its top', async ({ page }) => {
   await page.goto('/recherche?type=rent')
   await hydrated(page)
@@ -177,15 +170,6 @@ test('a hand-edited URL falls back to a valid search', async ({ page }) => {
   await expect(heading(page)).toHaveText(/^4\s285\slogements$/)
 })
 
-test('an uncaptured combination says so instead of failing', async ({ page }) => {
-  const response = await page.goto('/recherche?type=rent&min_bedrooms=7')
-  expect(response?.status()).toBe(200)
-  await expect(page.locator('.fixture-notice')).toContainText('n’a pas été capturée')
-  await hydrated(page)
-  await expect(page.locator('.fixture-notice')).toContainText('n’a pas été capturée')
-  expect(await page.title()).not.toMatch(/^0\s/)
-})
-
 test('the map shows pins and follows the hovered tile', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/recherche?type=rent')
@@ -194,17 +178,6 @@ test('the map shows pins and follows the hovered tile', async ({ page }) => {
   const tile = page.locator('.tile-wrap').first()
   await tile.hover()
   await expect(page.locator('.pin--hot')).toHaveCount(1)
-})
-
-test('on an uncaptured search the map stays silent: the list already explains', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 })
-  const pins = page.waitForResponse(response => new URL(response.url()).pathname === '/api/listings/map')
-  await page.goto('/recherche?type=rent&min_bedrooms=7')
-  expect((await pins).status()).toBe(404)
-  await hydrated(page)
-  await expect(page.locator('.fixture-notice')).toContainText('n’a pas été capturée')
-  await expect(page.locator('.mappanel canvas')).toBeVisible()
-  await expect(page.locator('.mappanel__error')).toHaveCount(0)
 })
 
 test('a failed pins request still shows the map’s message', async ({ page }) => {
@@ -307,4 +280,10 @@ test('a phone that never opens the map does not download it, then does once aske
   await expect.poll(() => requests.includes('/api/listings/map')).toBe(true)
   await expect(page.locator('.pin').first()).toBeVisible()
   expect(marked.length).toBeGreaterThan(0)
+})
+
+test('a combination the fixtures never held now answers, with the empty state when it is empty', async ({ page }) => {
+  const response = await page.goto('/recherche?type=rent&min_bedrooms=7')
+  expect(response?.status()).toBe(200)
+  await expect(page.getByRole('heading', { name: 'Aucun logement ne correspond' })).toBeVisible()
 })

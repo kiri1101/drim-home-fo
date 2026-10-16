@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { expect, test as base, type Page } from '@playwright/test'
 import type { AmenityCategory, Listing, ListingPage, ListingResponse, LocationNode, MapResponse, PropertyType } from '../../shared/types/api'
 import { neighbourhoods, toRouteQuery, type SearchQuery } from '../../shared/utils/search-query'
@@ -82,6 +82,9 @@ const MAP_STYLE_STUB = {
 /** The map style the build was configured with: the same default as `nuxt.config.ts`. */
 export const MAP_STYLE_URL = process.env.NUXT_PUBLIC_MAP_STYLE_URL ?? 'https://tiles.openfreemap.org/styles/positron'
 export const MAP_ORIGIN = new URL(MAP_STYLE_URL).origin
+
+/** Where listing photos load from: the same build-time origin as `nuxt.config.ts`. */
+export const MEDIA_ORIGIN = new URL(process.env.NUXT_MEDIA_ORIGIN ?? 'https://drim-home.test').origin
 
 /**
  * Every browser test runs on this `test`, so none depends on anyone remembering
@@ -171,15 +174,6 @@ export const detailOf = (id: string): Listing => read<ListingResponse>(`listings
 
 /** The listings of one captured feed page. */
 export const feedOf = (file: string): Listing[] => read<ListingPage>(`listings/index/${file}`).data
-
-/** A rent pin that exists on the map but has no captured detail page: the page must explain it. */
-export const uncapturedPinId = ((): string => {
-  const id = read<MapResponse>('listings/map/rent.json').data.find(pin => !existsSync(new URL(`../../fixtures/listings/show/${pin.id}.json`, import.meta.url)))?.id
-  if (id === undefined) {
-    throw new Error('Every rent pin has a captured detail page')
-  }
-  return id
-})()
 
 /** How many photos a captured listing carries. */
 export const imageCountOf = (id: string): number => detailOf(id).property.media.filter(media => media.type === 'image').length
