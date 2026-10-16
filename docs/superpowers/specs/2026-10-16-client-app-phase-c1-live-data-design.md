@@ -1,8 +1,8 @@
 # Phase C1: the client on live data
 
 **Date:** 2026-10-16
-**Status:** design approved section by section; this written spec awaits review.
-**Repositories:** `drim-home` (backend) and `drim-home-fo` (client). Two PRs, backend first.
+**Status:** approved 2026-10-16. Amended the same day, at the user's request during planning, with the public throttle, the Redis catalogue cache and its performance tests (Section 2).
+**Repositories:** `drim-home` (backend) and `drim-home-fo` (client). Three PRs: two backend, then the client.
 **Closes when merged:** drim-home-fo#28.
 
 ## Why
@@ -32,7 +32,7 @@ Each part reuses C1's data path; C2 adds the token in one place.
 ## Scope
 
 **In scope:**
-- the backend changes C1 needs: proxy trust, device-aware rate limits, the demo photo pool;
+- the backend changes C1 needs: proxy trust, device-aware rate limits (the public routes included), Redis, the catalogue cache and its performance tests, the demo photo pool;
 - the client's six server routes moved from fixtures to Laravel;
 - error mapping and the HTTP statuses of pages;
 - every item of drim-home-fo#28;
@@ -74,7 +74,7 @@ Each part reuses C1's data path; C2 adds the token in one place.
 
 **Caching.**
 - The location tree, property types and amenities change rarely and every page needs them. They are cached in the Nuxt server for **10 minutes**, stale-while-revalidate (`defineCachedEventHandler`).
-- Listings, single listings and map pins are never cached.
+- Listings, single listings and map pins are not cached in the Nuxt server. Laravel caches them (Section 2), where writes can empty the cache.
 
 **Images.**
 - Images load straight from Laravel's public storage, not through the Nuxt server.
@@ -92,12 +92,17 @@ Each part reuses C1's data path; C2 adds the token in one place.
   - **Signed-in users** are keyed by user ID, as today.
   - **Guests** are keyed by the `X-Device-Id` header, at **60 a minute**. Laravel accepts that header only from trusted proxies, and only when it is a well-formed UUID. Without a valid one, the guest is keyed by IP at the same rate.
   - **Every request**, signed in or not, also counts against a per-IP ceiling of **1,000 a minute**.
+- **A new `public` limiter covers the public read routes,** which have no throttle today (found during planning): reference data, plans, listings, the map, agent profiles, reviews and trust scores.
+  - It uses the same keys, at **120 a minute** per device or user, under the same per-IP ceiling.
+  - **Why higher than `api`:** one search page fans out into its feed, its map and up to 6 counts. A visitor browsing quickly needs more than the signed-in baseline.
+  - Each limiter counts its own ceiling: Laravel prefixes every limit's key with its limiter's name.
 - **Why the ceiling must exist:** a client that drops cookies, which scrapers typically do, gets a new device ID on every request and would never hit the device limit. The ceiling stops it.
 - **Configuration.** All values come from config:
 
   | Variable | Default |
   |---|---|
   | `API_RATE_LIMIT_PER_MINUTE` | 60 |
+  | `PUBLIC_RATE_LIMIT_PER_MINUTE` | 120 |
   | `API_RATE_LIMIT_PER_IP_PER_MINUTE` | 1,000 |
   | `SENSITIVE_RATE_LIMIT_PER_MINUTE` | 5 (the existing `sensitive` limiter) |
 
@@ -109,9 +114,115 @@ Each part reuses C1's data path; C2 adds the token in one place.
 - `X-Device-Id` from an untrusted address is ignored;
 - two device IDs behind one IP get separate budgets;
 - the per-IP ceiling still applies across devices;
-- a signed-in user is limited per user.
+- a signed-in user is limited per user;
+- every public read route is throttled by the `public` limiter, at its own rate.
 
-## 2. Errors, statuses and drim-home-fo#28
+## 2. Caching
+
+Added 2026-10-16 at the user's request, during planning. The catalogue will be large, so caching lands now rather than after launch.
+
+### Redis
+
+**Redis becomes the cache store, and with it the rate limiter's store.**
+- **Locally:** Laragon's Redis 5.0.14, already running on `127.0.0.1:6379`.
+  - PHP lacks the phpredis extension today. The fix is the official Windows build, `php_redis-6.3.0-8.4-ts-vs17-x64` from downloads.php.net, enabled in Laragon's `php.ini`.
+- **In CI:** a `redis:7` service, and `redis` in setup-php's extension list, in both the backend's CI and the client's.
+- **In production:** `php8.4-redis` and Redis 7, set up in the deployment phase.
+- **Why phpredis rather than predis:**
+  - it is a C extension;
+  - it adds no Composer dependency;
+  - it is already Laravel's configured client (`REDIS_CLIENT=phpredis`).
+
+  predis is the fallback only if the extension cannot be installed, and would need dependency approval.
+- **Why not stay on the database store:** every cache read would be a Postgres query, which is the load the cache exists to remove. And every rate-limited request would write a row.
+- `.env.example` switches to `CACHE_STORE=redis`. Sessions and queues stay on the database: they are outside C1.
+- **Tests use their own Redis databases** (`REDIS_DB=14`, `REDIS_CACHE_DB=15` in `phpunit.xml`), so flushing the cache in a test never wipes a developer's cache.
+
+### What is cached
+
+The public catalogue is cached in Laravel, for every caller: the Nuxt server, the admin app and any future client share one cache.
+
+| Payload | Keyed by | Kept for | Emptied by |
+|---|---|---|---|
+| Listing feed (`GET /listings`) | the canonical filters, the page, the fenced country | 60 s | the listings version |
+| Map pins (`GET /listings/map`) | the canonical filters, the fenced country | 60 s | the listings version |
+| One listing (`GET /listings/{id}`) | the listing | 60 s | the listings version |
+| Location tree, with its counts | nothing | 60 s | the listings version |
+| Property types, amenities | nothing | 1 hour | the reference version |
+
+- **The two lifetimes are config:** `CATALOGUE_CACHE_TTL` (60) and `CATALOGUE_REFERENCE_CACHE_TTL` (3,600). Zero turns caching off, which helps when debugging.
+- **The canonical key** is built from the validated filters, sorted by name, with amenity IDs sorted too. So `?a=1&b=2` and `?b=2&a=1` share one entry.
+- **Only the first 5 pages of a feed are cached.** Deeper pages are rare, and leaving them out bounds how many entries one search can create.
+
+### How entries are emptied
+
+**Version keys, not deletion.**
+- Each family has a version number in the cache: `catalogue:listings:version` and `catalogue:reference:version`.
+- Every entry's key contains its family's current version.
+- Emptying a family is one increment. The old entries become unreachable and expire on their own.
+- **Why not delete entries:** a write would have to know every key it affects, such as every filter combination a listing appears in. That is unknowable.
+
+**What bumps the listings version:**
+- model events (saved, deleted, restored) on listings, properties, media and locations;
+- explicit bumps where no model event fires:
+  - the bulk archive in `UserModerationService` (a suspended agent's listings);
+  - the raw `UPDATE` in `ListingTakedownService` (listings returned to draft);
+  - the amenity `sync()` in `PropertyService`.
+
+**What bumps the reference version:** model events on property types, amenities and amenity categories.
+
+**Bumps wait for the transaction to commit** (`DB::afterCommit`). Otherwise a request arriving between the bump and the commit would rebuild the entry from the old data, and keep it for 60 seconds.
+
+**What is never bumped for:** the agent's name, avatar and trust score inside listing payloads. They follow the 60-second lifetime only.
+- **Why:** users and profiles are saved for reasons unrelated to the catalogue, such as sign-ins and settings. Bumping on them would empty the cache constantly.
+- **Nothing safety-critical depends on them.** Suspending an agent archives their listings through the bulk path, which bumps.
+
+### Invariants
+
+- **Entries are plain arrays.**
+  - The cached value is the JSON-ready array (`->response()->getData(true)`), never a model or a resource.
+  - With `serializable_classes=false`, an object would come back as an incomplete class.
+  - The tests run on the real Redis store, because the array store keeps objects in memory and hides the fault. This is an existing project invariant.
+- **Payloads carry no viewer state.**
+  - No resource in a listing payload reads the signed-in user today. That is what makes one entry safe to share between callers, and a test enforces it.
+  - So C4's saved-listing hearts come from a separate request, never from a field inside the listing payload.
+- **The fenced country is part of the key.** A visitor fenced to one country never receives another country's cached results.
+- **Freshness checks still run on a hit:**
+  - Validation still runs, including its indexed existence checks on location, type and amenity IDs.
+  - The single listing's route binding still loads the listing. So a listing that stops being active answers 404 at once, even while its payload is cached.
+
+### Performance tests
+
+They count database queries rather than measure time. A query count is the same on any machine; timings on a CI runner are noise.
+- A repeated feed, map, tree or reference request queries no listing, property or media table.
+- A repeated single listing runs only its route-binding query.
+- A cached entry survives the Redis round trip unchanged.
+- Each write path empties what it should:
+  - publishing, updating, archiving, concluding and deleting a listing;
+  - concealing a photo;
+  - changing a property's amenities;
+  - suspending an agent;
+  - returning listings to draft;
+  - renaming a property type;
+  - deactivating an amenity.
+- A bump made inside a transaction waits for the commit.
+- Two countries never share entries.
+- Pages beyond the fifth are not cached.
+- No resource in a listing payload reads the viewer.
+- On the client:
+  - the reference routes are served from the Nuxt cache;
+  - an empty search makes at most 6 count requests.
+
+### Left to the deployment phase
+
+**Eviction must not reach the rate limiter.**
+- **The problem:**
+  - Production Redis needs a memory cap with an LRU eviction policy, or cache entries fill it.
+  - The limiter's counters live in the same Redis.
+  - Under cache pressure, an attacker could evict their own counters and reset their limits.
+- **Why C1 does not fix it:** the fix is a separate Redis instance for the limiter, because memory caps apply per instance, not per database. That is deployment work. It is filed as drim-home#201.
+
+## 3. Errors, statuses and drim-home-fo#28
 
 **One error shape.**
 - When Laravel answers 4xx, `laravel()` rethrows with the same status and carries Laravel's own error body in `data`: `message`, and `code`, `errors` (per field) and `meta` when Laravel sends them.
@@ -146,7 +257,7 @@ Each part reuses C1's data path; C2 adds the token in one place.
 - #28 item 6, the fixture-mode noise, disappears with the fixtures.
 - #28 item 8, image origins in the CSP, is in Section 1.
 
-## 3. Demo photos
+## 4. Demo photos
 
 The demo catalogue gets **real stock photos**, decided 2026-10-16.
 
@@ -194,7 +305,7 @@ The demo catalogue gets **real stock photos**, decided 2026-10-16.
 
 **Where the images are served from.** Laravel's public disk, after `storage:link`: `http://drim-home.test/storage/…` locally and `http://127.0.0.1:8000/storage/…` in CI. That address is `NUXT_MEDIA_ORIGIN`.
 
-## 4. Retiring the fixtures
+## 5. Retiring the fixtures
 
 **Deleted:**
 - the 293 files in `fixtures/`;
@@ -211,7 +322,7 @@ The demo catalogue gets **real stock photos**, decided 2026-10-16.
 
 **What stays:** `shared/utils/search-query.ts` remains the single search model (page URL, server-route query, Laravel query). Only `fixtureKeys` goes.
 
-## 5. Tests and CI
+## 6. Tests and CI
 
 ### Where the tests get their data
 
@@ -242,7 +353,7 @@ The client workflow `.github/workflows/app.yml`.
 **Branch matching.** If the backend has a branch with the same name as the client branch under test, CI checks that out. Otherwise it uses `main`. Paired work is therefore tested together before either side merges.
 
 **Bringing the backend up:**
-- Postgres 16 as a service, with PHP 8.4 and the extensions the backend's own CI uses. Composer dependencies are cached.
+- Postgres 16 and Redis 7 as services, with PHP 8.4 and the extensions the backend's own CI uses, plus `redis`. Composer dependencies are cached.
 - `.env` from `.env.example`, with CI overrides:
   - `TRUSTED_PROXIES=127.0.0.1`;
   - raised rate limits;
@@ -265,19 +376,26 @@ The README's "Running the app" covers:
 - raising the backend's rate limits for development;
 - running `demo:seed`, which builds the photos.
 
-## 6. Order of work
+## 7. Order of work
 
-**1. Backend PR (`drim-home`).**
+**1. Backend PR: visitor and cache (`drim-home`).**
 - Proxy trust.
-- The device-aware rate limits and their config.
+- The device-aware rate limits, the `public` limiter and their config.
+- Redis as the cache store, in `.env.example`, `phpunit.xml` and the backend's CI.
+- The catalogue cache, its invalidation and its performance tests.
+- devLog and prodLog entries. prodLog lists `TRUSTED_PROXIES`, the four rate-limit variables, the two cache lifetimes, `CACHE_STORE=redis` and `php8.4-redis` as deploy steps.
+
+**2. Backend PR: demo photos (`drim-home`).**
 - `pool_key`, its migration, its guards and the `VerifyProductionSafety` check.
 - The demo photo set, `CREDITS.md` and `demo:photos`.
 - The demo seed creates no avatars.
-- devLog and prodLog entries. prodLog lists `TRUSTED_PROXIES` and the three rate-limit variables as deploy steps.
+- devLog and prodLog entries.
+
+**Why two backend PRs:** the photos wait on the user's Pexels key and their approval of the contact sheet. The cache and the throttle do not, so they need not wait.
 
 Email links stay as they are; C2 changes them.
 
-**2. Client PR (`drim-home-fo`), on a branch with the same name.**
+**3. Client PR (`drim-home-fo`).**
 - `laravel()` and the visitor middleware.
 - The six routes switched, with caching.
 - The CSP image origin.
@@ -287,9 +405,10 @@ Email links stay as they are; C2 changes them.
 - The test snapshot.
 - The CI workflow and the README.
 
-It merges after the backend PR, and its PR body closes drim-home-fo#28.
+It merges after both backend PRs, and its PR body closes drim-home-fo#28. A client branch named like an open backend branch is tested against that branch (Section 6).
 
 **What the user provides:**
+- phpredis enabled in Laragon's PHP 8.4 (or approval for the plan to do it);
 - the deploy key (added to the backend as a deploy key, and to the client as the secret);
 - a free Pexels API key;
 - approval of the photo contact sheet before it is committed.
@@ -303,10 +422,12 @@ It merges after the backend PR, and its PR body closes drim-home-fo#28.
    - per-user limits;
    - spoofed headers ignored from untrusted addresses.
 3. Real photos load on every screen the gates cover, at all six widths, with no CSP violation.
-4. Error behaviour matches Section 2: 404, 503 and 429 with `Retry-After`, the out-of-range redirect, and upstream failures logged.
+4. Error behaviour matches Section 3: 404, 503 and 429 with `Retry-After`, the out-of-range redirect, and upstream failures logged.
 5. drim-home-fo#28 is closed by the client PR.
-6. The client's whole suite passes in CI against a freshly seeded Laravel, and the backend suite passes in its own CI.
+6. The client's whole suite passes in CI against a freshly seeded Laravel, and the backend suite passes in its own CI, both with Redis.
 7. `VerifyProductionSafety` fails on any media row with a `pool_key`.
+8. Every public read route is throttled, and the backend tests prove the `public` limiter's budgets.
+9. A repeated catalogue request queries no listing, property or media table, and every write path in Section 2 empties the cache. The performance tests prove both on the Redis store.
 
 ## Open questions the plan settles first
 
@@ -328,3 +449,8 @@ It merges after the backend PR, and its PR body closes drim-home-fo#28.
 | Real stock photos from Pexels, shared through a pool with `pool_key` | Convincing demos without hundreds of thousands of files, guarded so demo data cannot reach production |
 | No stock portraits as agent avatars | A real person's face must not represent a fictional agent |
 | A read-only deploy key for the backend checkout | Scoped to one repository, no user account, no expiry |
+| The public read routes get their own limiter, `public`, at 120 a minute | They had no throttle at all. One search page fans out into several requests, so it needs more than the signed-in baseline |
+| Redis through phpredis for the cache and the limiter | A C extension and Laravel's configured client, with no new Composer dependency. The database store would put a query behind every cache read |
+| The catalogue is cached in Laravel, emptied by version keys bumped after commit | Every client shares one cache, writes empty it at once, and no write needs to know which keys it affects |
+| Agent details in listing payloads follow the 60-second lifetime only | Users and profiles change for reasons unrelated to the catalogue. Suspension, the safety-critical case, bumps through the bulk archive |
+| Performance tests count queries, never time | Counts are deterministic; timings on CI runners are not |
