@@ -23,7 +23,14 @@ export default defineNuxtConfig({
   nitro: {
     serverAssets: [{ baseName: 'fixtures', dir: fileURLToPath(new URL('./fixtures', import.meta.url)) }],
   },
-  runtimeConfig: { public: { mapStyleUrl } },
+  runtimeConfig: {
+    // Server only. NUXT_API_BASE, NUXT_API_TIMEOUT_MS and NUXT_TRUST_PROXY override them when the server starts.
+    apiBase: 'http://drim-home.test',
+    apiTimeoutMs: 8000,
+    // Believe X-Forwarded-For only behind a reverse proxy we run (production's nginx).
+    trustProxy: false,
+    public: { mapStyleUrl },
+  },
   /*
    * drim-home-fo#6. Every value is explicit: the module's defaults would rate-
    * limit one browser loading a feed of images (150 requests / 5 min), upgrade
