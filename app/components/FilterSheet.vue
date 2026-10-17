@@ -69,6 +69,8 @@ function onShow(): void {
 
 let timer: ReturnType<typeof setTimeout> | undefined
 watch(pending, () => {
+  // The previous count no longer describes the selection: say nothing rather than something wrong (#53).
+  count.value = null
   clearTimeout(timer)
   timer = setTimeout(refreshCount, 250)
 }, { deep: true })

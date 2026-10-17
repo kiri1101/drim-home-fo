@@ -137,6 +137,31 @@ describe('FilterSheet', () => {
     expect(button('Voir 8 logements')).toBeDefined()
   })
 
+  it('stops stating the previous count as soon as the selection changes (#53)', async () => {
+    let releaseNarrowed = () => {}
+    const narrowedHeld = new Promise<void>((resolve) => {
+      releaseNarrowed = resolve
+    })
+    registerEndpoint('/api/listings', async (event) => {
+      if (getQuery(event).min_bedrooms === '1') {
+        await narrowedHeld
+        return { data: [], meta: { total: 8 } }
+      }
+      return { data: [], meta: { total: 28 } }
+    })
+    await open()
+    await press('Apartment')
+    await vi.waitFor(() => expect(button('Voir 28 logements')).toBeDefined(), { timeout: 2000 })
+
+    // While the new count is on its way, 28 no longer describes the selection.
+    await press('1')
+    expect(button('Voir 28 logements')).toBeUndefined()
+    expect(button('Voir les résultats')).toBeDefined()
+
+    releaseNarrowed()
+    await vi.waitFor(() => expect(button('Voir 8 logements')).toBeDefined(), { timeout: 2000 })
+  })
+
   const typeInto = async (label: string, value: string) => {
     const input = dialog()!.querySelector<HTMLInputElement>(`label:has(.visually-hidden) input[placeholder="${label}"]`)!
     input.value = value
