@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import { deviceIdFrom, inheritedVisitor, INTERNAL_VISITOR_KEY, normaliseIp, VISITOR_HEADER, VISITOR_KEY_HEADER } from '../../server/utils/visitor'
+import { deviceIdFrom, forwardedClientIp, inheritedVisitor, INTERNAL_VISITOR_KEY, normaliseIp, VISITOR_HEADER, VISITOR_KEY_HEADER } from '../../server/utils/visitor'
 
 const V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 
@@ -25,6 +25,21 @@ describe('normaliseIp', () => {
     expect(normaliseIp('::ffff:203.0.113.7')).toBe('203.0.113.7')
     expect(normaliseIp('2001:db8::1')).toBe('2001:db8::1')
     expect(normaliseIp(undefined)).toBe('')
+  })
+})
+
+describe('forwardedClientIp', () => {
+  it('takes the address our proxy appended, never one the visitor wrote before it', () => {
+    // nginx's $proxy_add_x_forwarded_for keeps what the client sent and appends the real peer.
+    expect(forwardedClientIp('203.0.113.9, 198.51.100.4')).toBe('198.51.100.4')
+    expect(forwardedClientIp('198.51.100.4')).toBe('198.51.100.4')
+    expect(forwardedClientIp(' 198.51.100.4 ')).toBe('198.51.100.4')
+  })
+
+  it('gives nothing when the header is missing or empty', () => {
+    for (const header of [undefined, '', ' ', ', ']) {
+      expect(forwardedClientIp(header), String(header)).toBeUndefined()
+    }
   })
 })
 

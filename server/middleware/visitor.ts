@@ -30,9 +30,10 @@ function visitorOf(event: H3Event): Visitor {
   if (device.isNew) {
     setCookie(event, DEVICE_COOKIE, device.id, { httpOnly: true, secure: true, sameSite: 'lax', path: '/', maxAge: DEVICE_COOKIE_MAX_AGE })
   }
+  // X-Forwarded-For only behind a reverse proxy we run (NUXT_TRUST_PROXY), or anyone could choose their IP through us.
+  const forwarded = useRuntimeConfig(event).trustProxy ? forwardedClientIp(getHeader(event, 'x-forwarded-for')) : undefined
   return {
-    // X-Forwarded-For only behind a reverse proxy we run (NUXT_TRUST_PROXY), or anyone could choose their IP through us.
-    ip: normaliseIp(getRequestIP(event, { xForwardedFor: Boolean(useRuntimeConfig(event).trustProxy) })),
+    ip: normaliseIp(forwarded ?? getRequestIP(event)),
     deviceId: device.id,
     userAgent: getHeader(event, 'user-agent') ?? '',
     acceptLanguage: getHeader(event, 'accept-language') ?? '',

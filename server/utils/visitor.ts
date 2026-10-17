@@ -38,6 +38,17 @@ export function normaliseIp(ip: string | undefined): string {
   return (ip ?? '').replace(/^::ffff:/, '')
 }
 
+/**
+ * The visitor's address from `X-Forwarded-For`, behind the one reverse proxy we
+ * run: the LAST entry, which that proxy appended from the socket it saw. Every
+ * entry before it is whatever the visitor sent, so taking the first (as h3's
+ * `getRequestIP` does) would let anyone choose their IP.
+ */
+export function forwardedClientIp(header: string | undefined): string | undefined {
+  const last = header?.split(',').at(-1)?.trim()
+  return last === '' ? undefined : last
+}
+
 /** The visitor an in-process call carries, believed only with this process's key; null for anything else. */
 export function inheritedVisitor(headers: Record<string, string | string[] | undefined>): Visitor | null {
   const body = headers[VISITOR_HEADER]
