@@ -1,4 +1,3 @@
-import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 
 /**
@@ -26,11 +25,6 @@ export default defineNuxtConfig({
   // sheet. Either alone produces no CSS and no error.
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
-  // Phase B: fixtures ship inside the server bundle, so a production build
-  // serves them with no file-system path to configure. Removed at integration.
-  nitro: {
-    serverAssets: [{ baseName: 'fixtures', dir: fileURLToPath(new URL('./fixtures', import.meta.url)) }],
-  },
   runtimeConfig: {
     // Server only. NUXT_API_BASE, NUXT_API_TIMEOUT_MS and NUXT_TRUST_PROXY override them when the server starts.
     apiBase: 'http://drim-home.test',

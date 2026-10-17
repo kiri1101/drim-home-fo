@@ -13,8 +13,6 @@
     "test:nuxt": "vitest run --project nuxt",
     "test:api": "vitest run --project e2e",
     "test:browser": "playwright test",
-    "fixtures:capture": "node scripts/capture-fixtures.mjs",
-    "fixtures:check": "node scripts/capture-fixtures.mjs --check",
     "build:artifact": "node design/mockups/build-artifact.mjs",
     "verify:contrast": "node design/mockups/verify-contrast.mjs",
     "verify:copy": "node design/mockups/verify-copy.mjs",

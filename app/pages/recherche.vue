@@ -150,7 +150,6 @@ watch(result, (answer) => {
   }
 });
 
-const notCaptured = computed(() => isNotCaptured(error.value));
 const isEmpty = computed(() => result.value?.page.meta.total === 0);
 const heading = computed(() =>
   result.value === undefined || result.value === null
@@ -312,8 +311,7 @@ const alertTo = computed(
         class="feed__list"
         :aria-busy="status === 'pending' ? 'true' : 'false'"
       >
-        <FixtureNotice v-if="notCaptured" />
-        <div v-else-if="error" class="search-failure" role="alert">
+        <div v-if="error" class="search-failure" role="alert">
           <p v-if="failure?.status === 429">
             Trop de recherches en peu de temps. Réessayez dans {{ failure.retryAfter ?? 60 }}
             {{ (failure.retryAfter ?? 60) === 1 ? "seconde" : "secondes" }}.

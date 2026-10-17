@@ -18,11 +18,8 @@ const { data, error } = useFetch<MapResponse>('/api/listings/map', {
   lazy: true,
 })
 
-/**
- * An uncaptured search is explained by the list beside the map; the map stays
- * empty and silent rather than contradicting it with a failure notice.
- */
-const pinsUnavailable = computed(() => Boolean(error.value) && !isNotCaptured(error.value))
+/** The pins could not be loaded: the map says so, and the list beside it still works. */
+const pinsUnavailable = computed(() => Boolean(error.value))
 </script>
 
 <template>

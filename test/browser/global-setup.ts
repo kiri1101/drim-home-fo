@@ -16,8 +16,8 @@ import { SNAPSHOT_FILE, type ApiSnapshot } from './snapshot'
  */
 const LARAVEL = process.env.NUXT_API_BASE ?? 'http://drim-home.test'
 
-/** What the production build is made from (`nuxt.config.ts` server assets included). */
-const BUILD_INPUTS = ['app', 'server', 'shared', 'public', 'fixtures', 'nuxt.config.ts', 'package-lock.json']
+/** What the production build is made from. */
+const BUILD_INPUTS = ['app', 'server', 'shared', 'public', 'nuxt.config.ts', 'package-lock.json']
 
 function newestChange(path: URL): number {
   const stats = statSync(path, { throwIfNoEntry: false })

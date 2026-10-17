@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { LocationNode } from '../../shared/types/api'
 import {
-  activeFilterCount, compactQuery, countQuery, findLocation, fixtureKeys, nearestSiblings, looserSearch, parseSearchQuery, relaxationsOf,
+  activeFilterCount, compactQuery, countQuery, findLocation, nearestSiblings, looserSearch, parseSearchQuery, relaxationsOf,
   toApiQuery, toFetchQuery, toMapQuery, toRouteQuery, topNeighbourhoods, widenPrice,
 } from '../../shared/utils/search-query'
 
@@ -75,7 +75,7 @@ describe('serialisations', () => {
     expect(toApiQuery(query)).toBe(`amenity_ids[]=${C}&is_furnished=1&location_id=${A}&max_price=60000&per_page=24&type=rent`)
   })
 
-  it('round-trips every field through the server-route query without changing the fixture key', () => {
+  it('round-trips every field through the server-route query without changing the Laravel query', () => {
     const full = parseSearchQuery({
       type: 'sale', location_id: A, property_type_id: B, min_price: '1000', max_price: '5000', min_bedrooms: '2', max_bedrooms: '3',
       is_furnished: '1', amenity_ids: [C], sort_by: 'price', sort_direction: 'asc', page: '2', per_page: '24',
@@ -84,7 +84,7 @@ describe('serialisations', () => {
     expect(parseSearchQuery(toFetchQuery(full))).toEqual(compactQuery(full))
   })
 
-  it('round-trips the short search without changing the fixture key', () => {
+  it('round-trips the short search without changing the Laravel query', () => {
     expect(toApiQuery(parseSearchQuery(toFetchQuery(query)))).toBe(toApiQuery(query))
   })
 
@@ -96,12 +96,6 @@ describe('serialisations', () => {
   it('sends the map only the filters its endpoint accepts', () => {
     expect(toMapQuery({ ...query, max_bedrooms: 2, min_bedrooms: 1, sort_by: 'price', sort_direction: 'asc', page: 3 }))
       .toEqual({ type: 'rent', amenity_ids: [C], is_furnished: true, max_price: 60000, min_bedrooms: 1 })
-  })
-
-  it('names fixtures by the same canonical query', () => {
-    expect(fixtureKeys.listings(query)).toBe(`listings?${toApiQuery(query)}`)
-    expect(fixtureKeys.map(query)).toBe(`listings/map?amenity_ids[]=${C}&is_furnished=1&max_price=60000&type=rent`)
-    expect(fixtureKeys.listing(A)).toBe(`listings/${A}`)
   })
 })
 

@@ -6,11 +6,10 @@ import type { LocationNode, MarketType } from '../types/api'
  *
  * - the page URL (`toRouteQuery`) — shareable, bookmarkable, server-renderable;
  * - the request to our own server routes (`toFetchQuery`);
- * - the canonical Laravel query (`toApiQuery`), which is also the key a fixture
- *   is captured under and looked up by.
+ * - the canonical Laravel query (`toApiQuery`), one spelling per search.
  *
- * Keep this file free of value imports: scripts/capture-fixtures.mjs runs it
- * directly under Node's type stripping, outside Nuxt.
+ * Keep this file free of Nuxt auto-imports and aliases: the browser suite's
+ * global setup imports it outside Nuxt.
  */
 export interface SearchQuery {
   type: MarketType
@@ -73,7 +72,7 @@ function wholeNumber(value: unknown, min: number, max = Number.MAX_SAFE_INTEGER)
 /**
  * Bounds keep every accepted price finite, below `Number.MAX_SAFE_INTEGER` and
  * printed without an exponent by `String()`, so no hand-edited URL can carry
- * `Infinity`, `1e+21` or `1e-7` into a request or a fixture key.
+ * `Infinity`, `1e+21` or `1e-7` into a request.
  */
 function amount(value: unknown): number | undefined {
   const raw = firstString(value)
@@ -165,7 +164,8 @@ function scalar(value: string | number | boolean): string {
 
 /**
  * The canonical Laravel query: keys alphabetical, defaults dropped, arrays in
- * Laravel's `key[]=` form. Laravel ignores parameter order; a fixture key does not.
+ * Laravel's `key[]=` form. One search therefore has one spelling, whatever
+ * order its filters were chosen in.
  */
 export function toApiQuery(query: SearchQuery): string {
   const canonical = compactQuery(query)
@@ -224,15 +224,6 @@ export function toFetchQuery(query: SearchQuery): Record<string, string | string
 export function countQuery(query: SearchQuery): SearchQuery {
   return compactQuery({ ...query, sort_by: undefined, sort_direction: undefined, page: undefined, per_page: COUNT_PER_PAGE })
 }
-
-export const fixtureKeys = {
-  listings: (query: SearchQuery): string => `listings?${toApiQuery(query)}`,
-  map: (query: SearchQuery): string => `listings/map?${toApiQuery(toMapQuery(query))}`,
-  listing: (id: string): string => `listings/${id}`,
-  tree: 'locations/tree',
-  propertyTypes: 'property-types',
-  amenities: 'amenities',
-} as const
 
 /** The filter-sheet badge: one per group, one per amenity. Location, type and sort are not filters here. */
 export function activeFilterCount(query: SearchQuery): number {

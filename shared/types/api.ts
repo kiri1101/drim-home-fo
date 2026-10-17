@@ -1,7 +1,7 @@
 /**
- * The public API's wire format (`/api/v1`), as captured in `fixtures/`. Field
- * names follow the Laravel resources exactly; only fields a screen reads are
- * typed. These describe JSON, not a client model.
+ * The public API's wire format (`/api/v1`). Field names follow the Laravel
+ * resources exactly; only fields a screen reads are typed. These describe
+ * JSON, not a client model.
  */
 export type MarketType = 'rent' | 'sale'
 
