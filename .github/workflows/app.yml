@@ -1,8 +1,11 @@
 name: App
 
-# Every gate the app has, on every PR into main, except `fixtures:check`: it
-# needs the backend and a seeded database, so it runs locally. The mockup gates
-# keep their own workflow: they import no dependencies and stay fast.
+# Every gate the app has, on every PR into main, against a real Laravel
+# (spec §6). The backend is checked out with a read-only deploy key: the
+# branch of the same name when it exists, so paired work is tested together
+# before either side merges, otherwise main. It is seeded with the demo
+# catalogue and served on 127.0.0.1:8000. The mockup gates keep their own
+# workflow: they import no dependencies and stay fast.
 on:
   push:
     branches: [main]
@@ -16,8 +19,120 @@ jobs:
   app:
     name: Typecheck, tests, build, browser
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: drim_home
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:8
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      NUXT_API_BASE: http://127.0.0.1:8000
+      NUXT_MEDIA_ORIGIN: http://127.0.0.1:8000
+
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check out the backend branch of the same name
+        id: paired
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: kiri1101/drim-home
+          ref: ${{ github.head_ref || github.ref_name }}
+          ssh-key: ${{ secrets.BACKEND_DEPLOY_KEY }}
+          path: backend
+
+      - name: Otherwise, check out the backend's main
+        if: steps.paired.outcome == 'failure'
+        uses: actions/checkout@v4
+        with:
+          repository: kiri1101/drim-home
+          ref: main
+          ssh-key: ${{ secrets.BACKEND_DEPLOY_KEY }}
+          path: backend
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, dom, fileinfo, curl, zip, bcmath, gd, intl, openssl, pdo, pdo_pgsql, pgsql, simplexml, redis
+          coverage: none
+
+      - uses: ramsey/composer-install@v4
+        with:
+          working-directory: backend
+
+      # `php artisan serve` re-reads .env in its worker and drops most of the
+      # parent's environment, so every value goes into .env, not the job's env.
+      - name: Configure the backend
+        working-directory: backend
+        run: |
+          cp .env.example .env
+          set_env() { sed -i "/^$1=/d" .env; echo "$1=$2" >> .env; }
+          set_env APP_ENV local
+          set_env APP_DEBUG false
+          set_env APP_URL http://127.0.0.1:8000
+          set_env DB_CONNECTION pgsql
+          set_env DB_HOST 127.0.0.1
+          set_env DB_PORT 5432
+          set_env DB_DATABASE drim_home
+          set_env DB_USERNAME postgres
+          set_env DB_PASSWORD postgres
+          set_env CACHE_STORE redis
+          set_env REDIS_HOST 127.0.0.1
+          set_env TRUSTED_PROXIES 127.0.0.1
+          set_env MAIL_MAILER log
+          set_env API_RATE_LIMIT_PER_MINUTE 100000
+          set_env PUBLIC_RATE_LIMIT_PER_MINUTE 100000
+          set_env API_RATE_LIMIT_PER_IP_PER_MINUTE 1000000
+          php artisan key:generate
+
+      - name: Restore the demo photo variants
+        uses: actions/cache@v4
+        with:
+          path: backend/storage/app/public/demo
+          key: demo-photos-${{ hashFiles('backend/database/seeders/demo-photos/**') }}
+
+      - name: Seed the backend
+        working-directory: backend
+        run: |
+          start=$(date +%s)
+          php artisan migrate:fresh --seed --force
+          php artisan demo:seed
+          php artisan storage:link
+          echo "Seeding took $(( $(date +%s) - start ))s"
+
+      - name: Serve the backend
+        working-directory: backend
+        run: |
+          PHP_CLI_SERVER_WORKERS=4 nohup php artisan serve --host=127.0.0.1 --port=8000 > "$RUNNER_TEMP/laravel.log" 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/up > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Laravel did not come up:"
+          cat "$RUNNER_TEMP/laravel.log"
+          exit 1
 
       - uses: actions/setup-node@v4
         with:
@@ -32,3 +147,7 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
+
+      - name: Laravel's log, when something failed
+        if: failure()
+        run: cat "$RUNNER_TEMP/laravel.log" backend/storage/logs/*.log 2>/dev/null || true
