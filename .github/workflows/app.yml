@@ -76,12 +76,10 @@ jobs:
           extensions: mbstring, dom, fileinfo, curl, zip, bcmath, gd, intl, openssl, pdo, pdo_pgsql, pgsql, simplexml, redis
           coverage: none
 
-      - uses: ramsey/composer-install@v4
-        with:
-          working-directory: backend
-
-      # `php artisan serve` re-reads .env in its worker and drops most of the
-      # parent's environment, so every value goes into .env, not the job's env.
+      # Before Composer: its post-autoload-dump hook (package:discover) boots the
+      # app, whose fail-fast guards refuse a non-local environment without a
+      # pepper. `php artisan serve` re-reads .env in its worker and drops most of
+      # the parent's environment, so every value goes into .env, not the job's env.
       - name: Configure the backend
         working-directory: backend
         run: |
@@ -103,7 +101,14 @@ jobs:
           set_env API_RATE_LIMIT_PER_MINUTE 100000
           set_env PUBLIC_RATE_LIMIT_PER_MINUTE 100000
           set_env API_RATE_LIMIT_PER_IP_PER_MINUTE 1000000
-          php artisan key:generate
+
+      - uses: ramsey/composer-install@v4
+        with:
+          working-directory: backend
+
+      - name: Generate the backend's app key
+        working-directory: backend
+        run: php artisan key:generate
 
       - name: Restore the demo photo variants
         uses: actions/cache@v4
