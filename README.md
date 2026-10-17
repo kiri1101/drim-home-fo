@@ -4,14 +4,31 @@ The Nuxt client of DrymHome: rent and sale listings in Douala.
 
 ## Running the app
 
-**Prerequisites.** Node 24. The backend checked out at `D:\laragon\www\drim-home` is needed only to capture fixtures. Run the commands below from Bash (Git Bash on Windows), not PowerShell.
+**Prerequisites.**
+- Node 24.
+- The backend at `D:\laragon\www\drim-home`, served by Laragon as `drim-home.test`, with Redis running and PHP's `redis` extension enabled.
+- With Laragon on Nginx, the user environment variable `PHP_FCGI_MAX_REQUESTS=0`, then a full Laragon restart (tray → Exit, then start it again). Without it each PHP worker exits after 500 requests and Laragon does not start a new one, so a test run drains them all and every request answers 502.
+- Run the commands below from Bash (Git Bash on Windows), not PowerShell.
+
+**The backend, once.** Seed the demo catalogue and its photos, then raise the backend's rate limits for development: every browser test comes from one machine.
+
+```bash
+# in D:\laragon\www\drim-home
+php artisan migrate:fresh --seed && php artisan demo:seed && php artisan storage:link
+# in its .env: API_RATE_LIMIT_PER_MINUTE=100000, PUBLIC_RATE_LIMIT_PER_MINUTE=100000,
+# API_RATE_LIMIT_PER_IP_PER_MINUTE=1000000, then: php artisan config:clear
+```
+
+**This app.** `cp .env.example .env`. The defaults point at `drim-home.test`.
 
 ```bash
 npm install
 npm run dev            # http://localhost:3000
 ```
 
-**Tests.**
+The device cookie is `Secure`, which browsers accept on `localhost` only. Opened from another machine's address over plain HTTP, every request gets a new device id, so only the per-IP limit applies.
+
+**Tests.** They run against the live backend; the browser tests snapshot what it says before they start.
 
 ```bash
 npm run typecheck
@@ -20,14 +37,4 @@ npm run build && npm run test:browser   # the browser tests run against the buil
 npm run verify:mockups
 ```
 
-**What the demo contains.** Phase B serves captured API responses (`fixtures/`), not a live backend. Only some filter combinations were captured; any other combination shows a notice saying so. The map shows up to 500 pins per search, but only about 250 listings have a captured detail page, so 345 of the 500 rent pins open the "Cette annonce n’est pas dans la démonstration" page. That is expected, not a bug.
-
-**Regenerating fixtures.** Reset the backend, then capture:
-
-```bash
-# in D:\laragon\www\drim-home
-php artisan migrate:fresh --seed && php artisan demo:seed
-# in this repository
-npm run fixtures:capture
-npm run fixtures:check   # must report no difference
-```
+`test:browser` refuses to start when the build is older than the source, because it would otherwise test old code. Run `npm run build` first.

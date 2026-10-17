@@ -24,8 +24,8 @@ DrymHome connects home searchers with identity-verified agents in Douala. Rent a
 
 ## Architecture
 
-- Pages fetch only `/api/*` server routes. In Phase B those routes read `fixtures/` through `server/utils/fixtures.ts`; at integration only the route bodies change, so components never learn where data comes from.
-- `shared/utils/search-query.ts` is the single search model: URL, route query and fixture key. A search therefore always means one thing.
+- Pages fetch only `/api/*` server routes, and those routes reach Laravel through `server/utils/laravel.ts`, the only way the Nuxt server talks to the backend. Every call forwards the visitor (`server/middleware/visitor.ts`); a server-rendered page must use `useRequestFetch()` or `useFetch()`, never a bare `$fetch`, or its calls lose the visitor.
+- `shared/utils/search-query.ts` is the single search model: URL, route query and Laravel query. A search therefore always means one thing.
 - `formatPrice()` decides the unit of every **listing price**, so `/mois` can never attach to a sale price (other amounts, such as the `FCFA` in `index.vue` and `labels.ts`, are written where they stand). The words "par mois" elsewhere are chosen from the market type, in `shared/utils/labels.ts` and the filter sheet. That wording is guarded today by `test/unit/labels.test.ts`, because no captured sale screen shows it yet; the sale pages in `gates.spec.ts` must contain neither `/mois` nor `par mois`, so the gate will catch it once one does.
 
 ## Stack and pins
@@ -46,7 +46,6 @@ Run builds and tests from **Bash**, not PowerShell: PowerShell 5.1 turns stderr 
 - `npm run dev`, `npm run build`, `npm run typecheck`
 - `npm run test:unit`, `npm run test:nuxt`, `npm run test:api`
 - `npm run test:browser`: Playwright against the built server, so **build first**. `REVIEW_SCREENS=1` writes review screenshots to `review-screens/` and loads the real map style.
-- `npm run fixtures:capture` / `npm run fixtures:check`: reset the backend first (see README).
 - `npm run verify:mockups`: the Phase A contrast, copy and artifact gates.
 
 ## Rules
@@ -79,10 +78,13 @@ Run builds and tests from **Bash**, not PowerShell: PowerShell 5.1 turns stderr 
   - The CSP is enforced, with nonces and `'strict-dynamic'`.
   - It is applied only to rendered HTML, so static `/_nuxt/*` files, the map worker included, carry none (#32).
   - The map origin in the CSP is fixed at build time (#33).
-  - `img-src` must gain the backend's storage origin at integration (#28).
+  - `img-src` allows the backend's storage origin (`NUXT_MEDIA_ORIGIN`), also fixed at build time (#28).
 - **Playwright's readiness probe is `/`.** A server error on the home page stops the test server from starting, so no test runs at all.
-- **`fixtures/**` is `eol=lf`** (`.gitattributes`). Otherwise Windows autocrlf makes `fixtures:check` report false differences.
-- **`shared/utils/search-query.ts` keeps no value imports** (type imports only), because Node's type stripping runs it from `scripts/capture-fixtures.mjs`.
+- **The visitor crosses in-process calls by header, never by context.** Nitro gives an internal fetch only `_platform` and `waitUntil`. The middleware writes the visitor into the request's own headers with a per-process key; `useRequestFetch()` forwards them.
+- **`NUXT_MEDIA_ORIGIN` must equal the origin of the backend's `APP_URL`,** or every photo is blocked by the CSP. It is read at build time, like the map origin. `test/e2e/api.test.ts` checks the two agree.
+- **A request that follows user input must ignore stale answers.** On a slow network answers arrive out of order: the filter sheet once labelled its button with the count of an earlier selection (#53). Number the requests and let only the latest write; `FilterSheet.vue` `refreshCount()` shows the pattern.
+- **`test:browser` refuses a build older than the source** (`test/browser/global-setup.ts`, #51). It runs `.output`, so a stale build once failed a correct test and could as easily pass a broken one.
+- **A regex inside a template literal needs `\\s`.** `` `\s` `` is a plain `s` in JavaScript, so `` new RegExp(`${n}\s`) `` silently never matches. Edit such strings with an editor, not through a shell, which can strip a level of escaping.
 - **`npm audit` still reports three packages, and each has a reason** (measured 2026-10-12, #40). None of them is in `.output`: they are development and build tooling.
   - `simple-git`, through `@nuxt/devtools`: the patched 4.x has no default export, and DevTools 3.4 imports one. An `overrides` entry makes `nuxt dev` fail on start; it was tried and removed. Re-check when `@nuxt/devtools` 4 is stable.
   - `braces` and `node-forge`: both are on their latest release, so no patched version exists yet.
