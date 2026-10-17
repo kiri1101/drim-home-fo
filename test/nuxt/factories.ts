@@ -4,7 +4,7 @@ export function makeMedia(overrides: Partial<Media> = {}): Media {
   const id = overrides.id ?? '11111111-1111-4111-8111-111111111111'
   return {
     id, type: 'image', url: null, mime_type: 'image/jpeg', size: 1000, alt_text: 'Séjour', is_primary: true, order: 0,
-    variants: { '400.webp': `/fixture-media/m/${id}/400.webp`, '400.jpg': `/fixture-media/m/${id}/400.jpg`, '800.webp': `/fixture-media/m/${id}/800.webp`, '800.jpg': `/fixture-media/m/${id}/800.jpg` },
+    variants: { '400.webp': `https://drim-home.test/storage/m/${id}/400.webp`, '400.jpg': `https://drim-home.test/storage/m/${id}/400.jpg`, '800.webp': `https://drim-home.test/storage/m/${id}/800.webp`, '800.jpg': `https://drim-home.test/storage/m/${id}/800.jpg` },
     width: 1600, height: 1200, ...overrides,
   }
 }

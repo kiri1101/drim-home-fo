@@ -1,4 +1,3 @@
-import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 
 /**
@@ -9,6 +8,14 @@ import tailwindcss from '@tailwindcss/vite'
 const mapStyleUrl = process.env.NUXT_PUBLIC_MAP_STYLE_URL ?? 'https://tiles.openfreemap.org/styles/positron'
 const mapOrigin = new URL(mapStyleUrl).origin
 
+/**
+ * Where listing photos load from: Laravel's public storage, straight from the
+ * browser rather than through this server (spec §1). Read at build time,
+ * because the CSP must list it, with the same caveat as the map origin
+ * (drim-home-fo#33). It must be the origin of the backend's APP_URL.
+ */
+const mediaOrigin = new URL(process.env.NUXT_MEDIA_ORIGIN ?? 'https://drim-home.test').origin
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -18,12 +25,14 @@ export default defineNuxtConfig({
   // sheet. Either alone produces no CSS and no error.
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
-  // Phase B: fixtures ship inside the server bundle, so a production build
-  // serves them with no file-system path to configure. Removed at integration.
-  nitro: {
-    serverAssets: [{ baseName: 'fixtures', dir: fileURLToPath(new URL('./fixtures', import.meta.url)) }],
+  runtimeConfig: {
+    // Server only. NUXT_API_BASE, NUXT_API_TIMEOUT_MS and NUXT_TRUST_PROXY override them when the server starts.
+    apiBase: 'http://drim-home.test',
+    apiTimeoutMs: 8000,
+    // Believe X-Forwarded-For only behind a reverse proxy we run (production's nginx).
+    trustProxy: false,
+    public: { mapStyleUrl },
   },
-  runtimeConfig: { public: { mapStyleUrl } },
   /*
    * drim-home-fo#6. Every value is explicit: the module's defaults would rate-
    * limit one browser loading a feed of images (150 requests / 5 min), upgrade
@@ -56,7 +65,8 @@ export default defineNuxtConfig({
         // Inline style attributes (aspect ratios, MapLibre's positioning) need this; script stays strict.
         'style-src': ["'self'", "'unsafe-inline'"],
         // The map's sprite and tiles are fetched, not loaded as <img>: no map origin here.
-        'img-src': ["'self'", 'data:', 'blob:'],
+        // Listing photos come from Laravel's public storage (spec §1).
+        'img-src': ["'self'", 'data:', 'blob:', mediaOrigin],
         'font-src': ["'self'"],
         'connect-src': ["'self'", mapOrigin],
         // MapLibre's worker is a same-origin module worker (/_nuxt/maplibre-gl-worker.*.mjs);

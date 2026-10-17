@@ -1,7 +1,6 @@
-import { detailOf, expect, feedOf, firstRentListing, firstSaleListing, hydrated, imageCountOf, pushRoute, test, uncapturedPinId } from './support'
+import { detailOf, digits, expect, firstRentListing, firstSaleListing, hydrated, MEDIA_ORIGIN, pushRoute, pinOnlyId, test, threePhotoSaleId, unscoredId } from './support'
 
 const NOT_FOUND = 'Cette page est introuvable'
-const NOT_CAPTURED = 'Cette annonce n’est pas dans la démonstration'
 
 test.describe('rendered on the server', () => {
   test.use({ javaScriptEnabled: false })
@@ -14,15 +13,6 @@ test.describe('rendered on the server', () => {
     await expect(page.locator('.agentcard')).toContainText(`${listing.user.first_name} ${listing.user.last_name.charAt(0)}.`)
     await expect(page.locator('main')).toHaveCount(1)
     await expect(page.locator('main').getByRole('heading', { level: 1 })).toHaveCount(1)
-  })
-
-  test('a listing outside the demo says so', async ({ page }) => {
-    const response = await page.goto(`/annonce/${uncapturedPinId}`)
-    expect(response?.status()).toBe(404)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(NOT_CAPTURED)
-    await expect(page.locator('main')).toHaveCount(1)
-    await expect(page.locator('main').getByRole('heading', { level: 1 })).toHaveCount(1)
-    await expect(page.getByRole('link', { name: 'Voir toutes les annonces' }).or(page.getByRole('button', { name: 'Voir toutes les annonces' }))).toBeVisible()
   })
 })
 
@@ -40,9 +30,8 @@ test('on a phone the sale price bar has no /mois', async ({ page }) => {
 })
 
 test('on a phone, every photo of a three-photo listing is reachable', async ({ page }) => {
-  expect(imageCountOf(firstSaleListing.id)).toBe(3)
   await page.setViewportSize({ width: 375, height: 800 })
-  await page.goto(`/annonce/${firstSaleListing.id}`)
+  await page.goto(`/annonce/${threePhotoSaleId}`)
   await hydrated(page)
   await page.getByRole('button', { name: 'Voir les 3 photos' }).click()
   await expect(page.getByRole('dialog', { name: /^Photos — / }).locator('img')).toHaveCount(3)
@@ -58,14 +47,13 @@ test('a listing that cannot be loaded is an error, not a missing page', async ({
 })
 
 test('the visit fee is stated as paid directly to the agent', async ({ page }) => {
+  const fee = Number(detailOf(firstRentListing.id).visit_fee)
   await page.goto(`/annonce/${firstRentListing.id}`)
-  await expect(page.locator('.booking')).toContainText(/Frais de visite : 3\s000 FCFA, payés directement à l’agent\./)
+  await expect(page.locator('.booking')).toContainText(new RegExp(`Frais de visite : ${digits(fee)} FCFA, payés directement à l’agent\\.`))
 })
 
 test('an agent without a trust score shows no score', async ({ page }) => {
-  const unscored = [...feedOf('rent.p1.json'), ...feedOf('rent.p2.json'), ...feedOf('sale.p1.json')].find(listing => listing.user.trust === null)
-  expect(unscored).toBeDefined()
-  await page.goto(`/annonce/${unscored!.id}`)
+  await page.goto(`/annonce/${unscoredId}`)
   await expect(page.locator('.agentcard')).toBeVisible()
   await expect(page.locator('.agentcard .score')).toHaveCount(0)
   await expect(page.locator('.agentcard')).not.toContainText('Confiance')
@@ -115,15 +103,6 @@ test('an unknown page is a French 404', async ({ page }) => {
   await expect(page.locator('main')).toHaveCount(1)
 })
 
-test('a listing outside the demo says so when reached from the client', async ({ page }) => {
-  await page.goto('/recherche?type=rent')
-  await hydrated(page)
-  await pushRoute(page, `/annonce/${uncapturedPinId}`)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(NOT_CAPTURED)
-  await page.getByRole('button', { name: 'Voir toutes les annonces' }).click()
-  await expect(page).toHaveURL(/\/recherche$/)
-})
-
 test('a map pin opens a listing address', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/recherche?type=rent')
@@ -135,4 +114,30 @@ test('a map pin opens a listing address', async ({ page }) => {
   await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2)
   await expect(page).toHaveURL(/\/annonce\/[0-9a-f-]{36}$/)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+})
+
+test('a listing reached only from the map opens', async ({ page }) => {
+  const response = await page.goto(`/annonce/${pinOnlyId}`)
+  expect(response?.status()).toBe(200)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+})
+
+// Spec success criterion 3. The CSP gates only prove a photo was not blocked, not that it exists:
+// a missing storage link or pool variant would 404 every photo and leave them all green.
+test('listing photos load from Laravel\'s storage, on the feed and on the listing page', async ({ page }) => {
+  const failed: string[] = []
+  const loaded: string[] = []
+  page.on('response', (response) => {
+    if (response.url().startsWith(MEDIA_ORIGIN)) {
+      (response.status() >= 400 ? failed : loaded).push(`${response.status()} ${response.url()}`)
+    }
+  })
+  for (const path of ['/recherche?type=rent', `/annonce/${firstRentListing.id}`]) {
+    await page.goto(path)
+    const photo = page.locator('.photo img').first()
+    await expect(photo).toBeVisible()
+    await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.complete ? img.naturalWidth : 0), { message: `first photo on ${path}` }).toBeGreaterThan(0)
+  }
+  expect(failed).toEqual([])
+  expect(loaded.length).toBeGreaterThan(0)
 })

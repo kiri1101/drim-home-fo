@@ -128,7 +128,9 @@ export function relaxationLabel(relaxation: Relaxation, query: SearchQuery, name
         ? `Jusqu’à ${formatAmount(relaxation.query.max_price)} FCFA`
         : 'Sans prix minimum'
     case 'amenity':
-      return `Sans ${quoted(names.amenities.get(relaxation.amenityId ?? '') ?? 'cet équipement')}`
+      return relaxation.amenityId === undefined
+        ? 'Sans les équipements choisis'
+        : `Sans ${quoted(names.amenities.get(relaxation.amenityId) ?? 'cet équipement')}`
   }
 }
 

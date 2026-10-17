@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs'
-import { collectCspViolations, EMPTY_SEARCH, expect, firstRentListing, hydrated, searchPath, test } from './support'
+import { collectCspViolations, EMPTY_SEARCH, expect, firstRentListing, hydrated, MEDIA_ORIGIN, searchPath, test } from './support'
 
 const PAGES = ['/', '/recherche?type=rent', searchPath(EMPTY_SEARCH), `/annonce/${firstRentListing.id}`, '/annonce/pas-un-identifiant']
 
@@ -19,7 +19,8 @@ test('every page, the error page included, sends the security headers', async ({
     expect(csp, path).toMatch(/script-src 'self' 'strict-dynamic' 'nonce-[^']+'/)
     expect(csp, path).not.toMatch(/script-src[^;]*'unsafe-inline'/)
     expect(csp, path).toMatch(/connect-src 'self' https:\/\/tiles\.openfreemap\.org(;|$)/)
-    expect(csp, path).toMatch(/img-src 'self' data: blob:(;|$)/)
+    // Anchored like its siblings: a broad source added after the origin (https:, *) must fail the gate.
+    expect(csp, path).toMatch(new RegExp(`img-src 'self' data: blob: ${MEDIA_ORIGIN.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(;|$)`))
     expect(csp, path).toMatch(/worker-src 'self'(;|$)/)
     expect(csp, path).toMatch(/child-src 'self'(;|$)/)
     expect(headers['content-security-policy-report-only'], path).toBeUndefined()

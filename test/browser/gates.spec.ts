@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import { ASCII_APOSTROPHE, BANNED } from '../copy-rules'
-import { collectCspViolations, EMPTY_SEARCH, expect, firstRentListing, firstSaleListing, hydrated, searchPath, test, uncapturedPinId } from './support'
+import { collectCspViolations, EMPTY_SEARCH, expect, firstRentListing, firstSaleListing, hydrated, searchPath, test } from './support'
 
 /** The six breakpoints Phase A was reviewed at (spec success criterion 2), keyed by Tailwind name. */
 const WIDTHS: Record<string, number> = { 'lt-sm': 375, sm: 640, md: 768, lg: 1024, xl: 1280, '2xl': 1536 }
@@ -46,7 +46,6 @@ const SCREENS: Record<string, Screen> = {
   filters: { path: '/recherche?type=rent', act: openFilters },
   'rent-map': { path: '/recherche?type=rent', act: showMap, only: width => width < WIDTHS.xl },
   'menu': { path: '/recherche?type=rent', act: openMenu },
-  'outside-demo': { path: `/annonce/${uncapturedPinId}` },
   'not-found': { path: '/nimporte-quoi' },
 }
 
