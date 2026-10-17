@@ -1,4 +1,4 @@
-import { detailOf, digits, expect, firstRentListing, firstSaleListing, hydrated, pushRoute, pinOnlyId, test, threePhotoSaleId, unscoredId } from './support'
+import { detailOf, digits, expect, firstRentListing, firstSaleListing, hydrated, MEDIA_ORIGIN, pushRoute, pinOnlyId, test, threePhotoSaleId, unscoredId } from './support'
 
 const NOT_FOUND = 'Cette page est introuvable'
 
@@ -120,4 +120,24 @@ test('a listing reached only from the map opens', async ({ page }) => {
   const response = await page.goto(`/annonce/${pinOnlyId}`)
   expect(response?.status()).toBe(200)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+})
+
+// Spec success criterion 3. The CSP gates only prove a photo was not blocked, not that it exists:
+// a missing storage link or pool variant would 404 every photo and leave them all green.
+test('listing photos load from Laravel\'s storage, on the feed and on the listing page', async ({ page }) => {
+  const failed: string[] = []
+  const loaded: string[] = []
+  page.on('response', (response) => {
+    if (response.url().startsWith(MEDIA_ORIGIN)) {
+      (response.status() >= 400 ? failed : loaded).push(`${response.status()} ${response.url()}`)
+    }
+  })
+  for (const path of ['/recherche?type=rent', `/annonce/${firstRentListing.id}`]) {
+    await page.goto(path)
+    const photo = page.locator('.photo img').first()
+    await expect(photo).toBeVisible()
+    await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.complete ? img.naturalWidth : 0), { message: `first photo on ${path}` }).toBeGreaterThan(0)
+  }
+  expect(failed).toEqual([])
+  expect(loaded.length).toBeGreaterThan(0)
 })

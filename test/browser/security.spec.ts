@@ -19,7 +19,8 @@ test('every page, the error page included, sends the security headers', async ({
     expect(csp, path).toMatch(/script-src 'self' 'strict-dynamic' 'nonce-[^']+'/)
     expect(csp, path).not.toMatch(/script-src[^;]*'unsafe-inline'/)
     expect(csp, path).toMatch(/connect-src 'self' https:\/\/tiles\.openfreemap\.org(;|$)/)
-    expect(csp, path).toContain(`img-src 'self' data: blob: ${MEDIA_ORIGIN}`)
+    // Anchored like its siblings: a broad source added after the origin (https:, *) must fail the gate.
+    expect(csp, path).toMatch(new RegExp(`img-src 'self' data: blob: ${MEDIA_ORIGIN.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(;|$)`))
     expect(csp, path).toMatch(/worker-src 'self'(;|$)/)
     expect(csp, path).toMatch(/child-src 'self'(;|$)/)
     expect(headers['content-security-policy-report-only'], path).toBeUndefined()
