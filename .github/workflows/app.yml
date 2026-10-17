@@ -51,6 +51,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # persist-credentials: false removes the deploy key as soon as the checkout is done.
+      # Nothing later runs git against the backend, and every later step (npm and Composer
+      # scripts included) could otherwise read the key off the disk until the job ends.
       - name: Check out the backend branch of the same name
         id: paired
         continue-on-error: true
@@ -59,6 +62,7 @@ jobs:
           repository: kiri1101/drim-home
           ref: ${{ github.head_ref || github.ref_name }}
           ssh-key: ${{ secrets.BACKEND_DEPLOY_KEY }}
+          persist-credentials: false
           path: backend
 
       - name: Otherwise, check out the backend's main
@@ -68,6 +72,7 @@ jobs:
           repository: kiri1101/drim-home
           ref: main
           ssh-key: ${{ secrets.BACKEND_DEPLOY_KEY }}
+          persist-credentials: false
           path: backend
 
       - uses: shivammathur/setup-php@v2
