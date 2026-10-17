@@ -88,6 +88,21 @@ describe('server routes, on the live Laravel', async () => {
     expect(upstream.seen('/api/v1/property-types')).toEqual([])
   })
 
+  it('keeps one entry per reference route, whatever query string it is sent', async () => {
+    // A key per URL would let anyone skip the cache and grow server memory with ?x=1, ?x=2, …
+    for (const route of ['/api/property-types', '/api/amenities', '/api/locations/tree']) {
+      await $fetch(route)
+    }
+    upstream.reset()
+    for (const route of ['/api/property-types', '/api/amenities', '/api/locations/tree']) {
+      await $fetch(`${route}?bust=1`)
+      await $fetch(`${route}?bust=2&other=x`)
+    }
+    expect(upstream.seen('/api/v1/property-types')).toEqual([])
+    expect(upstream.seen('/api/v1/amenities')).toEqual([])
+    expect(upstream.seen('/api/v1/locations/tree')).toEqual([])
+  })
+
   it('gives a first-time visitor a device cookie, and forwards the visitor, not itself', async () => {
     const response = await fetch('/api/listings?type=rent&per_page=1', { headers: { 'user-agent': 'DrymTest/1.0', 'accept-language': 'fr-CM' } })
     const cookie = response.headers.get('set-cookie') ?? ''
