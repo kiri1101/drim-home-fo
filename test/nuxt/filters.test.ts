@@ -106,6 +106,37 @@ describe('FilterSheet', () => {
     await vi.waitFor(() => expect(button('Voir 3 biens à vendre')).toBeDefined(), { timeout: 2000 })
   })
 
+  it('keeps the count of the latest selection when an earlier answer arrives last (#53)', async () => {
+    let releaseEarlier = () => {}
+    const earlierHeld = new Promise<void>((resolve) => {
+      releaseEarlier = resolve
+    })
+    let sent = 0
+    let earlierAnswered = false
+    registerEndpoint('/api/listings', async (event) => {
+      sent++
+      if (getQuery(event).min_bedrooms === '1') {
+        return { data: [], meta: { total: 8 } }
+      }
+      await earlierHeld
+      earlierAnswered = true
+      return { data: [], meta: { total: 28 } }
+    })
+    await open()
+    await press('Apartment')
+    // The debounce sends "Apartment" alone; its answer is held back.
+    await vi.waitFor(() => expect(sent).toBe(1), { timeout: 2000 })
+    await press('1')
+    await vi.waitFor(() => expect(button('Voir 8 logements')).toBeDefined(), { timeout: 2000 })
+
+    releaseEarlier()
+    await vi.waitFor(() => expect(earlierAnswered).toBe(true))
+    await new Promise(resolve => setTimeout(resolve, 50))
+    await flushPromises()
+
+    expect(button('Voir 8 logements')).toBeDefined()
+  })
+
   const typeInto = async (label: string, value: string) => {
     const input = dialog()!.querySelector<HTMLInputElement>(`label:has(.visually-hidden) input[placeholder="${label}"]`)!
     input.value = value

@@ -74,12 +74,23 @@ watch(pending, () => {
 }, { deep: true })
 onBeforeUnmount(() => clearTimeout(timer))
 
+/**
+ * Answers can arrive out of order on a slow network, so only the latest
+ * request may write the count: an earlier selection's answer arriving last
+ * would otherwise label the button with a count the user no longer asked for (#53).
+ */
+let latestCount = 0
 async function refreshCount(): Promise<void> {
+  const request = ++latestCount
   try {
     const page = await $fetch<ListingPage>('/api/listings', { query: toFetchQuery(countQuery(pending.value)) })
-    count.value = page.meta.total
+    if (request === latestCount) {
+      count.value = page.meta.total
+    }
   } catch {
-    count.value = null
+    if (request === latestCount) {
+      count.value = null
+    }
   }
 }
 
