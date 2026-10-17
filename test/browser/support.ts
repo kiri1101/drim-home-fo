@@ -1,26 +1,52 @@
 import { readFileSync } from 'node:fs'
 import { expect, test as base, type Page } from '@playwright/test'
-import type { AmenityCategory, Listing, ListingPage, ListingResponse, LocationNode, MapResponse, PropertyType } from '../../shared/types/api'
-import { neighbourhoods, toRouteQuery, type SearchQuery } from '../../shared/utils/search-query'
+import type { Listing } from '../../shared/types/api'
+import { countQuery, neighbourhoods, toApiQuery, toRouteQuery, type SearchQuery } from '../../shared/utils/search-query'
+import { emptySearch, type Reference } from './searches'
+import { SNAPSHOT_FILE, type ApiSnapshot } from './snapshot'
 
-const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(`../../fixtures/${path}`, import.meta.url), 'utf8')) as T
+/** What Laravel answered when this run began (global-setup.ts). */
+export const snapshot = JSON.parse(readFileSync(SNAPSHOT_FILE, 'utf8')) as ApiSnapshot
 
-const tree = read<{ data: LocationNode[] }>('locations-tree.json').data
-const propertyTypes = read<{ data: PropertyType[] }>('property-types.json').data
-export const firstRentListing = read<ListingPage>('listings/index/rent.p1.json').data[0]
-export const firstRentListingOnPage2 = read<ListingPage>('listings/index/rent.p2.json').data[0]
-export const firstSaleListing = read<ListingPage>('listings/index/sale.p1.json').data[0]
-export const amenityId = read<{ data: AmenityCategory[] }>('amenities.json').data[0]?.amenities[0]?.id ?? ''
+export const firstRentListing = snapshot.feeds.rentP1[0]!
+export const firstRentListingOnPage2 = snapshot.feeds.rentP2[0]!
+export const firstSaleListing = snapshot.feeds.saleP1[0]!
+export const amenityId = snapshot.amenities[0]?.amenities[0]?.id ?? ''
+export const { threePhotoSaleId, unscoredId } = snapshot
 
 /** A pin of the rent map that is not on the first page of the rent feed: it can only come from the map endpoint. */
 export const pinOnlyId = ((): string => {
-  const onFirstPage = new Set(read<ListingPage>('listings/index/rent.p1.json').data.map(listing => listing.id))
-  const id = read<MapResponse>('listings/map/rent.json').data.find(pin => !onFirstPage.has(pin.id))?.id
+  const onFirstPage = new Set(snapshot.feeds.rentP1.map(listing => listing.id))
+  const id = snapshot.rentPins.find(pin => !onFirstPage.has(pin.id))?.id
   if (id === undefined) {
     throw new Error('Every rent pin is also on the first page')
   }
   return id
 })()
+
+/** The total Laravel gave for a search a spec counts; the search must be listed in searches.ts. */
+export function totalOf(query: SearchQuery): number {
+  const total = snapshot.totals[toApiQuery(countQuery(query))]
+  if (total === undefined) {
+    throw new Error(`No total for ${toApiQuery(query)}: add the search to countedSearches() in searches.ts`)
+  }
+  return total
+}
+
+/**
+ * A number as a pattern, with any space between groups of three. Written
+ * here rather than borrowed from the app's formatter, so a test cannot pass
+ * by reusing the code it checks.
+ */
+export function digits(n: number): string {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\\s')
+}
+
+/** The rent feed's heading for a total: "4 285 logements", "1 logement". */
+export const rentCount = (total: number): RegExp => new RegExp(`^${digits(total)}\\slogements?$`)
+
+/** The sale feed's heading for a total: "715 biens à vendre". */
+export const saleCount = (total: number): RegExp => new RegExp(`^${digits(total)}\\sbiens? à vendre$`)
 
 /** Resolves once the page has hydrated, so a client-side behaviour can be asserted. */
 export async function hydrated(page: Page): Promise<void> {
@@ -34,7 +60,7 @@ export async function choose(page: Page, field: string, option: string | RegExp)
 }
 
 export function locationId(name: string): string {
-  const hood = neighbourhoods(tree).find(node => node.name === name)
+  const hood = neighbourhoods(snapshot.tree).find(node => node.name === name)
   if (!hood) {
     throw new Error(`No neighbourhood ${name}`)
   }
@@ -42,7 +68,7 @@ export function locationId(name: string): string {
 }
 
 export function typeId(name: string): string {
-  const type = propertyTypes.find(item => item.name === name)
+  const type = snapshot.propertyTypes.find(item => item.name === name)
   if (!type) {
     throw new Error(`No property type ${name}`)
   }
@@ -59,9 +85,10 @@ export function searchPath(query: SearchQuery): string {
   return `/recherche?${params.toString()}`
 }
 
-export const EMPTY_SEARCH: SearchQuery = {
-  type: 'rent', location_id: locationId('Bonapriso'), min_bedrooms: 2, max_bedrooms: 2, is_furnished: true, max_price: 60000,
-}
+const reference: Reference = { locationId, typeId, amenityIds: snapshot.amenities.flatMap(category => category.amenities.map(amenity => amenity.id)) }
+
+export const EMPTY_SEARCH: SearchQuery = emptySearch(reference)
+export const EMPTY_SEARCH_WITH_AMENITIES: SearchQuery = { ...EMPTY_SEARCH, amenity_ids: reference.amenityIds.slice(0, 4) }
 
 /**
  * A local stub style: one shape on a plain ground, so no test depends on the
@@ -169,11 +196,11 @@ export async function collectCspViolations(page: Page): Promise<string[]> {
   return violations
 }
 
-/** The full detail of a captured listing. */
-export const detailOf = (id: string): Listing => read<ListingResponse>(`listings/show/${id}.json`).data
-
-/** The listings of one captured feed page. */
-export const feedOf = (file: string): Listing[] => read<ListingPage>(`listings/index/${file}`).data
-
-/** How many photos a captured listing carries. */
-export const imageCountOf = (id: string): number => detailOf(id).property.media.filter(media => media.type === 'image').length
+/** The full detail of a listing the snapshot holds. */
+export function detailOf(id: string): Listing {
+  const listing = snapshot.details[id]
+  if (listing === undefined) {
+    throw new Error(`No detail for ${id} in the snapshot: global-setup.ts fetches the first of each feed and the special cases`)
+  }
+  return listing
+}

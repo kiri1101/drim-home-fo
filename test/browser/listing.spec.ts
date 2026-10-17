@@ -1,4 +1,4 @@
-import { detailOf, expect, feedOf, firstRentListing, firstSaleListing, hydrated, imageCountOf, pushRoute, pinOnlyId, test } from './support'
+import { detailOf, digits, expect, firstRentListing, firstSaleListing, hydrated, pushRoute, pinOnlyId, test, threePhotoSaleId, unscoredId } from './support'
 
 const NOT_FOUND = 'Cette page est introuvable'
 
@@ -30,9 +30,8 @@ test('on a phone the sale price bar has no /mois', async ({ page }) => {
 })
 
 test('on a phone, every photo of a three-photo listing is reachable', async ({ page }) => {
-  expect(imageCountOf(firstSaleListing.id)).toBe(3)
   await page.setViewportSize({ width: 375, height: 800 })
-  await page.goto(`/annonce/${firstSaleListing.id}`)
+  await page.goto(`/annonce/${threePhotoSaleId}`)
   await hydrated(page)
   await page.getByRole('button', { name: 'Voir les 3 photos' }).click()
   await expect(page.getByRole('dialog', { name: /^Photos — / }).locator('img')).toHaveCount(3)
@@ -48,14 +47,13 @@ test('a listing that cannot be loaded is an error, not a missing page', async ({
 })
 
 test('the visit fee is stated as paid directly to the agent', async ({ page }) => {
+  const fee = Number(detailOf(firstRentListing.id).visit_fee)
   await page.goto(`/annonce/${firstRentListing.id}`)
-  await expect(page.locator('.booking')).toContainText(/Frais de visite : 3\s000 FCFA, payés directement à l’agent\./)
+  await expect(page.locator('.booking')).toContainText(new RegExp(`Frais de visite : ${digits(fee)} FCFA, payés directement à l’agent\\.`))
 })
 
 test('an agent without a trust score shows no score', async ({ page }) => {
-  const unscored = [...feedOf('rent.p1.json'), ...feedOf('rent.p2.json'), ...feedOf('sale.p1.json')].find(listing => listing.user.trust === null)
-  expect(unscored).toBeDefined()
-  await page.goto(`/annonce/${unscored!.id}`)
+  await page.goto(`/annonce/${unscoredId}`)
   await expect(page.locator('.agentcard')).toBeVisible()
   await expect(page.locator('.agentcard .score')).toHaveCount(0)
   await expect(page.locator('.agentcard')).not.toContainText('Confiance')

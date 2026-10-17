@@ -1,15 +1,21 @@
 import type { Page } from '@playwright/test'
-import { amenityId, choose, EMPTY_SEARCH, expect, firstRentListingOnPage2, hydrated, locationId, pinOnlyId, pushRoute, searchPath, test, typeId, watchMapLibreDownloads } from './support'
+import { amenityId, choose, digits, EMPTY_SEARCH, EMPTY_SEARCH_WITH_AMENITIES, expect, firstRentListingOnPage2, hydrated, locationId, pinOnlyId, pushRoute, rentCount, saleCount, searchPath, snapshot, test, totalOf, typeId, watchMapLibreDownloads } from './support'
 
 const heading = (page: Page) => page.getByRole('heading', { level: 2 }).first()
 const isSaleList = (url: URL) => url.pathname === '/api/listings' && url.searchParams.get('type') === 'sale'
+const rent = () => rentCount(totalOf({ type: 'rent' }))
+const sale = () => saleCount(totalOf({ type: 'sale' }))
+const makepe = () => rentCount(totalOf({ type: 'rent', location_id: locationId('Makepe') }))
+const emptyIn = (name: string) => totalOf({ ...EMPTY_SEARCH, location_id: locationId(name) })
+const looserCount = () => totalOf({ ...EMPTY_SEARCH, max_price: 90000 })
+const plural = (n: number) => (n >= 2 ? 'logements' : 'logement')
 
 test.describe('rendered on the server', () => {
   test.use({ javaScriptEnabled: false })
 
   test('states the exact count and lists the first page', async ({ page }) => {
     await page.goto('/recherche?type=rent')
-    await expect(heading(page)).toHaveText(/^4\s285\slogements$/)
+    await expect(heading(page)).toHaveText(rent())
     await expect(page.locator('.tile')).toHaveCount(24)
   })
 
@@ -23,7 +29,7 @@ test('switching to buying shows sales, priced without /mois', async ({ page }) =
   await page.goto('/recherche?type=rent')
   await hydrated(page)
   await page.getByText('Acheter', { exact: true }).click()
-  await expect(heading(page)).toHaveText(/^715\sbiens à vendre$/)
+  await expect(heading(page)).toHaveText(sale())
   await expect(page.locator('main')).not.toContainText('mois')
 })
 
@@ -45,7 +51,7 @@ test('choosing a neighbourhood in the location select searches it', async ({ pag
   await hydrated(page)
   await choose(page, 'Quartier', 'Makepe')
   await expect(page).toHaveURL(new RegExp(`location_id=${locationId('Makepe')}`))
-  await expect(heading(page)).toHaveText(/^196\slogements$/)
+  await expect(heading(page)).toHaveText(makepe())
 })
 
 // Nothing in the top nav stretches the field, so here it shows the height it has on its own.
@@ -69,15 +75,15 @@ test('a market switch keeps the old results until the new ones arrive', async ({
   })
   await page.getByText('Acheter', { exact: true }).click()
   await expect(page.locator('.feed__list')).toHaveAttribute('aria-busy', 'true')
-  await expect(heading(page)).toHaveText(/^4\s285\slogements$/)
+  await expect(heading(page)).toHaveText(rent())
   release()
-  await expect(heading(page)).toHaveText(/^715\sbiens à vendre$/)
+  await expect(heading(page)).toHaveText(sale())
   await expect(page.locator('.feed__list')).toHaveAttribute('aria-busy', 'false')
 })
 
 test('leaving an empty search sends no stray count requests', async ({ page }) => {
   await page.goto(searchPath(EMPTY_SEARCH))
-  await expect(page.getByRole('link', { name: 'Bonanjo · 6' })).toBeVisible()
+  await expect(page.getByRole('link', { name: new RegExp(`^Bonanjo · ${digits(emptyIn('Bonanjo'))}$`) })).toBeVisible()
   await hydrated(page)
   const counts: string[] = []
   page.on('request', (request) => {
@@ -86,8 +92,8 @@ test('leaving an empty search sends no stray count requests', async ({ page }) =
       counts.push(request.url())
     }
   })
-  await page.getByRole('link', { name: 'Bonanjo · 6' }).click()
-  await expect(heading(page)).toHaveText(/^6\slogements$/)
+  await page.getByRole('link', { name: new RegExp(`^Bonanjo · ${digits(emptyIn('Bonanjo'))}$`) }).click()
+  await expect(heading(page)).toHaveText(rentCount(emptyIn('Bonanjo')))
   expect(counts).toEqual([])
 })
 
@@ -101,36 +107,37 @@ test('a failed search says so and can be retried', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Aucun bien ne correspond' })).toHaveCount(0)
   await page.unroute(isSaleList)
   await page.getByRole('button', { name: 'Réessayer' }).click()
-  await expect(heading(page)).toHaveText(/^715\sbiens à vendre$/)
+  await expect(heading(page)).toHaveText(sale())
 })
 
 test('the pager opens page 2 at its top', async ({ page }) => {
   await page.goto('/recherche?type=rent')
   await hydrated(page)
-  await expect(page.getByText('Page 1 sur 179')).toBeVisible()
+  await expect(page.getByText(`Page 1 sur ${snapshot.rentLastPage}`)).toBeVisible()
   await expect(page.getByRole('link', { name: 'Page précédente' })).toHaveCount(0)
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
   await page.getByRole('link', { name: 'Page suivante' }).click()
   await expect(page).toHaveURL(/page=2/)
-  await expect(page.getByText('Page 2 sur 179')).toBeVisible()
+  await expect(page.getByText(`Page 2 sur ${snapshot.rentLastPage}`)).toBeVisible()
   await expect(page.locator('.tile').first()).toHaveAttribute('href', `/annonce/${firstRentListingOnPage2?.id}`)
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
   await expect(page.getByRole('link', { name: 'Page précédente' })).toBeVisible()
 })
 
 test('the filter sheet applies a type and a bedroom count', async ({ page }) => {
+  const narrowed = totalOf({ type: 'rent', location_id: locationId('Makepe'), property_type_id: typeId('Apartment'), min_bedrooms: 1, max_bedrooms: 1 })
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto(searchPath({ type: 'rent', location_id: locationId('Makepe') }))
-  await expect(heading(page)).toHaveText(/^196\slogements$/)
+  await expect(heading(page)).toHaveText(makepe())
   await hydrated(page)
   await page.getByRole('button', { name: /^Filtres/ }).click()
   const sheet = page.getByRole('dialog', { name: 'Filtres' })
   await sheet.getByRole('button', { name: 'Apartment', exact: true }).click()
   await sheet.getByRole('button', { name: '1', exact: true }).click()
-  await expect(sheet.getByRole('button', { name: 'Voir 8 logements' })).toBeVisible()
-  await sheet.getByRole('button', { name: 'Voir 8 logements' }).click()
+  await expect(sheet.getByRole('button', { name: new RegExp(`^Voir ${digits(narrowed)}\\s${plural(narrowed)}$`) })).toBeVisible()
+  await sheet.getByRole('button', { name: new RegExp(`^Voir ${digits(narrowed)}\\s${plural(narrowed)}$`) }).click()
   await expect(page).toHaveURL(new RegExp(`property_type_id=${typeId('Apartment')}`))
-  await expect(heading(page)).toHaveText(/^8\slogements$/)
+  await expect(heading(page)).toHaveText(rentCount(narrowed))
 })
 
 test('a filter chip opens the sheet at its own group', async ({ page }) => {
@@ -157,17 +164,17 @@ test('Escape closes the sheet and returns focus to the button that opened it', a
 test('an empty search offers the alternatives that exist', async ({ page }) => {
   await page.goto(searchPath(EMPTY_SEARCH))
   await expect(page.getByRole('heading', { name: 'Aucun logement ne correspond' })).toBeVisible()
-  await expect(page.getByRole('link', { name: /^Jusqu’à 90\s000 FCFA · 9 logements$/ })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Bonanjo · 6' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Akwa · 7' })).toBeVisible()
+  await expect(page.getByRole('link', { name: new RegExp(`^Jusqu’à 90\\s000 FCFA · ${digits(looserCount())}\\s${plural(looserCount())}$`) })).toBeVisible()
+  await expect(page.getByRole('link', { name: new RegExp(`^Bonanjo · ${digits(emptyIn('Bonanjo'))}$`) })).toBeVisible()
+  await expect(page.getByRole('link', { name: new RegExp(`^Akwa · ${digits(emptyIn('Akwa'))}$`) })).toBeVisible()
   await expect(page.getByRole('link', { name: /New Bell/ })).toHaveCount(0)
-  await page.getByRole('link', { name: 'Bonanjo · 6' }).click()
-  await expect(heading(page)).toHaveText(/^6\slogements$/)
+  await page.getByRole('link', { name: new RegExp(`^Bonanjo · ${digits(emptyIn('Bonanjo'))}$`) }).click()
+  await expect(heading(page)).toHaveText(rentCount(emptyIn('Bonanjo')))
 })
 
 test('a hand-edited URL falls back to a valid search', async ({ page }) => {
   await page.goto('/recherche?type=foo&min_bedrooms=-1&page=abc&amenity_ids=nope')
-  await expect(heading(page)).toHaveText(/^4\s285\slogements$/)
+  await expect(heading(page)).toHaveText(rent())
 })
 
 test('the map shows pins and follows the hovered tile', async ({ page }) => {
@@ -222,7 +229,7 @@ test('below xl the Carte button swaps the list for the map', async ({ page }) =>
   // Revealed from display:none, the map must have resized to its box, not stayed 0 × 0.
   expect((await page.locator('.mappanel canvas').boundingBox())?.width ?? 0).toBeGreaterThan(300)
   await expect(page.locator('.tile').first()).toBeHidden()
-  await expect(heading(page)).toHaveText(/^4\s285\slogements$/)
+  await expect(heading(page)).toHaveText(rent())
   await expect(page.locator('.mappanel canvas')).toBeInViewport()
   await page.getByRole('button', { name: 'Liste' }).click()
   await expect(page.locator('.tile').first()).toBeVisible()
@@ -230,11 +237,11 @@ test('below xl the Carte button swaps the list for the map', async ({ page }) =>
 
 test('navigating on the client from a full search into an empty one still offers alternatives', async ({ page }) => {
   await page.goto('/recherche?type=rent')
-  await expect(heading(page)).toHaveText(/^4\s285\slogements$/)
+  await expect(heading(page)).toHaveText(rent())
   await hydrated(page)
   await pushRoute(page, searchPath(EMPTY_SEARCH))
-  await expect(page.getByRole('link', { name: 'Bonanjo · 6' })).toBeVisible()
-  await expect(page.getByRole('link', { name: /^Jusqu’à 90\s000 FCFA · 9 logements$/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: new RegExp(`^Bonanjo · ${digits(emptyIn('Bonanjo'))}$`) })).toBeVisible()
+  await expect(page.getByRole('link', { name: new RegExp(`^Jusqu’à 90\\s000 FCFA · ${digits(looserCount())}\\s${plural(looserCount())}$`) })).toBeVisible()
 })
 
 test('in map view an empty search still says why', async ({ page }) => {
@@ -294,4 +301,20 @@ test('the empty state\'s looser searches keep the chosen sort', async ({ page })
   await expect(looser).toHaveAttribute('href', /sort_by=price/)
   await expect(looser).toHaveAttribute('href', /sort_direction=asc/)
   await expect(looser).not.toHaveAttribute('href', /per_page=/)
+})
+
+test('an empty search counts at most eight alternatives, whatever the URL holds', async ({ page }) => {
+  const counts: string[] = []
+  page.on('request', (request) => {
+    const url = new URL(request.url())
+    if (url.pathname === '/api/listings' && url.searchParams.get('per_page') === '1') {
+      counts.push(request.url())
+    }
+  })
+  await page.goto('/recherche?type=rent')
+  await hydrated(page)
+  await pushRoute(page, searchPath(EMPTY_SEARCH_WITH_AMENITIES))
+  await expect(page.getByRole('heading', { name: 'Aucun logement ne correspond' })).toBeVisible()
+  expect(counts.length).toBeGreaterThan(0)
+  expect(counts.length).toBeLessThanOrEqual(8)
 })
