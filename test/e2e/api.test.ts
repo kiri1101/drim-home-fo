@@ -14,7 +14,9 @@ const MEDIA_ORIGIN = new URL(process.env.NUXT_MEDIA_ORIGIN ?? 'https://drim-home
 const upstream = await startUpstreamProxy(LARAVEL)
 // Read when the built server starts, so set before setup() spawns it.
 process.env.NUXT_API_BASE = upstream.url
-process.env.NUXT_API_TIMEOUT_MS = '1500'
+// Above a cold backend's first uncached map build (over 1.5 s right after a
+// restart, as in CI), below production's 8 s; only the "hang" case waits it out (#50).
+process.env.NUXT_API_TIMEOUT_MS = '5000'
 
 /** What Laravel answers when asked directly. */
 async function direct<T>(path: string): Promise<T> {
