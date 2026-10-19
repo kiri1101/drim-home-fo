@@ -11,7 +11,11 @@ const html = readFileSync(new URL('./hifi-review.html', import.meta.url), 'utf8'
 const BANNED = ['escrow', 'wallet', 'séquestre', 'paiement sécurisé',
   'secure payment', 'fonds protégés', 'protected funds', 'porte-monnaie',
   'acompte', 'versement', 'paiement en ligne', 'remboursement garanti',
-  'nous encaissons', 'caution en ligne'];
+  'nous encaissons', 'caution en ligne',
+  // Phase C2: the country is asked in the sign-up form, never confirmed after
+  // the fact. The backend can't change it later, because it decides which
+  // listings an account sees, so a confirm-afterwards step could save nothing.
+  'Vous êtes bien au Cameroun'];
 
 let failed = 0;
 
@@ -26,7 +30,10 @@ const REQUIRED_IDS = ['screen-home', 'screen-feed', 'screen-sale',
   'screen-filters', 'screen-empty', 'screen-listing',
   // Phase C2: signing in and up.
   'screen-connexion', 'screen-inscription', 'screen-inscription-agent',
-  'screen-mdp-oublie', 'screen-nouveau-mdp'];
+  'screen-mdp-oublie', 'screen-nouveau-mdp',
+  // Phase C2: the account, its landing pages and the form states.
+  'screen-email-confirme', 'screen-email-modifie', 'screen-compte',
+  'screen-compte-agent', 'screen-etats'];
 for (const id of REQUIRED_IDS) {
   if (!html.includes(`id="${id}"`)) {
     console.error(`FAIL missing screen template: ${id}`);
@@ -69,6 +76,14 @@ const REQUIRED_FR = [
   'Mon quartier n’est pas dans la liste',
   'le nom sous lequel vous exercez, même seul',
   'Si un compte existe pour cette adresse',
+  // The unconfirmed account: its banner (the second phrase only appears in the
+  // banner, so deleting the banner fails this check), signing out everywhere,
+  // the agent's review status, and how long a rate limit lasts.
+  'Confirmez votre adresse e-mail',
+  'Ce n’est pas la bonne adresse',
+  'Se déconnecter partout',
+  'En attente de vérification',
+  'Réessayez dans',
 ];
 // Case-insensitive: a phrase may open a sentence in one screen and sit
 // mid-sentence in another, and the check is about the words, not the capital.
