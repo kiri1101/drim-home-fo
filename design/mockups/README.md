@@ -46,6 +46,7 @@ page under review and the branch can never drift apart unnoticed:
 | **C2 v1** (`Fau69cJ…`) | `70acb45` — the Phase C2 account screens and states |
 | **C2 v2** (`Fau69cJ…`) | `2e68c70` — the app's mobile menu: the button in every top bar, and the open Drawer |
 | **C2 v3** (`Fau69cJ…`) | `aef2285` — the app's touch-target sizes (44px below lg, compact from lg), chip type, 5/4/3/2 masonry, 1280px wrapper |
+| **C2 v4** (`Fau69cJ…`) | `1c332af` — one call to action in the top bar, "Se connecter" (user's review comment) |
 
 Publish `dist/hifi-review.artifact.html`, not `hifi-review.html`. Build it with:
 
