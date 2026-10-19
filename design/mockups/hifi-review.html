@@ -44,7 +44,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#EFEAE3;color:var(--color-ink);font-family:var(--font-ui);font-size:var(--text-sm)}
 .rv-bar{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center;padding:var(--space-3) var(--space-4);background:var(--color-surface);border-bottom:1px solid var(--color-hairline);position:sticky;top:env(safe-area-inset-top, 0px);z-index:10}
-.rv-screens,.rv-bps{display:flex;gap:var(--space-1)}
+.rv-screens,.rv-bps{display:flex;flex-wrap:wrap;gap:var(--space-1)}
 .rv-bar button{min-height:44px;min-width:44px;padding:0 var(--space-3);border:1px solid var(--color-border-control);border-radius:var(--radius-input);background:var(--color-surface);font:inherit;cursor:pointer}
 .rv-bar button[aria-pressed="true"]{border-color:var(--color-action);color:var(--color-action)}
 .rv-stage{padding:var(--space-5);display:flex;flex-direction:column;align-items:center;gap:var(--space-2)}
@@ -243,6 +243,55 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
   .listing__side .booking .btn--primary{display:none}
   .mobilebar{display:flex}
 }
+/* Accounts (Phase C2). At lg and above a brand panel sits beside the card, as
+   in the round-2 wireframe; below lg the panel drops and the card is centred
+   with its own wordmark. The card leaves room above its form for C3's social
+   buttons, but draws none: a button that does nothing reads as broken. */
+.auth{display:grid;grid-template-columns:1fr 1fr;min-height:calc(var(--frame-h) - 70px)}
+.auth__brand{display:flex;flex-direction:column;justify-content:center;gap:var(--space-5);padding:var(--space-7);background:var(--color-surface);border-right:1px solid var(--color-hairline)}
+.auth__brand h2{font-size:var(--text-3xl);max-width:15ch}
+.auth__proof{display:grid;gap:var(--space-4);margin:0;padding:0;list-style:none}
+.auth__proof li{display:grid;gap:var(--space-1);justify-items:start;color:var(--color-muted)}
+.auth__panel{display:flex;align-items:flex-start;justify-content:center;padding:var(--space-6) var(--space-4)}
+.auth__card{width:100%;max-width:420px;display:grid;gap:var(--space-4);padding:var(--space-5)}
+.auth__card > .wordmark{display:none;text-align:center}
+.auth__title{font-family:var(--font-display);font-weight:700;font-size:var(--text-2xl);line-height:1.15;margin:0}
+.auth__lede{color:var(--color-muted);margin:calc(-1 * var(--space-2)) 0 0}
+.field{display:grid;gap:var(--space-1)}
+.field__label{font-weight:600}
+.field__hint{color:var(--color-muted);font-size:var(--text-xs)}
+.field__row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-2)}
+.input--filled{color:var(--color-ink)}
+.input__aside{margin-left:auto;color:var(--color-action);font-weight:600;font-size:var(--text-xs)}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}
+.link{color:var(--color-action);font-weight:600;text-decoration:none}
+/* A link that stands alone, not inside a sentence, is a touch target like any
+   button: 44px, the page's minimum. */
+.link--target{display:inline-flex;align-items:center;min-height:44px}
+.linkline{margin:0;color:var(--color-muted);text-align:center}
+.fineprint{margin:0;color:var(--color-muted);font-size:var(--text-xs)}
+.notice{display:flex;gap:var(--space-2);align-items:flex-start;margin:0;padding:var(--space-3);border:1px solid var(--color-hairline);border-radius:var(--radius-input);background:var(--color-shell)}
+.segmented--block{display:flex}
+.segmented--block span{flex:1;white-space:normal;text-align:center;padding-block:var(--space-2)}
+/* The neighbourhood picker: chosen chips, then what the agent is typing and
+   the matches it offers. Alternative spellings match too ("ndobong"). */
+.picker{display:grid;gap:var(--space-2)}
+.picker__box{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);min-height:44px;padding:var(--space-1) var(--space-2);border:1px solid var(--color-action);border-radius:var(--radius-input);background:var(--color-surface)}
+.picker__box .chip{min-height:32px;color:var(--color-ink)}
+.picker__typed{color:var(--color-ink)}
+.picker__list{margin:0;padding:var(--space-1);list-style:none;border:1px solid var(--color-hairline);border-radius:var(--radius-input);background:var(--color-surface);box-shadow:var(--shadow-overlay)}
+.picker__list li{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 var(--space-3);border-radius:var(--radius-chip)}
+.picker__list li.is-active{background:var(--color-shell)}
+@container (max-width:1023px){
+  .auth{grid-template-columns:1fr}
+  .auth__brand{display:none}
+  .auth__card > .wordmark{display:block}
+}
+@container (max-width:639px){
+  .row-2{grid-template-columns:1fr}
+  .auth__panel{padding:var(--space-4) var(--space-3)}
+  .auth__card{padding:var(--space-4)}
+}
 .rv-table{border-collapse:collapse;background:var(--color-surface);border:1px solid var(--color-hairline);border-radius:var(--radius-card)}
 .rv-table caption{text-align:left;padding:var(--space-3);font-weight:600}
 .rv-table th,.rv-table td{padding:var(--space-2) var(--space-3);border-top:1px solid var(--color-hairline);text-align:left;font-size:var(--text-sm)}
@@ -259,6 +308,11 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
     <button type="button" data-screen="screen-filters" aria-pressed="false">Filtres</button>
     <button type="button" data-screen="screen-empty" aria-pressed="false">Vide</button>
     <button type="button" data-screen="screen-listing" aria-pressed="false">Listing</button>
+    <button type="button" data-screen="screen-connexion" aria-pressed="false">Sign in</button>
+    <button type="button" data-screen="screen-inscription" aria-pressed="false">Sign up</button>
+    <button type="button" data-screen="screen-inscription-agent" aria-pressed="false">Sign up (agent)</button>
+    <button type="button" data-screen="screen-mdp-oublie" aria-pressed="false">Forgot password</button>
+    <button type="button" data-screen="screen-nouveau-mdp" aria-pressed="false">New password</button>
   </nav>
   <nav class="rv-bps" aria-label="Breakpoint">
     <button type="button" data-w="375" aria-pressed="false">&lt;sm</button>
@@ -693,6 +747,181 @@ h3{font-size:var(--text-lg);margin:var(--space-2) 0 var(--space-1)}
   <div><b class="tile__price">120 000</b> <span class="tile__meta">FCFA/mois</span></div>
   <button class="btn btn--primary">Demander une visite</button>
 </div></template>
+
+<template id="screen-connexion">
+<header class="topnav">
+  <span class="wordmark">DrymHome</span>
+  <span class="grow"></span>
+  <a class="btn" href="#">Créer un compte</a>
+</header>
+<div class="auth">
+  <aside class="auth__brand">
+    <p class="eyebrow">DrymHome</p>
+    <h2>Des agents vérifiés, des visites enregistrées</h2>
+    <ul class="auth__proof">
+      <li><span class="badge-trust">✓ Vérifié</span>L’identité de chaque agent est contrôlée par une personne.</li>
+      <li><span class="badge-trust">✓ Enregistré</span>Chaque visite est confirmée par vous et par l’agent.</li>
+      <li><span class="badge-trust">✓ Authentique</span>Les avis viennent uniquement de personnes qui ont visité.</li>
+    </ul>
+  </aside>
+  <div class="auth__panel">
+    <div class="card auth__card">
+      <span class="wordmark">DrymHome</span>
+      <h1 class="auth__title">Se connecter</h1>
+      <p class="auth__lede">Retrouvez vos favoris, vos visites et vos messages.</p>
+      <label class="field"><span class="field__label">Adresse e-mail</span>
+        <span class="input input--filled">aicha.mbarga@gmail.com</span></label>
+      <label class="field">
+        <span class="field__row"><span class="field__label">Mot de passe</span><a class="link link--target" href="#">Mot de passe oublié ?</a></span>
+        <span class="input input--filled">••••••••••<span class="input__aside">Afficher</span></span></label>
+      <button class="btn btn--primary btn--block">Se connecter</button>
+      <p class="linkline">Pas encore de compte ? <a class="link" href="#">Créer un compte</a></p>
+    </div>
+  </div>
+</div>
+</template>
+
+<template id="screen-inscription">
+<header class="topnav">
+  <span class="wordmark">DrymHome</span>
+  <span class="grow"></span>
+  <a class="btn" href="#">Se connecter</a>
+</header>
+<div class="auth">
+  <aside class="auth__brand">
+    <p class="eyebrow">DrymHome</p>
+    <h2>Des agents vérifiés, des visites enregistrées</h2>
+    <ul class="auth__proof">
+      <li><span class="badge-trust">✓ Vérifié</span>L’identité de chaque agent est contrôlée par une personne.</li>
+      <li><span class="badge-trust">✓ Enregistré</span>Chaque visite est confirmée par vous et par l’agent.</li>
+      <li><span class="badge-trust">✓ Authentique</span>Les avis viennent uniquement de personnes qui ont visité.</li>
+    </ul>
+  </aside>
+  <div class="auth__panel">
+    <div class="card auth__card">
+      <span class="wordmark">DrymHome</span>
+      <h1 class="auth__title">Créer un compte</h1>
+      <div class="field"><span class="field__label">Vous êtes</span>
+        <span class="segmented segmented--block"><span class="is-on">Je cherche un logement</span><span>Je suis agent</span></span></div>
+      <div class="row-2">
+        <label class="field"><span class="field__label">Prénom</span><span class="input input--filled">Aïcha</span></label>
+        <label class="field"><span class="field__label">Nom</span><span class="input input--filled">Mbarga</span></label>
+      </div>
+      <label class="field"><span class="field__label">Adresse e-mail</span>
+        <span class="input input--filled">aicha.mbarga@gmail.com</span></label>
+      <label class="field"><span class="field__label">Téléphone <span class="field__hint">(facultatif)</span></span>
+        <span class="input">+237 6XX XX XX XX</span></label>
+      <label class="field"><span class="field__label">Pays</span>
+        <span class="input input--filled">Cameroun<span class="input__aside">▾</span></span>
+        <span class="field__hint">Il détermine les annonces que vous voyez.</span></label>
+      <label class="field"><span class="field__label">Mot de passe</span>
+        <span class="input input--filled">••••••••••<span class="input__aside">Afficher</span></span>
+        <span class="field__hint">8 caractères minimum.</span></label>
+      <label class="field"><span class="field__label">Confirmer le mot de passe</span>
+        <span class="input input--filled">••••••••••</span></label>
+      <p class="fineprint">En continuant, vous acceptez les Conditions et la Politique de confidentialité.</p>
+      <button class="btn btn--primary btn--block">Créer mon compte</button>
+      <p class="linkline">Déjà un compte ? <a class="link" href="#">Se connecter</a></p>
+    </div>
+  </div>
+</div>
+</template>
+
+<template id="screen-inscription-agent">
+<header class="topnav">
+  <span class="wordmark">DrymHome</span>
+  <span class="grow"></span>
+  <a class="btn" href="#">Se connecter</a>
+</header>
+<div class="auth">
+  <aside class="auth__brand">
+    <p class="eyebrow">Pour les agents</p>
+    <h2>Publiez vos biens gratuitement</h2>
+    <p class="lede">Préparez vos annonces dès aujourd’hui. Elles passent en ligne une fois votre identité validée.</p>
+    <ul class="auth__proof">
+      <li><span class="badge-trust">✓ Vérifié</span>Votre badge d’identité vérifiée rassure les locataires.</li>
+      <li><span class="badge-trust">✓ Enregistré</span>Les visites confirmées construisent votre score de confiance.</li>
+    </ul>
+  </aside>
+  <div class="auth__panel">
+    <div class="card auth__card">
+      <span class="wordmark">DrymHome</span>
+      <h1 class="auth__title">Créer un compte</h1>
+      <div class="field"><span class="field__label">Vous êtes</span>
+        <span class="segmented segmented--block"><span>Je cherche un logement</span><span class="is-on">Je suis agent</span></span></div>
+      <div class="row-2">
+        <label class="field"><span class="field__label">Prénom</span><span class="input input--filled">Jean</span></label>
+        <label class="field"><span class="field__label">Nom</span><span class="input input--filled">Mballa</span></label>
+      </div>
+      <label class="field"><span class="field__label">Adresse e-mail</span>
+        <span class="input input--filled">jean.mballa@gmail.com</span></label>
+      <label class="field"><span class="field__label">Nom de votre agence</span>
+        <span class="input input--filled">Élégance Immobilier</span>
+        <span class="field__hint">Le nom sous lequel vous exercez, même seul.</span></label>
+      <div class="field picker"><span class="field__label">Vos quartiers</span>
+        <span class="picker__box">
+          <span class="chip">Makepe ✕</span><span class="chip">Bonamoussadi ✕</span>
+          <span class="picker__typed">ndo|</span>
+        </span>
+        <ul class="picker__list">
+          <li class="is-active"><span>Ndogbong</span><span class="field__hint">aussi écrit « Ndobong »</span></li>
+          <li><span>Ndokotti</span></li>
+        </ul>
+        <a class="link link--target" href="#">Mon quartier n’est pas dans la liste</a>
+        <span class="fineprint">Liste des quartiers © contributeurs OpenStreetMap</span>
+      </div>
+      <label class="field"><span class="field__label">Téléphone <span class="field__hint">(facultatif)</span></span>
+        <span class="input">+237 6XX XX XX XX</span></label>
+      <label class="field"><span class="field__label">Pays</span>
+        <span class="input input--filled">Cameroun<span class="input__aside">▾</span></span></label>
+      <label class="field"><span class="field__label">Mot de passe</span>
+        <span class="input input--filled">••••••••••<span class="input__aside">Afficher</span></span>
+        <span class="field__hint">8 caractères minimum.</span></label>
+      <label class="field"><span class="field__label">Confirmer le mot de passe</span>
+        <span class="input input--filled">••••••••••</span></label>
+      <p class="fineprint">En continuant, vous acceptez les Conditions et la Politique de confidentialité.</p>
+      <button class="btn btn--primary btn--block">Créer mon compte agent</button>
+    </div>
+  </div>
+</div>
+</template>
+
+<template id="screen-mdp-oublie">
+<header class="topnav">
+  <span class="wordmark">DrymHome</span>
+  <span class="grow"></span>
+  <a class="btn" href="#">Se connecter</a>
+</header>
+<div class="auth__panel">
+  <div class="card auth__card">
+    <h1 class="auth__title">Mot de passe oublié</h1>
+    <p class="auth__lede">Indiquez votre adresse e-mail : nous vous enverrons un lien pour choisir un nouveau mot de passe.</p>
+    <label class="field"><span class="field__label">Adresse e-mail</span>
+      <span class="input input--filled">aicha.mbarga@gmail.com</span></label>
+    <button class="btn btn--primary btn--block">Envoyer le lien</button>
+    <p class="notice">✓ <span>Si un compte existe pour cette adresse, un lien vous a été envoyé. Il est valable 60 minutes ; pensez à regarder vos courriers indésirables.</span></p>
+    <p class="linkline"><a class="link link--target" href="#">Retour à la connexion</a></p>
+  </div>
+</div>
+</template>
+
+<template id="screen-nouveau-mdp">
+<header class="topnav">
+  <span class="wordmark">DrymHome</span>
+</header>
+<div class="auth__panel">
+  <div class="card auth__card">
+    <h1 class="auth__title">Choisissez un nouveau mot de passe</h1>
+    <p class="auth__lede">Pour le compte aicha.mbarga@gmail.com.</p>
+    <label class="field"><span class="field__label">Nouveau mot de passe</span>
+      <span class="input input--filled">••••••••••<span class="input__aside">Afficher</span></span>
+      <span class="field__hint">8 caractères minimum.</span></label>
+    <label class="field"><span class="field__label">Confirmer le mot de passe</span>
+      <span class="input input--filled">••••••••••</span></label>
+    <button class="btn btn--primary btn--block">Enregistrer</button>
+  </div>
+</div>
+</template>
 
 <script>
 (function () {

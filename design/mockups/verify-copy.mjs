@@ -23,7 +23,10 @@ for (const term of BANNED) {
 }
 
 const REQUIRED_IDS = ['screen-home', 'screen-feed', 'screen-sale',
-  'screen-filters', 'screen-empty', 'screen-listing'];
+  'screen-filters', 'screen-empty', 'screen-listing',
+  // Phase C2: signing in and up.
+  'screen-connexion', 'screen-inscription', 'screen-inscription-agent',
+  'screen-mdp-oublie', 'screen-nouveau-mdp'];
 for (const id of REQUIRED_IDS) {
   if (!html.includes(`id="${id}"`)) {
     console.error(`FAIL missing screen template: ${id}`);
@@ -58,9 +61,20 @@ const REQUIRED_FR = [
   'Acheter',
   // The empty state is a designed screen, not a blank column.
   'Aucun logement ne correspond',
+  // Phase C2. Agents name the agency they work under even alone (drim-home#222),
+  // pick neighbourhoods with a way out when theirs is missing (drim-home#167),
+  // and "forgot password" never says whether the address has an account.
+  'Mot de passe oublié',
+  'Je suis agent',
+  'Mon quartier n’est pas dans la liste',
+  'le nom sous lequel vous exercez, même seul',
+  'Si un compte existe pour cette adresse',
 ];
+// Case-insensitive: a phrase may open a sentence in one screen and sit
+// mid-sentence in another, and the check is about the words, not the capital.
+const lowerHtml = html.toLowerCase();
 for (const phrase of REQUIRED_FR) {
-  if (!html.includes(phrase)) {
+  if (!lowerHtml.includes(phrase.toLowerCase())) {
     console.error(`FAIL missing required French copy: "${phrase}"`);
     failed++;
   }
