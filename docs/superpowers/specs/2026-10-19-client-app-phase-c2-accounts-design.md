@@ -1,7 +1,7 @@
 # Phase C2: accounts
 
 **Date:** 2026-10-19
-**Status:** draft, for the user's review.
+**Status:** approved 2026-10-19.
 **Repositories:** `drim-home-fo` (client) and `drim-home` (backend). Four PRs: the mockups, two backend, then the client.
 **Issues this phase resolves:** drim-home#223 (French messages and paths), drim-home#224 (account limits per device), drim-home#167 (the neighbourhood list). It also covers the `/connexion` and `/inscription` part of drim-home-fo#24, which stays open for `/tarifs`.
 
