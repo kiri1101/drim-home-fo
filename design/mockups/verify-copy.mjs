@@ -33,7 +33,9 @@ const REQUIRED_IDS = ['screen-home', 'screen-feed', 'screen-sale',
   'screen-mdp-oublie', 'screen-nouveau-mdp',
   // Phase C2: the account, its landing pages and the form states.
   'screen-email-confirme', 'screen-email-modifie', 'screen-compte',
-  'screen-compte-agent', 'screen-etats'];
+  'screen-compte-agent', 'screen-etats',
+  // The app's mobile menu, open: signed out, and signed in (Phase C2).
+  'screen-menu', 'screen-menu-compte'];
 for (const id of REQUIRED_IDS) {
   if (!html.includes(`id="${id}"`)) {
     console.error(`FAIL missing screen template: ${id}`);
@@ -119,6 +121,17 @@ if (!saleScreen) {
 } else if (/mois/i.test(saleScreen[1])) {
   console.error('FAIL sale screen prices something per month — a sale price is absolute');
   failed++;
+}
+
+// The app's top bar always offers the menu button (NavMenu: a PrimeVue Drawer
+// opened by pi-bars) wherever its links are hidden: below md on pages with
+// links, at every width on pages without. The approved Phase A mockups left it
+// out and the app added it, so every top bar in a frame must now carry it.
+for (const [, id, frame] of html.matchAll(/<template id="([^"]+)">([\s\S]*?)<\/template>/g)) {
+  if (/<header class="topnav[\s"]/.test(frame) && !/class="navbtn[\s"]/.test(frame)) {
+    console.error(`FAIL top bar without the menu button: ${id}`);
+    failed++;
+  }
 }
 
 if (!html.includes('id="contrast"')) {
