@@ -134,6 +134,18 @@ for (const [, id, frame] of html.matchAll(/<template id="([^"]+)">([\s\S]*?)<\/t
   }
 }
 
+// One call to action in the top bar: "Se connecter", which leads to the sign-in
+// page (user, 2026-10-19). Sign-up is reached from there, never offered beside it.
+for (const [, id, frame] of html.matchAll(/<template id="([^"]+)">([\s\S]*?)<\/template>/g)) {
+  const bar = frame.match(/<header class="topnav[^"]*">([\s\S]*?)<\/header>/);
+  if (!bar) continue;
+  const ctas = [...bar[1].matchAll(/<a class="btn[^"]*"[^>]*>([^<]*)<\/a>/g)].map((m) => m[1].trim());
+  if (ctas.length > 1 || ctas.some((label) => label !== 'Se connecter')) {
+    console.error(`FAIL top bar offers more than "Se connecter": ${id} (${ctas.join(', ')})`);
+    failed++;
+  }
+}
+
 if (!html.includes('id="contrast"')) {
   console.error('FAIL contrast table missing from the review chrome');
   failed++;
