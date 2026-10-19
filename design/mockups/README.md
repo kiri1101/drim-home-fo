@@ -44,6 +44,7 @@ page under review and the branch can never drift apart unnoticed:
 | v5 (old URL) | `d5a1620` — never published; old artifact already deleted |
 | **new v1** | `75cb65f` — first publish at the new URL, Montserrat |
 | **C2 v1** (`Fau69cJ…`) | `70acb45` — the Phase C2 account screens and states |
+| **C2 v2** (`Fau69cJ…`) | `2e68c70` — the app's mobile menu: the button in every top bar, and the open Drawer |
 
 Publish `dist/hifi-review.artifact.html`, not `hifi-review.html`. Build it with:
 
