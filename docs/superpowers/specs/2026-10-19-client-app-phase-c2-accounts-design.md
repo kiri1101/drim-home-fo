@@ -1,0 +1,253 @@
+# Phase C2: accounts
+
+**Date:** 2026-10-19
+**Status:** draft, for the user's review.
+**Repositories:** `drim-home-fo` (client) and `drim-home` (backend). Four PRs: the mockups, two backend, then the client.
+**Issues this phase resolves:** drim-home#223 (French messages and paths), drim-home#224 (account limits per device), drim-home#167 (the neighbourhood list). It also covers the `/connexion` and `/inscription` part of drim-home-fo#24, which stays open for `/tarifs`.
+
+## Why
+
+C1 put the public pages on live data. Nobody can have an account yet, so nothing that needs one can be built: saved listings (C4), visit requests (C5), messages, or the agent listing flow. C2 adds sign-up and sign-in for renters and agents, the account screens around them, and the security the first state-changing requests need.
+
+The backend already has the whole account API (sign-up for each role, sign-in, email confirmation and change, password reset, sessions). This phase is mostly client work, plus four backend gaps found while designing it (Section 4).
+
+## The phase this belongs to
+
+Phase C's parts are set in the C1 spec: **C2 accounts** (this spec), **C3 social sign-in**, **C4 saved listings**, **C5 visit requests**. Each reuses C1's data path, and C2 adds the token in one place.
+
+Found while designing C2, and kept out of it:
+- **Messages and `/tarifs` have no part yet** (drim-home-fo#64). To be placed when this phase ends.
+- **Real agencies,** with members joining by invitation and a verified name, wait until after the agent listing flow (drim-home#222, decided by the user 2026-10-19). C2 keeps the agency name as text.
+- **The figure and listing draft from an agent's walk-through video** (drim-home#221) needs accounts and the listing flow first.
+
+## Scope
+
+**In scope:**
+- hi-fi mockups of every C2 screen, approved before anything is built (Section 1);
+- the seven account screens, the signed-in top bar and the email-confirmation banner (Section 2);
+- the session on the Nuxt server, the token kept out of browser JavaScript, and the CSRF defences the C1 spec deferred to C2 (Section 3);
+- the backend changes: French messages and paths, device-aware account limits, the full neighbourhood list, and agent areas stored as list references (Section 4);
+- the tests and CI that prove all of it (Section 5).
+
+**Out of scope:**
+- Google, Facebook and Apple sign-in (C3). The screens leave room for them; no disabled buttons appear before then;
+- submitting ID documents. Renters get it in C5, and agents reach the same screen. Until then an agent's status says what comes next;
+- phone sign-in and OTP (deferred to post-revenue);
+- the admin app, including a screen for reviewing proposed neighbourhoods (Section 4);
+- deployment.
+
+## 1. Design first: the mockups
+
+**Process.** Following Phase A's, nothing new:
+- The screens are added to the hi-fi review page (`design/mockups/`) at all six breakpoints, with French copy.
+- They pass the existing gates (contrast, copy, artifact) and are published to the existing artifact (https://claude.ai/artifact/VQmiocCSEAH1SUMy3oGrmC, updated in place as `design/mockups/README.md` describes).
+- **The user approves them before the client PR starts.**
+
+**What is drawn:** the seven screens of Section 2, plus:
+- the top bar, signed out and signed in, and the mobile menu;
+- the email-confirmation banner;
+- the message shown when a gate blocks an action ("Confirmez votre adresse e-mail pour enregistrer cette annonce");
+- the agent's review status on `/compte`;
+- error, rate-limit and success states of every form.
+
+**Starting points:**
+- **The approved round-2 wireframe** (`design/wireframes/public/auth.html`). At `lg` and above, a brand panel sits beside the card; below `lg` the panel drops and the card is centred with its own logo. The renter/agent toggle comes from the wireframe too.
+- **The wireframe's "social sign-in only, no passwords" note is superseded** by the C1 spec's order: email and password first, social sign-in in C3. The card keeps space above the form for the C3 buttons.
+
+**Rules that apply:**
+- PrimeVue 4.5.5 components first (unstyled, styled through `pt` and tokens), never hand-built controls; PrimeIcons first.
+- The mobile menu is a Drawer opened by `pi-bars`.
+- Every screen is verified at `<sm`, `sm`, `md`, `lg`, `xl` and `2xl`.
+
+## 2. The screens
+
+| Path | What it does | Laravel |
+|---|---|---|
+| `/connexion` | Email and password. Links to "Mot de passe oublié" and to `/inscription`. On success, back to `retour` (Section 3) | `POST auth/login` |
+| `/inscription` | One form with the toggle "Je cherche un logement" / "Je suis agent". Fields below | `POST auth/register`, `POST auth/register/agent` |
+| `/mot-de-passe-oublie` | Email only. **Always the same confirmation**, whether or not the account exists, as the backend answers | `POST auth/password/forgot` |
+| `/nouveau-mot-de-passe` | Opened from the reset email (`?token&email`). New password twice. On success, to `/connexion` with a confirmation. The URL carries a live reset token, so the page sends `Referrer-Policy: no-referrer` and its query is never logged | `POST auth/password/reset` |
+| `/email-confirme` | Where the confirmation link lands (`?status=success \| already-verified \| invalid`). On `invalid`, offers a new link to a signed-in user. The email is often opened on another device, so a signed-out visitor is offered "Se connecter" | redirect from `auth/email/verify` |
+| `/email-modifie` | Where the email-change links land (`?status=success \| cancelled \| invalid \| unavailable`) | redirect from `auth/email/change/confirm\|cancel` |
+| `/compte` | First and last name and email, with a pending new address if any. Names and phone are editable once the email is confirmed (*my call*; the avatar waits for a later phase). Change email, resend the confirmation, the sessions list, "Se déconnecter partout", and an agent's review status. Signed-out visitors are sent to `/connexion?retour=/compte` | `GET auth/me`, `PATCH profile`, `POST auth/email/change`, `POST auth/email/resend`, `GET auth/sessions`, `DELETE auth/sessions/{id}`, `POST auth/logout-everywhere` |
+
+**The sign-up fields:**
+- **Everyone:** first name, last name, email, password and its confirmation. The backend's rules apply: 8 characters minimum, confirmed. Phone is optional.
+- **Agents also give:**
+  - **the agency name**, labelled as the name they work under, even alone;
+  - **their neighbourhoods**, picked from the list search uses, at least one. Below the picker, "Mon quartier n’est pas dans la liste" lets them type a name, which is saved as a proposal (Section 4). No agent is ever blocked by a missing entry.
+- **Country, asked in the form.** A "Pays" field, pre-filled with Cameroun, lists the active countries with French names (`Intl.DisplayNames`, since the table's names are English) and is sent as `country_iso_code`.
+  - **Why not confirm afterwards,** as first sketched: the country decides which listings an account sees, so the backend deliberately keeps it out of profile updates (`UpdateProfileRequest`). A wrong guess from the connection (a VPN, roaming) could never be corrected.
+  - An explicit country also means the backend never raises `requires_country_confirmation`.
+- **Referral.** `/inscription?parrain=CODE` fills in the code, which the backend turns into a grant for both people.
+  - **An unknown code fails the sign-up in the backend** (validated as `exists`). When a 422's only error is `referral_code`, the Nuxt server retries once without the code, and the page says the code wasn't recognised and the account was created without it.
+- **The terms line** ("En continuant, vous acceptez les Conditions et la Politique de confidentialité") is from the wireframe.
+
+**After sign-up:**
+- **The person is signed in and back on the page they came from.**
+- **A banner** shows "Confirmez votre adresse e-mail" with the address, "Renvoyer" and "Ce n’est pas la bonne adresse ?" (the email change, which the backend allows before confirmation for exactly this case).
+- **Until confirmation** they browse like a guest. Laravel refuses the account's other actions (`EMAIL_VERIFICATION_REQUIRED`), and the client shows the gate message from Section 1.
+- **An agent** also sees their status on `/compte`, from the account's `publishing` value:
+  - awaiting identity: they can prepare listings, publishing waits for the identity review, and the next step is stated;
+  - enabled;
+  - suspended.
+
+**The top bar:**
+- Signed out: "Se connecter" and "Créer un compte".
+- Signed in: the first name, opening "Mon compte" and "Se déconnecter".
+- Below `lg`, both sets live in the Drawer.
+
+## 3. The session and its security
+
+**Where the token lives.**
+- Sign-in and sign-up return a Sanctum token. **It stays on the Nuxt server,** sealed (encrypted and signed) into a session cookie with h3's built-in `useSession`. That's no new dependency: h3 1.15 ships it.
+- **Cookie:** `__Host-drym_session`, with `HttpOnly`, `Secure`, `SameSite=Lax`, `Path=/` and no `Domain`. It lasts as long as the token: 30 days, the backend's `SANCTUM_TOKEN_TTL_MINUTES` default.
+- **The sealing secret** is server-only runtime config, `NUXT_SESSION_PASSWORD`, at least 32 characters. **The server refuses to start in production without it,** because a missing secret must never fall back to a default.
+- **Why not browser storage:** any script on the page could read a token there. A cross-site scripting bug would then become a stolen account, not just a defaced page.
+
+**What the session holds:** the token, plus a small snapshot for the top bar (first name, role, whether the email is confirmed, an agent's publishing status). *My call:*
+- the top bar renders without a call to Laravel on every page;
+- **Laravel stays the authority on every action**, since each one carries the token;
+- the snapshot is refreshed from `auth/me` on account pages and after each account action.
+
+**The data path.**
+- `laravel()` gains the method, a JSON body and the session's token (`Authorization: Bearer …`), added in one place. GET callers are unchanged.
+- The token is never logged, as C1 already rules for headers.
+- Each action is a Nuxt server route under `/api/auth/*`; the browser never talks to Laravel.
+- **`device_name`** is sent at sign-in, derived from the browser's user agent ("Chrome · Android"), so the sessions list on `/compte` reads well (*my call*).
+
+**When the token stops working.**
+- Laravel answering 401 (expired, revoked, signed out elsewhere) clears the session, and the page renders signed out.
+- Signed-in-only pages send the visitor to `/connexion?retour=…`.
+- **Suspended accounts** (`ACCOUNT_SUSPENDED`) get the same treatment, with a plain message.
+
+**Signing out:**
+- "Se déconnecter" revokes the token in Laravel, then clears the session.
+- "Se déconnecter partout" revokes every token.
+
+**Coming back to where you were (`retour`).**
+- Only relative paths on this site are accepted: starting with `/`, never `//` or `/\`, no scheme. Anything else falls back to `/`.
+- **Why:** an unchecked `retour` turns the sign-in page into an open redirect, the classic way phishing links borrow a real site's address.
+
+**CSRF.** The defences the C1 spec decided, landing with the first state-changing requests:
+- `SameSite=Lax` on the session cookie;
+- no state change on `GET`;
+- a server middleware on every non-GET `/api/*` request, refusing anything whose `Origin` is not this site, or which has no `Origin` and a cross-site `Sec-Fetch-Site`. "This site" comes from server config, `NUXT_SITE_ORIGIN` (*my call*), not from the `Host` header, which a proxy may rewrite;
+- JSON-only bodies for actions: anything not `application/json` is refused, so a plain cross-site form can't post one;
+- the `__Host-` prefix and the enforced CSP.
+
+CSRF tokens stay out: they add a dependency and little protection on top of these.
+
+**No shared caching of personal pages.** A page rendered for a session is sent with `Cache-Control: private, no-store`, and the cached reference routes from C1 never read the session. One renter's name must never be served to another from a cache.
+
+**Errors.**
+- **Per-field errors.** Laravel's 422 `errors` show under their fields. They are French after Section 4, so the client shows them as they are.
+- **Gate codes** (`EMAIL_VERIFICATION_REQUIRED`, `ACCOUNT_SUSPENDED`, `AGENT_NOT_APPROVED`) map to the client's own French copy.
+- **A 429** shows how long to wait, from `Retry-After`.
+
+## 4. Backend changes
+
+**1. French messages and paths** (drim-home#223).
+- `lang/fr/{auth,passwords,validation}.php`, at least for the rules the account forms use, and `APP_LOCALE=fr`. Sign-in failures (`auth.failed`, `auth.throttle`) and form errors then reach the user in French.
+- The four account emails are rewritten in French, as translation strings: confirmation, password reset, and the two email-change messages.
+- Their links and redirects move to `/email-confirme`, `/email-modifie` and `/nouveau-mot-de-passe`.
+- `/listings`, `/subscriptions` and the web-push paths move later, with their screens.
+
+**2. Account limits per device** (drim-home#224).
+- The `register`, `login` and `password-reset` limiters key on the visitor's device, as C1 did for `api` and `public`, under a higher per-IP ceiling. The values come from config, like C1's, with defaults the plan sets.
+- The per-email budgets stay as they are. They protect one account from password guessing, and one inbox from being flooded with reset emails, whatever the device.
+
+**3. The neighbourhood list** (drim-home#167).
+- Today the list has 13 Douala neighbourhoods; Ndogbong, Bonamoussadi and Logbessou are missing.
+- C2 seeds the full list, with a centroid for each neighbourhood (#165's map pins use them) and **alternative spellings** (an agent's own post wrote "ndobong"). The location tree carries them, so the picker matches them while the agent types.
+- **Source:** OpenStreetMap (`place=suburb|neighbourhood|quarter`) is the likely one, and needs ODbL attribution. Its coverage of Douala is unverified, because the service was unreachable from the dev machine.
+- **The user reviews the list before it is committed.** They know the city; nobody else on the project does.
+- Seeder rules as everywhere: pinned uuids, never overwriting an admin-edited row, and concurrent indexes for any new index.
+
+**4. Agent areas as list references.**
+- `zone_coverage` becomes a list of neighbourhood uuids, validated against the list, with at least one at agent sign-up.
+- A new field holds **proposed names** for review.
+- **Existing free-text values migrate:** names that match an entry (alternative spellings included) become references, and the rest become proposals.
+- Public and admin payloads show names, as now. The agent review payload also shows the proposals, so the reviewer sees them.
+- The demo seed writes references too.
+- **Why references:** a corrected spelling or a merged entry then fixes every profile at once, and an agent's areas mean exactly what search means.
+
+Each backend PR carries its devLog and prodLog entries. The prodLog lists `APP_LOCALE=fr` and the new limiter settings.
+
+## 5. Tests and CI
+
+Every test is proven by breaking the code it protects, and watching it fail.
+
+**Backend:**
+- for each email: the subject, the action label and the link path, in French;
+- a failed sign-in reads in French;
+- two devices behind one IP get separate sign-up budgets, the ceiling still caps across devices, and the per-email budgets still cap across devices;
+- zone references: unknown uuids are refused, proposals are kept, and the migration maps known names and keeps the rest as proposals;
+- the neighbourhood seeder: pinned uuids, safe to run twice, and it doesn't overwrite admin edits.
+
+**Client unit and component tests:**
+- `retour` validation, against a table of hostile inputs;
+- the CSRF middleware refuses each forbidden case and accepts same-origin JSON;
+- every form state from the mockups.
+
+**Client end-to-end tests, against the seeded Laravel:**
+- the session cookie's attributes;
+- **the token never reaches the browser:** its value appears in no HTML and no JSON response the browser receives;
+- a 401 clears the session;
+- signing out revokes the token in Laravel.
+
+**Browser tests:**
+- **renter:** sign up, confirm the email, sign out, sign back in, return to the starting page;
+- **agent:** sign up with a listed neighbourhood and a proposed one;
+- password reset;
+- email change;
+- every screen at the six breakpoints, with the CSP violation check from C1.
+
+**CI:** the client workflow already runs against a seeded Laravel. The browser tests need the links from the emails Laravel sends; how they get them is settled first (below).
+
+## 6. Order of work
+
+1. **Mockups PR (`drim-home-fo`):** the screens in the review page, the gates green, published, and approved by the user.
+2. **Backend PR: messages and limits (`drim-home`):** #223 and #224. It doesn't wait for the mockups.
+3. **Backend PR: neighbourhoods (`drim-home`):** #167 and the zone references. It waits on the user's review of the list.
+4. **Client PR (`drim-home-fo`):** the screens, the session, CSRF, the tests, CI and the README. It merges after both backend PRs, and is tested against a same-named backend branch while they're open.
+
+**What the user provides:**
+- approval of the mockups;
+- review of the neighbourhood list before it is committed;
+- `NUXT_SESSION_PASSWORD` for each deployed environment, at deployment time.
+
+## Success criteria
+
+1. A renter and an agent can each sign up, confirm their email, sign out and sign back in, in French end to end, emails included, locally and in CI.
+2. The token never reaches the browser, and the tests prove it.
+3. Every state-changing request from another origin, or without a JSON body, is refused, and the tests prove each case.
+4. `retour` cannot send anyone off the site.
+5. An agent can pick any Douala neighbourhood on the reviewed list, or propose one, and their areas are stored as references.
+6. Strangers on one IP don't share a sign-up or sign-in budget, and each email's budget still holds.
+7. Every C2 screen matches its approved mockup at all six breakpoints, with no CSP violation.
+
+## Open questions the plan settles first
+
+- **Whether a session written inside an internal call reaches the browser.** C1 found the visitor context doesn't survive `useRequestFetch()`. A `Set-Cookie` written by the inner request, such as the 401 that clears the session, may not reach the page's own response either. If it doesn't, session writes happen only in the outer request. An e2e test proves whichever is chosen.
+- **How CI gets the links in emails:** read from Laravel's log (`MAIL_MAILER=log`, as today), or a mail-catcher service in CI.
+- **`APP_LOCALE=fr` and the existing backend tests:** which assert English messages, and whether they change or pin their locale.
+- **The neighbourhood source:** OpenStreetMap's real coverage of Douala, the alternative spellings available, and the attribution text and where it shows.
+- **An admin way to add a proposed neighbourhood:** if the admin API has none, adding one stays a data change until the admin app gets a screen, filed as its own issue.
+
+## Decisions recorded
+
+| Decision | Reason |
+|---|---|
+| Email and password first, social sign-in in C3 | Social sign-in waits on provider apps the user creates. The C1 spec's order supersedes the wireframe's "social only" note |
+| The token lives only in a sealed, `HttpOnly` cookie on the Nuxt server, through h3's `useSession` | A script can't steal what it can't read, and h3 already ships sealed sessions, so no new dependency |
+| The top bar reads a session snapshot; Laravel decides every action | No backend call per page view, with no loss of authority: each action carries the token |
+| The agency name stays text in C2 (user, 2026-10-19) | Most agents work alone under their own agency name. Real agencies with members wait for #222 |
+| Agents pick neighbourhoods from the list, with a proposal fallback (user, 2026-10-19) | Agents think in neighbourhoods, and their areas must mean what search means. The fallback means nobody is blocked by a missing entry |
+| The full neighbourhood list is part of C2, reviewed by the user | Agent sign-up depends on it, and only the user knows the city well enough to check it |
+| ID submission is not in C2 | Renters get it in C5, and agents use the same screen. C2 shows the status and the next step |
+| French messages and emails come from Laravel (`APP_LOCALE=fr`) | Per-field errors then need no client-side translation table, and the first email a user receives is in their language |
+| Account limits per device, under a per-IP ceiling | Shared mobile IPs must not let strangers lock each other out of signing up |
+| No disabled social buttons before C3 | A button that does nothing reads as broken |
+| The country is asked in the sign-up form, pre-filled with Cameroun | It decides which listings an account sees and can't be changed afterwards, so a wrong guess from the connection must not be the default path |
+| An unrecognised referral code costs the referral, not the sign-up | Nobody should lose their sign-up over a mistyped invitation |
