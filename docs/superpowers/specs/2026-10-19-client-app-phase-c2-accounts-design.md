@@ -1,9 +1,9 @@
 # Phase C2: accounts
 
 **Date:** 2026-10-19
-**Status:** approved 2026-10-19.
+**Status:** approved 2026-10-19. Amended the same day while planning (marked *planning*): five account emails, not four; case-insensitive addresses (drim-home#225); how sessions avoid internal-call cookies; how CI reads email links; the open questions settled.
 **Repositories:** `drim-home-fo` (client) and `drim-home` (backend). Four PRs: the mockups, two backend, then the client.
-**Issues this phase resolves:** drim-home#223 (French messages and paths), drim-home#224 (account limits per device), drim-home#167 (the neighbourhood list). It also covers the `/connexion` and `/inscription` part of drim-home-fo#24, which stays open for `/tarifs`.
+**Issues this phase resolves:** drim-home#223 (French messages and paths), drim-home#224 (account limits per device), drim-home#225 (email addresses matched whatever their case, *planning*), drim-home#167 (the neighbourhood list). It also covers the `/connexion` and `/inscription` part of drim-home-fo#24, which stays open for `/tarifs`.
 
 ## Why
 
@@ -109,6 +109,8 @@ Found while designing C2, and kept out of it:
 - the top bar renders without a call to Laravel on every page;
 - **Laravel stays the authority on every action**, since each one carries the token;
 - the snapshot is refreshed from `auth/me` on account pages and after each account action.
+- *Planning:* it's built from the sign-in and sign-up responses, which already carry roles and publishing status. A signed-in visitor's snapshot is also refreshed once per full page load, in the background, which catches tokens revoked elsewhere.
+- *Planning:* **session writes happen only in requests the browser itself sends** to `/api/auth/*`. Server rendering only reads the session, and `/compte` loads its data in the browser. A cookie set inside an internal call therefore never matters.
 
 **The data path.**
 - `laravel()` gains the method, a JSON body and the session's token (`Authorization: Bearer …`), added in one place. GET callers are unchanged.
@@ -149,7 +151,8 @@ CSRF tokens stay out: they add a dependency and little protection on top of thes
 
 **1. French messages and paths** (drim-home#223).
 - `lang/fr/{auth,passwords,validation}.php`, at least for the rules the account forms use, and `APP_LOCALE=fr`. Sign-in failures (`auth.failed`, `auth.throttle`) and form errors then reach the user in French.
-- The four account emails are rewritten in French, as translation strings: confirmation, password reset, and the two email-change messages.
+- The five account emails are rewritten in French, as translation strings: confirmation, password reset, password changed, and the two email-change messages. (*Planning:* the draft said four and missed "password changed". The new-device notification sends no email.)
+- The framework's mail template strings ("Hello!", "Regards,", the fallback-link line) get French versions in `lang/fr.json`.
 - Their links and redirects move to `/email-confirme`, `/email-modifie` and `/nouveau-mot-de-passe`.
 - `/listings`, `/subscriptions` and the web-push paths move later, with their screens.
 
@@ -168,8 +171,8 @@ CSRF tokens stay out: they add a dependency and little protection on top of thes
 - `zone_coverage` becomes a list of neighbourhood uuids, validated against the list, with at least one at agent sign-up.
 - A new field holds **proposed names** for review.
 - **Existing free-text values migrate:** names that match an entry (alternative spellings included) become references, and the rest become proposals.
-- Public and admin payloads show names, as now. The agent review payload also shows the proposals, so the reviewer sees them.
-- The demo seed writes references too.
+- Public and admin payloads show names, as now. The agent review payload also shows the proposals, so the reviewer sees them. The owner's account payload (`auth/me`) carries the references and proposals, because it's the one account endpoint an unconfirmed user can reach (*planning*).
+- *Planning:* the demo seed writes no agent areas today, so it needs no change (this line used to say it writes references).
 - **Why references:** a corrected spelling or a merged entry then fixes every profile at once, and an agent's areas mean exactly what search means.
 
 Each backend PR carries its devLog and prodLog entries. The prodLog lists `APP_LOCALE=fr` and the new limiter settings.
@@ -227,13 +230,13 @@ Every test is proven by breaking the code it protects, and watching it fail.
 6. Strangers on one IP don't share a sign-up or sign-in budget, and each email's budget still holds.
 7. Every C2 screen matches its approved mockup at all six breakpoints, with no CSP violation.
 
-## Open questions the plan settles first
+## Open questions, settled while planning
 
-- **Whether a session written inside an internal call reaches the browser.** C1 found the visitor context doesn't survive `useRequestFetch()`. A `Set-Cookie` written by the inner request, such as the 401 that clears the session, may not reach the page's own response either. If it doesn't, session writes happen only in the outer request. An e2e test proves whichever is chosen.
-- **How CI gets the links in emails:** read from Laravel's log (`MAIL_MAILER=log`, as today), or a mail-catcher service in CI.
-- **`APP_LOCALE=fr` and the existing backend tests:** which assert English messages, and whether they change or pin their locale.
-- **The neighbourhood source:** OpenStreetMap's real coverage of Douala, the alternative spellings available, and the attribution text and where it shows.
-- **An admin way to add a proposed neighbourhood:** if the admin API has none, adding one stays a data change until the admin app gets a screen, filed as its own issue.
+- **A session written inside an internal call:** avoided rather than answered. Session writes happen only in requests the browser sends (Section 3).
+- **How CI gets the links in emails:** from Laravel's log (`MAIL_MAILER=log`, already set in CI), with `QUEUE_CONNECTION=sync` because the account emails are queued. Locally, a browser run needs the same two backend settings, documented in the README.
+- **`APP_LOCALE=fr` and the existing backend tests:** none asserts English text, and `phpunit.xml` pins `APP_LOCALE=fr`.
+- **The neighbourhood source:** OpenStreetMap's query service is reachable through Python's TLS but answered 502 (busy) when tried, and curl's TLS fails on the dev machine. The plan retries, and falls back to the user exporting the list in a browser. The attribution is a line under the picker: "Liste des quartiers © contributeurs OpenStreetMap".
+- **An admin way to add a proposed neighbourhood:** there is none, filed as drim-home#226.
 
 ## Decisions recorded
 
@@ -251,3 +254,5 @@ Every test is proven by breaking the code it protects, and watching it fail.
 | No disabled social buttons before C3 | A button that does nothing reads as broken |
 | The country is asked in the sign-up form, pre-filled with Cameroun | It decides which listings an account sees and can't be changed afterwards, so a wrong guess from the connection must not be the default path |
 | An unrecognised referral code costs the referral, not the sign-up | Nobody should lose their sign-up over a mistyped invitation |
+| Email addresses are stored trimmed and lowercased, and matched the same way (*planning*, #225) | Phone keyboards capitalise the first letter, and PostgreSQL compares text case-sensitively. Without this, users are locked out, and one inbox can hold two accounts |
+| Session writes only in requests the browser sends (*planning*) | Removes the unknown about cookies set inside internal calls, with no loss: account pages are private and need no server rendering |
