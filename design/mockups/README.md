@@ -21,6 +21,13 @@ node builtins, so CI needs no install step.
 
 **Published:** https://claude.ai/artifact/VQmiocCSEAH1SUMy3oGrmC (v1, 2026-10-05)
 
+**Phase C2 review:** https://claude.ai/artifact/Fau69cJSJN6pEqHEgsEoKY (2026-10-20). Artifacts
+belong to the account that published them. The session that added the C2
+account screens ran under a different account, which can't open the URL above,
+so it published this one. Same page, same gates; it adds the C2 screens. Keep
+publishing C2 work here from that account. From the original account, republish
+to the URL above instead, and record which URL a version went to.
+
 The earlier artifact (`1ofPMexVhMvTrkrGJPJJpb`) was deleted on 2026-10-05. A deleted
 artifact cannot be republished in place — the URL is gone for good and a new publish
 mints a new one, so the table below restarts its numbering here.
@@ -36,6 +43,10 @@ page under review and the branch can never drift apart unnoticed:
 | v4 | `72e2e9e` |
 | v5 (old URL) | `d5a1620` — never published; old artifact already deleted |
 | **new v1** | `75cb65f` — first publish at the new URL, Montserrat |
+| **C2 v1** (`Fau69cJ…`) | `70acb45` — the Phase C2 account screens and states |
+| **C2 v2** (`Fau69cJ…`) | `2e68c70` — the app's mobile menu: the button in every top bar, and the open Drawer |
+| **C2 v3** (`Fau69cJ…`) | `aef2285` — the app's touch-target sizes (44px below lg, compact from lg), chip type, 5/4/3/2 masonry, 1280px wrapper |
+| **C2 v4** (`Fau69cJ…`) | `1c332af` — one call to action in the top bar, "Se connecter" (user's review comment) |
 
 Publish `dist/hifi-review.artifact.html`, not `hifi-review.html`. Build it with:
 

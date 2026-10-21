@@ -11,7 +11,11 @@ const html = readFileSync(new URL('./hifi-review.html', import.meta.url), 'utf8'
 const BANNED = ['escrow', 'wallet', 'séquestre', 'paiement sécurisé',
   'secure payment', 'fonds protégés', 'protected funds', 'porte-monnaie',
   'acompte', 'versement', 'paiement en ligne', 'remboursement garanti',
-  'nous encaissons', 'caution en ligne'];
+  'nous encaissons', 'caution en ligne',
+  // Phase C2: the country is asked in the sign-up form, never confirmed after
+  // the fact. The backend can't change it later, because it decides which
+  // listings an account sees, so a confirm-afterwards step could save nothing.
+  'Vous êtes bien au Cameroun'];
 
 let failed = 0;
 
@@ -23,7 +27,15 @@ for (const term of BANNED) {
 }
 
 const REQUIRED_IDS = ['screen-home', 'screen-feed', 'screen-sale',
-  'screen-filters', 'screen-empty', 'screen-listing'];
+  'screen-filters', 'screen-empty', 'screen-listing',
+  // Phase C2: signing in and up.
+  'screen-connexion', 'screen-inscription', 'screen-inscription-agent',
+  'screen-mdp-oublie', 'screen-nouveau-mdp',
+  // Phase C2: the account, its landing pages and the form states.
+  'screen-email-confirme', 'screen-email-modifie', 'screen-compte',
+  'screen-compte-agent', 'screen-etats',
+  // The app's mobile menu, open: signed out, and signed in (Phase C2).
+  'screen-menu', 'screen-menu-compte'];
 for (const id of REQUIRED_IDS) {
   if (!html.includes(`id="${id}"`)) {
     console.error(`FAIL missing screen template: ${id}`);
@@ -58,9 +70,28 @@ const REQUIRED_FR = [
   'Acheter',
   // The empty state is a designed screen, not a blank column.
   'Aucun logement ne correspond',
+  // Phase C2. Agents name the agency they work under even alone (drim-home#222),
+  // pick neighbourhoods with a way out when theirs is missing (drim-home#167),
+  // and "forgot password" never says whether the address has an account.
+  'Mot de passe oublié',
+  'Je suis agent',
+  'Mon quartier n’est pas dans la liste',
+  'le nom sous lequel vous exercez, même seul',
+  'Si un compte existe pour cette adresse',
+  // The unconfirmed account: its banner (the second phrase only appears in the
+  // banner, so deleting the banner fails this check), signing out everywhere,
+  // the agent's review status, and how long a rate limit lasts.
+  'Confirmez votre adresse e-mail',
+  'Ce n’est pas la bonne adresse',
+  'Se déconnecter partout',
+  'En attente de vérification',
+  'Réessayez dans',
 ];
+// Case-insensitive: a phrase may open a sentence in one screen and sit
+// mid-sentence in another, and the check is about the words, not the capital.
+const lowerHtml = html.toLowerCase();
 for (const phrase of REQUIRED_FR) {
-  if (!html.includes(phrase)) {
+  if (!lowerHtml.includes(phrase.toLowerCase())) {
     console.error(`FAIL missing required French copy: "${phrase}"`);
     failed++;
   }
@@ -90,6 +121,29 @@ if (!saleScreen) {
 } else if (/mois/i.test(saleScreen[1])) {
   console.error('FAIL sale screen prices something per month — a sale price is absolute');
   failed++;
+}
+
+// The app's top bar always offers the menu button (NavMenu: a PrimeVue Drawer
+// opened by pi-bars) wherever its links are hidden: below md on pages with
+// links, at every width on pages without. The approved Phase A mockups left it
+// out and the app added it, so every top bar in a frame must now carry it.
+for (const [, id, frame] of html.matchAll(/<template id="([^"]+)">([\s\S]*?)<\/template>/g)) {
+  if (/<header class="topnav[\s"]/.test(frame) && !/class="navbtn[\s"]/.test(frame)) {
+    console.error(`FAIL top bar without the menu button: ${id}`);
+    failed++;
+  }
+}
+
+// One call to action in the top bar: "Se connecter", which leads to the sign-in
+// page (user, 2026-10-19). Sign-up is reached from there, never offered beside it.
+for (const [, id, frame] of html.matchAll(/<template id="([^"]+)">([\s\S]*?)<\/template>/g)) {
+  const bar = frame.match(/<header class="topnav[^"]*">([\s\S]*?)<\/header>/);
+  if (!bar) continue;
+  const ctas = [...bar[1].matchAll(/<a class="btn[^"]*"[^>]*>([^<]*)<\/a>/g)].map((m) => m[1].trim());
+  if (ctas.length > 1 || ctas.some((label) => label !== 'Se connecter')) {
+    console.error(`FAIL top bar offers more than "Se connecter": ${id} (${ctas.join(', ')})`);
+    failed++;
+  }
 }
 
 if (!html.includes('id="contrast"')) {
