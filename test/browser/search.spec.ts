@@ -1,11 +1,11 @@
 import type { Page } from '@playwright/test'
-import { amenityId, choose, digits, EMPTY_SEARCH, EMPTY_SEARCH_WITH_AMENITIES, expect, firstRentListingOnPage2, hydrated, locationId, pinOnlyId, pushRoute, rentCount, saleCount, searchPath, snapshot, test, totalOf, typeId, watchMapLibreDownloads } from './support'
+import { amenityId, choose, digits, EMPTY_SEARCH, EMPTY_SEARCH_WITH_AMENITIES, expect, firstRentListingOnPage2, hydrated, locationId, MAKEPE, pinOnlyId, pushRoute, rentCount, saleCount, searchPath, snapshot, test, totalOf, typeId, watchMapLibreDownloads } from './support'
 
 const heading = (page: Page) => page.getByRole('heading', { level: 2 }).first()
 const isSaleList = (url: URL) => url.pathname === '/api/listings' && url.searchParams.get('type') === 'sale'
 const rent = () => rentCount(totalOf({ type: 'rent' }))
 const sale = () => saleCount(totalOf({ type: 'sale' }))
-const makepe = () => rentCount(totalOf({ type: 'rent', location_id: locationId('Makepe') }))
+const makepe = () => rentCount(totalOf({ type: 'rent', location_id: locationId(MAKEPE) }))
 const emptyIn = (name: string) => totalOf({ ...EMPTY_SEARCH, location_id: locationId(name) })
 const looserCount = () => totalOf({ ...EMPTY_SEARCH, max_price: 90000 })
 const plural = (n: number) => (n >= 2 ? 'logements' : 'logement')
@@ -35,12 +35,12 @@ test('switching to buying shows sales, priced without /mois', async ({ page }) =
 
 test('switching market keeps the place, type, bedrooms and amenities, and drops the rest', async ({ page }) => {
   await page.goto(searchPath({
-    type: 'rent', location_id: locationId('Makepe'), property_type_id: typeId('Apartment'), min_bedrooms: 1, max_bedrooms: 3, amenity_ids: [amenityId], max_price: 90000, is_furnished: true, sort_by: 'price', sort_direction: 'asc', page: 2,
+    type: 'rent', location_id: locationId(MAKEPE), property_type_id: typeId('Apartment'), min_bedrooms: 1, max_bedrooms: 3, amenity_ids: [amenityId], max_price: 90000, is_furnished: true, sort_by: 'price', sort_direction: 'asc', page: 2,
   }))
   await hydrated(page)
   await page.getByText('Acheter', { exact: true }).click()
   await expect(page).toHaveURL(/type=sale/)
-  for (const kept of [`location_id=${locationId('Makepe')}`, `property_type_id=${typeId('Apartment')}`, 'min_bedrooms=1', 'max_bedrooms=3', `amenity_ids=${amenityId}`]) {
+  for (const kept of [`location_id=${locationId(MAKEPE)}`, `property_type_id=${typeId('Apartment')}`, 'min_bedrooms=1', 'max_bedrooms=3', `amenity_ids=${amenityId}`]) {
     await expect(page).toHaveURL(new RegExp(kept))
   }
   await expect(page).not.toHaveURL(/max_price=|is_furnished=|sort_by=|sort_direction=|[?&]page=/)
@@ -49,8 +49,8 @@ test('switching market keeps the place, type, bedrooms and amenities, and drops 
 test('choosing a neighbourhood in the location select searches it', async ({ page }) => {
   await page.goto('/recherche?type=rent')
   await hydrated(page)
-  await choose(page, 'Quartier', 'Makepe')
-  await expect(page).toHaveURL(new RegExp(`location_id=${locationId('Makepe')}`))
+  await choose(page, 'Quartier', MAKEPE)
+  await expect(page).toHaveURL(new RegExp(`location_id=${locationId(MAKEPE)}`))
   await expect(heading(page)).toHaveText(makepe())
 })
 
@@ -125,9 +125,9 @@ test('the pager opens page 2 at its top', async ({ page }) => {
 })
 
 test('the filter sheet applies a type and a bedroom count', async ({ page }) => {
-  const narrowed = totalOf({ type: 'rent', location_id: locationId('Makepe'), property_type_id: typeId('Apartment'), min_bedrooms: 1, max_bedrooms: 1 })
+  const narrowed = totalOf({ type: 'rent', location_id: locationId(MAKEPE), property_type_id: typeId('Apartment'), min_bedrooms: 1, max_bedrooms: 1 })
   await page.setViewportSize({ width: 375, height: 800 })
-  await page.goto(searchPath({ type: 'rent', location_id: locationId('Makepe') }))
+  await page.goto(searchPath({ type: 'rent', location_id: locationId(MAKEPE) }))
   await expect(heading(page)).toHaveText(makepe())
   await hydrated(page)
   await page.getByRole('button', { name: /^Filtres/ }).click()

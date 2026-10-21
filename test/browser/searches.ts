@@ -7,6 +7,13 @@ export interface Reference {
   amenityIds: string[]
 }
 
+/**
+ * The neighbourhood the specs search in, by its name in Laravel's list. The
+ * user's review of the list renamed Makepe to this, keeping "Makepe" as an
+ * alias (drim-home#167, drim-home-fo#68), so the name lives here, once.
+ */
+export const MAKEPE = 'Makepe Missoke'
+
 /** No furnished two-bedroom rental in Bonapriso under 60 000: the empty state the specs open. */
 export const emptySearch = (ref: Reference): SearchQuery => ({
   type: 'rent', location_id: ref.locationId('Bonapriso'), min_bedrooms: 2, max_bedrooms: 2, is_furnished: true, max_price: 60000,
@@ -18,7 +25,7 @@ export const emptySearchWithAmenities = (ref: Reference): SearchQuery => ({ ...e
 /** Every search a spec states a count for. The global setup asks Laravel for each total. */
 export function countedSearches(ref: Reference): SearchQuery[] {
   const empty = emptySearch(ref)
-  const makepe = ref.locationId('Makepe')
+  const makepe = ref.locationId(MAKEPE)
   return [
     { type: 'rent' },
     { type: 'sale' },

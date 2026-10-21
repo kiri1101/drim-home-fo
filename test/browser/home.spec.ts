@@ -1,4 +1,4 @@
-import { choose, expect, hydrated, locationId, rentCount, test, totalOf, typeId, watchMapLibreDownloads } from './support'
+import { choose, expect, hydrated, locationId, MAKEPE, rentCount, test, totalOf, typeId, watchMapLibreDownloads } from './support'
 
 test.describe('home, rendered on the server', () => {
   test.use({ javaScriptEnabled: false })
@@ -43,19 +43,19 @@ test('a neighbourhood chip opens that neighbourhood’s rentals', async ({ page 
 test('with JavaScript, the form sends only the chosen filters', async ({ page }) => {
   await page.goto('/')
   await hydrated(page)
-  await choose(page, 'Quartier', 'Makepe')
+  await choose(page, 'Quartier', MAKEPE)
   await page.getByRole('button', { name: 'Rechercher' }).click()
   await expect(page).toHaveURL(/\/recherche\?/)
-  await expect(page).toHaveURL(new RegExp(`location_id=${locationId('Makepe')}`))
+  await expect(page).toHaveURL(new RegExp(`location_id=${locationId(MAKEPE)}`))
   await expect(page).toHaveURL(/type=rent/)
   await expect(page).not.toHaveURL(/property_type_id=|max_price=/)
-  await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText(rentCount(totalOf({ type: 'rent', location_id: locationId('Makepe') })))
+  await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText(rentCount(totalOf({ type: 'rent', location_id: locationId(MAKEPE) })))
 })
 
 test('the form carries a type, a budget and the buying market', async ({ page }) => {
   await page.goto('/')
   await hydrated(page)
-  await choose(page, 'Quartier', 'Makepe')
+  await choose(page, 'Quartier', MAKEPE)
   await page.getByText('Acheter', { exact: true }).click()
   await choose(page, 'Type de bien', 'Apartment')
   await choose(page, 'Budget', /^Jusqu’à 20\s000\s000 FCFA$/)

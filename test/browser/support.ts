@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test as base, type Page } from '@playwright/test'
 import type { Listing } from '../../shared/types/api'
 import { countQuery, neighbourhoods, toApiQuery, toRouteQuery, type SearchQuery } from '../../shared/utils/search-query'
-import { emptySearch, type Reference } from './searches'
+import { emptySearch, MAKEPE, type Reference } from './searches'
 import { SNAPSHOT_FILE, type ApiSnapshot } from './snapshot'
 
 /** What Laravel answered when this run began (global-setup.ts). */
@@ -148,7 +148,7 @@ export const test = base.extend<{ mapRequests: string[] }>({
   },
 })
 
-export { expect }
+export { expect, MAKEPE }
 
 /** Pushes a route through the app's own router, as a link click would. */
 export const pushRoute = (page: Page, path: string) => page.evaluate((to) => {
