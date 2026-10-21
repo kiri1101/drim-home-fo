@@ -31,7 +31,13 @@ export default defineConfig({
   webServer: {
     command: 'node .output/server/index.mjs',
     url: `http://localhost:${PORT}`,
-    env: { PORT: String(PORT) },
+    // A production build refuses to start without a session secret and its own origin
+    // (server/plugins/required-config.ts). CI supplies the secret; any other is test-only.
+    env: {
+      PORT: String(PORT),
+      NUXT_SESSION_PASSWORD: process.env.NUXT_SESSION_PASSWORD || 'browser-tests-only-session-secret-not-for-production',
+      NUXT_SITE_ORIGIN: `http://localhost:${PORT}`,
+    },
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
   },

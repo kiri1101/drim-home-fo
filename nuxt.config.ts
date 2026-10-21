@@ -31,6 +31,11 @@ export default defineNuxtConfig({
     apiTimeoutMs: 8000,
     // Believe X-Forwarded-For only behind a reverse proxy we run (production's nginx).
     trustProxy: false,
+    // Server only (spec §3). NUXT_SESSION_PASSWORD seals the account session; NUXT_SITE_ORIGIN
+    // is this site's own origin. A production server refuses to start without either
+    // (server/plugins/required-config.ts), so these defaults only ever serve `npm run dev`.
+    sessionPassword: '',
+    siteOrigin: 'http://localhost:3000',
     public: { mapStyleUrl },
   },
   /*
