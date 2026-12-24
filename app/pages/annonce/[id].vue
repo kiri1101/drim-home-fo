@@ -58,9 +58,8 @@ const paragraphs = computed(() =>
   (property.value.description ?? "").split(/\n+/).filter(Boolean),
 );
 const agent = computed(() => listing.value.user);
-const requestVisit = computed(
-  () =>
-    `/connexion?redirect=${encodeURIComponent(`/annonce/${listing.value.id}`)}`,
+const requestVisit = computed(() =>
+  withReturnPath("/connexion", `/annonce/${listing.value.id}`),
 );
 const photosOpen = ref(false);
 

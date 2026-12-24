@@ -68,6 +68,10 @@ const classes = computed(() => [
   border-color: transparent;
   color: var(--color-action);
 }
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
 .btn--block {
   display: flex;
   width: 100%;

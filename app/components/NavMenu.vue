@@ -22,10 +22,11 @@ const DESTINATIONS = [
   { to: '/#agents', label: 'Pour les agents', icon: 'pi-briefcase' },
   { to: '/tarifs', label: 'Tarifs', icon: 'pi-tag' },
 ]
-const ACCOUNT = [
-  { to: '/connexion', label: 'Se connecter', icon: 'pi-sign-in' },
-  { to: '/inscription', label: 'Créer un compte', icon: 'pi-user-plus' },
-]
+const { signInLink, signUpLink } = useAccountLinks()
+const account = computed(() => [
+  { to: signInLink.value, label: 'Se connecter', icon: 'pi-sign-in' },
+  { to: signUpLink.value, label: 'Créer un compte', icon: 'pi-user-plus' },
+])
 
 /** A chosen destination is the menu's answer: close it, whether or not the page changes. */
 watch(() => route.fullPath, () => {
@@ -78,7 +79,7 @@ function giveFocusBack(): void {
         </li>
       </ul>
       <ul class="navmenu__list navmenu__list--account">
-        <li v-for="item in ACCOUNT" :key="item.to">
+        <li v-for="item in account" :key="item.label">
           <NuxtLink :to="item.to" class="navmenu__link">
             <i :class="['pi', item.icon]" aria-hidden="true" />{{ item.label }}
           </NuxtLink>

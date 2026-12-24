@@ -79,7 +79,7 @@ function leave(): void {
 
     <NuxtLink
       class="tile__save"
-      :to="`/connexion?redirect=/annonce/${listing.id}`"
+      :to="withReturnPath('/connexion', `/annonce/${listing.id}`)"
       aria-label="Enregistrer cette annonce"
     >
       <i class="pi pi-heart" />

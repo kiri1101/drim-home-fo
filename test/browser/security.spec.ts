@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { collectCspViolations, EMPTY_SEARCH, expect, firstRentListing, hydrated, MEDIA_ORIGIN, searchPath, test } from './support'
 
-const PAGES = ['/', '/recherche?type=rent', searchPath(EMPTY_SEARCH), `/annonce/${firstRentListing.id}`, '/annonce/pas-un-identifiant']
+const PAGES = ['/', '/recherche?type=rent', searchPath(EMPTY_SEARCH), `/annonce/${firstRentListing.id}`, '/connexion', '/inscription?role=agent', '/annonce/pas-un-identifiant']
 
 const statusOf = (path: string): number => (path === '/annonce/pas-un-identifiant' ? 404 : 200)
 

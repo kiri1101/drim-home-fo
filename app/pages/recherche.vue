@@ -285,9 +285,7 @@ const lastPage = computed(() => result.value?.page.meta.last_page ?? 1);
 const pageLink = (n: number) => ({
   query: toRouteQuery({ ...(result.value?.query ?? query.value), page: n }),
 });
-const alertTo = computed(
-  () => `/connexion?redirect=${encodeURIComponent(route.fullPath)}`,
-);
+const alertTo = computed(() => withReturnPath("/connexion", route.fullPath));
 </script>
 
 <template>

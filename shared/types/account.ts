@@ -42,3 +42,23 @@ export interface SessionEntry {
   last_used_at: string | null
   is_current: boolean
 }
+
+export interface SignInForm {
+  email: string
+  password: string
+}
+
+export interface SignUpForm {
+  role: 'renter' | 'agent'
+  first_name: string
+  last_name: string
+  email: string
+  phone?: string
+  country_iso_code: string
+  password: string
+  password_confirmation: string
+  referral_code?: string
+  agency_name?: string
+  zone_coverage?: string[]
+  zone_proposals?: string[]
+}

@@ -124,6 +124,7 @@ export interface MapResponse { data: MapPin[], meta: { total: number, bounds_lim
 export interface LocationNode {
   id: string
   name: string
+  aliases?: string[]
   type: 'country' | 'city' | 'neighborhood'
   lat: string | null
   lng: string | null

@@ -6,14 +6,17 @@
  * search field is the page's subject, not a nav item. Wherever the links are
  * not shown, the menu button beside the wordmark (NavMenu) opens them.
  */
-defineProps<{ variant: "home" | "search" }>();
+defineProps<{ variant: "home" | "search" | "account" }>();
+
+const route = useRoute();
+const { signInLink } = useAccountLinks();
 </script>
 
 <template>
   <header :class="['topnav', { 'topnav--stack': variant === 'search' }]">
     <div class="flex justify-between w-full">
       <div class="topnav__brand">
-        <span :class="['topnav__menu', { 'topnav__menu--always': variant === 'search' }]">
+        <span :class="['topnav__menu', { 'topnav__menu--always': variant !== 'home' }]">
           <NavMenu />
         </span>
         <NuxtLink to="/" class="wordmark">DrymHome</NuxtLink>
@@ -36,7 +39,7 @@ defineProps<{ variant: "home" | "search" }>();
           </NuxtLink>
         </div>
 
-        <BaseButton to="/connexion">Se connecter</BaseButton>
+        <BaseButton v-if="route.path !== '/connexion'" :to="signInLink">Se connecter</BaseButton>
       </nav>
     </div>
 

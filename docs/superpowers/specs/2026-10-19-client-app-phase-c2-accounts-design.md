@@ -139,6 +139,17 @@ Found while designing C2, and kept out of it:
 - **A session id must be a number of at most 18 digits,** or the route answers 404 without calling Laravel. Anything else could change the path of the call.
 - **`PATCH /api/auth/profile` sends `agency_name`, `zone_coverage` and `zone_proposals` only.** Laravel can't change the names or the phone yet (drim-home#275), and would ignore them while answering 200. Add them here when it can; the account page (C8) needs it.
 
+**The sign-in and sign-up pages, as built (C6).**
+- **The state comes from the answer.** `useAccount()` has `signIn()` and `signUp()`, which store the snapshot the route returns. A second call through `refresh()` could fail and show a signed-in person as signed out.
+- **One place handles a submission.** `useSubmission()` refuses a second send while one is pending, puts Laravel's messages under their fields and focuses the first one, and shows a notice for anything no field can show. C7 and C8 reuse it.
+- **A 429 comes in two forms.** The route limiters send `Retry-After`: the button stays disabled for that long. The lock after too many wrong passwords sends none and words the wait in `errors.email`, so that sentence is shown (drim-home#277).
+- **A form submitted before the page is ready can't leak the password.** The forms are `method="post"` and their inputs have no `name`, so nothing reaches the address bar. `useTypedText()` keeps what was typed or filled in before Vue took over, which it would otherwise erase.
+- **Every link to sign-in carries `retour`.** Three links (save a listing, request a visit, create an alert) still sent `redirect`, which nothing reads. `pageToComeBackTo()` never uses an account page as the place to return to, because the reset link's address holds a secret.
+- **After a dropped referral code** the page stays and says so, with "Continuer". Going back at once would hide the message.
+- **"Afficher" is a PrimeVue `Button` beside an `InputText`,** not PrimeVue's `Password`: its toggle is an icon that the keyboard can't reach.
+- **A proposed neighbourhood still in its field is sent too,** so nobody loses it by not pressing "Ajouter".
+- **The layout gate also refuses** a control that leaves its form and a button that cuts its text. Both happened here and the old checks passed.
+
 **CSRF.** The defences the C1 spec decided, landing with the first state-changing requests:
 - `SameSite=Lax` on the session cookie;
 - no state change on `GET`;

@@ -36,6 +36,17 @@ const openMenu = async (page: Page): Promise<void> => {
   await expect(menu).not.toHaveClass(/p-drawer-enter/)
 }
 
+const pickNeighbourhoods = async (page: Page): Promise<void> => {
+  const picker = page.getByRole('combobox', { name: 'Vos quartiers', exact: true })
+  await picker.pressSequentially('akwa')
+  await page.getByRole('option', { name: 'Akwa', exact: true }).last().click()
+  await page.getByRole('button', { name: 'Mon quartier n’est pas dans la liste' }).click()
+  await page.getByLabel('Nom de votre quartier').fill('Un quartier au nom vraiment très long pour un téléphone')
+  await page.getByRole('button', { name: 'Ajouter', exact: true }).click()
+  await picker.pressSequentially('ndo')
+  await expect(page.getByRole('option', { name: 'Ndogbong', exact: true })).toBeVisible()
+}
+
 const SCREENS: Record<string, Screen> = {
   home: { path: '/' },
   rent: { path: '/recherche?type=rent' },
@@ -47,6 +58,9 @@ const SCREENS: Record<string, Screen> = {
   'rent-map': { path: '/recherche?type=rent', act: showMap, only: width => width < WIDTHS.xl },
   'menu': { path: '/recherche?type=rent', act: openMenu },
   'not-found': { path: '/nimporte-quoi' },
+  'connexion': { path: '/connexion' },
+  'inscription': { path: '/inscription' },
+  'inscription-agent': { path: '/inscription?role=agent', act: pickNeighbourhoods },
 }
 
 /**
@@ -76,6 +90,13 @@ async function containmentFindings(page: Page): Promise<string[]> {
       }
       if (box.left < 0 || box.right > window.innerWidth + 1) {
         findings.push(label(element, `crosses the viewport: left ${Math.round(box.left)}, right ${Math.round(box.right)} of ${window.innerWidth}`))
+      }
+      const form = element.closest('form')?.getBoundingClientRect()
+      if (form !== undefined && (box.left < form.left - 1 || box.right > form.right + 1)) {
+        findings.push(label(element, `leaves its form: left ${Math.round(box.left)}, right ${Math.round(box.right)} of ${Math.round(form.left)} to ${Math.round(form.right)}`))
+      }
+      if (element.matches('button, a') && getComputedStyle(element).display !== 'inline' && element.scrollWidth > element.clientWidth + 1) {
+        findings.push(label(element, `cuts its text: ${element.scrollWidth}px in ${element.clientWidth}px`))
       }
     }
     for (const dialog of document.querySelectorAll('[role="dialog"]')) {
