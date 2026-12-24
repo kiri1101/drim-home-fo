@@ -20,8 +20,8 @@ export default defineNitroPlugin(() => {
   if (sessionPassword.length < 32) {
     problems.push('NUXT_SESSION_PASSWORD must be set to a secret of at least 32 characters.')
   }
-  if (siteOrigin === '' || siteOrigin === DEVELOPMENT_SITE_ORIGIN) {
-    problems.push(`NUXT_SITE_ORIGIN must be set to this site's own origin, such as https://drymhome.com (got "${siteOrigin}").`)
+  if (!URL.canParse(siteOrigin) || new URL(siteOrigin).origin !== siteOrigin || siteOrigin === DEVELOPMENT_SITE_ORIGIN) {
+    problems.push(`NUXT_SITE_ORIGIN must be set to this site's own origin, with no path or final slash, such as https://drymhome.com (got "${siteOrigin}").`)
   }
   if (problems.length > 0) {
     throw new Error(`Refusing to start: ${problems.join(' ')}`)

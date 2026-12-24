@@ -11,7 +11,7 @@ import { useProductionEnv } from './production-env'
  * site's own origin, so both are set before setup() spawns it.
  */
 const PORT = 3124
-useProductionEnv(PORT)
+const SITE_ORIGIN = useProductionEnv(PORT)
 
 interface Exit { code: number | null, timedOut: boolean, stderr: string }
 
@@ -53,12 +53,46 @@ describe('the account session', async () => {
     expect(response.headers.get('set-cookie') ?? '').not.toContain('__Host-drym_session')
   })
 
+  it.each([
+    ['from another site', { 'origin': 'https://evil.example', 'content-type': 'application/json' }, 403],
+    ['from another site without an Origin', { 'sec-fetch-site': 'cross-site', 'content-type': 'application/json' }, 403],
+    ['as a plain form', { 'origin': SITE_ORIGIN, 'content-type': 'application/x-www-form-urlencoded' }, 415],
+  ])('refuses a sign-in sent %s, with an empty body', async (_how, headers, status) => {
+    const response = await fetch('/api/auth/login', { method: 'POST', headers, body: '{}' })
+
+    expect(response.status).toBe(status)
+    expect(await response.text()).toBe('')
+  })
+
+  it('refuses another site that spells /api/ with an encoded letter, which still reaches the routes', async () => {
+    const evil = { 'origin': 'https://evil.example', 'content-type': 'application/json' }
+
+    expect((await fetch('/%61pi/property-types')).status).toBe(200)
+    expect((await fetch('/%61pi/auth/login', { method: 'POST', headers: evil, body: '{}' })).status).toBe(403)
+  })
+
+  it('lets a same-origin JSON sign-in through to the routes, and a read from anywhere', async () => {
+    const signIn = await fetch('/api/auth/login', { method: 'POST', headers: { 'origin': SITE_ORIGIN, 'content-type': 'application/json' }, body: '{}' })
+    const read = await fetch('/api/property-types', { headers: { origin: 'https://evil.example' } })
+
+    expect([403, 415]).not.toContain(signIn.status)
+    expect(read.status).toBe(200)
+  })
+
   it('refuses to start in production without a session secret', async () => {
     const exit = await startBuiltServer({ NUXT_SESSION_PASSWORD: '' })
 
     expect(exit.timedOut).toBe(false)
     expect(exit.code).not.toBe(0)
     expect(exit.stderr).toContain('NUXT_SESSION_PASSWORD')
+  })
+
+  it('refuses to start in production on a site address that no browser sends as an origin', async () => {
+    const exit = await startBuiltServer({ NUXT_SITE_ORIGIN: 'https://drymhome.test/' })
+
+    expect(exit.timedOut).toBe(false)
+    expect(exit.code).not.toBe(0)
+    expect(exit.stderr).toContain('NUXT_SITE_ORIGIN')
   })
 
   it('refuses to start in production on the development site origin', async () => {
