@@ -70,6 +70,7 @@ export async function accountToken(event: H3Event): Promise<string | null> {
 export async function startAccountSession(event: H3Event, token: string, user: UserPayload): Promise<AccountSnapshot> {
   const account = snapshotFrom(user)
   const session = await useSession<AccountSessionData>(event, sessionConfig(event))
+  event.context.sessions![ACCOUNT_SESSION_COOKIE]!.createdAt = Date.now()
   await session.update({ token, account })
   return account
 }

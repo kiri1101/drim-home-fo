@@ -5,7 +5,7 @@ import type { AddressInfo } from 'node:net'
 /** The ways a path can be made to fail, as Laravel or the link can fail. */
 export type Failure = 'error-500' | 'html-500' | 'throttled' | 'throttled-bare' | 'reset' | 'hang'
 
-export interface SeenRequest { url: string, headers: IncomingHttpHeaders }
+export interface SeenRequest { url: string, headers: IncomingHttpHeaders, body: string }
 
 /**
  * A stand-in for Laravel's address that forwards to the real one. The suite
@@ -37,7 +37,11 @@ export async function startUpstreamProxy(target: string): Promise<UpstreamProxy>
   const server = createServer((req, res) => {
     const url = req.url ?? '/'
     const path = url.split('?')[0]!
-    log.set(path, [...(log.get(path) ?? []), { url, headers: req.headers }])
+    const entry: SeenRequest = { url, headers: req.headers, body: '' }
+    log.set(path, [...(log.get(path) ?? []), entry])
+    req.on('data', (chunk: Buffer) => {
+      entry.body += chunk.toString()
+    })
 
     const failure = failures.get(path)
     const canned = failure === undefined ? undefined : ANSWERS[failure]
