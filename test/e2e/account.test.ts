@@ -2,10 +2,10 @@ import { spawn } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { sealSession, type H3Event } from 'h3'
+import { sealSession, unsealSession, type H3Event } from 'h3'
 import { afterAll, afterEach, describe, expect, it } from 'vitest'
 import { fetch, setup, useTestContext } from '@nuxt/test-utils/e2e'
-import type { AccountSnapshot, UserPayload } from '../../shared/types/account'
+import type { AccountSnapshot, SessionEntry, UserPayload } from '../../shared/types/account'
 import type { LocationNode } from '../../shared/types/api'
 import { neighbourhoods } from '../../shared/utils/search-query'
 import { useProductionEnv } from './production-env'
@@ -33,8 +33,8 @@ const newRenter = () => ({ role: 'renter', first_name: 'Aïcha', last_name: 'Tes
 
 const FIREFOX = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:132.0) Gecko/20100101 Firefox/132.0'
 
-function act(path: string, body?: unknown, cookie = '', userAgent = 'e2e'): Promise<Response> {
-  return fetch(path, { method: 'POST', headers: { 'origin': SITE_ORIGIN, 'content-type': 'application/json', cookie, 'user-agent': userAgent }, body: JSON.stringify(body ?? {}) })
+function act(path: string, body?: unknown, cookie = '', userAgent = 'e2e', method = 'POST'): Promise<Response> {
+  return fetch(path, { method, headers: { 'origin': SITE_ORIGIN, 'content-type': 'application/json', cookie, 'user-agent': userAgent }, body: JSON.stringify(body ?? {}) })
 }
 
 const sessionCookie = (response: Response): string | undefined => response.headers.getSetCookie().find(cookie => cookie.startsWith(`${SESSION}=`))
@@ -50,6 +50,21 @@ async function signedUp(): Promise<{ email: string, cookie: string, authorizatio
   await whoAmI(cookie)
   return { email: renter.email, cookie, authorization: lastSent('/auth/me').headers.authorization! }
 }
+
+const sealConfig = () => ({ name: SESSION, password: process.env.NUXT_SESSION_PASSWORD!, maxAge: THIRTY_DAYS_MS / 1000 })
+
+async function sealed(data: unknown, createdAt = Date.now()): Promise<string> {
+  const session = { id: randomUUID(), createdAt, data }
+  return `${SESSION}=${await sealSession({ context: { sessions: { [SESSION]: session } } } as unknown as H3Event, sealConfig())}`
+}
+
+async function accountIn(response: Response): Promise<AccountSnapshot> {
+  const seal = decodeURIComponent(cookieOf(response).slice(SESSION.length + 1))
+  return (await unsealSession({} as H3Event, sealConfig(), seal)).data!.account as AccountSnapshot
+}
+
+const withStaleSnapshot = (authorization: string): Promise<string> =>
+  sealed({ token: authorization.replace('Bearer ', ''), account: { firstName: 'Ancien', role: 'renter', emailConfirmed: true, publishing: null } })
 
 interface Exit { code: number | null, timedOut: boolean, stderr: string }
 
@@ -181,9 +196,8 @@ describe('the account session', async () => {
 
   it('gives a new sign-in its full 30 days, even over an old session', async () => {
     const { email } = await signedUp()
-    const old = { id: randomUUID(), createdAt: Date.now() - THIRTY_DAYS_MS + 86_400_000, data: { token: 'old', account: {} } }
-    const sealed = await sealSession({ context: { sessions: { [SESSION]: old } } } as unknown as H3Event, { name: SESSION, password: process.env.NUXT_SESSION_PASSWORD!, maxAge: THIRTY_DAYS_MS / 1000 })
-    const signIn = await act('/api/auth/login', { email, password: PASSWORD }, `${SESSION}=${sealed}`)
+    const old = await sealed({ token: 'old', account: {} }, Date.now() - THIRTY_DAYS_MS + 86_400_000)
+    const signIn = await act('/api/auth/login', { email, password: PASSWORD }, old)
 
     const expires = Date.parse(/Expires=([^;]+)/.exec(sessionCookie(signIn)!)![1]!)
     expect(Math.abs(expires - Date.now() - THIRTY_DAYS_MS)).toBeLessThan(60_000)
@@ -245,6 +259,133 @@ describe('the account session', async () => {
 
     expect(response.status).toBe(401)
     expect(sessionCookie(response)).toMatch(/=; Max-Age=0;/)
+  })
+
+  it('answers "forgot password" the same for an unknown address', async () => {
+    const { email } = await signedUp()
+    const known = await act('/api/auth/password/forgot', { email, role: 'admin' })
+    expect(JSON.parse(lastSent('/auth/password/forgot').body)).toEqual({ email })
+    const unknown = await act('/api/auth/password/forgot', { email: `inconnu-${randomUUID()}@example.test` })
+
+    expect([known.status, await known.text()]).toEqual([204, ''])
+    expect([unknown.status, await unknown.text()]).toEqual([204, ''])
+  })
+
+  it('refuses a password reset link that is no longer valid, by its code', async () => {
+    const { email } = await signedUp()
+    const form = { token: 'perime', email, password: PASSWORD, password_confirmation: PASSWORD }
+    const response = await act('/api/auth/password/reset', { ...form, role: 'admin' })
+
+    expect(response.status).toBe(422)
+    expect((await response.json() as { data: { code: string } }).data.code).toBe('INVALID_RESET_TOKEN')
+    expect(JSON.parse(lastSent('/auth/password/reset').body)).toEqual(form)
+  })
+
+  it('changes the email and the snapshot follows', async () => {
+    const { authorization } = await signedUp()
+    const pending = `client-e2e-${randomUUID()}@example.test`
+    const response = await act('/api/auth/email/change', { email: pending, password: PASSWORD, role: 'admin' }, await withStaleSnapshot(authorization))
+
+    expect(response.status).toBe(200)
+    expect(JSON.parse(lastSent('/auth/email/change').body)).toEqual({ email: pending, password: PASSWORD })
+    const { account, user } = await response.json() as Answer
+    expect(user!.pending_email).toBe(pending)
+    expect(account).toEqual({ firstName: 'Aïcha', role: 'renter', emailConfirmed: false, publishing: null })
+    expect(await accountIn(response)).toEqual(account)
+  })
+
+  it('reports an email change as done even when the account can\'t be read again', async () => {
+    const { cookie, authorization } = await signedUp()
+    const pending = `client-e2e-${randomUUID()}@example.test`
+    upstream.fail('/api/v1/auth/me', 'error-500')
+    const response = await act('/api/auth/email/change', { email: pending, password: PASSWORD }, cookie)
+
+    expect(response.status).toBe(204)
+    expect(sessionCookie(response)).toBeUndefined()
+    const { data } = await (await askLaravel('/auth/me', authorization)).json() as { data: UserPayload }
+    expect(data.pending_email).toBe(pending)
+  })
+
+  it('refuses an email change with the wrong password, and leaves the session as it was', async () => {
+    const { cookie } = await signedUp()
+    const response = await act('/api/auth/email/change', { email: 'autre@example.test', password: 'pas-le-bon' }, cookie)
+
+    expect(response.status).toBe(422)
+    expect(Object.keys((await response.json() as { data: { errors: object } }).data.errors)).toEqual(['password'])
+    expect(sessionCookie(response)).toBeUndefined()
+  })
+
+  it('sends the confirmation link again, and says whether the address is confirmed', async () => {
+    const { authorization } = await signedUp()
+    const response = await act('/api/auth/email/resend', undefined, await withStaleSnapshot(authorization))
+
+    expect(response.status).toBe(200)
+    expect(upstream.seen('/api/v1/auth/email/resend')).toHaveLength(1)
+    expect((await response.json() as Answer).account.emailConfirmed).toBe(false)
+  })
+
+  it('lists the signed-in devices, and closes one of them', async () => {
+    const { email, cookie } = await signedUp()
+    const other = cookieOf(await act('/api/auth/login', { email, password: PASSWORD }, '', FIREFOX))
+    const list = async () => (await (await fetch('/api/auth/sessions', { headers: { cookie } })).json() as { sessions: SessionEntry[] }).sessions
+    const sessions = await list()
+
+    expect(sessions.map(({ name, is_current }) => ({ name, is_current })).sort((a, b) => a.name.localeCompare(b.name)))
+      .toEqual([{ name: 'Firefox · Windows', is_current: false }, { name: 'Navigateur', is_current: true }])
+    expect(Object.keys(sessions[0]!).sort()).toEqual(['id', 'is_current', 'last_used_at', 'name'])
+
+    const closed = await act(`/api/auth/sessions/${sessions.find(session => !session.is_current)!.id}`, undefined, cookie, 'e2e', 'DELETE')
+
+    expect(closed.status).toBe(204)
+    expect((await whoAmI(other)).status).toBe(401)
+    expect((await list()).map(session => session.is_current)).toEqual([true])
+  })
+
+  it('never closes a session of another account', async () => {
+    const mine = await signedUp()
+    const theirs = await signedUp()
+    const id = /Bearer (?:\w*_)?(\d+)\|/.exec(theirs.authorization)![1]!
+
+    expect((await act(`/api/auth/sessions/${id}`, undefined, mine.cookie, 'e2e', 'DELETE')).status).toBe(404)
+    expect((await whoAmI(theirs.cookie)).status).toBe(200)
+  })
+
+  it.each(['abc', '1%2F..%2F..%2Flogout', '99999999999999999999999'])('answers 404 for the session %s without asking Laravel', async (id) => {
+    const { cookie } = await signedUp()
+    upstream.reset()
+
+    expect((await act(`/api/auth/sessions/${id}`, undefined, cookie, 'e2e', 'DELETE')).status).toBe(404)
+    expect(upstream.count()).toBe(0)
+  })
+
+  it('sends only the profile fields it knows, and passes on why Laravel refused', async () => {
+    const { cookie } = await signedUp()
+    const profile = { agency_name: 'Agence e2e', zone_coverage: [], zone_proposals: ['Bastos'] }
+    const response = await act('/api/auth/profile', { ...profile, first_name: 'Autre', publishing_enabled_at: '2026-01-01' }, cookie, 'e2e', 'PATCH')
+
+    expect(response.status).toBe(403)
+    expect((await response.json() as { data: { code: string } }).data.code).toBe('EMAIL_VERIFICATION_REQUIRED')
+    expect(JSON.parse(lastSent('/profile').body)).toEqual(profile)
+  })
+
+  it.each([
+    ['GET', '/api/auth/sessions'], ['DELETE', '/api/auth/sessions/1'], ['PATCH', '/api/auth/profile'],
+    ['POST', '/api/auth/email/change'], ['POST', '/api/auth/email/resend'],
+  ])('refuses %s %s to a signed-out visitor without asking Laravel', async (method, path) => {
+    const response = method === 'GET' ? await fetch(path) : await act(path, undefined, '', 'e2e', method)
+
+    expect(response.status).toBe(401)
+    expect(upstream.count()).toBe(0)
+  })
+
+  it('gives a rendered page the account, never the token', async () => {
+    const { cookie, authorization } = await signedUp()
+    const mine = await (await fetch('/', { headers: { cookie } })).text()
+
+    expect(mine).toContain('Aïcha')
+    expect(mine).not.toContain(authorization.replace('Bearer ', ''))
+    expect(mine).not.toMatch(SANCTUM_TOKEN)
+    expect(await (await fetch('/')).text()).not.toContain('Aïcha')
   })
 
   it('keeps every personal answer out of shared caches, and leaves public ones alone', async () => {

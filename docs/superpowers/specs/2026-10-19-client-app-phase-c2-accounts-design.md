@@ -130,6 +130,14 @@ Found while designing C2, and kept out of it:
 **Coming back to where you were (`retour`).**
 - Only relative paths on this site are accepted: starting with `/`, never `//` or `/\`, no scheme. Anything else falls back to `/`.
 - **Why:** an unchecked `retour` turns the sign-in page into an open redirect, the classic way phishing links borrow a real site's address.
+- *As built (C5):* `safeReturnPath` checks the path **after the browser's own rules are applied**. `/.//evil.example` looks harmless, but resolves to `//evil.example`. Encoded slashes at the start (`/%2F`, `/%5C`) are refused too, because a proxy may decode them.
+
+**Account routes and state, as built (C5).**
+- **The account state is filled on the server.** `server/middleware/account.ts` opens the session for page requests only, and `account.server.ts` copies the snapshot into `useState('account')`. The page therefore renders signed in at once, and holds the snapshot, never the token.
+- **An action and the reading that follows it are separate results.** After an email change, a resend or a profile change, the server asks `auth/me` and refreshes the snapshot. If only that second call fails, the route answers 204: the change was made, and an error would invite the person to do it again.
+- **`refresh()` signs out only on a 401.** When Laravel is down, the page stays as it was. It also ignores an answer that arrives after the account changed, so a slow refresh can't undo a sign-out.
+- **A session id must be a number of at most 18 digits,** or the route answers 404 without calling Laravel. Anything else could change the path of the call.
+- **`PATCH /api/auth/profile` sends `agency_name`, `zone_coverage` and `zone_proposals` only.** Laravel can't change the names or the phone yet (drim-home#275), and would ignore them while answering 200. Add them here when it can; the account page (C8) needs it.
 
 **CSRF.** The defences the C1 spec decided, landing with the first state-changing requests:
 - `SameSite=Lax` on the session cookie;

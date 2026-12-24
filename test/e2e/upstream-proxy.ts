@@ -16,6 +16,7 @@ export interface UpstreamProxy {
   url: string
   /** Every request that reached this proxy for a path (without its query), oldest first. */
   seen: (path: string) => SeenRequest[]
+  count: () => number
   fail: (path: string, failure: Failure) => void
   reset: () => void
   close: () => Promise<void>
@@ -78,6 +79,7 @@ export async function startUpstreamProxy(target: string): Promise<UpstreamProxy>
   return {
     url: `http://127.0.0.1:${port}`,
     seen: path => log.get(path) ?? [],
+    count: () => [...log.values()].flat().length,
     fail: (path, failure) => {
       failures.set(path, failure)
     },
