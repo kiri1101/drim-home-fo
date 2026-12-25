@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fieldErrors, formFailure, gateCopy } from '../../app/utils/account-errors'
+import { fieldErrors, formFailure, gateCopy, refuseFields } from '../../app/utils/account-errors'
 
 const failed = (statusCode: number, data?: Record<string, unknown>) => ({ statusCode, data: { statusCode, data } })
 const UNAVAILABLE = { kind: 'unavailable', message: 'Le service est momentanément indisponible. Réessayez dans un instant.' }
@@ -23,7 +23,32 @@ describe('fieldErrors', () => {
   })
 })
 
+describe('refuseFields', () => {
+  it('reads like a refusal by Laravel, so a form shows both the same way', () => {
+    const refusal = refuseFields({ price: 'Indiquez un prix.' })
+
+    expect(fieldErrors(refusal)).toEqual({ price: 'Indiquez un prix.' })
+    expect(formFailure(refusal)).toEqual({ kind: 'fields', message: 'Indiquez un prix.' })
+  })
+})
+
 describe('formFailure', () => {
+  it('explains a file the server found too large', () => {
+    expect(formFailure(failed(413)).message).toBe('Ce fichier est trop lourd. Choisissez-en un plus léger.')
+  })
+
+  it.each([
+    ['LISTING_QUOTA_REACHED', 'Archivez-en une'],
+    ['LISTING_PHOTO_TOO_BLURRED', 'trop floue'],
+    ['CONTENT_IS_PUBLISHED', 'Archivez-la'],
+    ['VERIFICATION_PENDING', 'déjà en cours'],
+  ])('explains %s without Laravel’s English', (code, words) => {
+    const failure = formFailure(failed(422, { message: 'English words.', code }))
+
+    expect(failure.kind).toBe('gate')
+    expect(failure.message).toContain(words)
+  })
+
   it('says what Laravel refused', () => {
     expect(formFailure(failed(422, { message: 'Résumé. (and 1 more error)', errors: { email: ['Déjà utilisée.'] } })))
       .toEqual({ kind: 'fields', message: 'Déjà utilisée.' })
