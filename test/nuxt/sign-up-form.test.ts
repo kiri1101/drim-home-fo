@@ -59,6 +59,7 @@ describe('the sign-up page', () => {
   it('remembers where to go on after the email is confirmed, and forgets an older place', async () => {
     await submit(await filled('/inscription?retour=/annonce/abc'))
     await vi.waitFor(() => expect(useCookie('drym_continue').value).toBe('/annonce/abc'))
+    useState('account').value = null
     await submit(await filled('/inscription'))
     await vi.waitFor(() => expect(navigateToMock).toHaveBeenCalledWith('/'))
 

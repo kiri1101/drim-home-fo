@@ -3,7 +3,7 @@ import { request as httpsRequest } from 'node:https'
 import type { AddressInfo } from 'node:net'
 
 /** The ways a path can be made to fail, as Laravel or the link can fail. */
-export type Failure = 'error-500' | 'html-500' | 'throttled' | 'throttled-bare' | 'reset' | 'hang'
+export type Failure = 'error-500' | 'html-500' | 'throttled' | 'throttled-bare' | 'suspended' | 'reset' | 'hang'
 
 export interface SeenRequest { url: string, headers: IncomingHttpHeaders, body: string }
 
@@ -26,6 +26,7 @@ const ANSWERS: Partial<Record<Failure, { status: number, headers: Record<string,
   'error-500': { status: 500, headers: { 'content-type': 'application/json' }, body: '{"message":"Server Error"}' },
   'html-500': { status: 500, headers: { 'content-type': 'text/html' }, body: '<html><body>Whoops</body></html>' },
   'throttled': { status: 429, headers: { 'content-type': 'application/json', 'retry-after': '17' }, body: '{"message":"Too Many Attempts."}' },
+  'suspended': { status: 403, headers: { 'content-type': 'application/json' }, body: '{"message":"Your account has been suspended.","code":"ACCOUNT_SUSPENDED"}' },
   'throttled-bare': { status: 429, headers: { 'content-type': 'application/json' }, body: '{"message":"Too Many Attempts."}' },
 }
 

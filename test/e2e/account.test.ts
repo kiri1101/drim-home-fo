@@ -18,7 +18,7 @@ import { startUpstreamProxy } from './upstream-proxy'
  */
 const PORT = 3124
 const SITE_ORIGIN = useProductionEnv(PORT)
-const LARAVEL = process.env.NUXT_API_BASE ?? 'http://drim-home.test'
+const LARAVEL = process.env.NUXT_API_BASE ?? 'http://localhost:8000'
 const upstream = await startUpstreamProxy(LARAVEL)
 process.env.NUXT_API_BASE = upstream.url
 
@@ -211,6 +211,34 @@ describe('the account session', async () => {
     expect(response.status).toBe(422)
     expect((await response.json() as { data: { errors: Record<string, string[]> } }).data.errors.email).toEqual(['Ces identifiants ne correspondent à aucun compte.'])
     expect(sessionCookie(response)).toBeUndefined()
+  })
+
+  it('refuses a suspended account at sign-in, and starts no session', async () => {
+    const { email } = await signedUp()
+    upstream.fail('/api/v1/auth/me', 'suspended')
+    const response = await act('/api/auth/login', { email, password: PASSWORD })
+
+    expect(response.status).toBe(403)
+    expect((await response.json() as { data: { code: string } }).data.code).toBe('ACCOUNT_SUSPENDED')
+    expect(sessionCookie(response)).toBeUndefined()
+  })
+
+  it('still signs in when only the check for a suspension fails', async () => {
+    const { email } = await signedUp()
+    upstream.fail('/api/v1/auth/me', 'error-500')
+    const response = await act('/api/auth/login', { email, password: PASSWORD })
+
+    expect(response.status).toBe(200)
+    expect(sessionCookie(response)).toBeDefined()
+  })
+
+  it('ends the session of an account suspended since', async () => {
+    const { cookie } = await signedUp()
+    upstream.fail('/api/v1/auth/me', 'suspended')
+    const response = await whoAmI(cookie)
+
+    expect(response.status).toBe(403)
+    expect(sessionCookie(response)).toMatch(/=; Max-Age=0;/)
   })
 
   it('signs out, and Laravel no longer accepts the token', async () => {

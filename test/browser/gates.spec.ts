@@ -22,8 +22,8 @@ interface Screen {
   as?: UserPayload
 }
 
-const RENTER: UserPayload = { id: 'renter', first_name: 'Marie-Antoinette Clémentine', last_name: 'Mbarga', email: 'une.adresse.vraiment.tres.longue.pour.un.telephone@example.test', phone: null, email_verified_at: null, pending_email: 'une.autre.adresse.vraiment.tres.longue.pour.un.telephone@example.test', roles: ['renter'], publishing: null, profile: null }
-const AGENT: UserPayload = { ...RENTER, id: 'agent', first_name: 'Jean', phone: '+237 677 00 00 01', email_verified_at: '2026-12-01T00:00:00Z', pending_email: null, roles: ['agent'], publishing: { enabled: false, status: 'awaiting_identity' }, profile: { agency_name: 'Élégance Immobilier' }, zones: neighbourhoods(snapshot.tree).slice(0, 4).map(({ id, name }) => ({ id, name })), zone_proposals: ['Un quartier au nom vraiment très long pour un téléphone'] }
+const RENTER: UserPayload = { id: 'renter', first_name: 'Marie-Antoinette Clémentine', last_name: 'Mbarga', email: 'une.adresse.vraiment.tres.longue.pour.un.telephone@example.test', phone: null, email_verified_at: null, pending_email: 'une.autre.adresse.vraiment.tres.longue.pour.un.telephone@example.test', roles: ['renter'], publishing: null, profile: { country: null, agency_name: null } }
+const AGENT: UserPayload = { ...RENTER, id: 'agent', first_name: 'Jean', phone: '+237 677 00 00 01', email_verified_at: '2026-12-01T00:00:00Z', pending_email: null, roles: ['agent'], publishing: { enabled: false, status: 'awaiting_identity' }, profile: { country: null, agency_name: 'Élégance Immobilier' }, zones: neighbourhoods(snapshot.tree).slice(0, 4).map(({ id, name }) => ({ id, name })), zone_proposals: ['Un quartier au nom vraiment très long pour un téléphone'] }
 const DEVICES = [
   { id: 1, name: 'Chrome · Android', last_used_at: '2026-12-25T00:00:00Z', is_current: true },
   { id: 2, name: 'Un navigateur au nom vraiment très long pour un téléphone · Windows', last_used_at: '2026-12-01T00:00:00Z', is_current: false },
@@ -44,6 +44,15 @@ const changeEmail = async (page: Page): Promise<void> => {
 const askToSignOut = async (page: Page): Promise<void> => {
   await page.getByRole('button', { name: 'Se déconnecter partout' }).click()
   await expect(page.getByRole('alertdialog', { name: 'Se déconnecter partout ?' })).toBeVisible()
+}
+
+const askForVisit = async (page: Page): Promise<void> => {
+  await page.getByRole('button', { name: 'Demander une visite' }).filter({ visible: true }).first().click()
+  await expect(page.getByRole('alert')).toContainText('Confirmez votre adresse e-mail pour demander une visite.')
+  const bar = await page.locator('.mobilebar').boundingBox()
+  if (bar) {
+    await expect.poll(() => page.locator('.toast').evaluate(toast => toast.getBoundingClientRect().bottom)).toBeLessThanOrEqual(bar.y)
+  }
 }
 
 const openAccountMenu = async (page: Page): Promise<void> => {
@@ -100,6 +109,7 @@ const SCREENS: Record<string, Screen> = {
   'rent-map': { path: '/recherche?type=rent', act: showMap, only: width => width < WIDTHS.xl },
   'menu': { path: '/recherche?type=rent', act: openMenu },
   'menu-compte': { path: '/recherche?type=rent', act: openMenu, as: RENTER },
+  'visite-connecte': { path: `/annonce/${firstRentListing.id}`, act: askForVisit, as: RENTER },
   'compte': { path: '/compte', act: changeEmail, as: RENTER },
   'compte-agent': { path: '/compte', act: openAccountMenu, as: AGENT },
   'compte-partout': { path: '/compte', act: askToSignOut, as: AGENT },
@@ -189,7 +199,7 @@ for (const [name, screen] of Object.entries(SCREENS)) {
       if (REVIEW) {
         await page.waitForLoadState('networkidle')
         await page.waitForTimeout(2000)
-        await page.screenshot({ path: `review-screens/${name}-${breakpoint}.png`, fullPage: !['filters', 'menu', 'menu-compte', 'compte-partout'].includes(name) })
+        await page.screenshot({ path: `review-screens/${name}-${breakpoint}.png`, fullPage: !['filters', 'menu', 'menu-compte', 'compte-partout', 'visite-connecte'].includes(name) })
       }
       expect(violations, 'CSP violations').toEqual([])
     })

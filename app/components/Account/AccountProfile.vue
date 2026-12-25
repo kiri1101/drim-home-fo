@@ -5,7 +5,7 @@ import type NeighbourhoodPicker from '~/components/NeighbourhoodPicker.vue'
 
 const props = defineProps<{ user: UserPayload, editable: boolean }>()
 
-const { updateProfile } = useAccount()
+const { details, updateProfile } = useAccount()
 const { blocked, errors, notice, submit } = useSubmission()
 
 const isAgent = computed(() => props.user.publishing !== null)
@@ -15,11 +15,13 @@ const phone = ref('')
 const agencyName = ref('')
 const areas = ref<{ zones: string[], proposals: string[] }>({ zones: [], proposals: [] })
 const picker = useTemplateRef<InstanceType<typeof NeighbourhoodPicker>>('picker')
+const filledFrom = shallowRef(props.user)
 const outcome = ref<'saved' | 'unchanged' | null>(null)
 
 const zonesOf = (user: UserPayload): string[] => (user.zones ?? []).map(zone => zone.id)
 
 function fill(user: UserPayload): void {
+  filledFrom.value = user
   firstName.value = user.first_name
   lastName.value = user.last_name
   phone.value = user.phone ?? ''
@@ -28,13 +30,35 @@ function fill(user: UserPayload): void {
 }
 fill(props.user)
 
+watch(() => props.user, (user) => {
+  const typed = { firstName: firstName.value, lastName: lastName.value, phone: phone.value, agencyName: agencyName.value }
+  const touched = changes()
+  fill(user)
+  if (touched.first_name !== undefined) {
+    firstName.value = typed.firstName
+  }
+  if (touched.last_name !== undefined) {
+    lastName.value = typed.lastName
+  }
+  if (touched.phone !== undefined) {
+    phone.value = typed.phone
+  }
+  if (touched.agency_name !== undefined) {
+    agencyName.value = typed.agencyName
+  }
+  areas.value = {
+    zones: touched.zone_coverage ?? areas.value.zones,
+    proposals: touched.zone_proposals ?? areas.value.proposals,
+  }
+})
+
 const { data: tree, error: treeError } = useFetch<DataEnvelope<LocationNode[]>>('/api/locations/tree', { key: 'ref:tree', lazy: true, server: false, immediate: isAgent.value })
 const places = computed(() => neighbourhoods(tree.value?.data ?? []))
 
 const sameList = (a: string[], b: string[]): boolean => a.length === b.length && a.every(value => b.includes(value))
 
 function changes(): ProfileChanges {
-  const { user } = props
+  const user = filledFrom.value
   const typedPhone = phone.value.trim() || null
   return {
     ...(firstName.value.trim() !== user.first_name && { first_name: firstName.value }),
@@ -58,7 +82,11 @@ function save(): void {
       outcome.value = 'unchanged'
       return
     }
+    const before = details.value
     await updateProfile(changed)
+    if (details.value && details.value !== before) {
+      fill(details.value)
+    }
     outcome.value = 'saved'
   })
 }

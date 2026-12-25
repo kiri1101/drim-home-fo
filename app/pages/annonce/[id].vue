@@ -58,9 +58,10 @@ const paragraphs = computed(() =>
   (property.value.description ?? "").split(/\n+/).filter(Boolean),
 );
 const agent = computed(() => listing.value.user);
-const requestVisit = computed(() =>
-  withReturnPath("/connexion", `/annonce/${listing.value.id}`),
-);
+const signInHere = () =>
+  withReturnPath("/connexion", `/annonce/${listing.value.id}`);
+const visit = useMemberAction("visit", signInHere);
+const message = useMemberAction("message", signInHere);
 const photosOpen = ref(false);
 
 const location = computed({
@@ -186,10 +187,10 @@ useSeoMeta({
               class="booking__cta"
               variant="primary"
               block
-              :to="requestVisit"
+              v-bind="visit"
               >Demander une visite</BaseButton
             >
-            <BaseButton block :to="requestVisit">Message</BaseButton>
+            <BaseButton block v-bind="message">Message</BaseButton>
           </BaseCard>
 
           <BaseCard class="agentcard">
@@ -224,7 +225,7 @@ useSeoMeta({
         <b class="tile__price">{{ price.amount }}</b>
         <span class="meta">{{ price.unit }}</span>
       </div>
-      <BaseButton variant="primary" :to="requestVisit"
+      <BaseButton variant="primary" v-bind="visit"
         >Demander une visite</BaseButton
       >
     </div>

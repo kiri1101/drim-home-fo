@@ -2,13 +2,17 @@ import type { AccountSnapshot, EmailChangeForm, ProfileChanges, SignInForm, Sign
 
 interface AccountAnswer { account: AccountSnapshot, user: UserPayload }
 
-const isSignedOut = (error: unknown): boolean => (error as { statusCode?: number } | null)?.statusCode === 401
+interface Refusal { statusCode?: number, data?: { data?: { code?: string } } }
+
+const isSuspended = (error: unknown): boolean => (error as Refusal | null)?.statusCode === 403 && (error as Refusal).data?.data?.code === 'ACCOUNT_SUSPENDED'
+const isSignedOut = (error: unknown): boolean => (error as Refusal | null)?.statusCode === 401 || isSuspended(error)
 
 export function useAccount() {
   const account = useState<AccountSnapshot | null>('account', () => null)
   const details = useState<UserPayload | null>('account-details', () => null)
   const failure = useState<string | null>('account-failure', () => null)
   const signOutFailed = useState('account-sign-out-failed', () => false)
+  const suspended = useState('account-suspended', () => false)
 
   function take(answer: AccountAnswer | null | undefined): void {
     if (answer) {
@@ -23,6 +27,12 @@ export function useAccount() {
     details.value = null
     failure.value = null
     signOutFailed.value = false
+    suspended.value = false
+  }
+
+  function endFor(error: unknown): void {
+    forget()
+    suspended.value = isSuspended(error)
   }
 
   async function asAccount<T>(request: Promise<T>): Promise<T> {
@@ -30,7 +40,7 @@ export function useAccount() {
       return await request
     } catch (error) {
       if (isSignedOut(error)) {
-        forget()
+        endFor(error)
       }
       throw error
     }
@@ -49,7 +59,7 @@ export function useAccount() {
         return
       }
       if (isSignedOut(error)) {
-        forget()
+        endFor(error)
       } else {
         failure.value = formFailure(error).message
       }
@@ -57,6 +67,7 @@ export function useAccount() {
   }
 
   async function signIn(form: SignInForm): Promise<void> {
+    suspended.value = false
     const answer = await $fetch('/api/auth/login', { method: 'POST', body: form })
     forget()
     account.value = answer.account
@@ -102,6 +113,7 @@ export function useAccount() {
     details: computed(() => details.value),
     failure: readonly(failure),
     signOutFailed: readonly(signOutFailed),
+    suspended: readonly(suspended),
     asAccount, refresh, signIn, signUp, resendConfirmation, updateProfile, changeEmail, signOut, signOutEverywhere,
   }
 }

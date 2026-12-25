@@ -1,3 +1,4 @@
+import type { EmptyCase } from './empty-case'
 import type { AmenityCategory, Listing, LocationNode, MapResponse, PropertyType } from '../../shared/types/api'
 
 /** Written by global-setup.ts before every run, from the Laravel the build talks to. Git-ignored. */
@@ -15,6 +16,7 @@ export interface ApiSnapshot {
   details: Record<string, Listing>
   /** `meta.total` of every counted search (searches.ts), keyed by `toApiQuery(countQuery(search))`. */
   totals: Record<string, number>
+  emptyCase: EmptyCase
   rentLastPage: number
   /** A sale listing with exactly three photos. */
   threePhotoSaleId: string

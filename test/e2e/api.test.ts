@@ -10,8 +10,8 @@ import { startUpstreamProxy } from './upstream-proxy'
  * records what the Nuxt server sends and can make a path fail. Expected
  * values come from Laravel itself, never from seeded numbers.
  */
-const LARAVEL = process.env.NUXT_API_BASE ?? 'http://drim-home.test'
-const MEDIA_ORIGIN = new URL(process.env.NUXT_MEDIA_ORIGIN ?? 'https://drim-home.test').origin
+const LARAVEL = process.env.NUXT_API_BASE ?? 'http://localhost:8000'
+const MEDIA_ORIGIN = new URL(process.env.NUXT_MEDIA_ORIGIN ?? 'http://localhost:8000').origin
 const upstream = await startUpstreamProxy(LARAVEL)
 // Read when the built server starts, so set before setup() spawns it.
 process.env.NUXT_API_BASE = upstream.url

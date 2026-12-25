@@ -14,7 +14,7 @@ const event = {
   node: { res: { setHeader: vi.fn() } },
 } as unknown as H3Event
 
-const refusal = (status: number) => Object.assign(new Error('refused'), { response: new Response(null, { status }), data: {} })
+const refusal = (status: number, data = {}) => Object.assign(new Error('refused'), { response: new Response(null, { status }), data })
 const sent = () => upstreamFetch.mock.calls[0]![1] as { method: string, body?: unknown, headers: Record<string, string> }
 
 beforeEach(() => {
@@ -62,6 +62,21 @@ describe('laravel()', () => {
 
     await expect(laravel(event, '/auth/me', { account: true })).rejects.toBeInstanceOf(Error)
     expect(upstreamFetch).toHaveBeenCalledOnce()
+    expect(endAccountSession).not.toHaveBeenCalled()
+  })
+
+  it('ends the session when Laravel says the account is suspended', async () => {
+    upstreamFetch.mockRejectedValue(refusal(403, { code: 'ACCOUNT_SUSPENDED' }))
+
+    await expect(laravel(event, '/auth/me', { account: true })).rejects.toMatchObject({ statusCode: 403, data: { code: 'ACCOUNT_SUSPENDED' } })
+    expect(endAccountSession).toHaveBeenCalledExactlyOnceWith(event)
+  })
+
+  it('sends a token it was handed, and leaves the session of the browser alone', async () => {
+    upstreamFetch.mockRejectedValue(refusal(403, { code: 'ACCOUNT_SUSPENDED' }))
+
+    await expect(laravel(event, '/auth/me', { token: '8|nouveau' })).rejects.toMatchObject({ statusCode: 403 })
+    expect(sent().headers.Authorization).toBe('Bearer 8|nouveau')
     expect(endAccountSession).not.toHaveBeenCalled()
   })
 

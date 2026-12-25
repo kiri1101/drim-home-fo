@@ -164,7 +164,7 @@ Found while designing C2, and kept out of it:
 - **The form sends only what changed.** An agent whose name is locked can still change their phone, and an account with no last name isn't refused for it.
 - **Laravel decides whether a name is locked.** It is locked once the identity is verified and during the review (drim-home#275, #279). The page doesn't know the review's state, so the refusal shows under the field after "Enregistrer".
 - **A 401 on any account action** signs the browser out, and `/compte` then goes to sign-in and comes back after. Signing out from `/compte` ends on the same page.
-- **A failed sign-out says so** on every page: on a shared computer, nobody should walk away believing they left.
+- **A sign-out that the browser could not send says so** on every page: on a shared computer, nobody should walk away believing they left. When Laravel is down, the cookie is still cleared but the token stays valid in Laravel, and the page does not say so (follow-up issue).
 - **The banner is hidden on `/email-confirme`,** where it would contradict "Adresse confirmée" until the refresh answers.
 - **`AccountMenu` presses the sign-out button itself on Enter.** PrimeVue 4.5.5's `Menu` only activates links from the keyboard.
 - **The class is `fieldpair`, not `row-2`:** Tailwind reads `row-2` as "grid row 2", which put the phone above the names.
@@ -276,10 +276,17 @@ Every test is proven by breaking the code it protects, and watching it fail.
 6. Strangers on one IP don't share a sign-up or sign-in budget, and each email's budget still holds.
 7. Every C2 screen matches its approved mockup at all six breakpoints, with no CSP violation.
 
+**After the final review, as built (C10).**
+- **Someone signed in is never sent to sign in again.** "Demander une visite", "Message", the heart and "Créer une alerte" lead a visitor to `/connexion`. Signed in, they show a short message: confirm your email first, or this is coming soon. The features arrive in later phases (*my call*, `useMemberAction`).
+- **`/connexion` and `/inscription` send a signed-in person on to `retour`,** except after a password reset (`reinitialise=1`), whose confirmation is on that page.
+- **A suspension ends the session like a 401.** Laravel's own sign-in accepts a suspended account, so `/api/auth/login` asks `/auth/me` with the new token before it starts a session. Only a 403 there stops the sign-in: if that check fails for another reason, the sign-in continues, because Laravel still refuses every later call.
+- **The profile form compares with the details it was filled from.** When newer details arrive, the untouched fields take them and the typed ones stay, so saving never undoes a change made on another device.
+- **The empty search used by the browser tests is found in the data** (`test/browser/empty-case.ts`). A fixed one in Bonapriso stopped existing on a fresh seed once the reviewed list had 97 neighbourhoods.
+
 ## Open questions, settled while planning
 
 - **A session written inside an internal call:** avoided rather than answered. Session writes happen only in requests the browser sends (Section 3).
-- **How CI gets the links in emails:** from Laravel's log (`MAIL_MAILER=log`, already set in CI), with `QUEUE_CONNECTION=sync` because the account emails are queued. Locally, a browser run needs the same two backend settings, documented in the README.
+- **How CI gets the links in emails:** from Mailpit (`MAIL_MAILER=smtp`), with `QUEUE_CONNECTION=sync` because the account emails are queued. Locally, a browser run needs the same two backend settings, documented in the README.
 - **`APP_LOCALE=fr` and the existing backend tests:** none asserts English text, and `phpunit.xml` pins `APP_LOCALE=fr`.
 - **The neighbourhood source:** OpenStreetMap's query service is reachable through Python's TLS but answered 502 (busy) when tried, and curl's TLS fails on the dev machine. The plan retries, and falls back to the user exporting the list in a browser. The attribution is a line under the picker: "Liste des quartiers © contributeurs OpenStreetMap".
 - **An admin way to add a proposed neighbourhood:** there is none, filed as drim-home#226.

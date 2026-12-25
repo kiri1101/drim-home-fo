@@ -1,4 +1,6 @@
 <script setup lang="ts">
+definePageMeta({ middleware: 'signed-out' })
+
 const route = useRoute()
 const { signIn } = useAccount()
 const { forgotLink, signUpLink } = useAccountLinks()

@@ -86,6 +86,34 @@ describe('the profile', () => {
     expect(sent).toEqual({ phone: '699000002' })
   })
 
+  it('never undoes a change made on another device while the page was open', async () => {
+    let sent: unknown
+    const page = await open({ ...AGENT, phone: '677000001' })
+    await field(page, 'Nom de votre agence').setValue('Horizon')
+    useState<UserPayload>('account-details').value = { ...AGENT, phone: '699000002', first_name: 'Awa' }
+    await vi.waitFor(() => expect(field(page, 'Téléphone').element.value).toBe('699000002'))
+    expect(field(page, 'Nom de votre agence').element.value).toBe('Horizon')
+    answers.profile.mockImplementation(async (event) => {
+      sent = await readBody(event)
+      return answerFor(AGENT)
+    })
+    await save(page)
+
+    await vi.waitFor(() => expect(sent).toEqual({ agency_name: 'Horizon' }))
+  })
+
+  it('shows what was saved, so that saving again sends nothing', async () => {
+    const page = await open(RENTER)
+    answers.profile.mockImplementation(() => answerFor({ ...RENTER, phone: '+237699000002' }))
+    await field(page, 'Téléphone').setValue('699 000 002')
+    await save(page)
+    await vi.waitFor(() => expect(field(page, 'Téléphone').element.value).toBe('+237699000002'))
+    await save(page)
+    await vi.waitFor(() => expect(page.get('form[data-form="profile"] .notice[role="status"]').text()).toBe('Aucune modification à enregistrer.'))
+
+    expect(answers.profile).toHaveBeenCalledTimes(1)
+  })
+
   it('removes a phone number that is cleared', async () => {
     let sent: unknown
     const page = await open({ ...RENTER, phone: '677000001' })

@@ -24,6 +24,7 @@ beforeEach(() => {
   resend.mockReset().mockReturnValue(null)
   logout.mockReset().mockReturnValue(null)
   signedInAs(null)
+  useState('account-suspended').value = false
   useState('account-details').value = null
 })
 
@@ -47,6 +48,15 @@ describe('the top bar', () => {
     await vi.waitFor(() => expect(useAccount().account.value).toBeNull())
 
     expect(logout).toHaveBeenCalledTimes(1)
+  })
+
+  it('says why a suspended account was signed out', async () => {
+    const page = await bar()
+    expect(page.find('[role="alert"]').exists()).toBe(false)
+    useState('account-suspended').value = true
+    await nextTick()
+
+    expect(page.get('[role="alert"]').text()).toBe('Votre compte est suspendu. Contactez-nous si vous pensez qu’il s’agit d’une erreur.')
   })
 
   it('says so when signing out fails', async () => {

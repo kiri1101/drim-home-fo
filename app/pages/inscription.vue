@@ -6,6 +6,8 @@ import type NeighbourhoodPicker from '~/components/NeighbourhoodPicker.vue'
 const ROLES = [{ value: 'renter', label: 'Je cherche un logement' }, { value: 'agent', label: 'Je suis agent' }]
 const LAUNCH_COUNTRY = 'CM'
 
+definePageMeta({ middleware: 'signed-out' })
+
 const route = useRoute()
 const { signUp } = useAccount()
 const { forgotLink, signInLink } = useAccountLinks()

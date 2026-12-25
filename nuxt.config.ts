@@ -14,7 +14,7 @@ const mapOrigin = new URL(mapStyleUrl).origin
  * because the CSP must list it, with the same caveat as the map origin
  * (drim-home-fo#33). It must be the origin of the backend's APP_URL.
  */
-const mediaOrigin = new URL(process.env.NUXT_MEDIA_ORIGIN ?? 'https://drim-home.test').origin
+const mediaOrigin = new URL(process.env.NUXT_MEDIA_ORIGIN ?? 'http://localhost:8000').origin
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -27,7 +27,7 @@ export default defineNuxtConfig({
   vite: { plugins: [tailwindcss()] },
   runtimeConfig: {
     // Server only. NUXT_API_BASE, NUXT_API_TIMEOUT_MS and NUXT_TRUST_PROXY override them when the server starts.
-    apiBase: 'http://drim-home.test',
+    apiBase: 'http://localhost:8000',
     apiTimeoutMs: 8000,
     // Believe X-Forwarded-For only behind a reverse proxy we run (production's nginx).
     trustProxy: false,

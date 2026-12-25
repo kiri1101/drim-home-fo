@@ -7,8 +7,11 @@ const rent = () => rentCount(totalOf({ type: 'rent' }))
 const sale = () => saleCount(totalOf({ type: 'sale' }))
 const makepe = () => rentCount(totalOf({ type: 'rent', location_id: locationId(MAKEPE) }))
 const emptyIn = (name: string) => totalOf({ ...EMPTY_SEARCH, location_id: locationId(name) })
-const looserCount = () => totalOf({ ...EMPTY_SEARCH, max_price: 90000 })
+const { looserPrice, withHomes: [near, alsoNear], withoutHomes } = snapshot.emptyCase
+const looserCount = () => totalOf({ ...EMPTY_SEARCH, max_price: looserPrice })
 const plural = (n: number) => (n >= 2 ? 'logements' : 'logement')
+const nearbyLink = (page: Page, name: string) => page.getByRole('link', { name: `${name} · ${emptyIn(name)}`, exact: true })
+const looserLink = (page: Page) => page.getByRole('link', { name: new RegExp(`^Jusqu’à ${digits(looserPrice)} FCFA · ${digits(looserCount())}\\s${plural(looserCount())}$`) })
 
 test.describe('rendered on the server', () => {
   test.use({ javaScriptEnabled: false })
@@ -83,7 +86,7 @@ test('a market switch keeps the old results until the new ones arrive', async ({
 
 test('leaving an empty search sends no stray count requests', async ({ page }) => {
   await page.goto(searchPath(EMPTY_SEARCH))
-  await expect(page.getByRole('link', { name: new RegExp(`^Bonanjo · ${digits(emptyIn('Bonanjo'))}$`) })).toBeVisible()
+  await expect(nearbyLink(page, near)).toBeVisible()
   await hydrated(page)
   const counts: string[] = []
   page.on('request', (request) => {
@@ -92,8 +95,8 @@ test('leaving an empty search sends no stray count requests', async ({ page }) =
       counts.push(request.url())
     }
   })
-  await page.getByRole('link', { name: new RegExp(`^Bonanjo · ${digits(emptyIn('Bonanjo'))}$`) }).click()
-  await expect(heading(page)).toHaveText(rentCount(emptyIn('Bonanjo')))
+  await nearbyLink(page, near).click()
+  await expect(heading(page)).toHaveText(rentCount(emptyIn(near)))
   expect(counts).toEqual([])
 })
 
@@ -164,12 +167,12 @@ test('Escape closes the sheet and returns focus to the button that opened it', a
 test('an empty search offers the alternatives that exist', async ({ page }) => {
   await page.goto(searchPath(EMPTY_SEARCH))
   await expect(page.getByRole('heading', { name: 'Aucun logement ne correspond' })).toBeVisible()
-  await expect(page.getByRole('link', { name: new RegExp(`^Jusqu’à 90\\s000 FCFA · ${digits(looserCount())}\\s${plural(looserCount())}$`) })).toBeVisible()
-  await expect(page.getByRole('link', { name: new RegExp(`^Bonanjo · ${digits(emptyIn('Bonanjo'))}$`) })).toBeVisible()
-  await expect(page.getByRole('link', { name: new RegExp(`^Akwa · ${digits(emptyIn('Akwa'))}$`) })).toBeVisible()
-  await expect(page.getByRole('link', { name: /New Bell/ })).toHaveCount(0)
-  await page.getByRole('link', { name: new RegExp(`^Bonanjo · ${digits(emptyIn('Bonanjo'))}$`) }).click()
-  await expect(heading(page)).toHaveText(rentCount(emptyIn('Bonanjo')))
+  await expect(looserLink(page)).toBeVisible()
+  await expect(nearbyLink(page, near)).toBeVisible()
+  await expect(nearbyLink(page, alsoNear)).toBeVisible()
+  await expect(page.locator('.empty').getByRole('link', { name: withoutHomes })).toHaveCount(0)
+  await nearbyLink(page, near).click()
+  await expect(heading(page)).toHaveText(rentCount(emptyIn(near)))
 })
 
 test('a hand-edited URL falls back to a valid search', async ({ page }) => {
@@ -240,8 +243,8 @@ test('navigating on the client from a full search into an empty one still offers
   await expect(heading(page)).toHaveText(rent())
   await hydrated(page)
   await pushRoute(page, searchPath(EMPTY_SEARCH))
-  await expect(page.getByRole('link', { name: new RegExp(`^Bonanjo · ${digits(emptyIn('Bonanjo'))}$`) })).toBeVisible()
-  await expect(page.getByRole('link', { name: new RegExp(`^Jusqu’à 90\\s000 FCFA · ${digits(looserCount())}\\s${plural(looserCount())}$`) })).toBeVisible()
+  await expect(nearbyLink(page, near)).toBeVisible()
+  await expect(looserLink(page)).toBeVisible()
 })
 
 test('in map view an empty search still says why', async ({ page }) => {
@@ -297,7 +300,7 @@ test('a combination the fixtures never held now answers, with the empty state wh
 
 test('the empty state\'s looser searches keep the chosen sort', async ({ page }) => {
   await page.goto(searchPath({ ...EMPTY_SEARCH, sort_by: 'price', sort_direction: 'asc' }))
-  const looser = page.getByRole('link', { name: /^Jusqu’à 90\s000 FCFA/ })
+  const looser = looserLink(page)
   await expect(looser).toHaveAttribute('href', /sort_by=price/)
   await expect(looser).toHaveAttribute('href', /sort_direction=asc/)
   await expect(looser).not.toHaveAttribute('href', /per_page=/)

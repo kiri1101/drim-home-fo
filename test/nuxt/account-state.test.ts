@@ -4,6 +4,7 @@ import { mockNuxtImport, registerEndpoint } from '@nuxt/test-utils/runtime'
 import type { RouteLocationNormalized } from 'vue-router'
 import type { AccountSnapshot } from '#shared/types/account'
 import signedIn from '~/middleware/signed-in'
+import signedOut from '~/middleware/signed-out'
 import accountRefresh from '~/plugins/account-refresh.client'
 
 const { navigateToMock } = vi.hoisted(() => ({ navigateToMock: vi.fn() }))
@@ -15,11 +16,12 @@ const CONFIRMED: AccountSnapshot = { ...AICHA, emailConfirmed: true }
 let answer: () => unknown
 let logout: (event: H3Event) => unknown
 registerEndpoint('/api/auth/account', () => answer())
+registerEndpoint('/api/auth/login', { method: 'POST', handler: () => ({ account: CONFIRMED }) })
 registerEndpoint('/api/auth/logout', { method: 'POST', handler: event => logout(event) })
 
 const state = () => useState<AccountSnapshot | null>('account')
-const refuse = (statusCode: number) => () => {
-  throw createError({ statusCode })
+const refuse = (statusCode: number, data?: Record<string, unknown>) => () => {
+  throw createError({ statusCode, data })
 }
 
 beforeEach(() => {
@@ -41,6 +43,25 @@ describe('useAccount', () => {
     await useAccount().refresh()
 
     expect(useAccount().account.value).toBeNull()
+    expect(useAccount().suspended.value).toBe(false)
+  })
+
+  it('is signed out with a reason when the account is suspended, until the next sign-in', async () => {
+    answer = refuse(403, { code: 'ACCOUNT_SUSPENDED' })
+    await useAccount().refresh()
+
+    expect(useAccount().account.value).toBeNull()
+    expect(useAccount().suspended.value).toBe(true)
+    await useAccount().signIn({ email: 'a@example.test', password: 'secret' })
+    expect(useAccount().suspended.value).toBe(false)
+  })
+
+  it('stays signed in when an action is refused for another reason', async () => {
+    answer = refuse(403, { code: 'EMAIL_VERIFICATION_REQUIRED' })
+    await useAccount().refresh()
+
+    expect(useAccount().account.value).toEqual(AICHA)
+    expect(useAccount().suspended.value).toBe(false)
   })
 
   it('stays signed in when the server is only unavailable', async () => {
@@ -104,6 +125,28 @@ describe('the signed-in middleware', () => {
 
   it('lets a signed-in user through', () => {
     signedIn(compte, compte)
+
+    expect(navigateToMock).not.toHaveBeenCalled()
+  })
+})
+
+describe('the sign-in and sign-up pages', () => {
+  const to = (fullPath: string, query: Record<string, string> = {}) => ({ path: '/connexion', fullPath, query }) as unknown as RouteLocationNormalized
+
+  it.each([
+    [{ retour: '/annonce/abc' }, '/annonce/abc'],
+    [{ retour: '//evil.example' }, '/'],
+    [{}, '/'],
+  ])('with %j send someone already signed in to %s', (query, page) => {
+    signedOut(to('/connexion', query), to('/'))
+
+    expect(navigateToMock).toHaveBeenCalledExactlyOnceWith(page)
+  })
+
+  it('stay open to a visitor, and after a new password', () => {
+    signedOut(to('/connexion', { reinitialise: '1' }), to('/'))
+    state().value = null
+    signedOut(to('/connexion'), to('/'))
 
     expect(navigateToMock).not.toHaveBeenCalled()
   })

@@ -51,6 +51,12 @@ test('someone who asks for a visit signs up, confirms the email and is back on t
   await expect(page).toHaveURL(LISTING)
   await expect(page.locator('.whoami')).toBeVisible()
   await expect(page.locator('.banner')).toHaveCount(0)
+
+  await page.locator('main').getByRole('button', { name: 'Demander une visite' }).click()
+  await expect(page.getByRole('alert')).toContainText('Les demandes de visite arrivent bientôt.')
+  await expect(page).toHaveURL(LISTING)
+  await page.goto(`/connexion?retour=${LISTING}`)
+  await expect(page).toHaveURL(LISTING)
 })
 
 test('a forgotten password is replaced from the email, and the old one stops working', async ({ page }) => {

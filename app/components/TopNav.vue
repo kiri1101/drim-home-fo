@@ -10,7 +10,7 @@ defineProps<{ variant: "home" | "search" | "account" }>();
 
 const route = useRoute();
 const { signInLink } = useAccountLinks();
-const { account, signOutFailed } = useAccount();
+const { account, signOutFailed, suspended } = useAccount();
 const toConfirm = computed(() => account.value?.emailConfirmed === false && route.path !== '/email-confirme');
 </script>
 
@@ -50,6 +50,7 @@ const toConfirm = computed(() => account.value?.emailConfirmed === false && rout
       <slot />
     </header>
     <p v-if="signOutFailed" class="notice" role="alert">La déconnexion n’a pas abouti : vous êtes toujours connecté sur cet appareil. Réessayez.</p>
+    <p v-if="suspended" class="notice" role="alert">{{ gateCopy('ACCOUNT_SUSPENDED') }}</p>
     <EmailConfirmationBanner v-if="toConfirm" />
   </div>
 </template>

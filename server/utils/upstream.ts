@@ -57,6 +57,10 @@ export function isUpstreamFailure(outcome: UpstreamOutcome): boolean {
   return outcome.kind !== 'response' || outcome.status >= 500 || outcome.status === 429
 }
 
+export function refusesAccount(outcome: UpstreamOutcome): boolean {
+  return outcome.kind === 'response' && (outcome.status === 401 || (outcome.status === 403 && laravelErrorData(outcome.body).code === 'ACCOUNT_SUSPENDED'))
+}
+
 /** Laravel's error fields, picked from a body that may be anything: JSON, an HTML error page, nothing. */
 function laravelErrorData(body: unknown): UpstreamErrorData {
   const data: UpstreamErrorData = {}

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { readdirSync, statSync, writeFileSync } from 'node:fs'
 import type { AmenityCategory, Listing, ListingPage, ListingResponse, LocationNode, MapResponse, PropertyType } from '../../shared/types/api'
 import { countQuery, neighbourhoods, toApiQuery } from '../../shared/utils/search-query'
+import { findEmptyCase } from './empty-case'
 import { countedSearches, emptySearch, emptySearchWithAmenities, type Reference } from './searches'
 import { ACCOUNT_FILE, SNAPSHOT_FILE, type ApiSnapshot } from './snapshot'
 
@@ -17,7 +18,7 @@ import { ACCOUNT_FILE, SNAPSHOT_FILE, type ApiSnapshot } from './snapshot'
  * The preconditions below state what the specs rely on in the seed. One that
  * fails names the seed property that changed, before any spec runs.
  */
-const LARAVEL = process.env.NUXT_API_BASE ?? 'http://drim-home.test'
+const LARAVEL = process.env.NUXT_API_BASE ?? 'http://localhost:8000'
 
 /** What the production build is made from. */
 const BUILD_INPUTS = ['app', 'server', 'shared', 'public', 'nuxt.config.ts', 'package-lock.json']
@@ -91,7 +92,9 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
     }
     return id
   }
+  const emptyCase = await findEmptyCase(get, neighbourhoods(tree))
   const ref: Reference = {
+    emptyCase,
     locationId: name => byName(name, neighbourhoods(tree).find(node => node.name === name)?.id),
     typeId: name => byName(name, propertyTypes.find(type => type.name === name)?.id),
     amenityIds: amenities.flatMap(category => category.amenities.map(amenity => amenity.id)),
@@ -113,12 +116,13 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
   const empty = emptySearch(ref)
 
   ensure(rentP1.data.length === 24 && rentP2.data.length > 0, 'at least two pages of rentals')
-  ensure(total(empty) === 0, 'no furnished two-bedroom rental in Bonapriso under 60 000')
+  ensure(total(empty) === 0, 'the empty search has no result')
   ensure(total(emptySearchWithAmenities(ref)) === 0, 'that search with four amenities is empty too')
-  ensure(total({ ...empty, max_price: 90000 }) > 0, 'that search widened to 90 000 has results')
-  ensure(total({ ...empty, location_id: ref.locationId('Bonanjo') }) > 0, 'that search in Bonanjo has results')
-  ensure(total({ ...empty, location_id: ref.locationId('Akwa') }) > 0, 'that search in Akwa has results')
-  ensure(total({ ...empty, location_id: ref.locationId('New Bell') }) === 0, 'that search in New Bell has none')
+  ensure(total({ ...empty, max_price: emptyCase.looserPrice }) > 0, 'that search at a higher price has results')
+  for (const name of emptyCase.withHomes) {
+    ensure(total({ ...empty, location_id: ref.locationId(name) }) > 0, `that search in ${name} has results`)
+  }
+  ensure(total({ ...empty, location_id: ref.locationId(emptyCase.withoutHomes) }) === 0, `that search in ${emptyCase.withoutHomes} has none`)
 
   const detail = async (id: string): Promise<Listing> => (await get<ListingResponse>(`/listings/${id}`)).data
   const details: Record<string, Listing> = {}
@@ -145,7 +149,7 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
   const snapshot: ApiSnapshot = {
     tree, propertyTypes, amenities,
     feeds: { rentP1: rentP1.data, rentP2: rentP2.data, saleP1 },
-    rentPins, details, totals,
+    rentPins, details, totals, emptyCase,
     rentLastPage: rentP1.meta.last_page,
     threePhotoSaleId: threePhotoSaleId!,
     unscoredId: unscoredId!,

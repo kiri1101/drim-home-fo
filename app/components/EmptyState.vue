@@ -8,13 +8,15 @@ import type { Suggestion } from '~/utils/search-ui'
  * likely first result, not an edge case (Phase A). It always offers a way
  * forward: drop the criterion that costs the most, or move one neighbourhood.
  */
-defineProps<{
+const props = defineProps<{
   type: MarketType
   description: string
   relaxations: Suggestion[]
   neighbours: Suggestion[]
   alertTo: RouteLocationRaw
 }>()
+
+const alert = useMemberAction('alert', () => props.alertTo)
 </script>
 
 <template>
@@ -37,7 +39,7 @@ defineProps<{
     </div>
 
     <p class="empty__why">Vous pouvez aussi être prévenu dès qu’une annonce correspond.</p>
-    <div><BaseButton variant="primary" :to="alertTo">Créer une alerte</BaseButton></div>
+    <div><BaseButton variant="primary" v-bind="alert">Créer une alerte</BaseButton></div>
   </section>
 </template>
 

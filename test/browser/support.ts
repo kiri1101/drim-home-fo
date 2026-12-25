@@ -85,7 +85,7 @@ export function searchPath(query: SearchQuery): string {
   return `/recherche?${params.toString()}`
 }
 
-const reference: Reference = { locationId, typeId, amenityIds: snapshot.amenities.flatMap(category => category.amenities.map(amenity => amenity.id)) }
+const reference: Reference = { locationId, typeId, emptyCase: snapshot.emptyCase, amenityIds: snapshot.amenities.flatMap(category => category.amenities.map(amenity => amenity.id)) }
 
 export const EMPTY_SEARCH: SearchQuery = emptySearch(reference)
 export const EMPTY_SEARCH_WITH_AMENITIES: SearchQuery = { ...EMPTY_SEARCH, amenity_ids: reference.amenityIds.slice(0, 4) }
@@ -111,7 +111,7 @@ export const MAP_STYLE_URL = process.env.NUXT_PUBLIC_MAP_STYLE_URL ?? 'https://t
 export const MAP_ORIGIN = new URL(MAP_STYLE_URL).origin
 
 /** Where listing photos load from: the same build-time origin as `nuxt.config.ts`. */
-export const MEDIA_ORIGIN = new URL(process.env.NUXT_MEDIA_ORIGIN ?? 'https://drim-home.test').origin
+export const MEDIA_ORIGIN = new URL(process.env.NUXT_MEDIA_ORIGIN ?? 'http://localhost:8000').origin
 
 /**
  * Every browser test runs on this `test`, so none depends on anyone remembering

@@ -7,14 +7,15 @@ export interface LaravelRequest {
   method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'
   body?: Record<string, unknown>
   account?: boolean
+  token?: string
 }
 
 export async function laravel<T>(event: H3Event, path: string, request: LaravelRequest = {}): Promise<T> {
-  const { query = '', method = 'GET', body, account = false } = request
+  const { query = '', method = 'GET', body, account = false, token: given } = request
   const { apiBase, apiTimeoutMs } = useRuntimeConfig(event)
   const headers = forwardedHeaders(event.context.visitor)
-  if (account) {
-    const token = await accountToken(event)
+  if (account || given !== undefined) {
+    const token = given ?? await accountToken(event)
     if (token === null) {
       throw createError({ statusCode: 401, statusMessage: 'Signed out' })
     }
@@ -38,7 +39,7 @@ export async function laravel<T>(event: H3Event, path: string, request: LaravelR
     if (outcome.kind === 'response' && outcome.status === 429 && outcome.retryAfter !== null) {
       event.node.res.setHeader('Retry-After', outcome.retryAfter)
     }
-    if (account && outcome.kind === 'response' && outcome.status === 401) {
+    if (account && refusesAccount(outcome)) {
       await endAccountSession(event)
     }
     throw upstreamError(outcome)
