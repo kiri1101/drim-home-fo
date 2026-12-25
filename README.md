@@ -15,6 +15,7 @@ The Nuxt client of DrymHome: rent and sale listings in Douala.
 |---|---|
 | `API_RATE_LIMIT_PER_MINUTE=100000`, `PUBLIC_RATE_LIMIT_PER_MINUTE=100000`, `API_RATE_LIMIT_PER_IP_PER_MINUTE=1000000`, `ACCOUNT_RATE_LIMIT_PER_IP_PER_MINUTE=100000` | Every browser test comes from one machine. |
 | `MAIL_MAILER=smtp` | Emails go to Mailpit, where the account journeys read their links. |
+| `VERIFICATION_HASH_PEPPER` (any long random value) | The backend refuses identity documents without it. |
 | `QUEUE_CONNECTION=sync` | Account emails are queued; this sends them at once, without a worker. |
 
 Then start it and seed the demo catalogue with its photos. `migrate:fresh` empties the development database.

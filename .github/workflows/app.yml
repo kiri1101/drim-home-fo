@@ -111,6 +111,7 @@ jobs:
           set_env TRUSTED_PROXIES 127.0.0.1
           set_env APP_LOCALE fr
           set_env QUEUE_CONNECTION sync
+          set_env VERIFICATION_HASH_PEPPER "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-ci-only-pepper"
           set_env MAIL_MAILER smtp
           set_env MAIL_HOST 127.0.0.1
           set_env MAIL_PORT 1025
