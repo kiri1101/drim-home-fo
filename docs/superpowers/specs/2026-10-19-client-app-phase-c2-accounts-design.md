@@ -76,6 +76,7 @@ Found while designing C2, and kept out of it:
 - **Agents also give:**
   - **the agency name**, labelled as the name they work under, even alone;
   - **their neighbourhoods**, picked from the list search uses, at least one. Below the picker, "Mon quartier n’est pas dans la liste" lets them type a name, which is saved as a proposal (Section 4). No agent is ever blocked by a missing entry.
+- **No country question at launch (user, 2026-12-25).** The launch is in Cameroon only, so the form has no "Pays" field and always sends `CM`. The next lines describe the field to bring back with a second country.
 - **Country, asked in the form.** A "Pays" field, pre-filled with Cameroun, lists the active countries with French names (`Intl.DisplayNames`, since the table's names are English) and is sent as `country_iso_code`.
   - **Why not confirm afterwards,** as first sketched: the country decides which listings an account sees, so the backend deliberately keeps it out of profile updates (`UpdateProfileRequest`). A wrong guess from the connection (a VPN, roaming) could never be corrected.
   - An explicit country also means the backend never raises `requires_country_confirmation`.
@@ -149,6 +150,14 @@ Found while designing C2, and kept out of it:
 - **"Afficher" is a PrimeVue `Button` beside an `InputText`,** not PrimeVue's `Password`: its toggle is an icon that the keyboard can't reach.
 - **A proposed neighbourhood still in its field is sent too,** so nobody loses it by not pressing "Ajouter".
 - **The layout gate also refuses** a control that leaves its form and a button that cuts its text. Both happened here and the old checks passed.
+
+**The password and email pages, as built (C7).**
+- **The reset page sends `Referrer-Policy: no-referrer`** through a route rule, with or without a final slash, and leaves by replacing its history entry, so "back" never reopens the address that holds the token.
+- **A reset ends every session in Laravel.** If this browser was signed in, it asks the server again before going to `/connexion`, or the page would still look signed in.
+- **An expired or used reset link** answers 422 with `INVALID_RESET_TOKEN` and no field, so it has its own sentence and a button to ask for a new link.
+- **"Continuer" goes back to the page left at sign-up.** The email link can't carry it, so sign-up keeps it for a day in the `drym_continue` cookie, a path and nothing else. It passes through `safeReturnPath()` when read, because a cookie can be edited.
+- **`/email-confirme` doesn't call `refresh()` itself.** An email link always loads the whole page, and `account-refresh.client.ts` already refreshes then.
+- **An unknown or repeated `status`** shows the "no longer valid" copy.
 
 **CSRF.** The defences the C1 spec decided, landing with the first state-changing requests:
 - `SameSite=Lax` on the session cookie;
@@ -271,7 +280,9 @@ Every test is proven by breaking the code it protects, and watching it fail.
 | French messages and emails come from Laravel (`APP_LOCALE=fr`) | Per-field errors then need no client-side translation table, and the first email a user receives is in their language |
 | Account limits per device, under a per-IP ceiling | Shared mobile IPs must not let strangers lock each other out of signing up |
 | No disabled social buttons before C3 | A button that does nothing reads as broken |
-| The country is asked in the sign-up form, pre-filled with Cameroun | It decides which listings an account sees and can't be changed afterwards, so a wrong guess from the connection must not be the default path |
+| Sign-up is for Cameroon only at launch, with no country field (user, 2026-12-25, drim-home-fo#73) | A country can't be changed later, and an account elsewhere would see no listings |
+| A verified agent can't change their name (user, 2026-12-25, drim-home#275) | The identity check is about that name |
+| *Superseded for the launch by the line above.* The country is asked in the sign-up form, pre-filled with Cameroun | It decides which listings an account sees and can't be changed afterwards, so a wrong guess from the connection must not be the default path |
 | An unrecognised referral code costs the referral, not the sign-up | Nobody should lose their sign-up over a mistyped invitation |
 | Email addresses are stored trimmed and lowercased, and matched the same way (*planning*, #225) | Phone keyboards capitalise the first letter, and PostgreSQL compares text case-sensitively. Without this, users are locked out, and one inbox can hold two accounts |
 | Session writes only in requests the browser sends (*planning*) | Removes the unknown about cookies set inside internal calls, with no loss: account pages are private and need no server rendering |

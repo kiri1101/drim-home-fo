@@ -1,20 +1,25 @@
+import type { FormFailure } from '~/utils/account-errors'
+
 export function useSubmission() {
   const form = useTemplateRef<HTMLFormElement>('form')
   const pending = ref(false)
   const waiting = ref(false)
   const errors = ref<Record<string, string>>({})
   const notice = ref<string | null>(null)
+  const kind = ref<FormFailure['kind'] | null>(null)
   let wait: ReturnType<typeof setTimeout> | undefined
 
   function clear(): void {
     waiting.value = false
     errors.value = {}
     notice.value = null
+    kind.value = null
   }
 
   async function explain(error: unknown): Promise<void> {
     const failure = formFailure(error)
     errors.value = fieldErrors(error)
+    kind.value = failure.kind
     await nextTick()
     const refused = form.value?.querySelector<HTMLElement>('[aria-invalid="true"]')
     if (failure.kind === 'fields' && refused) {
@@ -45,5 +50,5 @@ export function useSubmission() {
 
   onScopeDispose(() => clearTimeout(wait))
 
-  return { blocked: computed(() => pending.value || waiting.value), pending: readonly(pending), errors: readonly(errors), notice: readonly(notice), submit }
+  return { blocked: computed(() => pending.value || waiting.value), pending: readonly(pending), errors: readonly(errors), notice: readonly(notice), kind: readonly(kind), submit }
 }

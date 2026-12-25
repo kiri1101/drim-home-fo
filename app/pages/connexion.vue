@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const route = useRoute()
 const { signIn } = useAccount()
-const { signUpLink } = useAccountLinks()
+const { forgotLink, signUpLink } = useAccountLinks()
 const { blocked, errors, notice, submit } = useSubmission()
 
 const email = ref('')
@@ -31,10 +31,11 @@ useSeoMeta({ title: 'Se connecter · DrymHome' })
         </ul>
       </template>
 
+      <p v-if="route.query.reinitialise === '1'" class="notice" role="status"><span aria-hidden="true">✓</span> Votre mot de passe a été modifié. Connectez-vous.</p>
       <form ref="form" method="post" @submit.prevent="send">
         <InputField v-model="email" label="Adresse e-mail" :error="errors.email" type="email" autocomplete="email" autocapitalize="none" inputmode="email" spellcheck="false" required />
         <InputPassword v-model="password" label="Mot de passe" :error="errors.password" autocomplete="current-password" required>
-          <template #aside><NuxtLink to="/mot-de-passe-oublie" class="link link--target">Mot de passe oublié ?</NuxtLink></template>
+          <template #aside><NuxtLink :to="forgotLink" class="link link--target">Mot de passe oublié ?</NuxtLink></template>
         </InputPassword>
         <p v-if="notice" class="notice" role="alert">{{ notice }}</p>
         <BaseButton variant="primary" type="submit" block :disabled="blocked">Se connecter</BaseButton>

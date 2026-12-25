@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import { randomUUID } from 'node:crypto'
 import { ASCII_APOSTROPHE, BANNED } from '../copy-rules'
 import { collectCspViolations, EMPTY_SEARCH, expect, firstRentListing, firstSaleListing, hydrated, searchPath, test } from './support'
 
@@ -47,6 +48,12 @@ const pickNeighbourhoods = async (page: Page): Promise<void> => {
   await expect(page.getByRole('option', { name: 'Ndogbong', exact: true })).toBeVisible()
 }
 
+const askForLink = async (page: Page): Promise<void> => {
+  await page.getByLabel('Adresse e-mail').fill(`personne-${randomUUID()}@example.test`)
+  await page.getByRole('button', { name: 'Envoyer le lien' }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'Si un compte existe' })).toBeVisible()
+}
+
 const SCREENS: Record<string, Screen> = {
   home: { path: '/' },
   rent: { path: '/recherche?type=rent' },
@@ -59,6 +66,12 @@ const SCREENS: Record<string, Screen> = {
   'menu': { path: '/recherche?type=rent', act: openMenu },
   'not-found': { path: '/nimporte-quoi' },
   'connexion': { path: '/connexion' },
+  'mot-de-passe-oublie': { path: '/mot-de-passe-oublie', act: askForLink },
+  'nouveau-mot-de-passe': { path: '/nouveau-mot-de-passe?token=perime&email=une.adresse.vraiment.tres.longue.pour.un.telephone@example.test' },
+  'lien-incomplet': { path: '/nouveau-mot-de-passe' },
+  'email-confirme': { path: '/email-confirme?status=success' },
+  'email-invalide': { path: '/email-confirme?status=invalid' },
+  'email-modifie': { path: '/email-modifie?status=success' },
   'inscription': { path: '/inscription' },
   'inscription-agent': { path: '/inscription?role=agent', act: pickNeighbourhoods },
 }

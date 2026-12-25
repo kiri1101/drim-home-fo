@@ -26,6 +26,9 @@ test('someone who asks for a visit signs up, and is back on the listing', async 
   await signUp(page, newAddress())
   await page.getByRole('button', { name: 'Créer mon compte', exact: true }).click()
   await expect(page).toHaveURL(LISTING)
+  await page.goto('/email-confirme?status=success')
+  await page.getByRole('link', { name: 'Continuer', exact: true }).click()
+  await expect(page).toHaveURL(LISTING)
 })
 
 test('an alert on an empty search comes back to that search', async ({ page }) => {

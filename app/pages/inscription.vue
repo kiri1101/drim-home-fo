@@ -4,11 +4,11 @@ import type { SignUpForm } from '#shared/types/account'
 import type NeighbourhoodPicker from '~/components/NeighbourhoodPicker.vue'
 
 const ROLES = [{ value: 'renter', label: 'Je cherche un logement' }, { value: 'agent', label: 'Je suis agent' }]
-const COUNTRY_CODES = ['CM', 'CF', 'TD', 'GQ', 'GA', 'CG']
+const LAUNCH_COUNTRY = 'CM'
 
 const route = useRoute()
 const { signUp } = useAccount()
-const { signInLink } = useAccountLinks()
+const { forgotLink, signInLink } = useAccountLinks()
 const { blocked, errors, notice, submit } = useSubmission()
 
 const role = ref(route.query.role === 'agent' ? 'agent' : 'renter')
@@ -17,18 +17,11 @@ const firstName = ref('')
 const lastName = ref('')
 const email = ref('')
 const phone = ref('')
-const country = ref('CM')
 const password = ref('')
 const confirmation = ref('')
 const agencyName = ref('')
 const areas = ref<{ zones: string[], proposals: string[] }>({ zones: [], proposals: [] })
 const picker = useTemplateRef<InstanceType<typeof NeighbourhoodPicker>>('picker')
-
-const countryNames = new Intl.DisplayNames(['fr'], { type: 'region' })
-const countries = COUNTRY_CODES
-  .map(code => ({ id: code, name: countryNames.of(code) ?? code }))
-  .sort((a, b) => a.name.localeCompare(b.name, 'fr'))
-const countryId = useId()
 
 const { data: tree, error: treeError, execute: loadTree } = useFetch<DataEnvelope<LocationNode[]>>('/api/locations/tree', { key: 'ref:tree', lazy: true, immediate: isAgent.value })
 const places = computed(() => neighbourhoods(tree.value?.data ?? []))
@@ -38,6 +31,7 @@ watch(isAgent, (agent) => {
   }
 })
 
+const continuePath = useContinuePath()
 const comeBackTo = computed(() => safeReturnPath(route.query.retour))
 const referralDropped = ref(false)
 
@@ -49,7 +43,7 @@ function filledForm(): SignUpForm {
     last_name: lastName.value,
     email: email.value,
     phone: phone.value.trim() || undefined,
-    country_iso_code: country.value,
+    country_iso_code: LAUNCH_COUNTRY,
     password: password.value,
     password_confirmation: confirmation.value,
     referral_code: typeof referral === 'string' && referral !== '' ? referral : undefined,
@@ -63,6 +57,7 @@ function send(): void {
     await nextTick()
     const answer = await signUp(filledForm())
     referralDropped.value = answer.referralDropped
+    continuePath.value = comeBackTo.value === '/' ? null : comeBackTo.value
     if (!answer.referralDropped) {
       await navigateTo(comeBackTo.value)
     }
@@ -115,7 +110,7 @@ useSeoMeta({ title: 'Créer un compte · DrymHome' })
           <div class="field">
             <InputField v-model="email" label="Adresse e-mail" :error="errors.email" type="email" autocomplete="email" autocapitalize="none" inputmode="email" spellcheck="false" required />
             <p v-if="errors.email" class="linkline linkline--start">
-              <NuxtLink :to="signInLink" class="link">Se connecter</NuxtLink> ou <NuxtLink to="/mot-de-passe-oublie" class="link">réinitialiser le mot de passe</NuxtLink>
+              <NuxtLink :to="signInLink" class="link">Se connecter</NuxtLink> ou <NuxtLink :to="forgotLink" class="link">réinitialiser le mot de passe</NuxtLink>
             </p>
           </div>
           <template v-if="isAgent">
@@ -123,9 +118,6 @@ useSeoMeta({ title: 'Créer un compte · DrymHome' })
             <NeighbourhoodPicker ref="picker" v-model="areas" :neighbourhoods="places" :error="errors.zone_coverage ?? errors.zone_proposals" :unavailable="treeError !== undefined" />
           </template>
           <InputField v-model="phone" label="Téléphone" optional :error="errors.phone" type="tel" autocomplete="tel" placeholder="+237 6XX XX XX XX" />
-          <InputFrame :id="countryId" v-slot="{ invalid }" label="Pays" hint="Il détermine les annonces que vous voyez." :error="errors.country_iso_code">
-            <InputSelect v-model="country" :options="countries" :label-id="countryId" :aria-labelledby="`${countryId}-label`" :invalid="invalid" />
-          </InputFrame>
           <InputPassword v-model="password" label="Mot de passe" hint="8 caractères minimum." :error="errors.password" autocomplete="new-password" minlength="8" required />
           <InputField v-model="confirmation" label="Confirmer le mot de passe" :error="errors.password_confirmation" type="password" autocomplete="new-password" required />
           <p class="fineprint">En continuant, vous acceptez les Conditions et la Politique de confidentialité.</p>

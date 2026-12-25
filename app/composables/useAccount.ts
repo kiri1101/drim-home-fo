@@ -23,10 +23,17 @@ export function useAccount() {
     return { referralDropped: answer.referralDropped }
   }
 
+  async function resendConfirmation(): Promise<void> {
+    const answer = await $fetch('/api/auth/email/resend', { method: 'POST', body: {} })
+    if (answer) {
+      account.value = answer.account
+    }
+  }
+
   async function signOut(): Promise<void> {
     await $fetch('/api/auth/logout', { method: 'POST', body: {} })
     account.value = null
   }
 
-  return { account: readonly(account), refresh, signIn, signUp, signOut }
+  return { account: readonly(account), refresh, signIn, signUp, resendConfirmation, signOut }
 }

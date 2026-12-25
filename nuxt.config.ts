@@ -82,6 +82,9 @@ export default defineNuxtConfig({
       },
     },
   },
+  routeRules: {
+    '/nouveau-mot-de-passe': { security: { headers: { referrerPolicy: 'no-referrer' } } },
+  },
   app: {
     head: {
       htmlAttrs: { lang: 'fr' },

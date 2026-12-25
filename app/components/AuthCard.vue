@@ -1,16 +1,16 @@
 <script setup lang="ts">
 defineProps<{ title: string, lede?: string }>()
-defineSlots<{ default(): unknown, brand(): unknown }>()
+defineSlots<{ default(): unknown, brand?(): unknown }>()
 </script>
 
 <template>
-  <main class="auth">
-    <aside class="auth__brand">
+  <main :class="['auth', { 'auth--plain': !$slots.brand }]">
+    <aside v-if="$slots.brand" class="auth__brand">
       <slot name="brand" />
     </aside>
     <div class="auth__panel">
       <BaseCard class="auth__card">
-        <NuxtLink to="/" class="auth__wordmark">DrymHome</NuxtLink>
+        <NuxtLink v-if="$slots.brand" to="/" class="auth__wordmark">DrymHome</NuxtLink>
         <h1 class="auth__title">{{ title }}</h1>
         <p v-if="lede" class="auth__lede">{{ lede }}</p>
         <slot />
@@ -24,6 +24,10 @@ defineSlots<{ default(): unknown, brand(): unknown }>()
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: calc(100vh - 70px);
+}
+.auth--plain {
+  grid-template-columns: 1fr;
+  min-height: 0;
 }
 .auth__brand {
   display: flex;
@@ -86,6 +90,7 @@ defineSlots<{ default(): unknown, brand(): unknown }>()
   font-size: var(--text-2xl);
 }
 .auth__lede {
+  overflow-wrap: anywhere;
   margin: calc(-1 * var(--space-2)) 0 0;
   color: var(--color-muted);
 }

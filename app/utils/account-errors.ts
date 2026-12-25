@@ -13,6 +13,7 @@ const GATES = new Map([
   ['EMAIL_VERIFICATION_REQUIRED', 'Confirmez votre adresse e-mail pour continuer.'],
   ['ACCOUNT_SUSPENDED', 'Votre compte est suspendu. Contactez-nous si vous pensez qu’il s’agit d’une erreur.'],
   ['AGENT_NOT_APPROVED', 'Votre compte agent est en attente de vérification.'],
+  ['INVALID_RESET_TOKEN', 'Ce lien de réinitialisation n’est plus valide.'],
 ])
 
 interface LaravelFields {
@@ -59,7 +60,7 @@ export function formFailure(error: unknown): FormFailure {
     return rateLimited(error, failure.retryAfter)
   }
   const code = laravelFields(error).code
-  if (failure.status === 403 && code !== undefined && GATES.has(code)) {
+  if ([403, 422].includes(failure.status) && code !== undefined && GATES.has(code)) {
     return { kind: 'gate', message: gateCopy(code) }
   }
   const [message] = Object.values(fieldErrors(error))

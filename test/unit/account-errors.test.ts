@@ -58,6 +58,11 @@ describe('formFailure', () => {
       .toEqual({ kind: 'gate', message: gateCopy('ACCOUNT_SUSPENDED') })
   })
 
+  it('says a used or expired reset link is no longer valid', () => {
+    expect(formFailure(failed(422, { message: 'This password reset link is invalid.', code: 'INVALID_RESET_TOKEN' })))
+      .toEqual({ kind: 'gate', message: 'Ce lien de réinitialisation n’est plus valide.' })
+  })
+
   it.each([failed(403), failed(403, { code: 'SOMETHING_NEW' }), failed(500), failed(422)])('stays general about %j', (error) => {
     expect(formFailure(error)).toEqual(UNKNOWN)
   })

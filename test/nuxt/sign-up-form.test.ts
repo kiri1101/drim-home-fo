@@ -48,6 +48,22 @@ beforeEach(() => {
 })
 
 describe('the sign-up page', () => {
+  it('asks for no country, since the launch is in Cameroon only', async () => {
+    const page = await filled()
+
+    expect(page.text()).not.toContain('Pays')
+    expect(page.find('[role="combobox"]').exists()).toBe(false)
+  })
+
+  it('remembers where to go on after the email is confirmed, and forgets an older place', async () => {
+    await submit(await filled('/inscription?retour=/annonce/abc'))
+    await vi.waitFor(() => expect(useCookie('drym_continue').value).toBe('/annonce/abc'))
+    await submit(await filled('/inscription'))
+    await vi.waitFor(() => expect(navigateToMock).toHaveBeenCalledWith('/'))
+
+    expect(useCookie('drym_continue').value).toBeFalsy()
+  })
+
   it('asks for no neighbourhood from a renter, and sends none', async () => {
     const page = await filled()
     expect(hasField(page, 'Vos quartiers')).toBe(false)

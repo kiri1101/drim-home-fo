@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { collectCspViolations, EMPTY_SEARCH, expect, firstRentListing, hydrated, MEDIA_ORIGIN, searchPath, test } from './support'
 
-const PAGES = ['/', '/recherche?type=rent', searchPath(EMPTY_SEARCH), `/annonce/${firstRentListing.id}`, '/connexion', '/inscription?role=agent', '/annonce/pas-un-identifiant']
+const RESET_PAGE = '/nouveau-mot-de-passe?token=x&email=y@example.test'
+const PAGES = ['/', '/recherche?type=rent', searchPath(EMPTY_SEARCH), `/annonce/${firstRentListing.id}`, '/connexion', '/inscription?role=agent', '/mot-de-passe-oublie', RESET_PAGE, '/email-confirme?status=success', '/email-modifie?status=success', '/annonce/pas-un-identifiant']
 
 const statusOf = (path: string): number => (path === '/annonce/pas-un-identifiant' ? 404 : 200)
 
@@ -11,7 +12,7 @@ test('every page, the error page included, sends the security headers', async ({
     expect(response.status(), path).toBe(statusOf(path))
     const headers = response.headers()
     expect(headers['x-content-type-options'], path).toBe('nosniff')
-    expect(headers['referrer-policy'], path).toBe('strict-origin-when-cross-origin')
+    expect(headers['referrer-policy'], path).toBe(path === RESET_PAGE ? 'no-referrer' : 'strict-origin-when-cross-origin')
     expect(headers['x-frame-options'], path).toBe('DENY')
     expect(headers['strict-transport-security'], path).toContain('max-age=31536000')
     const csp = headers['content-security-policy']

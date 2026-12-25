@@ -281,6 +281,19 @@ describe('the account session', async () => {
     expect(JSON.parse(lastSent('/auth/password/reset').body)).toEqual(form)
   })
 
+  it('sends no referrer from the password reset page, whose address holds a secret', async () => {
+    for (const path of ['/nouveau-mot-de-passe', '/nouveau-mot-de-passe/']) {
+      const { headers } = await fetch(`${path}?token=x&email=y`)
+      expect(headers.get('referrer-policy'), path).toBe('no-referrer')
+      expect(headers.get('x-frame-options'), path).toBe('DENY')
+      expect(headers.get('content-security-policy'), path).toContain("frame-ancestors 'none'")
+    }
+  })
+
+  it('keeps the default referrer policy elsewhere', async () => {
+    expect((await fetch('/connexion')).headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin')
+  })
+
   it('changes the email and the snapshot follows', async () => {
     const { authorization } = await signedUp()
     const pending = `client-e2e-${randomUUID()}@example.test`
