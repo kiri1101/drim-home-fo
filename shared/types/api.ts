@@ -69,6 +69,7 @@ export interface Property {
   /** Feed: at most three images, cover first. Detail: every image and video. */
   media: Media[]
   media_count?: number
+  media_pending_count?: number
   created_at: string
   updated_at: string
 }

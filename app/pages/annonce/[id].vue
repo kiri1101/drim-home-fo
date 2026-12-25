@@ -26,7 +26,7 @@ if (error.value !== undefined && error.value !== null) {
 const reference = await useReferenceData();
 const listing = computed(() => data.value!.data);
 const property = computed(() => listing.value.property);
-const images = computed(() => imagesOf(property.value.media));
+const { images, pending } = useArrivingPhotos(() => listing.value);
 const price = computed(() =>
   formatPrice(
     listing.value.price,
@@ -100,6 +100,7 @@ useSeoMeta({
           ratio="auto"
           sizes="(min-width: 768px) 66vw, 100vw"
           eager
+          :pending="pending > 0"
         />
         <PhotoFrame
           v-for="image in images.slice(1, 3)"
@@ -260,6 +261,9 @@ useSeoMeta({
 }
 .gallery--single .gallery__hero {
   grid-row: auto;
+}
+.gallery--single :deep(.photo__soon) {
+  font-size: var(--text-base);
 }
 .gallery :deep(.photo) {
   height: 100%;

@@ -19,6 +19,7 @@ export function usePhotoPolling(data: Ref<unknown>, processing: () => number, re
     }
   }
 
+  onMounted(plan)
   watch(data, plan)
   onScopeDispose(() => {
     left = true
