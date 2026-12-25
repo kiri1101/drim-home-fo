@@ -16,6 +16,8 @@ const mapOrigin = new URL(mapStyleUrl).origin
  */
 const mediaOrigin = new URL(process.env.NUXT_MEDIA_ORIGIN ?? 'http://localhost:8000').origin
 
+const UPLOAD_CEILING = 25 * 1024 * 1024
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -29,6 +31,7 @@ export default defineNuxtConfig({
     // Server only. NUXT_API_BASE, NUXT_API_TIMEOUT_MS and NUXT_TRUST_PROXY override them when the server starts.
     apiBase: 'http://localhost:8000',
     apiTimeoutMs: 8000,
+    uploadTimeoutMs: 60000,
     // Believe X-Forwarded-For only behind a reverse proxy we run (production's nginx).
     trustProxy: false,
     // Server only (spec §3). NUXT_SESSION_PASSWORD seals the account session; NUXT_SITE_ORIGIN
@@ -36,7 +39,7 @@ export default defineNuxtConfig({
     // (server/plugins/required-config.ts), so these defaults only ever serve `npm run dev`.
     sessionPassword: '',
     siteOrigin: 'http://localhost:3000',
-    public: { mapStyleUrl },
+    public: { mapStyleUrl, uploads: { photoMaxMb: 20, documentMaxMb: 5, photoMinEdge: 800 }, photoPollMs: 4000, photoPollMaxMs: 30000 },
   },
   /*
    * drim-home-fo#6. Every value is explicit: the module's defaults would rate-
@@ -83,6 +86,9 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
+    '/api/identity': { security: { requestSizeLimiter: { maxUploadFileRequestInBytes: UPLOAD_CEILING } } },
+    '/api/agent/properties/*/photos': { security: { requestSizeLimiter: { maxUploadFileRequestInBytes: UPLOAD_CEILING } } },
+    '/listings': { redirect: '/agent/republier' },
     '/nouveau-mot-de-passe': { security: { headers: { referrerPolicy: 'no-referrer' } } },
   },
   app: {

@@ -5,6 +5,7 @@ import type { AmenityCategory, Listing, LocationNode, MapResponse, PropertyType 
 export const SNAPSHOT_FILE = new URL('./.api-snapshot.json', import.meta.url)
 
 export const ACCOUNT_FILE = new URL('./.account.json', import.meta.url)
+export const AGENT_FILE = new URL('./.account-agent.json', import.meta.url)
 
 export interface ApiSnapshot {
   tree: LocationNode[]

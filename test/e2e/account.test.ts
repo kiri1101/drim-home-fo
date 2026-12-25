@@ -3,11 +3,14 @@ import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { sealSession, unsealSession, type H3Event } from 'h3'
-import { afterAll, afterEach, describe, expect, it } from 'vitest'
+import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
 import { fetch, setup, useTestContext } from '@nuxt/test-utils/e2e'
 import type { AccountSnapshot, SessionEntry, UserPayload } from '../../shared/types/account'
 import type { LocationNode } from '../../shared/types/api'
 import { neighbourhoods } from '../../shared/utils/search-query'
+import { followMailedLink, linksMailedTo } from '../mailpit'
+import { makePhoto } from '../images'
+import type { OwnListingPage, OwnPhotos } from '../../shared/types/agent'
 import { useProductionEnv } from './production-env'
 import { startUpstreamProxy } from './upstream-proxy'
 
@@ -475,5 +478,142 @@ describe('the account session', async () => {
     expect(exit.timedOut).toBe(false)
     expect(exit.code).not.toBe(0)
     expect(exit.stderr).toContain('NUXT_SITE_ORIGIN')
+  })
+
+  describe('the agent area', { timeout: 180_000 }, () => {
+    const NOBODY = '00000000-0000-4000-8000-000000000000'
+
+    async function confirmedAgent(): Promise<string> {
+      const agent = { ...newRenter(), role: 'agent', agency_name: 'Agence Test', zone_coverage: [(await reference()).location_id] }
+      const cookie = cookieOf(await act('/api/auth/register', agent))
+      let link: string | undefined
+      await vi.waitFor(async () => {
+        link = (await linksMailedTo(agent.email)).find(found => found.includes('/auth/email/verify/'))
+        expect(link).toBeDefined()
+      }, { timeout: 10_000, interval: 250 })
+      await followMailedLink(link!)
+      return cookie
+    }
+
+    async function reference(): Promise<{ property_type_id: string, location_id: string }> {
+      const types = await (await fetch('/api/property-types')).json() as { data: { id: string }[] }
+      const tree = await (await fetch('/api/locations/tree')).json() as { data: LocationNode[] }
+      return { property_type_id: types.data[0]!.id, location_id: neighbourhoods(tree.data)[0]!.id }
+    }
+
+    async function newProperty(cookie: string): Promise<string> {
+      const answer = await act('/api/agent/properties', { title: 'Studio de test', ...await reference() }, cookie)
+      expect(answer.status).toBe(201)
+      return (await answer.json() as { data: { id: string } }).data.id
+    }
+
+    function sendFiles(path: string, files: Record<string, Blob | string>, cookie: string, headers: Record<string, string> = { origin: SITE_ORIGIN }): Promise<Response> {
+      const body = new FormData()
+      for (const [name, value] of Object.entries(files)) {
+        body.append(name, value)
+      }
+      return fetch(path, { method: 'POST', headers: { ...headers, cookie }, body })
+    }
+
+    const photo = (seed: number): Blob => new File([new Uint8Array(makePhoto(seed))], `photo-${seed}.png`, { type: 'image/png' })
+    const padded = (seed: number, megabytes: number): Blob => new File([new Uint8Array(makePhoto(seed)), new Uint8Array(megabytes * 1024 * 1024)], `photo-${seed}.png`, { type: 'image/png' })
+    const photosOf = async (property: string, cookie: string): Promise<OwnPhotos> =>
+      await (await fetch(`/api/agent/properties/${property}/photos`, { headers: { cookie } })).json() as OwnPhotos
+
+    it('takes a photo from its owner, shows it to them alone, and lets only them delete it', async () => {
+      const [owner, stranger] = await Promise.all([confirmedAgent(), confirmedAgent()])
+      const property = await newProperty(owner)
+      const path = `/api/agent/properties/${property}/photos`
+
+      expect((await sendFiles(path, { 'files[]': photo(1) }, stranger)).status).toBe(403)
+      expect((await sendFiles(path, { 'files[]': photo(1) }, owner)).status).toBe(204)
+      const { data, meta } = await photosOf(property, owner)
+      expect(meta).toMatchObject({ current: 1, processing: 0, to_fix: 0 })
+      const preview = `/api/agent/photos/${data[0]!.id}/preview`
+
+      const seen = await fetch(preview, { headers: { cookie: owner } })
+      expect(seen.status).toBe(200)
+      expect(seen.headers.get('content-type')).toBe('image/webp')
+      expect(seen.headers.get('cache-control')).toBe('private, no-cache')
+      const kept = { 'if-none-match': seen.headers.get('etag') ?? '' }
+      expect((await fetch(preview, { headers: { cookie: owner, ...kept } })).status).toBe(304)
+      expect((await fetch(preview, { headers: { cookie: stranger, ...kept } })).status).toBe(403)
+      expect((await fetch(preview, { headers: kept })).status).toBe(401)
+      expect(Buffer.from(await seen.arrayBuffer()).subarray(8, 12).toString()).toBe('WEBP')
+      expect((await fetch(preview, { headers: { cookie: stranger } })).status).toBe(403)
+      expect((await fetch(preview)).status).toBe(401)
+
+      expect((await act(`/api/agent/photos/${data[0]!.id}`, {}, stranger, 'e2e', 'DELETE')).status).toBe(403)
+      expect((await photosOf(property, owner)).meta.current).toBe(1)
+      expect((await act(`/api/agent/photos/${data[0]!.id}`, {}, owner, 'e2e', 'DELETE')).status).toBe(204)
+      expect((await photosOf(property, owner)).meta.current).toBe(0)
+    })
+
+    it('takes files as large as the screens promise', async () => {
+      const cookie = await confirmedAgent()
+      const property = await newProperty(cookie)
+      const documents = { document_type: 'cni', document_number: `G${Date.now()}`, document_file: padded(6, 4.5), document_back_file: padded(7, 4.5), selfie_file: padded(8, 4.5) }
+
+      expect((await sendFiles(`/api/agent/properties/${property}/photos`, { 'files[]': padded(9, 19.5) }, cookie)).status).toBe(204)
+      expect((await photosOf(property, cookie)).meta.current).toBe(1)
+      expect((await sendFiles('/api/identity', documents, cookie)).status).toBe(201)
+    })
+
+    it('stops an upload before Laravel when it is signed out, from elsewhere, or too large', async () => {
+      const cookie = await confirmedAgent()
+      const property = await newProperty(cookie)
+      const path = `/api/agent/properties/${property}/photos`
+      const small = { 'files[]': photo(2) }
+      const large = { 'files[]': padded(2, 21.1) }
+
+      expect((await sendFiles(path, small, '')).status).toBe(401)
+      expect((await sendFiles(path, { 'files[]': padded(2, 21.1) }, '')).status).toBe(401)
+      expect((await sendFiles(path, small, cookie, { origin: 'https://evil.example' })).status).toBe(403)
+      expect((await sendFiles(path, small, cookie, {})).status).toBe(403)
+      expect((await sendFiles(path, large, cookie).catch(() => ({ status: 413 }))).status).toBe(413)
+      expect(upstream.seen(`/api/v1/properties/${property}/media`)).toHaveLength(0)
+      expect((await sendFiles(path, small, cookie)).status).toBe(204)
+      expect(upstream.seen(`/api/v1/properties/${property}/media`)).toHaveLength(1)
+    })
+
+    it('sends identity documents on, answers with the status only, and refuses a second set', async () => {
+      const cookie = await confirmedAgent()
+      const documents = { document_type: 'cni', document_number: `T${Date.now()}`, document_file: photo(3), document_back_file: photo(4), selfie_file: photo(5), status: 'approved' }
+
+      expect(await (await fetch('/api/identity', { headers: { cookie } })).json()).toEqual({ check: null })
+      const { document_back_file: _left, ...withoutBack } = documents
+      expect((await (await sendFiles('/api/identity', withoutBack, cookie)).json() as { data: { errors: object } }).data.errors).toHaveProperty('document_back_file')
+
+      const sent = await sendFiles('/api/identity', documents, cookie)
+      expect(sent.status).toBe(201)
+      expect(await sent.json()).toEqual({ check: { status: 'pending', rejection_reason: null, cooldown_until: null, created_at: expect.any(String) } })
+      expect(lastSent('/verification').body).not.toContain('name="status"')
+      expect((await (await sendFiles('/api/identity', documents, cookie)).json() as { data: { code: string } }).data.code).toBe('VERIFICATION_PENDING')
+    })
+
+    it('keeps a draft with its owner, and only passes on the actions it knows', async () => {
+      const [owner, stranger] = await Promise.all([confirmedAgent(), confirmedAgent()])
+      const property_id = await newProperty(owner)
+      const offer = { property_id, type: 'rent', price: 95000, visit_fee: 0, status: 'active' }
+      expect((await act('/api/agent/listings', offer, stranger)).status).toBe(422)
+      const { id } = await (await act('/api/agent/listings', offer, owner)).json() as { id: string }
+      const read = (cookie: string) => fetch(`/api/agent/listings/${id}`, { headers: { cookie } })
+
+      expect((await (await read(owner)).json() as { data: { status: string } }).data.status).toBe('draft')
+      expect((await read(stranger)).status).toBe(403)
+      expect((await act(`/api/agent/listings/${id}`, { price: 1 }, stranger, 'e2e', 'PUT')).status).toBe(403)
+      expect((await act(`/api/agent/listings/${id}`, { price: 90000 }, owner, 'e2e', 'PUT')).status).toBe(204)
+      expect((await act(`/api/agent/listings/${id}/destroy`, {}, owner)).status).toBe(404)
+      expect(upstream.seen(`/api/v1/listings/${id}/destroy`)).toHaveLength(0)
+      expect((await act(`/api/agent/listings/${id}/publish`, {}, owner)).status).toBe(403)
+
+      const page = await (await fetch('/api/agent/listings?status=draft&status=archived&per_page=1', { headers: { cookie: owner } })).json() as OwnListingPage
+      expect(page.data.map(listing => [listing.id, listing.price])).toEqual([[id, '90000.00']])
+      expect(page.meta.counts).toMatchObject({ draft: 1, active: 0 })
+      expect((await act(`/api/agent/listings/${id}/archive`, {}, owner)).status).toBe(204)
+      expect((await act(`/api/agent/listings/${id}`, {}, owner, 'e2e', 'DELETE')).status).toBe(204)
+      expect((await read(owner)).status).toBe(404)
+      expect((await act(`/api/agent/listings/${NOBODY}/archive`, {}, owner)).status).toBe(404)
+    })
   })
 })

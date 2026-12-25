@@ -3,6 +3,8 @@ definePageMeta({ middleware: 'signed-in' })
 
 const { account, details, failure, refresh } = useAccount()
 
+const { data: identity } = useOwnData(useIdentityState())
+
 if (import.meta.client && !useNuxtApp().isHydrating) {
   void refresh()
 }
@@ -22,7 +24,7 @@ useSeoMeta({ title: 'Mon compte · DrymHome' })
     <main class="account">
       <h1>Mon compte</h1>
       <template v-if="account">
-        <AccountStatus v-if="account.publishing" :status="account.publishing" />
+        <AccountStatus v-if="account.publishing" :status="account.publishing" :being-checked="identity === 'pending'" />
         <template v-if="details">
           <AccountProfile :key="details.id" :user="details" :editable="account.emailConfirmed" />
           <AccountEmail :user="details" :confirmed="account.emailConfirmed" />

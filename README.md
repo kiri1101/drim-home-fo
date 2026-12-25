@@ -15,6 +15,7 @@ The Nuxt client of DrymHome: rent and sale listings in Douala.
 |---|---|
 | `API_RATE_LIMIT_PER_MINUTE=100000`, `PUBLIC_RATE_LIMIT_PER_MINUTE=100000`, `API_RATE_LIMIT_PER_IP_PER_MINUTE=1000000`, `ACCOUNT_RATE_LIMIT_PER_IP_PER_MINUTE=100000` | Every browser test comes from one machine. |
 | `MAIL_MAILER=smtp` | Emails go to Mailpit, where the account journeys read their links. |
+| `VERIFICATION_HASH_PEPPER` (any long random value) | The backend refuses identity documents without it. |
 | `QUEUE_CONNECTION=sync` | Account emails are queued; this sends them at once, without a worker. |
 
 Then start it and seed the demo catalogue with its photos. `migrate:fresh` empties the development database.
@@ -47,5 +48,14 @@ npm run verify:mockups
 ```
 
 The account journeys follow the links Laravel emails, which `test/browser/mail.ts` reads from Mailpit at `http://localhost:8025`. Set `MAILPIT_URL` when it is elsewhere.
+
+The agent journey needs an administrator to approve an identity. `test/browser/admin.ts` signs up a throwaway account, makes it superadmin with `superadmin:designate`, approves, then takes the role away again. The command refuses when the database already has another superadmin. Two settings say how to reach Artisan:
+
+| Setting | Default |
+|---|---|
+| `BACKEND_ARTISAN` | `docker compose exec -T app php artisan` |
+| `BACKEND_DIR` | `../drim-home` |
+
+To approve an agent by hand, sign in to the API as a superadmin, read `GET /api/v1/admin/verifications`, and send `{"decision": "approve"}` to `POST /api/v1/admin/verifications/{id}/review`.
 
 `test:browser` refuses to start when the build is older than the source, because it would otherwise test old code. Run `npm run build` first.

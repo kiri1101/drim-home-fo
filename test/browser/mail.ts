@@ -1,23 +1,5 @@
-import { expect, type Page } from '@playwright/test'
-
-const MAILPIT = process.env.MAILPIT_URL ?? 'http://localhost:8025'
-const LINK = /https?:\/\/[^\s"<>()[\]]+/g
-
-async function read<T>(path: string): Promise<T> {
-  const response = await fetch(`${MAILPIT}/api/v1${path}`).catch((cause: unknown) => {
-    throw new Error(`Mailpit is not running at ${MAILPIT}: start the backend with \`docker compose up -d\` (README, Tests)`, { cause })
-  })
-  if (!response.ok) {
-    throw new Error(`Mailpit answered ${response.status} to ${path}`)
-  }
-  return await response.json() as T
-}
-
-async function linksMailedTo(address: string): Promise<string[]> {
-  const { messages } = await read<{ messages: { ID: string }[] }>(`/search?query=${encodeURIComponent(`to:"${address}"`)}`)
-  const texts = await Promise.all(messages.map(async ({ ID }) => (await read<{ Text: string }>(`/message/${ID}`)).Text))
-  return texts.flatMap(text => text.match(LINK) ?? [])
-}
+import { expect, test, type Page } from '@playwright/test'
+import { followMailedLink, linksMailedTo, MAILPIT } from '../mailpit'
 
 export async function linkMailedTo(address: string, path: string): Promise<string> {
   let link: string | undefined
@@ -31,12 +13,14 @@ export async function linkMailedTo(address: string, path: string): Promise<strin
   return link!
 }
 
+export function confirmMailedLink(link: string): Promise<string> {
+  return followMailedLink(link, ms => test.setTimeout(test.info().timeout + ms))
+}
+
 export async function openMailedLink(page: Page, link: string): Promise<void> {
   const target = new URL(link)
   if (target.pathname.startsWith('/api/')) {
-    const response = await fetch(link, { redirect: 'manual' })
-    expect(response.status, 'an emailed link answers with a redirect').toBe(302)
-    target.href = response.headers.get('location')!
+    target.href = await confirmMailedLink(link)
   }
   await page.goto(target.pathname + target.search)
 }

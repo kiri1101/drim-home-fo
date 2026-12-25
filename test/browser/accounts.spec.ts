@@ -169,7 +169,7 @@ test('the account menu works from the keyboard alone', async ({ page }) => {
   await choose('Mon compte', 1)
   await expect(page).toHaveURL('/compte')
   await expect(page.getByLabel('Prénom')).toHaveValue('Aïcha')
-  await choose('Se déconnecter', 2)
+  await choose('Se déconnecter', 3)
   await expect(page).toHaveURL(/\/connexion\?retour=/)
 })
 

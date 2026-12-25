@@ -42,6 +42,26 @@ describe('laravel()', () => {
     expect(sent()).toMatchObject({ method: 'PATCH', retry: 0, body: { first_name: 'Aïcha' }, headers: { 'Authorization': `Bearer ${TOKEN}`, 'X-Device-Id': 'device-1' } })
   })
 
+  it('sends a file form as it is, with its own time limit', async () => {
+    const form = new FormData()
+    await laravel(event, '/verification', { method: 'POST', body: form, account: true, timeoutMs: 60_000 })
+
+    expect(sent()).toMatchObject({ body: form, timeout: 60_000 })
+  })
+
+  it('keeps the usual time limit for everything else, and reads JSON', async () => {
+    await laravel(event, '/listings/1', { method: 'PUT', body: { price: 1 }, account: true })
+
+    expect(sent()).toMatchObject({ method: 'PUT', timeout: 1000 })
+    expect(sent()).toMatchObject({ responseType: 'json' })
+  })
+
+  it('reads a private photo as bytes', async () => {
+    await laravel(event, '/media/1/preview', { account: true, bytes: true })
+
+    expect(sent()).toMatchObject({ responseType: 'arrayBuffer' })
+  })
+
   it('answers 401 for a signed-out visitor without calling Laravel', async () => {
     accountToken.mockResolvedValue(null)
 

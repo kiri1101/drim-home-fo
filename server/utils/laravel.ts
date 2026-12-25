@@ -4,14 +4,16 @@ import type { Visitor } from './visitor'
 
 export interface LaravelRequest {
   query?: string
-  method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'
-  body?: Record<string, unknown>
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+  body?: Record<string, unknown> | FormData
   account?: boolean
   token?: string
+  bytes?: boolean
+  timeoutMs?: number
 }
 
 export async function laravel<T>(event: H3Event, path: string, request: LaravelRequest = {}): Promise<T> {
-  const { query = '', method = 'GET', body, account = false, token: given } = request
+  const { query = '', method = 'GET', body, account = false, token: given, bytes = false } = request
   const { apiBase, apiTimeoutMs } = useRuntimeConfig(event)
   const headers = forwardedHeaders(event.context.visitor)
   if (account || given !== undefined) {
@@ -27,7 +29,8 @@ export async function laravel<T>(event: H3Event, path: string, request: LaravelR
     return await $fetch<unknown>(`${apiBase}/api/v1${path}${query === '' ? '' : `?${query}`}`, {
       method,
       body,
-      timeout: Number(apiTimeoutMs),
+      timeout: Number(request.timeoutMs ?? apiTimeoutMs),
+      responseType: bytes ? 'arrayBuffer' : 'json',
       retry: 0,
       headers,
     }) as T

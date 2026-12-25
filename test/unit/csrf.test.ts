@@ -35,7 +35,30 @@ const CASES: [what: string, change: Partial<CsrfInput>, verdict: CsrfVerdict][] 
   ['a POST outside /api/', { path: '/connexion', origin: 'https://evil.example' }, 'allow'],
 ]
 
+const PHOTO = '/api/agent/properties/fb81b561-9bf6-4fb0-bb0a-4b907608cc68/photos'
+const FILE_FORM = 'multipart/form-data; boundary=x'
+const upload: CsrfInput = { method: 'POST', path: PHOTO, origin: SITE, contentType: FILE_FORM, siteOrigin: SITE }
+
+const UPLOADS: [what: string, change: Partial<CsrfInput>, verdict: CsrfVerdict][] = [
+  ['photos sent from our page', {}, 'allow'],
+  ['identity documents sent from our page', { path: '/api/identity' }, 'allow'],
+  ['an upload with a query', { path: `${PHOTO}?x=1` }, 'allow'],
+  ['another site', { origin: 'https://evil.example' }, 'cross-origin'],
+  ['no Origin at all', { origin: undefined }, 'cross-origin'],
+  ['no Origin, claiming this site', { origin: undefined, secFetchSite: 'same-origin' }, 'cross-origin'],
+  ['JSON on an upload route', { contentType: 'application/json' }, 'not-multipart'],
+  ['a type that starts like a file form', { contentType: 'multipart/form-data-x' }, 'not-multipart'],
+  ['a PUT with files', { method: 'PUT' }, 'not-json'],
+  ['a file form on a longer path', { path: `${PHOTO}/x` }, 'not-json'],
+  ['a file form on another route of the property', { path: PHOTO.replace('/photos', '') }, 'not-json'],
+  ['a file form that names an upload route in its query', { path: `/api/auth/login?${PHOTO}` }, 'not-json'],
+]
+
 describe('csrfVerdict', () => {
+  it.each(UPLOADS)('upload: %s', (_what, change, verdict) => {
+    expect(csrfVerdict({ ...upload, ...change })).toBe(verdict)
+  })
+
   it.each(CASES)('%s', (_what, change, verdict) => {
     expect(csrfVerdict({ ...signIn, ...change })).toBe(verdict)
   })
