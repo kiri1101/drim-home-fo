@@ -171,6 +171,12 @@ Found while designing C2, and kept out of it:
 - **The name in the top bar opens the menu at every width,** beside the Drawer, as the approved mockup draws it.
 - **The browser gates reuse one real sign-up per run,** with fixed answers for the account and the sessions, so the layout checks stay clear of Laravel's rate limits.
 
+**The browser journeys, as built (C9).**
+- **Emails are read from Mailpit, not from Laravel's log.** In local Docker, requests that write the log at the same time overwrite each other: 42 of 240 entries survived in a test (drim-home#281), so journeys failed at random. The backend needs `MAIL_MAILER=smtp` and `QUEUE_CONNECTION=sync`.
+- **The link is really opened in Laravel, then its redirect is followed on the test server.** Laravel sends people to `FRONTEND_URL` (port 3000), and the browser tests run on port 3123.
+- **A proposed neighbourhood carries "proposé"** and a line saying it is added after a check, as the mockup shows. C6 had only the dashed border.
+- **Right after sign-up the banner doesn't name the address:** the page only holds the snapshot until the full account is read.
+
 **CSRF.** The defences the C1 spec decided, landing with the first state-changing requests:
 - `SameSite=Lax` on the session cookie;
 - no state change on `GET`;

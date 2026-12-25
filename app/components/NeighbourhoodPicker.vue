@@ -102,8 +102,9 @@ const PT = {
     <p v-if="unavailable" class="fineprint">La liste des quartiers est momentanément indisponible. Vous pouvez proposer le vôtre.</p>
 
     <div v-if="model.proposals.length > 0" class="chips">
-      <BaseChip v-for="name in model.proposals" :key="name" class="chip--proposed" :aria-label="`Retirer ${name}`" @click="removeProposal(name)">{{ name }} <i class="pi pi-times" aria-hidden="true" /></BaseChip>
+      <BaseChip v-for="name in model.proposals" :key="name" class="chip--proposed" :aria-label="`Retirer ${name}`" @click="removeProposal(name)">{{ name }} <span class="tag">proposé</span> <i class="pi pi-times" aria-hidden="true" /></BaseChip>
     </div>
+    <p v-if="model.proposals.length > 0" class="field__hint">Un quartier proposé est ajouté à la liste après vérification.</p>
 
     <button v-if="!proposing" type="button" class="link link--target picker__missing" @click="proposing = true">Mon quartier n’est pas dans la liste</button>
     <div v-else-if="!full" class="picker__proposal">
@@ -163,6 +164,9 @@ const PT = {
 }
 .picker .chip--proposed {
   border-style: dashed;
+}
+.picker .chip--proposed:hover .tag {
+  color: inherit;
 }
 .picker__entry {
   flex: 1 1 8ch;

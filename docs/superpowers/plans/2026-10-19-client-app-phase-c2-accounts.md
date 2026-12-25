@@ -906,6 +906,8 @@ The middleware answers 403 for `cross-origin` and 415 for `not-json`, with an em
 - **`lastMailTo(address: string): Promise<{ subject: string, links: string[] }>`** reads the backend's log from `process.env.BACKEND_LOG ?? '../drim-home/storage/logs/laravel.log'`. It takes the last message whose `To:` is the address, and decodes quoted-printable (it removes `=\r?\n`, then decodes `=XX`). It returns the `href`s.
 - **When the log has no message for the address within 10 s,** it fails with: "No email for <address> in <path>: run the backend with MAIL_MAILER=log and QUEUE_CONNECTION=sync (README, Running the browser tests)."
 
+**Changed on 2026-12-25:** emails come from Mailpit, through `linkMailedTo(address, path)` and `openMailedLink(page, link)`. The log loses entries under parallel requests (drim-home#281). Every mention of `lastMailTo` and `BACKEND_LOG` in this plan is replaced by this.
+
 - [ ] **Step 1: Write the journeys.**
   - `a renter signs up from a listing, confirms the email and lands back`: start on `/annonce/<id>`, then "Se connecter" → "Créer un compte". Fill the form, see the banner, and follow the confirmation link from `lastMailTo` (it goes through Laravel to `/email-confirme?status=success`). The banner is gone, and "Continuer" goes back to the listing.
   - `an agent picks a listed neighbourhood and proposes a missing one`: then `/compte` shows both, the proposal marked "proposé".
@@ -923,14 +925,14 @@ The middleware answers 403 for `cross-origin` and 415 for `not-json`, with an em
 
 **Files:**
 - Modify: `.github/workflows/app.yml`:
-  - the backend `.env` gets `set_env APP_LOCALE fr`, `set_env QUEUE_CONNECTION sync` and `set_env ACCOUNT_RATE_LIMIT_PER_IP_PER_MINUTE 100000` (`MAIL_MAILER log` is already set);
+  - the backend `.env` gets `set_env APP_LOCALE fr`, `set_env QUEUE_CONNECTION sync` and `set_env ACCOUNT_RATE_LIMIT_PER_IP_PER_MINUTE 100000`; `MAIL_MAILER log` becomes `smtp`, with `MAIL_HOST 127.0.0.1` and `MAIL_PORT 1025`, and the job gets a Mailpit service (ports 1025 and 8025);
   - seeding includes `LocationSeeder`;
-  - the client job gets `NUXT_SESSION_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}-c2-session-secret-padding` and `BACKEND_LOG: backend/storage/logs/laravel.log`.
+  - the client job gets `NUXT_SESSION_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}-c2-session-secret-padding`.
 - Modify: `README.md`, the "Running the browser tests" section, with the backend `.env` switches from Task C0 and why.
 - Modify: `CLAUDE.md`, with the traps learned:
   - the token never reaches the browser;
   - session writes only in requests the browser sends;
-  - email links come from the log.
+  - email links come from Mailpit.
 
 - [ ] **Step 1:** Push the branch. With same-named backend branches pushed, CI pairs them (C1 rule). Expected: green.
 - [ ] **Step 2:** Run a whole-branch review with a fresh reviewer, as in C1, and fix with RED→GREEN tests.

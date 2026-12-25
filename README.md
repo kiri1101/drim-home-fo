@@ -16,7 +16,7 @@ The Nuxt client of DrymHome: rent and sale listings in Douala.
 # in D:\laragon\www\drim-home
 php artisan migrate:fresh --seed && php artisan demo:seed && php artisan storage:link
 # in its .env: API_RATE_LIMIT_PER_MINUTE=100000, PUBLIC_RATE_LIMIT_PER_MINUTE=100000,
-# API_RATE_LIMIT_PER_IP_PER_MINUTE=1000000, then: php artisan config:clear
+# API_RATE_LIMIT_PER_IP_PER_MINUTE=1000000, MAIL_MAILER=smtp, QUEUE_CONNECTION=sync, then: php artisan config:clear
 ```
 
 **This app.** `cp .env.example .env`. The defaults point at `drim-home.test`.
@@ -36,5 +36,7 @@ npm run test:unit && npm run test:nuxt && npm run test:api
 npm run build && npm run test:browser   # the browser tests run against the built server
 npm run verify:mockups
 ```
+
+The account journeys follow the links Laravel emails, which `test/browser/mail.ts` reads from Mailpit at `http://localhost:8025`. Set `MAILPIT_URL` when it is elsewhere.
 
 `test:browser` refuses to start when the build is older than the source, because it would otherwise test old code. Run `npm run build` first.
