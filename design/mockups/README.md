@@ -19,6 +19,10 @@ node builtins, so CI needs no install step.
 
 ## Publishing
 
+**Since 2026-12-25, designs are reviewed in Figma**, in the file "DrymHome – Client
+app mockups": one board for approved screens and one for screens to review, at 375
+and 1280 px. The artifact links below are the earlier reviews.
+
 **Published:** https://claude.ai/artifact/VQmiocCSEAH1SUMy3oGrmC (v1, 2026-10-05)
 
 **Phase C2 review:** https://claude.ai/artifact/Fau69cJSJN6pEqHEgsEoKY (2026-10-20). Artifacts
@@ -47,7 +51,7 @@ page under review and the branch can never drift apart unnoticed:
 | **C2 v2** (`Fau69cJ…`) | `2e68c70` — the app's mobile menu: the button in every top bar, and the open Drawer |
 | **C2 v3** (`Fau69cJ…`) | `aef2285` — the app's touch-target sizes (44px below lg, compact from lg), chip type, 5/4/3/2 masonry, 1280px wrapper |
 | **C2 v4** (`Fau69cJ…`) | `1c332af` — one call to action in the top bar, "Se connecter" (user's review comment) |
-| **C6 v1** (`Fau69cJ…`) | `c84f8c0` — the agent listing screens: identity check, agent home, property and photos, listing editor, my listings, back live, and their states |
+| **C6 v1** (Figma, not `Fau69cJ…`) | `c84f8c0` — the agent listing screens: identity check, agent home, property and photos, listing editor, my listings, back live, and their states |
 
 Publish `dist/hifi-review.artifact.html`, not `hifi-review.html`. Build it with:
 
