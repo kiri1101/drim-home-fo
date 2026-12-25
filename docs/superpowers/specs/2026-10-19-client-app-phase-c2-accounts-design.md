@@ -164,7 +164,7 @@ Found while designing C2, and kept out of it:
 - **The form sends only what changed.** An agent whose name is locked can still change their phone, and an account with no last name isn't refused for it.
 - **Laravel decides whether a name is locked.** It is locked once the identity is verified and during the review (drim-home#275, #279). The page doesn't know the review's state, so the refusal shows under the field after "Enregistrer".
 - **A 401 on any account action** signs the browser out, and `/compte` then goes to sign-in and comes back after. Signing out from `/compte` ends on the same page.
-- **A sign-out that the browser could not send says so** on every page: on a shared computer, nobody should walk away believing they left. When Laravel is down, the cookie is still cleared but the token stays valid in Laravel, and the page does not say so (follow-up issue).
+- **A sign-out that the browser could not send says so** on every page: on a shared computer, nobody should walk away believing they left. When Laravel does not confirm the sign-out, the browser is still signed out, since keeping someone signed in on a shared computer would be worse. The token may stay valid in Laravel for up to 30 days, so the page says so and points to "Se déconnecter partout" (#77). A 401 or a suspension leaves nothing to close, so there is no message.
 - **The banner is hidden on `/email-confirme`,** where it would contradict "Adresse confirmée" until the refresh answers.
 - **`AccountMenu` presses the sign-out button itself on Enter.** PrimeVue 4.5.5's `Menu` only activates links from the keyboard.
 - **The class is `fieldpair`, not `row-2`:** Tailwind reads `row-2` as "grid row 2", which put the phone above the names.

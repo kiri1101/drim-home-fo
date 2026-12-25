@@ -46,6 +46,13 @@ const askToSignOut = async (page: Page): Promise<void> => {
   await expect(page.getByRole('alertdialog', { name: 'Se déconnecter partout ?' })).toBeVisible()
 }
 
+const signOutHalfway = async (page: Page): Promise<void> => {
+  await page.route('**/api/auth/logout', route => route.fulfill({ json: { sessionLeftOpen: true } }))
+  await openAccountMenu(page)
+  await page.getByRole('button', { name: 'Se déconnecter' }).click()
+  await expect(page.getByRole('alert')).toContainText('Vous êtes déconnecté de cet appareil, mais')
+}
+
 const askForVisit = async (page: Page): Promise<void> => {
   await page.getByRole('button', { name: 'Demander une visite' }).filter({ visible: true }).first().click()
   await expect(page.getByRole('alert')).toContainText('Confirmez votre adresse e-mail pour demander une visite.')
@@ -110,6 +117,7 @@ const SCREENS: Record<string, Screen> = {
   'menu': { path: '/recherche?type=rent', act: openMenu },
   'menu-compte': { path: '/recherche?type=rent', act: openMenu, as: RENTER },
   'visite-connecte': { path: `/annonce/${firstRentListing.id}`, act: askForVisit, as: RENTER },
+  'session-restante': { path: '/recherche?type=rent', act: signOutHalfway, as: RENTER },
   'compte': { path: '/compte', act: changeEmail, as: RENTER },
   'compte-agent': { path: '/compte', act: openAccountMenu, as: AGENT },
   'compte-partout': { path: '/compte', act: askToSignOut, as: AGENT },

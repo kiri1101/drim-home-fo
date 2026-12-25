@@ -12,6 +12,7 @@ export function useAccount() {
   const details = useState<UserPayload | null>('account-details', () => null)
   const failure = useState<string | null>('account-failure', () => null)
   const signOutFailed = useState('account-sign-out-failed', () => false)
+  const sessionLeftOpen = useState('account-session-left-open', () => false)
   const suspended = useState('account-suspended', () => false)
 
   function take(answer: AccountAnswer | null | undefined): void {
@@ -27,6 +28,7 @@ export function useAccount() {
     details.value = null
     failure.value = null
     signOutFailed.value = false
+    sessionLeftOpen.value = false
     suspended.value = false
   }
 
@@ -95,12 +97,13 @@ export function useAccount() {
   async function signOut(): Promise<void> {
     signOutFailed.value = false
     try {
-      await $fetch('/api/auth/logout', { method: 'POST', body: {} })
+      const answer = await $fetch('/api/auth/logout', { method: 'POST', body: {} })
+      forget()
+      sessionLeftOpen.value = answer.sessionLeftOpen
     } catch (error) {
       signOutFailed.value = true
       throw error
     }
-    forget()
   }
 
   async function signOutEverywhere(): Promise<void> {
@@ -113,6 +116,7 @@ export function useAccount() {
     details: computed(() => details.value),
     failure: readonly(failure),
     signOutFailed: readonly(signOutFailed),
+    sessionLeftOpen: readonly(sessionLeftOpen),
     suspended: readonly(suspended),
     asAccount, refresh, signIn, signUp, resendConfirmation, updateProfile, changeEmail, signOut, signOutEverywhere,
   }
