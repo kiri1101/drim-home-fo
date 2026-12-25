@@ -93,6 +93,9 @@ Run builds and tests from **Bash**, not PowerShell: PowerShell 5.1 turns stderr 
 - **Email links in browser tests come from Mailpit** (`test/browser/mail.ts`), never from `laravel.log`, which loses entries when requests run in parallel on Windows (drim-home#281).
 - **A class name can be a Tailwind utility.** Ours was once `row-2`, which Tailwind reads as "grid row 2", and it moved the phone above the names. Check a new class name against Tailwind's.
 - **PrimeVue 4.5.5's `Menu` activates only links from the keyboard.** A button item needs its own click handler, as in `AccountMenu.vue`.
+- **`nuxt-security` refuses an upload over 8 MB by default**, before our route runs. The two upload routes raise it in `routeRules` (`UPLOAD_CEILING`), and the exact limits per file are `runtimeConfig.public.uploads`. A new upload route needs both, and an entry in `UPLOAD_ROUTES` (`server/utils/csrf.ts`). `test/e2e/account.test.ts` sends files close to the promised size.
+- **Agent pages read their own records in the browser only** (`useOwnData()`), once the email is confirmed, and number their requests. `useLeaveGuard()` asks before unsaved changes or running uploads are lost.
+- **`test/browser/agent-stubs.ts` holds the invented agent world** for the layout gates and for rare answers. The full journey in `agent.spec.ts` runs against the real backend.
 - **A `node_modules` folder in a parent directory hides a broken install.** Node resolves upwards, so a missing package is silently taken from there, and the error then names a path outside the project. If a stack trace does, look for one.
 
 ## References

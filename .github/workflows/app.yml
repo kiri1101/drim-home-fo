@@ -86,6 +86,7 @@ jobs:
           php-version: '8.4'
           extensions: mbstring, dom, fileinfo, curl, zip, bcmath, gd, intl, openssl, pdo, pdo_pgsql, pgsql, simplexml, redis
           coverage: none
+          ini-values: upload_max_filesize=128M, post_max_size=512M
 
       # Before Composer: its post-autoload-dump hook (package:discover) boots the
       # app, whose fail-fast guards refuse a non-local environment without a
@@ -168,6 +169,9 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
+        env:
+          BACKEND_ARTISAN: php artisan
+          BACKEND_DIR: backend
 
       - name: Laravel's log, when something failed
         if: failure()
