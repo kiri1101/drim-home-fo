@@ -28,7 +28,7 @@ process.env.NUXT_API_BASE = upstream.url
 const SESSION = '__Host-drym_session'
 const PASSWORD = 'motdepasse-e2e-2026'
 const THIRTY_DAYS_MS = 2_592_000_000
-const SANCTUM_TOKEN = /\d+\|[A-Za-z0-9]{40}/
+const SANCTUM_TOKEN = /\d+\|\w{40,}/
 
 interface Answer { account: AccountSnapshot, referralDropped?: boolean, user?: UserPayload }
 
@@ -438,6 +438,7 @@ describe('the account session', async () => {
     const { cookie, authorization } = await signedUp()
     const mine = await (await fetch('/', { headers: { cookie } })).text()
 
+    expect(authorization).toMatch(SANCTUM_TOKEN)
     expect(mine).toContain('Aïcha')
     expect(mine).not.toContain(authorization.replace('Bearer ', ''))
     expect(mine).not.toMatch(SANCTUM_TOKEN)
