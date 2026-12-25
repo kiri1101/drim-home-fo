@@ -22,7 +22,7 @@ enableAutoUnmount(afterEach)
 
 beforeEach(() => {
   resend.mockReset().mockReturnValue(null)
-  logout.mockReset().mockReturnValue(null)
+  logout.mockReset().mockReturnValue({ sessionLeftOpen: false })
   signedInAs(null)
   useState('account-suspended').value = false
   useState('account-details').value = null
@@ -57,6 +57,21 @@ describe('the top bar', () => {
     await nextTick()
 
     expect(page.get('[role="alert"]').text()).toBe('Votre compte est suspendu. Contactez-nous si vous pensez qu’il s’agit d’une erreur.')
+  })
+
+  it('warns after a sign-out that left the session open, and not after a complete one', async () => {
+    signedInAs(CONFIRMED)
+    const page = await bar()
+    await useAccount().signOut()
+    await nextTick()
+    expect(page.find('[role="alert"]').exists()).toBe(false)
+
+    signedInAs(CONFIRMED)
+    logout.mockReturnValue({ sessionLeftOpen: true })
+    await useAccount().signOut()
+    await nextTick()
+
+    expect(page.get('[role="alert"]').text()).toContain('Vous êtes déconnecté de cet appareil, mais')
   })
 
   it('says so when signing out fails', async () => {

@@ -28,7 +28,7 @@ beforeEach(() => {
   navigateToMock.mockReset()
   state().value = AICHA
   answer = () => ({ account: CONFIRMED, user: {} })
-  logout = () => null
+  logout = () => ({ sessionLeftOpen: false })
 })
 
 describe('useAccount', () => {
@@ -88,6 +88,16 @@ describe('useAccount', () => {
     await refreshing
 
     expect(useAccount().account.value).toBeNull()
+  })
+
+  it.each([true, false])('signs out and remembers whether a session was left open: %s, until the next sign-in', async (sessionLeftOpen) => {
+    logout = () => ({ sessionLeftOpen })
+    await useAccount().signOut()
+
+    expect(useAccount().account.value).toBeNull()
+    expect(useAccount().sessionLeftOpen.value).toBe(sessionLeftOpen)
+    await useAccount().signIn({ email: 'a@example.test', password: 'secret' })
+    expect(useAccount().sessionLeftOpen.value).toBe(false)
   })
 
   it('stays signed in when signing out fails', async () => {

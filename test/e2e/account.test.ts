@@ -246,18 +246,30 @@ describe('the account session', async () => {
     expect((await askLaravel('/auth/me', authorization)).status).toBe(200)
     const response = await act('/api/auth/logout', undefined, cookie)
 
-    expect(response.status).toBe(204)
+    expect(await response.json()).toEqual({ sessionLeftOpen: false })
     expect(sessionCookie(response)).toMatch(/=; Max-Age=0;/)
     expect((await askLaravel('/auth/me', authorization)).status).toBe(401)
   })
 
-  it('signs out of this browser even when Laravel fails', async () => {
-    const { cookie } = await signedUp()
-    upstream.fail('/api/v1/auth/logout', 'error-500')
+  it.each(['error-500', 'throttled', 'reset'] as const)('signs out of this browser when Laravel fails with %s, and says the session is left open', async (failure) => {
+    const { cookie, authorization } = await signedUp()
+    upstream.fail('/api/v1/auth/logout', failure)
     const response = await act('/api/auth/logout', undefined, cookie)
 
-    expect(response.status).toBe(204)
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ sessionLeftOpen: true })
     expect(sessionCookie(response)).toMatch(/=; Max-Age=0;/)
+    expect((await askLaravel('/auth/me', authorization)).status).toBe(200)
+  })
+
+  it('leaves nothing open when Laravel had already ended the session or suspended the account', async () => {
+    const ended = await signedUp()
+    await askLaravel('/auth/logout-everywhere', ended.authorization, 'POST')
+    expect(await (await act('/api/auth/logout', undefined, ended.cookie)).json()).toEqual({ sessionLeftOpen: false })
+
+    const { cookie } = await signedUp()
+    upstream.fail('/api/v1/auth/logout', 'suspended')
+    expect(await (await act('/api/auth/logout', undefined, cookie)).json()).toEqual({ sessionLeftOpen: false })
   })
 
   it('signs out everywhere, and says so only when Laravel did it', async () => {
