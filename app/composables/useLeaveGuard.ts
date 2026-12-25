@@ -10,7 +10,10 @@ export function useLeaveGuard(atRisk: () => boolean, question: Question): void {
     }
   }
 
+  const mayLeave = (): boolean | Promise<boolean> => account.value === null || !atRisk() || ask(question)
+
   onMounted(() => window.addEventListener('beforeunload', warn))
   onBeforeUnmount(() => window.removeEventListener('beforeunload', warn))
-  onBeforeRouteLeave(() => account.value === null || !atRisk() || ask(question))
+  onBeforeRouteLeave(mayLeave)
+  onBeforeRouteUpdate(mayLeave)
 }

@@ -199,6 +199,37 @@ test('leaving an offer with unsaved changes asks first', async ({ page }) => {
   await expect(page).toHaveURL('/agent')
 })
 
+test('the Back button does not lose a new offer without asking', async ({ page }) => {
+  await signInAs(page, VERIFIED_AGENT)
+  await stubAgentArea(page)
+  await page.goto('/agent/annonces/nouvelle')
+  await hydrated(page)
+  await page.getByRole('list', { name: 'Vos biens' }).getByRole('link').first().click()
+  await page.getByLabel('Loyer par mois').fill('75 000')
+  await page.goBack()
+  await confirm(page, 'Quitter sans enregistrer ?', 'Rester')
+  await expect(page.getByLabel('Loyer par mois')).toHaveValue('75 000')
+  await page.goBack()
+  await confirm(page, 'Quitter sans enregistrer ?', 'Quitter')
+  await expect(page.getByRole('heading', { name: 'Quel bien proposez-vous ?' })).toBeVisible()
+})
+
+test('leaving during an upload with unsaved text asks about both, then leaves', async ({ page }) => {
+  await signInAs(page, VERIFIED_AGENT)
+  await stubAgentArea(page)
+  await page.route('**/photos', route => route.request().method() === 'POST' ? undefined : route.fallback())
+  await page.goto(`/agent/biens/${DRAFT.property.id}`)
+  await hydrated(page)
+  await page.getByLabel('Titre').fill('Un autre titre')
+  await pick(page, /Ajouter des photos/, image('lente.png', 5))
+  await expect(page.getByText(/^Envoi \d+/)).toBeVisible()
+  await page.getByRole('link', { name: 'Tableau de bord' }).click()
+  for (let asked = 0; asked < 2; asked++) {
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Quitter', exact: true }).click()
+  }
+  await expect(page).toHaveURL('/agent')
+})
+
 test('an agent whose documents are being checked is not asked to send them again', async ({ page }) => {
   await signInAs(page, { ...VERIFIED_AGENT, publishing: { enabled: false, status: 'awaiting_identity' } })
   await stubAgentArea(page, { identity: { status: 'pending', rejection_reason: null, cooldown_until: null, created_at: '2026-12-12T10:00:00Z' } })
