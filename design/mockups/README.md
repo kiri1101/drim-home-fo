@@ -47,6 +47,7 @@ page under review and the branch can never drift apart unnoticed:
 | **C2 v2** (`Fau69cJ…`) | `2e68c70` — the app's mobile menu: the button in every top bar, and the open Drawer |
 | **C2 v3** (`Fau69cJ…`) | `aef2285` — the app's touch-target sizes (44px below lg, compact from lg), chip type, 5/4/3/2 masonry, 1280px wrapper |
 | **C2 v4** (`Fau69cJ…`) | `1c332af` — one call to action in the top bar, "Se connecter" (user's review comment) |
+| **C6 v1** (`Fau69cJ…`) | `c84f8c0` — the agent listing screens: identity check, agent home, property and photos, listing editor, my listings, back live, and their states |
 
 Publish `dist/hifi-review.artifact.html`, not `hifi-review.html`. Build it with:
 
@@ -58,6 +59,14 @@ file starts at the `<meta charset>` and carries the page's own `<title>` and
 
 To update the artifact rather than create a second one, pass the URL above as
 `url` from any conversation. Publishing without it creates a separate artifact.
+
+## Agent listing screens (C6): where they depart from the wireframes
+
+- **No separate "Properties" page.** An agent thinks in listings, so a property is reached from its listing, and "Nouvelle annonce" asks which property when some exist.
+- **Two steps:** the property and its photos, then the offer.
+- **No "Upgrade" button** until `/tarifs` exists. At the limit, the screens say to archive a listing.
+- **Photos only.** Videos wait for drim-home#261, because they keep their location data.
+- **The agent's tabs** stay visible on a phone. A renter opening the identity page doesn't see them.
 
 ## Rules that outlive this file
 
