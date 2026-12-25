@@ -9,7 +9,7 @@ const COPY: Record<PublishingStatus, { label: string, text: string, next?: strin
     text: 'Vous pouvez préparer vos annonces. Elles seront publiées après la vérification de votre identité.',
   },
   enabled: { label: 'Publication active', text: 'Vos annonces peuvent être publiées.' },
-  suspended: { label: 'Publication suspendue', text: 'Vos annonces ne peuvent pas être publiées pour l’instant.', next: 'Contactez-nous si vous pensez qu’il s’agit d’une erreur.' },
+  suspended: { label: 'Publication suspendue', text: 'La publication est désactivée sur votre compte. Le motif est dans l’e-mail que nous vous avons envoyé. Vos brouillons sont conservés.', next: 'Contactez-nous si vous pensez qu’il s’agit d’une erreur.' },
 }
 </script>
 

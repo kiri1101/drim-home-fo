@@ -3,17 +3,14 @@ import type { OwnListing } from '#shared/types/agent'
 
 const props = defineProps<{ listing: OwnListing }>()
 
-const cover = computed(() => {
-  const photos = props.listing.property.media.filter(media => media.type === 'image')
-  return photos.find(photo => photo.is_primary) ?? photos[0] ?? null
-})
+const cover = computed(() => coverOf(props.listing.property.media))
 const price = computed(() => formatPrice(props.listing.price, props.listing.type))
 </script>
 
 <template>
   <BaseCard class="lrow">
     <slot name="before" />
-    <PhotoFrame :src="cover ? `/api/agent/photos/${cover.id}/preview` : undefined" :media="cover" ratio="4 / 3" decorative />
+    <PhotoFrame :src="previewOf(cover)" :media="cover" ratio="4 / 3" decorative />
     <div class="lrow__text">
       <b>{{ listing.property.title }}</b>
       <span>{{ price.amount }} {{ price.unit }}</span>

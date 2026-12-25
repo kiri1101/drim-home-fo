@@ -25,7 +25,7 @@ const LONG = 'Appartement de quatre chambres avec dépendance et anticonstitutio
 const AT = '2026-12-04T10:00:00Z'
 
 const photo = (n: number, problem: PhotoProblem | null = null, duplicateOf: string | null = null): OwnPhoto => ({
-  id: uuid(100 + n), type: 'image', url: null, mime_type: 'image/webp', size: 1000, alt_text: null, is_primary: n === 1, order: n, variants: [], width: 1000, height: 750, problem, duplicate_of: duplicateOf,
+  id: uuid(100 + n), type: 'image', url: problem === 'processing' ? 'http://localhost:8000/unprocessed.jpg' : null, mime_type: 'image/webp', size: 1000, alt_text: null, is_primary: n === 1, order: n, variants: [], width: 1000, height: 750, problem, duplicate_of: duplicateOf,
 })
 const PHOTOS = [photo(1), photo(2), photo(3, 'too_blurred'), photo(4, 'duplicate', uuid(103)), photo(5, 'processing')]
 

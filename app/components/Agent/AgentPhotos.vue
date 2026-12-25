@@ -22,6 +22,7 @@ const queue = createPhotoQueue({
   },
   sent: refresh,
   explain: error => formFailure(error).message,
+  pause: error => formFailure(error).retryAfter,
   maxMb: Number(uploads.photoMaxMb),
 })
 
@@ -120,7 +121,7 @@ const MENU_PT = {
         </li>
       </ul>
 
-      <FileDrop label="Ajouter des photos" hint="JPG, PNG ou WebP. Au moins 800 pixels de côté." :types="PHOTO_TYPES" multiple @pick="queue.add" />
+      <FileDrop label="Ajouter des photos" :hint="`JPG, PNG ou WebP. Au moins ${uploads.photoMinEdge} pixels de côté.`" :types="PHOTO_TYPES" multiple @pick="queue.add" />
     </template>
 
     <Menu ref="menu" popup :model="choices" aria-label="Actions sur la photo" :pt="MENU_PT">

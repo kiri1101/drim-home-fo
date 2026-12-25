@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { OwnPhoto, PhotoProblem, PhotoSummary } from '../../shared/types/agent'
-import { photoAdvice, photosCheck, publishChecks, quotaCheck, readyToPublish, slotsLeft, type PublishFacts } from '../../app/utils/publish-checks'
+import { photoAdvice, photoFaults, photosCheck, publishChecks, quotaCheck, readyToPublish, slotsLeft, type PublishFacts } from '../../app/utils/publish-checks'
 
 const GOOD: PhotoSummary = { required: 3, current: 8, processing: 0, to_fix: 0 }
 const READY: PublishFacts = { publishing: 'enabled', identity: 'approved', photos: GOOD, active: 1, limit: 2 }
@@ -65,5 +65,14 @@ describe('photoAdvice', () => {
     expect(photoAdvice(PHOTOS[1]!, PHOTOS)).toBe('Trop floue. Reprenez-la ou supprimez-la.')
     expect(photoAdvice(PHOTOS[0]!, PHOTOS)).toBeNull()
     expect(photoAdvice(PHOTOS[4]!, PHOTOS)).toBeNull()
+  })
+})
+
+describe('photoFaults', () => {
+  it('names each photo to correct by its place', () => {
+    const photo = (id: string, problem: PhotoProblem | null, duplicateOf: string | null = null) => ({ id, problem, duplicate_of: duplicateOf }) as OwnPhoto
+    expect(photoFaults([photo('a', null), photo('b', 'processing'), photo('c', 'too_blurred'), photo('d', 'duplicate', 'c'), photo('e', 'duplicate', 'gone')]))
+      .toBe('La photo 3 est trop floue. La photo 4 est identique à la photo 3. La photo 5 est identique à une autre.')
+    expect(photoFaults([photo('a', null)])).toBe('')
   })
 })

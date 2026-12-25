@@ -1,5 +1,5 @@
-import { expect, type Page } from '@playwright/test'
-import { linksMailedTo, MAILPIT } from '../mailpit'
+import { expect, test, type Page } from '@playwright/test'
+import { followMailedLink, linksMailedTo, MAILPIT } from '../mailpit'
 
 export async function linkMailedTo(address: string, path: string): Promise<string> {
   let link: string | undefined
@@ -13,12 +13,14 @@ export async function linkMailedTo(address: string, path: string): Promise<strin
   return link!
 }
 
+export function confirmMailedLink(link: string): Promise<string> {
+  return followMailedLink(link, ms => test.setTimeout(test.info().timeout + ms))
+}
+
 export async function openMailedLink(page: Page, link: string): Promise<void> {
   const target = new URL(link)
   if (target.pathname.startsWith('/api/')) {
-    const response = await fetch(link, { redirect: 'manual' })
-    expect(response.status, 'an emailed link answers with a redirect').toBe(302)
-    target.href = response.headers.get('location')!
+    target.href = await confirmMailedLink(link)
   }
   await page.goto(target.pathname + target.search)
 }

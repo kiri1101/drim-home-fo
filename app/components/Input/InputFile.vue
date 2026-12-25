@@ -4,15 +4,21 @@ const props = defineProps<{ label: string, add: string, hint: string, types: rea
 
 const id = useId()
 const problem = computed(() => (model.value && fileProblem(model.value, props.types, props.maxMb)) ?? undefined)
+
+async function choose(file: File | null): Promise<void> {
+  model.value = file
+  await nextTick()
+  document.getElementById(id)?.focus()
+}
 </script>
 
 <template>
   <InputFrame :id="id" v-slot="{ describedBy, invalid }" :label="label" :error="problem ?? error">
     <div v-if="model" class="fileline">
       <span>{{ model.name }} · {{ fileSizeLabel(model.size) }}</span>
-      <button :id="id" type="button" class="link link--target" :aria-label="`Changer, ${label}`" :aria-invalid="invalid || undefined" :aria-describedby="describedBy" @click="model = null">Changer</button>
+      <button :id="id" type="button" class="link link--target" :aria-label="`Changer, ${label}`" :aria-invalid="invalid || undefined" :aria-describedby="describedBy" @click="choose(null)">Changer</button>
     </div>
-    <FileDrop v-else :button-id="id" :label="add" :hint="hint" :types="types" :invalid="invalid" :labelled-by="`${id}-label`" :described-by="describedBy" @pick="model = $event[0] ?? null" />
+    <FileDrop v-else :button-id="id" :label="add" :hint="hint" :types="types" :invalid="invalid" :labelled-by="`${id}-label`" :described-by="describedBy" @pick="choose($event[0] ?? null)" />
   </InputFrame>
 </template>
 

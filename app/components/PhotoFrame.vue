@@ -16,6 +16,9 @@ const props = withDefaults(defineProps<{
 }>(), { media: null, src: undefined, sizes: undefined, ratio: undefined, eager: false, decorative: false })
 
 const broken = ref(false)
+watch(() => props.src, () => {
+  broken.value = false
+})
 const sources = computed(() => imageSources(props.media))
 const aspect = computed(() => props.ratio
   ?? (props.media?.width && props.media.height ? `${props.media.width} / ${props.media.height}` : '4 / 3'))

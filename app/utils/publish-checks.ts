@@ -71,6 +71,23 @@ const ADVICE: Record<Exclude<PhotoProblem, 'processing' | 'duplicate'>, string> 
   too_blurred: 'Trop floue. Reprenez-la ou supprimez-la.',
 }
 
+const FAULTS: Record<Exclude<PhotoProblem, 'processing' | 'duplicate'>, string> = {
+  unreadable: 'est illisible',
+  too_small: 'est trop petite',
+  too_blurred: 'est trop floue',
+}
+
+export function photoFaults(all: OwnPhoto[]): string {
+  return all.flatMap((photo, index) => {
+    if (photo.problem === null || photo.problem === 'processing') {
+      return []
+    }
+    const original = all.findIndex(other => other.id === photo.duplicate_of) + 1
+    const fault = photo.problem === 'duplicate' ? `est identique à ${original === 0 ? 'une autre' : `la photo ${original}`}` : FAULTS[photo.problem]
+    return [`La photo ${index + 1} ${fault}.`]
+  }).join(' ')
+}
+
 export function photoAdvice(photo: OwnPhoto, all: OwnPhoto[]): string | null {
   if (photo.problem === null || photo.problem === 'processing') {
     return null

@@ -19,9 +19,9 @@ describe('the facts under an own listing', () => {
   })
 
   it('names how a finished listing ended', () => {
-    expect(listingFacts(listing({ status: 'rented' }))).toBe('Louée le 4 décembre')
-    expect(listingFacts(listing({ status: 'sold', type: 'sale' }))).toBe('Vendue le 4 décembre')
-    expect(listingFacts(listing({ status: 'archived' }))).toBe('À louer · Archivée le 4 décembre')
+    expect(listingFacts(listing({ status: 'rented' }))).toBe('Louée')
+    expect(listingFacts(listing({ status: 'sold', type: 'sale' }))).toBe('Vendue')
+    expect(listingFacts(listing({ status: 'archived' }))).toBe('À louer · Archivée')
   })
 })
 

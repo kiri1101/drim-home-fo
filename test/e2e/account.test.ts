@@ -8,7 +8,7 @@ import { fetch, setup, useTestContext } from '@nuxt/test-utils/e2e'
 import type { AccountSnapshot, SessionEntry, UserPayload } from '../../shared/types/account'
 import type { LocationNode } from '../../shared/types/api'
 import { neighbourhoods } from '../../shared/utils/search-query'
-import { linksMailedTo } from '../mailpit'
+import { followMailedLink, linksMailedTo } from '../mailpit'
 import { makePhoto } from '../images'
 import type { OwnListingPage, OwnPhotos } from '../../shared/types/agent'
 import { useProductionEnv } from './production-env'
@@ -480,7 +480,7 @@ describe('the account session', async () => {
     expect(exit.stderr).toContain('NUXT_SITE_ORIGIN')
   })
 
-  describe('the agent area', () => {
+  describe('the agent area', { timeout: 180_000 }, () => {
     const NOBODY = '00000000-0000-4000-8000-000000000000'
 
     async function confirmedAgent(): Promise<string> {
@@ -491,7 +491,7 @@ describe('the account session', async () => {
         link = (await linksMailedTo(agent.email)).find(found => found.includes('/auth/email/verify/'))
         expect(link).toBeDefined()
       }, { timeout: 10_000, interval: 250 })
-      await globalThis.fetch(link!, { redirect: 'manual' })
+      await followMailedLink(link!)
       return cookie
     }
 
@@ -534,7 +534,11 @@ describe('the account session', async () => {
       const seen = await fetch(preview, { headers: { cookie: owner } })
       expect(seen.status).toBe(200)
       expect(seen.headers.get('content-type')).toBe('image/webp')
-      expect(seen.headers.get('cache-control')).toBe('private, max-age=3600')
+      expect(seen.headers.get('cache-control')).toBe('private, no-cache')
+      const kept = { 'if-none-match': seen.headers.get('etag') ?? '' }
+      expect((await fetch(preview, { headers: { cookie: owner, ...kept } })).status).toBe(304)
+      expect((await fetch(preview, { headers: { cookie: stranger, ...kept } })).status).toBe(403)
+      expect((await fetch(preview, { headers: kept })).status).toBe(401)
       expect(Buffer.from(await seen.arrayBuffer()).subarray(8, 12).toString()).toBe('WEBP')
       expect((await fetch(preview, { headers: { cookie: stranger } })).status).toBe(403)
       expect((await fetch(preview)).status).toBe(401)

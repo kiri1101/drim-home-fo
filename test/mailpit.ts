@@ -16,3 +16,19 @@ export async function linksMailedTo(address: string): Promise<string[]> {
   const texts = await Promise.all(messages.map(async ({ ID }) => (await read<{ Text: string }>(`/message/${ID}`)).Text))
   return texts.flatMap(text => text.match(LINK) ?? [])
 }
+
+export async function followMailedLink(link: string, waiting: (ms: number) => void = () => {}): Promise<string> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const response = await globalThis.fetch(link, { redirect: 'manual' })
+    if (response.status === 302) {
+      return response.headers.get('location')!
+    }
+    if (response.status !== 429) {
+      throw new Error(`An emailed link answered ${response.status} instead of a redirect`)
+    }
+    const ms = (Number(response.headers.get('retry-after') ?? 60) + 1) * 1000
+    waiting(ms)
+    await new Promise(resolve => setTimeout(resolve, ms))
+  }
+  throw new Error('An emailed link was still refused for too many requests after three tries')
+}

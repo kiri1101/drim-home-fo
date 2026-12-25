@@ -157,7 +157,7 @@ describe('an agent’s status', () => {
   it.each([
     ['awaiting_identity', 'En attente de vérification', 'Vous pouvez préparer vos annonces.'],
     ['enabled', 'Publication active', 'Vos annonces peuvent être publiées.'],
-    ['suspended', 'Publication suspendue', 'Vos annonces ne peuvent pas être publiées'],
+    ['suspended', 'Publication suspendue', 'Le motif est dans l’e-mail que nous vous avons envoyé. Vos brouillons sont conservés.'],
   ] as const)('for %s says "%s" and what comes next', async (status, label, next) => {
     const page = await open({ ...AGENT, publishing: { enabled: status === 'enabled', status } })
 

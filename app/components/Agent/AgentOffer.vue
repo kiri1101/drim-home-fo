@@ -14,61 +14,82 @@ const said = useSaid()
 const id = ref(props.openedListing)
 const listing = shallowRef<OwnListing | null>(null)
 const property = shallowRef<OwnProperty | null>(null)
+const photos = shallowRef<PhotoSummary | null>(null)
 const fields = reactive({ type: 'rent', price: '', visitFee: '', from: '' })
 const snapshot = () => JSON.stringify(fields)
 const saved = ref(snapshot())
 useLeaveGuard(() => snapshot() !== saved.value, { title: 'Quitter sans enregistrer ?', text: 'Vos dernières modifications seront perdues.', yes: 'Quitter', no: 'Rester' })
 
-interface Facts { photos: PhotoSummary, active: number, limit: number | null, identity: IdentityCheck['status'] | null }
+interface Facts { listing: OwnListing | null, property: OwnProperty, photos: PhotoSummary, active: number, limit: number | null, identity: IdentityCheck['status'] | null }
 
-async function subject(): Promise<PhotoSummary> {
+async function subject(): Promise<Pick<Facts, 'listing' | 'property' | 'photos'>> {
   if (id.value === null) {
     const path = `/api/agent/properties/${props.openedProperty}`
     const [answer, photos] = await Promise.all([$fetch<OwnPropertyAnswer>(path), $fetch<OwnPhotos>(`${path}/photos`)])
-    property.value = answer.data
-    return photos.meta
+    return { listing: null, property: answer.data, photos: photos.meta }
   }
   const { data: found } = await $fetch<OwnListingAnswer>(`/api/agent/listings/${id.value}`)
+  return { listing: found, property: found.property, photos: found.photos }
+}
+
+function show(facts: Facts): void {
   const untouched = listing.value === null || snapshot() === saved.value
-  listing.value = found
-  property.value = found.property
-  if (untouched) {
-    Object.assign(fields, { type: found.type, price: formatAmount(found.price), visitFee: formatAmount(found.visit_fee ?? 0), from: futureDay(found.available_from, now) })
+  listing.value = facts.listing
+  property.value = facts.property
+  photos.value = facts.photos
+  if (facts.listing !== null && untouched) {
+    const { type, price, visit_fee: visitFee, available_from: from } = facts.listing
+    Object.assign(fields, { type, price: formatAmount(price), visitFee: formatAmount(visitFee ?? 0), from: futureDay(from, now) })
     saved.value = snapshot()
   }
-  return found.photos
 }
 
 const { data, failure, refresh, reload } = useOwnData(async (): Promise<Facts> => {
   if (id.value === null && props.openedProperty === null) {
     throw createError({ statusCode: 404 })
   }
-  const [photos, page, identity] = await Promise.all([
+  const [found, page, identity] = await Promise.all([
     subject(),
     $fetch<OwnListingPage>('/api/agent/listings', { query: { per_page: 1 } }),
     identityState(),
   ])
-  return { photos, active: page.meta.counts.active, limit: page.meta.active_limit, identity }
+  return { ...found, active: page.meta.counts.active, limit: page.meta.active_limit, identity }
 })
+watch(data, facts => facts !== null && show(facts), { flush: 'sync' })
+
+const { data: photoList, refresh: refreshPhotos } = useOwnData(async () => property.value === null ? null : await $fetch<OwnPhotos>(`/api/agent/properties/${property.value.id}/photos`))
+const ownPhotos = computed(() => (photoList.value?.data ?? []).filter(photo => photo.type === 'image'))
+watch(photoList, (list) => {
+  photos.value = list?.meta ?? photos.value
+})
+watch(data, () => {
+  if ((photos.value?.to_fix ?? 0) > 0) {
+    void refreshPhotos()
+  }
+})
+usePhotoPolling(photos, () => photos.value?.processing ?? 0, refreshPhotos)
+
 const { blocked, errors, notice, submit } = useSubmission()
 const actions = useListingActions(submit, refresh)
 
 const live = computed(() => listing.value?.status === 'active')
-const checks = computed(() => data.value === null || !account.value?.publishing ? [] : publishChecks({ publishing: account.value.publishing, ...data.value }))
+const checks = computed(() => {
+  if (data.value === null || photos.value === null || !account.value?.publishing) {
+    return []
+  }
+  const faults = photoFaults(ownPhotos.value)
+  return publishChecks({ ...data.value, publishing: account.value.publishing, photos: photos.value })
+    .map(check => check.about === 'photos' && check.state === 'missing' && faults !== '' ? { ...check, detail: faults } : check)
+})
 const ready = computed(() => checks.value.length > 0 && readyToPublish(checks.value))
 const missing = computed(() => checks.value.find(check => check.state === 'missing')?.about ?? null)
 const propertyPath = computed(() => ({ path: `/agent/biens/${property.value?.id}`, query: id.value === null ? {} : { annonce: id.value } }))
 const rooms = computed(() => [
   property.value?.bedrooms ? formatCount(property.value.bedrooms, 'chambre', 'chambres') : null,
   formatArea(property.value?.size ?? null),
-  data.value ? photoCountLabel(data.value.photos.current) : null,
+  photos.value ? photoCountLabel(photos.value.current) : null,
 ].filter(Boolean).join(' · '))
-const cover = computed(() => {
-  const photos = (property.value?.media ?? []).filter(media => media.type === 'image')
-  return photos.find(photo => photo.is_primary) ?? photos[0]
-})
-
-usePhotoPolling(data, () => data.value?.photos.processing ?? 0, refresh)
+const cover = computed(() => coverOf(ownPhotos.value.length > 0 ? ownPhotos.value : property.value?.media ?? []))
 
 function body(): ListingForm {
   const price = parseAmount(fields.price)
@@ -166,7 +187,7 @@ useSeoMeta({ title: () => `${property.value?.title ?? 'Votre annonce'} · DrymHo
             <NuxtLink v-if="!live" class="link link--target" :to="propertyPath">Modifier le bien</NuxtLink>
           </div>
           <div v-if="property" class="offer__property">
-            <PhotoFrame :src="cover ? `/api/agent/photos/${cover.id}/preview` : undefined" ratio="4 / 3" decorative />
+            <PhotoFrame :src="previewOf(cover)" ratio="4 / 3" decorative />
             <div>
               <b>{{ property.property_type.name }} · {{ property.location.name }}</b>
               <p class="fineprint">{{ rooms }}</p>
@@ -181,7 +202,7 @@ useSeoMeta({ title: () => `${property.value?.title ?? 'Votre annonce'} · DrymHo
           <AgentChecks :checks="checks" />
           <p v-if="notice" class="notice" role="alert">{{ notice }}</p>
           <BaseButton v-if="missing === 'identity' && account?.publishing === 'awaiting_identity'" variant="primary" block to="/identite">Vérifier mon identité</BaseButton>
-          <BaseButton v-else-if="missing === 'photos'" variant="primary" block :to="propertyPath">{{ data.photos.to_fix > 0 ? 'Corriger les photos' : 'Ajouter des photos' }}</BaseButton>
+          <BaseButton v-else-if="missing === 'photos'" variant="primary" block :to="propertyPath">{{ (photos?.to_fix ?? 0) > 0 ? 'Corriger les photos' : 'Ajouter des photos' }}</BaseButton>
           <BaseButton v-else-if="missing === 'quota'" variant="primary" block to="/agent/annonces">Voir mes annonces en ligne</BaseButton>
           <BaseButton v-else variant="primary" block :disabled="blocked || !ready" @click="publish">Publier l’annonce</BaseButton>
           <p class="fineprint">Une annonce en ligne ne se modifie pas. Pour la changer, vous devrez l’archiver.</p>

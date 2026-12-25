@@ -39,7 +39,7 @@ export default defineNuxtConfig({
     // (server/plugins/required-config.ts), so these defaults only ever serve `npm run dev`.
     sessionPassword: '',
     siteOrigin: 'http://localhost:3000',
-    public: { mapStyleUrl, uploads: { photoMaxMb: 20, documentMaxMb: 5 }, photoPollMs: 4000 },
+    public: { mapStyleUrl, uploads: { photoMaxMb: 20, documentMaxMb: 5, photoMinEdge: 800 }, photoPollMs: 4000, photoPollMaxMs: 30000 },
   },
   /*
    * drim-home-fo#6. Every value is explicit: the module's defaults would rate-

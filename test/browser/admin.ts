@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
-import { linkMailedTo } from './mail'
+import { confirmMailedLink, linkMailedTo } from './mail'
 
 const LARAVEL = `${process.env.NUXT_API_BASE ?? 'http://localhost:8000'}/api/v1`
 const [command, ...prefix] = (process.env.BACKEND_ARTISAN ?? 'docker compose exec -T app php artisan').split(' ')
@@ -32,12 +32,21 @@ async function reviewAsAdmin(verification: string, decision: object): Promise<vo
   const email = `client-e2e-admin-${randomUUID()}@example.test`
   const password = randomUUID()
   const { token } = await call<{ token: string }>('/auth/register', undefined, { first_name: 'Admin', last_name: 'Test', email, password, password_confirmation: password, country_iso_code: 'CM' })
-  await fetch(await linkMailedTo(email, '/api/v1/auth/email/verify/'), { redirect: 'manual' })
-  artisan('superadmin:designate', email)
+  await confirmMailedLink(await linkMailedTo(email, '/api/v1/auth/email/verify/'))
+  const failures: unknown[] = []
   try {
+    artisan('superadmin:designate', email)
     await call(`/admin/verifications/${verification}/review`, token, decision)
-  } finally {
+  } catch (error) {
+    failures.push(error)
+  }
+  try {
     artisan('superadmin:designate', email, '--revoke')
+  } catch (error) {
+    failures.push(error)
+  }
+  if (failures.length > 0) {
+    throw new AggregateError(failures, `The approval failed. If ${email} is still superadmin, run: superadmin:designate ${email} --revoke. ${failures.map(String).join(' | ')}`)
   }
 }
 

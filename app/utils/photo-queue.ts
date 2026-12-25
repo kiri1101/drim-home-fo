@@ -14,10 +14,11 @@ export interface PhotoQueueOptions {
   send: (file: File, progress: (share: number) => void, signal: AbortSignal) => Promise<unknown>
   sent: () => Promise<unknown>
   explain: (error: unknown) => string
+  pause: (error: unknown) => number | undefined
   maxMb: number
 }
 
-export function createPhotoQueue({ send, sent, explain, maxMb }: PhotoQueueOptions) {
+export function createPhotoQueue({ send, sent, explain, pause, maxMb }: PhotoQueueOptions) {
   const items = ref<QueuedPhoto[]>([])
   const abort = new AbortController()
   let nextKey = 1
@@ -34,11 +35,25 @@ export function createPhotoQueue({ send, sent, explain, maxMb }: PhotoQueueOptio
     items.value = items.value.filter(item => item.key !== key)
   }
 
+  const rest = (seconds: number): Promise<void> => new Promise((resolve) => {
+    const timer = setTimeout(resolve, seconds * 1000)
+    abort.signal.addEventListener('abort', () => {
+      clearTimeout(timer)
+      resolve()
+    }, { once: true })
+  })
+
   async function sendOne({ key, file }: QueuedPhoto): Promise<void> {
     change(key, { state: 'sending', progress: 0, reason: null })
     try {
       await send(file, progress => change(key, { progress }), abort.signal)
     } catch (error) {
+      const seconds = pause(error)
+      if (seconds !== undefined) {
+        change(key, { state: 'waiting' })
+        await rest(seconds)
+        return
+      }
       change(key, { state: 'failed', reason: explain(error) })
       return
     }

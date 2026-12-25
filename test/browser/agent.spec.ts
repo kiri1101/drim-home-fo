@@ -48,6 +48,7 @@ test('an agent proves their identity, describes a property, publishes it, and ta
   await expect(page.getByLabel('Numéro du document')).toBeFocused()
   await page.getByLabel('Numéro du document').fill(`T${Date.now()}`)
   await pick(page, /^Recto/, image('recto.png', 11))
+  await expect(page.getByRole('button', { name: 'Changer, Recto' })).toBeFocused()
   await pick(page, /^Verso/, image('verso.png', 12))
   await pick(page, /^Une photo de vous/, image('portrait.png', 13))
   await page.getByRole('button', { name: 'Envoyer mes documents' }).click()
@@ -230,10 +231,73 @@ test('leaving during an upload with unsaved text asks about both, then leaves', 
   await expect(page).toHaveURL('/agent')
 })
 
+const PREPARING = { required: 3, current: 3, processing: 1, to_fix: 0 }
+
+test('an offer waits for its photos by itself, asking only about them', async ({ page }) => {
+  await signInAs(page, VERIFIED_AGENT)
+  await stubAgentArea(page)
+  const asked: string[] = []
+  let ready = false
+  const summary = () => ready ? { ...PREPARING, processing: 0 } : PREPARING
+  await page.route('**/api/agent/listings**', async (route) => {
+    asked.push(route.request().url())
+    await route.fallback()
+  })
+  await page.route(`**/api/agent/listings/${DRAFT.id}`, async (route) => {
+    asked.push(route.request().url())
+    await route.fulfill({ json: { data: { ...DRAFT, photos: summary() } } })
+  })
+  await page.route('**/api/agent/properties/*/photos', route => route.fulfill({ json: { data: [], meta: summary() } }))
+  await page.goto(`/agent/annonces/${DRAFT.id}`)
+  await expect(page.getByText('1 photo en préparation')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Publier l’annonce' })).toBeDisabled()
+  const before = asked.length
+  ready = true
+  await expect(page.getByText('3 photos, toutes bonnes')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Publier l’annonce' })).toBeEnabled()
+  expect(asked).toHaveLength(before)
+})
+
+test('a late answer never puts the old price back', async ({ page }) => {
+  await signInAs(page, VERIFIED_AGENT)
+  await stubAgentArea(page)
+  let price = '100000.00'
+  let asked = 0
+  let release = () => {}
+  const held = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route('**/api/agent/properties/*/photos', route => route.fulfill({ json: { data: [], meta: PREPARING } }))
+  await page.route(`**/api/agent/listings/${DRAFT.id}`, async (route) => {
+    if (route.request().method() === 'PUT') {
+      price = `${route.request().postDataJSON().price}.00`
+      await route.fulfill({ status: 204 })
+      return
+    }
+    const known = price
+    if (++asked === 2) {
+      await held
+    }
+    await route.fulfill({ json: { data: { ...DRAFT, price: known, photos: PREPARING } } })
+  })
+  await page.goto(`/agent/annonces/${DRAFT.id}`)
+  await expect(page.getByLabel('Prix de vente')).toHaveValue(/^100\s000$/)
+  await page.waitForRequest(request => /\/photos$/.test(request.url()) || request.url().endsWith(DRAFT.id))
+  await page.getByLabel('Prix de vente').fill('90000')
+  const saved = page.waitForResponse(response => response.request().method() === 'PUT')
+  await page.getByRole('button', { name: 'Enregistrer le brouillon' }).click()
+  await saved
+  await page.waitForTimeout(500)
+  release()
+  await expect(page.getByText('Brouillon enregistré.')).toBeVisible()
+  await page.waitForTimeout(500)
+  expect(await page.getByLabel('Prix de vente').inputValue()).toMatch(/^90\s?000$/)
+})
+
 test('an agent whose documents are being checked is not asked to send them again', async ({ page }) => {
   await signInAs(page, { ...VERIFIED_AGENT, publishing: { enabled: false, status: 'awaiting_identity' } })
   await stubAgentArea(page, { identity: { status: 'pending', rejection_reason: null, cooldown_until: null, created_at: '2026-12-12T10:00:00Z' } })
-  for (const path of ['/agent', '/agent/republier', `/agent/annonces/${DRAFT.id}`]) {
+  for (const path of ['/compte', '/agent', '/agent/republier', `/agent/annonces/${DRAFT.id}`]) {
     await page.goto(path)
     await expect(page.getByText(/en cours de vérification/).first(), path).toBeVisible()
     await expect(page.getByRole('link', { name: 'Vérifier mon identité' }), path).toHaveCount(0)
