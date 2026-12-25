@@ -35,7 +35,9 @@ const REQUIRED_IDS = ['screen-home', 'screen-feed', 'screen-sale',
   'screen-email-confirme', 'screen-email-modifie', 'screen-compte',
   'screen-compte-agent', 'screen-etats',
   // The app's mobile menu, open: signed out, and signed in (Phase C2).
-  'screen-menu', 'screen-menu-compte'];
+  'screen-menu', 'screen-menu-compte',
+  'screen-identite', 'screen-identite-etats', 'screen-agent', 'screen-bien',
+  'screen-annonce-agent', 'screen-mes-annonces', 'screen-republier', 'screen-agent-etats'];
 for (const id of REQUIRED_IDS) {
   if (!html.includes(`id="${id}"`)) {
     console.error(`FAIL missing screen template: ${id}`);
@@ -86,6 +88,9 @@ const REQUIRED_FR = [
   'Se déconnecter partout',
   'En attente de vérification',
   'Réessayez dans',
+  'Le visiteur vous les paie directement',
+  'Vos documents ne sont jamais publiés',
+  'Choisissez ce qui revient en ligne',
 ];
 // Case-insensitive: a phrase may open a sentence in one screen and sit
 // mid-sentence in another, and the check is about the words, not the capital.
