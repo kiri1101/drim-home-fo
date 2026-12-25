@@ -13,9 +13,12 @@ const props = withDefaults(
 );
 
 const hovered = useHoveredListing();
-const images = computed(() => imagesOf(props.listing.property.media));
+const { images: arrived, pending } = useArrivingPhotos(() => props.listing);
+const images = computed(() => arrived.value.slice(0, 3));
 const photoCount = computed(
-  () => props.listing.property.media_count ?? images.value.length,
+  () =>
+    Math.max(props.listing.property.media_count ?? 0, arrived.value.length)
+    + pending.value,
 );
 const variant = computed(() => tileVariant(photoCount.value));
 const price = computed(() =>
@@ -58,15 +61,16 @@ function leave(): void {
         :ratio="variant === 'standard' ? '4 / 3' : '3 / 4'"
         :sizes="sizes"
         :eager="eager"
+        :pending="pending > 0"
       >
-        <span v-if="photoCount > 1" class="photo__count">
+        <span v-if="photoCount > 1 && images.length > 0" class="photo__count">
           {{ photoCountLabel(photoCount) }}
         </span>
       </PhotoFrame>
 
       <span v-if="variant === 'strip'" class="strip" aria-hidden="true">
-        <PhotoFrame :media="images[1]" ratio="1 / 1" sizes="120px" decorative />
-        <PhotoFrame :media="images[2]" ratio="1 / 1" sizes="120px" decorative />
+        <PhotoFrame :media="images[1]" :pending="pending > 0" ratio="1 / 1" sizes="120px" decorative />
+        <PhotoFrame :media="images[2]" :pending="pending > 0" ratio="1 / 1" sizes="120px" decorative />
         <span class="strip__more">+{{ remaining }}</span>
       </span>
 

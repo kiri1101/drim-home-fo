@@ -141,3 +141,65 @@ test('listing photos load from Laravel\'s storage, on the feed and on the listin
   expect(failed).toEqual([])
   expect(loaded.length).toBeGreaterThan(0)
 })
+
+test.describe('photos that take time', () => {
+  const listing = detailOf(firstRentListing.id)
+  const withPhotos = (pending: number) => ({
+    data: { ...listing, property: { ...listing.property, media: pending > 0 ? [] : listing.property.media, media_pending_count: pending } },
+  })
+
+  test('a slow photo waits behind a skeleton that keeps its place', async ({ page }) => {
+    let release = (): void => {}
+    const held = new Promise<void>((resolve) => { release = resolve })
+    await page.route(`${MEDIA_ORIGIN}/**`, async (route) => {
+      await held
+      await route.continue()
+    })
+    await page.goto('/recherche?type=rent', { waitUntil: 'commit' })
+    await hydrated(page)
+    const frame = page.locator('.tile .photo').first()
+    await expect(frame.locator('.photo__skeleton')).toBeVisible()
+    const before = await frame.boundingBox()
+
+    release()
+
+    await expect(frame.locator('.photo__skeleton')).toHaveCount(0)
+    await expect(frame.locator('img')).toHaveCSS('opacity', '1')
+    expect(await frame.boundingBox()).toEqual(before)
+  })
+
+  test('a photo that failed before the page woke up does not wait for ever', async ({ page }) => {
+    await page.route(`${MEDIA_ORIGIN}/**`, route => route.abort())
+    await page.goto(`/annonce/${listing.id}`)
+    await hydrated(page)
+    await expect(page.locator('.gallery .photo').first()).toBeVisible()
+    await expect(page.locator('.gallery .photo__skeleton')).toHaveCount(0)
+  })
+
+  test('a listing published a moment ago gets its photos without a reload', async ({ page }) => {
+    let answers = 0
+    await page.route(`**/api/listings/${listing.id}`, route => route.fulfill({ json: withPhotos(++answers < 3 ? 5 : 0) }))
+    await page.goto('/recherche?type=sale')
+    await hydrated(page)
+    await pushRoute(page, `/annonce/${listing.id}`)
+    const gallery = page.locator('.gallery')
+    await expect(gallery).toContainText('Photos bientôt disponibles')
+    const before = await gallery.boundingBox()
+
+    await expect(gallery.locator('img').first()).toBeVisible({ timeout: 20_000 })
+    await expect(gallery).not.toContainText('Photos bientôt disponibles')
+    expect((await gallery.boundingBox())!.height).toBe(before!.height)
+    expect(answers).toBe(3)
+  })
+
+  test('the skeleton stands still for people who ask for less motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.route(`**/api/listings/${listing.id}`, route => route.fulfill({ json: withPhotos(5) }))
+    await page.goto('/recherche?type=sale')
+    await hydrated(page)
+    await pushRoute(page, `/annonce/${listing.id}`)
+    const skeleton = page.locator('.gallery .photo__skeleton').first()
+    await expect(skeleton).toBeVisible()
+    expect(await skeleton.evaluate(el => getComputedStyle(el, '::after').animationName)).toBe('none')
+  })
+})
