@@ -12,6 +12,7 @@ const model = defineModel<string>({ required: true });
 defineProps<{
   legend: string;
   options: Array<{ value: string; label: string }>;
+  block?: boolean;
 }>();
 
 const PT = { pcToggleButton: { root: { class: "segmented__option" } } };
@@ -25,7 +26,7 @@ const PT = { pcToggleButton: { root: { class: "segmented__option" } } };
     optionValue="value"
     :allowEmpty="false"
     :aria-label="legend"
-    class="segmented"
+    :class="['segmented', { 'segmented--block': block }]"
     :pt="PT"
   />
 </template>
@@ -41,6 +42,16 @@ const PT = { pcToggleButton: { root: { class: "segmented__option" } } };
   border-radius: var(--radius-input);
   overflow: hidden;
   background: var(--color-surface);
+}
+.segmented.segmented--block {
+  display: flex;
+}
+.segmented.segmented--block :deep(.segmented__option) {
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
 }
 /* PrimeVue renders the buttons, so they carry no scope attribute of ours: :deep reaches them. */
 .segmented :deep(.segmented__option) {

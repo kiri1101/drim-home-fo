@@ -6,20 +6,29 @@ The Nuxt client of DrymHome: rent and sale listings in Douala.
 
 **Prerequisites.**
 - Node 24.
-- The backend at `D:\laragon\www\drim-home`, served by Laragon as `drim-home.test`, with Redis running and PHP's `redis` extension enabled.
-- With Laragon on Nginx, the user environment variable `PHP_FCGI_MAX_REQUESTS=0`, then a full Laragon restart (tray → Exit, then start it again). Without it each PHP worker exits after 500 requests and Laragon does not start a new one, so a test run drains them all and every request answers 502.
+- The backend, `drim-home`, checked out beside this folder and running in Docker at `http://localhost:8000` (its README has every command).
 - Run the commands below from Bash (Git Bash on Windows), not PowerShell.
 
-**The backend, once.** Seed the demo catalogue and its photos, then raise the backend's rate limits for development: every browser test comes from one machine.
+**The backend, once.** In its `.env`, set:
+
+| Setting | Why |
+|---|---|
+| `API_RATE_LIMIT_PER_MINUTE=100000`, `PUBLIC_RATE_LIMIT_PER_MINUTE=100000`, `API_RATE_LIMIT_PER_IP_PER_MINUTE=1000000`, `ACCOUNT_RATE_LIMIT_PER_IP_PER_MINUTE=100000` | Every browser test comes from one machine. |
+| `MAIL_MAILER=smtp` | Emails go to Mailpit, where the account journeys read their links. |
+| `QUEUE_CONNECTION=sync` | Account emails are queued; this sends them at once, without a worker. |
+
+Then start it and seed the demo catalogue with its photos. `migrate:fresh` empties the development database.
 
 ```bash
-# in D:\laragon\www\drim-home
-php artisan migrate:fresh --seed && php artisan demo:seed && php artisan storage:link
-# in its .env: API_RATE_LIMIT_PER_MINUTE=100000, PUBLIC_RATE_LIMIT_PER_MINUTE=100000,
-# API_RATE_LIMIT_PER_IP_PER_MINUTE=1000000, then: php artisan config:clear
+# in the drim-home folder
+docker compose up -d
+docker compose exec app php artisan config:clear
+docker compose exec app php artisan migrate:fresh --seed
+docker compose exec app php artisan demo:seed
+docker compose exec app php artisan storage:link
 ```
 
-**This app.** `cp .env.example .env`. The defaults point at `drim-home.test`.
+**This app.** `cp .env.example .env`. The defaults point at the Docker backend. Sign-in needs a `NUXT_SESSION_PASSWORD` of at least 32 characters.
 
 ```bash
 npm install
@@ -36,5 +45,7 @@ npm run test:unit && npm run test:nuxt && npm run test:api
 npm run build && npm run test:browser   # the browser tests run against the built server
 npm run verify:mockups
 ```
+
+The account journeys follow the links Laravel emails, which `test/browser/mail.ts` reads from Mailpit at `http://localhost:8025`. Set `MAILPIT_URL` when it is elsewhere.
 
 `test:browser` refuses to start when the build is older than the source, because it would otherwise test old code. Run `npm run build` first.

@@ -22,15 +22,22 @@ const DESTINATIONS = [
   { to: '/#agents', label: 'Pour les agents', icon: 'pi-briefcase' },
   { to: '/tarifs', label: 'Tarifs', icon: 'pi-tag' },
 ]
-const ACCOUNT = [
-  { to: '/connexion', label: 'Se connecter', icon: 'pi-sign-in' },
-  { to: '/inscription', label: 'Créer un compte', icon: 'pi-user-plus' },
-]
+const { signInLink, signUpLink } = useAccountLinks()
+const { account, signOut } = useAccount()
+const accountLinks = computed(() => account.value ? [{ to: '/compte', label: 'Mon compte', icon: 'pi-user' }] : [
+  { to: signInLink.value, label: 'Se connecter', icon: 'pi-sign-in' },
+  { to: signUpLink.value, label: 'Créer un compte', icon: 'pi-user-plus' },
+])
 
 /** A chosen destination is the menu's answer: close it, whether or not the page changes. */
 watch(() => route.fullPath, () => {
   open.value = false
 })
+
+function leave(): void {
+  open.value = false
+  void signOut().catch(() => undefined)
+}
 
 function giveFocusBack(): void {
   const button = opener.value?.$el as HTMLElement | undefined
@@ -78,10 +85,13 @@ function giveFocusBack(): void {
         </li>
       </ul>
       <ul class="navmenu__list navmenu__list--account">
-        <li v-for="item in ACCOUNT" :key="item.to">
+        <li v-for="item in accountLinks" :key="item.label">
           <NuxtLink :to="item.to" class="navmenu__link">
             <i :class="['pi', item.icon]" aria-hidden="true" />{{ item.label }}
           </NuxtLink>
+        </li>
+        <li v-if="account">
+          <button type="button" class="navmenu__link" @click="leave"><i class="pi pi-sign-out" aria-hidden="true" />Se déconnecter</button>
         </li>
       </ul>
     </nav>
@@ -178,6 +188,12 @@ function giveFocusBack(): void {
   border-top: 1px solid var(--color-hairline);
 }
 .navmenu__link {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
   display: flex;
   align-items: center;
   gap: var(--space-3);

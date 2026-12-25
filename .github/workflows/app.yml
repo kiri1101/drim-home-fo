@@ -43,10 +43,16 @@ jobs:
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
+      mailpit:
+        image: axllent/mailpit:v1.35.1
+        ports:
+          - 1025:1025
+          - 8025:8025
 
     env:
       NUXT_API_BASE: http://127.0.0.1:8000
       NUXT_MEDIA_ORIGIN: http://127.0.0.1:8000
+      NUXT_SESSION_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}-c2-session-secret-padding
 
     steps:
       - uses: actions/checkout@v4
@@ -102,10 +108,15 @@ jobs:
           set_env CACHE_STORE redis
           set_env REDIS_HOST 127.0.0.1
           set_env TRUSTED_PROXIES 127.0.0.1
-          set_env MAIL_MAILER log
+          set_env APP_LOCALE fr
+          set_env QUEUE_CONNECTION sync
+          set_env MAIL_MAILER smtp
+          set_env MAIL_HOST 127.0.0.1
+          set_env MAIL_PORT 1025
           set_env API_RATE_LIMIT_PER_MINUTE 100000
           set_env PUBLIC_RATE_LIMIT_PER_MINUTE 100000
           set_env API_RATE_LIMIT_PER_IP_PER_MINUTE 1000000
+          set_env ACCOUNT_RATE_LIMIT_PER_IP_PER_MINUTE 100000
 
       - uses: ramsey/composer-install@v4
         with:

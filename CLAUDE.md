@@ -88,11 +88,17 @@ Run builds and tests from **Bash**, not PowerShell: PowerShell 5.1 turns stderr 
 - **`npm audit` still reports three packages, and each has a reason** (measured 2026-10-12, #40). None of them is in `.output`: they are development and build tooling.
   - `simple-git`, through `@nuxt/devtools`: the patched 4.x has no default export, and DevTools 3.4 imports one. An `overrides` entry makes `nuxt dev` fail on start; it was tried and removed. Re-check when `@nuxt/devtools` 4 is stable.
   - `braces` and `node-forge`: both are on their latest release, so no patched version exists yet.
+- **The account token never reaches the browser.** It is sealed in the HttpOnly `__Host-drym_session` cookie, and `server/utils/laravel.ts` adds it to the calls. Pages get the snapshot (`useAccount()`), never the token; `test/e2e/account.test.ts` checks it.
+- **The session is written only in requests the browser sends.** A `Set-Cookie` written inside a server render's internal `useRequestFetch()` call is lost. Server rendering only reads the session.
+- **Email links in browser tests come from Mailpit** (`test/browser/mail.ts`), never from `laravel.log`, which loses entries when requests run in parallel on Windows (drim-home#281).
+- **A class name can be a Tailwind utility.** Ours was once `row-2`, which Tailwind reads as "grid row 2", and it moved the phone above the names. Check a new class name against Tailwind's.
+- **PrimeVue 4.5.5's `Menu` activates only links from the keyboard.** A button item needs its own click handler, as in `AccountMenu.vue`.
 - **A `node_modules` folder in a parent directory hides a broken install.** Node resolves upwards, so a missing package is silently taken from there, and the error then names a path outside the project. If a stack trace does, look for one.
 
 ## References
 
 - Phase A spec: `docs/superpowers/specs/2026-09-20-client-app-mockups-design.md`
+- Phase C2 (accounts) spec: `docs/superpowers/specs/2026-10-19-client-app-phase-c2-accounts-design.md`; its section 3 has the "as built" reasons
 - Phase B spec: `docs/superpowers/specs/2026-10-05-client-app-phase-b-design.md`
 - Stages 2-3 plan: `docs/superpowers/plans/2026-10-10-client-app-phase-b-stages-2-3.md`
 - The mockup `design/mockups/hifi-review.html` and its gates `design/mockups/verify-*.mjs` (`npm run verify:mockups`)

@@ -76,6 +76,7 @@ Found while designing C2, and kept out of it:
 - **Agents also give:**
   - **the agency name**, labelled as the name they work under, even alone;
   - **their neighbourhoods**, picked from the list search uses, at least one. Below the picker, "Mon quartier n’est pas dans la liste" lets them type a name, which is saved as a proposal (Section 4). No agent is ever blocked by a missing entry.
+- **No country question at launch (user, 2026-12-25).** The launch is in Cameroon only, so the form has no "Pays" field and always sends `CM`. The next lines describe the field to bring back with a second country.
 - **Country, asked in the form.** A "Pays" field, pre-filled with Cameroun, lists the active countries with French names (`Intl.DisplayNames`, since the table's names are English) and is sent as `country_iso_code`.
   - **Why not confirm afterwards,** as first sketched: the country decides which listings an account sees, so the backend deliberately keeps it out of profile updates (`UpdateProfileRequest`). A wrong guess from the connection (a VPN, roaming) could never be corrected.
   - An explicit country also means the backend never raises `requires_country_confirmation`.
@@ -130,6 +131,51 @@ Found while designing C2, and kept out of it:
 **Coming back to where you were (`retour`).**
 - Only relative paths on this site are accepted: starting with `/`, never `//` or `/\`, no scheme. Anything else falls back to `/`.
 - **Why:** an unchecked `retour` turns the sign-in page into an open redirect, the classic way phishing links borrow a real site's address.
+- *As built (C5):* `safeReturnPath` checks the path **after the browser's own rules are applied**. `/.//evil.example` looks harmless, but resolves to `//evil.example`. Encoded slashes at the start (`/%2F`, `/%5C`) are refused too, because a proxy may decode them.
+
+**Account routes and state, as built (C5).**
+- **The account state is filled on the server.** `server/middleware/account.ts` opens the session for page requests only, and `account.server.ts` copies the snapshot into `useState('account')`. The page therefore renders signed in at once, and holds the snapshot, never the token.
+- **An action and the reading that follows it are separate results.** After an email change, a resend or a profile change, the server asks `auth/me` and refreshes the snapshot. If only that second call fails, the route answers 204: the change was made, and an error would invite the person to do it again.
+- **`refresh()` signs out only on a 401.** When Laravel is down, the page stays as it was. It also ignores an answer that arrives after the account changed, so a slow refresh can't undo a sign-out.
+- **A session id must be a number of at most 18 digits,** or the route answers 404 without calling Laravel. Anything else could change the path of the call.
+- **`PATCH /api/auth/profile` sends the names, the phone and an agent's three fields, and nothing else.** Laravel accepts the names and the phone since drim-home#280.
+
+**The sign-in and sign-up pages, as built (C6).**
+- **The state comes from the answer.** `useAccount()` has `signIn()` and `signUp()`, which store the snapshot the route returns. A second call through `refresh()` could fail and show a signed-in person as signed out.
+- **One place handles a submission.** `useSubmission()` refuses a second send while one is pending, puts Laravel's messages under their fields and focuses the first one, and shows a notice for anything no field can show. C7 and C8 reuse it.
+- **A 429 comes in two forms.** The route limiters send `Retry-After`: the button stays disabled for that long. The lock after too many wrong passwords sends none and words the wait in `errors.email`, so that sentence is shown (drim-home#277).
+- **A form submitted before the page is ready can't leak the password.** The forms are `method="post"` and their inputs have no `name`, so nothing reaches the address bar. `useTypedText()` keeps what was typed or filled in before Vue took over, which it would otherwise erase.
+- **Every link to sign-in carries `retour`.** Three links (save a listing, request a visit, create an alert) still sent `redirect`, which nothing reads. `pageToComeBackTo()` never uses an account page as the place to return to, because the reset link's address holds a secret.
+- **After a dropped referral code** the page stays and says so, with "Continuer". Going back at once would hide the message.
+- **"Afficher" is a PrimeVue `Button` beside an `InputText`,** not PrimeVue's `Password`: its toggle is an icon that the keyboard can't reach.
+- **A proposed neighbourhood still in its field is sent too,** so nobody loses it by not pressing "Ajouter".
+- **The layout gate also refuses** a control that leaves its form and a button that cuts its text. Both happened here and the old checks passed.
+
+**The password and email pages, as built (C7).**
+- **The reset page sends `Referrer-Policy: no-referrer`** through a route rule, with or without a final slash, and leaves by replacing its history entry, so "back" never reopens the address that holds the token.
+- **A reset ends every session in Laravel.** If this browser was signed in, it asks the server again before going to `/connexion`, or the page would still look signed in.
+- **An expired or used reset link** answers 422 with `INVALID_RESET_TOKEN` and no field, so it has its own sentence and a button to ask for a new link.
+- **"Continuer" goes back to the page left at sign-up.** The email link can't carry it, so sign-up keeps it for a day in the `drym_continue` cookie, a path and nothing else. It passes through `safeReturnPath()` when read, because a cookie can be edited.
+- **`/email-confirme` doesn't call `refresh()` itself.** An email link always loads the whole page, and `account-refresh.client.ts` already refreshes then.
+- **An unknown or repeated `status`** shows the "no longer valid" copy.
+
+**The account page, as built (C8).**
+- **The full account stays out of the rendered page.** The server draws `/compte` from the snapshot. The email, phone and the rest arrive by the browser's own call and live in `useState('account-details')`, which signing out empties.
+- **The form sends only what changed.** An agent whose name is locked can still change their phone, and an account with no last name isn't refused for it.
+- **Laravel decides whether a name is locked.** It is locked once the identity is verified and during the review (drim-home#275, #279). The page doesn't know the review's state, so the refusal shows under the field after "Enregistrer".
+- **A 401 on any account action** signs the browser out, and `/compte` then goes to sign-in and comes back after. Signing out from `/compte` ends on the same page.
+- **A sign-out that the browser could not send says so** on every page: on a shared computer, nobody should walk away believing they left. When Laravel is down, the cookie is still cleared but the token stays valid in Laravel, and the page does not say so (follow-up issue).
+- **The banner is hidden on `/email-confirme`,** where it would contradict "Adresse confirmée" until the refresh answers.
+- **`AccountMenu` presses the sign-out button itself on Enter.** PrimeVue 4.5.5's `Menu` only activates links from the keyboard.
+- **The class is `fieldpair`, not `row-2`:** Tailwind reads `row-2` as "grid row 2", which put the phone above the names.
+- **The name in the top bar opens the menu at every width,** beside the Drawer, as the approved mockup draws it.
+- **The browser gates reuse one real sign-up per run,** with fixed answers for the account and the sessions, so the layout checks stay clear of Laravel's rate limits.
+
+**The browser journeys, as built (C9).**
+- **Emails are read from Mailpit, not from Laravel's log.** In local Docker, requests that write the log at the same time overwrite each other: 42 of 240 entries survived in a test (drim-home#281), so journeys failed at random. The backend needs `MAIL_MAILER=smtp` and `QUEUE_CONNECTION=sync`.
+- **The link is really opened in Laravel, then its redirect is followed on the test server.** Laravel sends people to `FRONTEND_URL` (port 3000), and the browser tests run on port 3123.
+- **A proposed neighbourhood carries "proposé"** and a line saying it is added after a check, as the mockup shows. C6 had only the dashed border.
+- **Right after sign-up the banner doesn't name the address:** the page only holds the snapshot until the full account is read.
 
 **CSRF.** The defences the C1 spec decided, landing with the first state-changing requests:
 - `SameSite=Lax` on the session cookie;
@@ -230,10 +276,17 @@ Every test is proven by breaking the code it protects, and watching it fail.
 6. Strangers on one IP don't share a sign-up or sign-in budget, and each email's budget still holds.
 7. Every C2 screen matches its approved mockup at all six breakpoints, with no CSP violation.
 
+**After the final review, as built (C10).**
+- **Someone signed in is never sent to sign in again.** "Demander une visite", "Message", the heart and "Créer une alerte" lead a visitor to `/connexion`. Signed in, they show a short message: confirm your email first, or this is coming soon. The features arrive in later phases (*my call*, `useMemberAction`).
+- **`/connexion` and `/inscription` send a signed-in person on to `retour`,** except after a password reset (`reinitialise=1`), whose confirmation is on that page.
+- **A suspension ends the session like a 401.** Laravel's own sign-in accepts a suspended account, so `/api/auth/login` asks `/auth/me` with the new token before it starts a session. Only a 403 there stops the sign-in: if that check fails for another reason, the sign-in continues, because Laravel still refuses every later call.
+- **The profile form compares with the details it was filled from.** When newer details arrive, the untouched fields take them and the typed ones stay, so saving never undoes a change made on another device.
+- **The empty search used by the browser tests is found in the data** (`test/browser/empty-case.ts`). A fixed one in Bonapriso stopped existing on a fresh seed once the reviewed list had 97 neighbourhoods.
+
 ## Open questions, settled while planning
 
 - **A session written inside an internal call:** avoided rather than answered. Session writes happen only in requests the browser sends (Section 3).
-- **How CI gets the links in emails:** from Laravel's log (`MAIL_MAILER=log`, already set in CI), with `QUEUE_CONNECTION=sync` because the account emails are queued. Locally, a browser run needs the same two backend settings, documented in the README.
+- **How CI gets the links in emails:** from Mailpit (`MAIL_MAILER=smtp`), with `QUEUE_CONNECTION=sync` because the account emails are queued. Locally, a browser run needs the same two backend settings, documented in the README.
 - **`APP_LOCALE=fr` and the existing backend tests:** none asserts English text, and `phpunit.xml` pins `APP_LOCALE=fr`.
 - **The neighbourhood source:** OpenStreetMap's query service is reachable through Python's TLS but answered 502 (busy) when tried, and curl's TLS fails on the dev machine. The plan retries, and falls back to the user exporting the list in a browser. The attribution is a line under the picker: "Liste des quartiers © contributeurs OpenStreetMap".
 - **An admin way to add a proposed neighbourhood:** there is none, filed as drim-home#226.
@@ -252,7 +305,9 @@ Every test is proven by breaking the code it protects, and watching it fail.
 | French messages and emails come from Laravel (`APP_LOCALE=fr`) | Per-field errors then need no client-side translation table, and the first email a user receives is in their language |
 | Account limits per device, under a per-IP ceiling | Shared mobile IPs must not let strangers lock each other out of signing up |
 | No disabled social buttons before C3 | A button that does nothing reads as broken |
-| The country is asked in the sign-up form, pre-filled with Cameroun | It decides which listings an account sees and can't be changed afterwards, so a wrong guess from the connection must not be the default path |
+| Sign-up is for Cameroon only at launch, with no country field (user, 2026-12-25, drim-home-fo#73) | A country can't be changed later, and an account elsewhere would see no listings |
+| A verified agent can't change their name (user, 2026-12-25, drim-home#275) | The identity check is about that name |
+| *Superseded for the launch by the line above.* The country is asked in the sign-up form, pre-filled with Cameroun | It decides which listings an account sees and can't be changed afterwards, so a wrong guess from the connection must not be the default path |
 | An unrecognised referral code costs the referral, not the sign-up | Nobody should lose their sign-up over a mistyped invitation |
 | Email addresses are stored trimmed and lowercased, and matched the same way (*planning*, #225) | Phone keyboards capitalise the first letter, and PostgreSQL compares text case-sensitively. Without this, users are locked out, and one inbox can hold two accounts |
 | Session writes only in requests the browser sends (*planning*) | Removes the unknown about cookies set inside internal calls, with no loss: account pages are private and need no server rendering |

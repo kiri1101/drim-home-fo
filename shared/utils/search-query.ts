@@ -312,7 +312,11 @@ function distanceKm(a: LocationNode, b: LocationNode): number {
   return 2 * 6371 * Math.asin(Math.sqrt(h))
 }
 
-/** The sibling neighbourhoods closest to this one, nearest first (ties by name). */
+/**
+ * The sibling neighbourhoods closest to this one that have listings, nearest
+ * first (ties by name). Most of the reviewed Douala list has none yet, so the
+ * nearest three would otherwise be empty quarters, counted for nothing (#69).
+ */
 export function nearestSiblings(tree: LocationNode[], id: string, limit = 3): LocationNode[] {
   const found = findLocation(tree, id)
   if (found === null || found.parent === null || found.node.lat === null || found.node.lng === null) {
@@ -320,7 +324,7 @@ export function nearestSiblings(tree: LocationNode[], id: string, limit = 3): Lo
   }
   const origin = found.node
   return (found.parent.children ?? [])
-    .filter(node => node.id !== id && node.lat !== null && node.lng !== null)
+    .filter(node => node.id !== id && node.listing_count > 0 && node.lat !== null && node.lng !== null)
     .map(node => ({ node, distance: distanceKm(origin, node) }))
     .sort((a, b) => a.distance - b.distance || a.node.name.localeCompare(b.node.name, 'fr'))
     .slice(0, limit)

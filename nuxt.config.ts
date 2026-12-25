@@ -14,7 +14,7 @@ const mapOrigin = new URL(mapStyleUrl).origin
  * because the CSP must list it, with the same caveat as the map origin
  * (drim-home-fo#33). It must be the origin of the backend's APP_URL.
  */
-const mediaOrigin = new URL(process.env.NUXT_MEDIA_ORIGIN ?? 'https://drim-home.test').origin
+const mediaOrigin = new URL(process.env.NUXT_MEDIA_ORIGIN ?? 'http://localhost:8000').origin
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -27,10 +27,15 @@ export default defineNuxtConfig({
   vite: { plugins: [tailwindcss()] },
   runtimeConfig: {
     // Server only. NUXT_API_BASE, NUXT_API_TIMEOUT_MS and NUXT_TRUST_PROXY override them when the server starts.
-    apiBase: 'http://drim-home.test',
+    apiBase: 'http://localhost:8000',
     apiTimeoutMs: 8000,
     // Believe X-Forwarded-For only behind a reverse proxy we run (production's nginx).
     trustProxy: false,
+    // Server only (spec §3). NUXT_SESSION_PASSWORD seals the account session; NUXT_SITE_ORIGIN
+    // is this site's own origin. A production server refuses to start without either
+    // (server/plugins/required-config.ts), so these defaults only ever serve `npm run dev`.
+    sessionPassword: '',
+    siteOrigin: 'http://localhost:3000',
     public: { mapStyleUrl },
   },
   /*
@@ -76,6 +81,9 @@ export default defineNuxtConfig({
         'upgrade-insecure-requests': false,
       },
     },
+  },
+  routeRules: {
+    '/nouveau-mot-de-passe': { security: { headers: { referrerPolicy: 'no-referrer' } } },
   },
   app: {
     head: {

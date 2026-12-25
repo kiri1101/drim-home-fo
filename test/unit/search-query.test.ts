@@ -157,12 +157,18 @@ describe('the location tree', () => {
         hood('Bonapriso', '4.0208', '9.6964', 500), hood('Bonanjo', '4.0282', '9.6897', 500),
         hood('New Bell', '4.0321', '9.7160', 220), hood('Akwa', '4.0435', '9.6966', 1500),
         hood('Deido', '4.0583', '9.7053', 500), hood('Kotto', '4.0592', '9.7530', 224), hood('Makepe', '4.0672', '9.7341', 224),
+        // Next door to Bonapriso, with nothing listed yet: most of the reviewed list looks like this.
+        hood('Bali', '4.0215', '9.6960', 0),
       ],
     }],
   }]
 
   it('finds the nearest sibling neighbourhoods, nearest first', () => {
     expect(nearestSiblings(tree, 'Bonapriso', 3).map(n => n.name)).toEqual(['Bonanjo', 'New Bell', 'Akwa'])
+  })
+
+  it('suggests only neighbourhoods that have listings, however near an empty one is (#69)', () => {
+    expect(nearestSiblings(tree, 'Bonapriso', 3).map(n => n.name)).not.toContain('Bali')
   })
 
   it('finds a location past leaves that omit children', () => {

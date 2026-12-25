@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url'
 import { afterAll, afterEach, describe, expect, it } from 'vitest'
 import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
 import type { AmenityCategory, ListingPage, ListingResponse, LocationNode, MapResponse, PropertyType } from '../../shared/types/api'
+import { useProductionEnv } from './production-env'
 import { startUpstreamProxy } from './upstream-proxy'
 
 /*
@@ -9,14 +10,17 @@ import { startUpstreamProxy } from './upstream-proxy'
  * records what the Nuxt server sends and can make a path fail. Expected
  * values come from Laravel itself, never from seeded numbers.
  */
-const LARAVEL = process.env.NUXT_API_BASE ?? 'http://drim-home.test'
-const MEDIA_ORIGIN = new URL(process.env.NUXT_MEDIA_ORIGIN ?? 'https://drim-home.test').origin
+const LARAVEL = process.env.NUXT_API_BASE ?? 'http://localhost:8000'
+const MEDIA_ORIGIN = new URL(process.env.NUXT_MEDIA_ORIGIN ?? 'http://localhost:8000').origin
 const upstream = await startUpstreamProxy(LARAVEL)
 // Read when the built server starts, so set before setup() spawns it.
 process.env.NUXT_API_BASE = upstream.url
 // Above a cold backend's first uncached map build (over 1.5 s right after a
 // restart, as in CI), below production's 8 s; only the "hang" case waits it out (#50).
 process.env.NUXT_API_TIMEOUT_MS = '5000'
+// A fixed port, because the site origin a production build must be told names it.
+const PORT = 3125
+useProductionEnv(PORT)
 
 /** What Laravel answers when asked directly. */
 async function direct<T>(path: string): Promise<T> {
@@ -27,7 +31,7 @@ async function direct<T>(path: string): Promise<T> {
 const DEVICE = /__Host-drym_did=([0-9a-f-]{36})/
 
 describe('server routes, on the live Laravel', async () => {
-  await setup({ rootDir: fileURLToPath(new URL('../..', import.meta.url)), server: true })
+  await setup({ rootDir: fileURLToPath(new URL('../..', import.meta.url)), server: true, port: PORT })
   afterEach(() => upstream.reset())
   afterAll(() => upstream.close())
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLink } from "#components";
 import type { Listing } from "#shared/types/api";
 
 /**
@@ -25,6 +26,9 @@ const price = computed(() =>
   ),
 );
 const summary = computed(() => listingSummary(props.listing));
+const save = useMemberAction("save", () =>
+  withReturnPath("/connexion", `/annonce/${props.listing.id}`),
+);
 const remaining = computed(() =>
   Math.max(0, photoCount.value - images.value.length),
 );
@@ -77,13 +81,15 @@ function leave(): void {
       </span>
     </NuxtLink>
 
-    <NuxtLink
+    <component
+      :is="save.to ? NuxtLink : 'button'"
       class="tile__save"
-      :to="`/connexion?redirect=/annonce/${listing.id}`"
+      v-bind="save"
+      :type="save.to ? undefined : 'button'"
       aria-label="Enregistrer cette annonce"
     >
       <i class="pi pi-heart" />
-    </NuxtLink>
+    </component>
   </article>
 </template>
 
@@ -151,10 +157,13 @@ function leave(): void {
   display: grid;
   place-items: center;
   border-radius: 50%;
+  padding: 0;
   background: var(--color-surface);
   border: 1px solid var(--color-hairline);
   color: var(--color-ink);
+  font: inherit;
   text-decoration: none;
+  cursor: pointer;
 }
 @media (max-width: 639.98px) {
   .tile-wrap {

@@ -1,34 +1,46 @@
-import type { H3Event } from 'h3'
+import { createError, type H3Event } from 'h3'
 import type { UpstreamOutcome } from './upstream'
 import type { Visitor } from './visitor'
 
-/**
- * The only way the Nuxt server reaches Laravel (spec §1).
- *
- * Every call forwards the visitor, never this server. Laravel keys its rate
- * limits and the guest country fence on these headers, and believes them
- * because this server is one of its TRUSTED_PROXIES. A failure comes back as
- * the gateway error spec §3 sets out, and is logged in one line.
- *
- * @param path  Laravel's path under /api/v1, such as `/listings`
- * @param query a canonical query string (`toApiQuery()`), without its `?`
- */
-export async function laravel<T>(event: H3Event, path: string, query = ''): Promise<T> {
+export interface LaravelRequest {
+  query?: string
+  method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'
+  body?: Record<string, unknown>
+  account?: boolean
+  token?: string
+}
+
+export async function laravel<T>(event: H3Event, path: string, request: LaravelRequest = {}): Promise<T> {
+  const { query = '', method = 'GET', body, account = false, token: given } = request
   const { apiBase, apiTimeoutMs } = useRuntimeConfig(event)
+  const headers = forwardedHeaders(event.context.visitor)
+  if (account || given !== undefined) {
+    const token = given ?? await accountToken(event)
+    if (token === null) {
+      throw createError({ statusCode: 401, statusMessage: 'Signed out' })
+    }
+    headers.Authorization = `Bearer ${token}`
+  }
+
   const started = performance.now()
   try {
     return await $fetch<unknown>(`${apiBase}/api/v1${path}${query === '' ? '' : `?${query}`}`, {
+      method,
+      body,
       timeout: Number(apiTimeoutMs),
       retry: 0,
-      headers: forwardedHeaders(event.context.visitor),
+      headers,
     }) as T
   } catch (error) {
     const outcome = outcomeOf(error)
     if (isUpstreamFailure(outcome)) {
-      console.error(upstreamLogLine('GET', path, outcome, performance.now() - started))
+      console.error(upstreamLogLine(method, path, outcome, performance.now() - started))
     }
     if (outcome.kind === 'response' && outcome.status === 429 && outcome.retryAfter !== null) {
       event.node.res.setHeader('Retry-After', outcome.retryAfter)
+    }
+    if (account && refusesAccount(outcome)) {
+      await endAccountSession(event)
     }
     throw upstreamError(outcome)
   }

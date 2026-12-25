@@ -31,6 +31,7 @@ review-screens/
 
 # Written by test/browser/global-setup.ts from the live Laravel
 test/browser/.api-snapshot.json
+test/browser/.account.json
 
 # CI checks the backend out here (.github/workflows/app.yml); Tailwind skips ignored paths
 backend/

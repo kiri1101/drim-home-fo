@@ -8,7 +8,7 @@ import { ASCII_APOSTROPHE, BANNED } from '../copy-rules'
 const ROOT = fileURLToPath(new URL('../../', import.meta.url))
 
 const vueFiles = (readdirSync(join(ROOT, 'app'), { recursive: true }) as string[]).filter(file => file.endsWith('.vue')).map(file => join('app', file))
-const utilFiles = readdirSync(join(ROOT, 'shared/utils')).filter(file => file.endsWith('.ts')).map(file => join('shared/utils', file))
+const utilFiles = ['shared/utils', 'app/utils'].flatMap(folder => readdirSync(join(ROOT, folder)).filter(file => file.endsWith('.ts')).map(file => join(folder, file)))
 const BACKSLASH = String.fromCharCode(92)
 const sources = [...vueFiles, ...utilFiles]
 
