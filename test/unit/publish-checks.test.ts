@@ -18,6 +18,7 @@ describe('what stands between a draft and the site', () => {
     ['the identity was refused', { publishing: 'awaiting_identity', identity: 'rejected' }, ['missing', 'ok', 'ok']],
     ['the identity is being checked', { publishing: 'awaiting_identity', identity: 'pending' }, ['waiting', 'ok', 'ok']],
     ['publishing is suspended', { publishing: 'suspended', identity: 'approved' }, ['missing', 'ok', 'ok']],
+    ['there are exactly enough photos', { photos: { ...GOOD, current: 3 } }, ['ok', 'ok', 'ok']],
     ['one photo is missing', { photos: { ...GOOD, current: 2 } }, ['ok', 'missing', 'ok']],
     ['photos are being prepared', { photos: { ...GOOD, processing: 2 } }, ['ok', 'waiting', 'ok']],
     ['a photo is bad while another is prepared', { photos: { ...GOOD, processing: 1, to_fix: 1 } }, ['ok', 'missing', 'ok']],

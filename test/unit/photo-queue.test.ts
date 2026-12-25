@@ -61,6 +61,7 @@ describe('the photo queue', () => {
 
     expect(states(queue)).toEqual([['a.heic', 'refused'], ['b.jpg', 'sending']])
     queue.retry(queue.items.value[0]!.key)
+    expect(queue.items.value[0]!.state).toBe('refused')
     expect(calls.map(call => call.file.name)).toEqual(['b.jpg'])
   })
 
