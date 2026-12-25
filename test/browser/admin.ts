@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { randomUUID } from 'node:crypto'
+import { createHmac, randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
 import { confirmMailedLink, linkMailedTo } from './mail'
 
@@ -28,6 +28,21 @@ async function call<T>(path: string, token?: string, body?: object): Promise<T> 
   return await response.json() as T
 }
 
+function authenticatorCode(secret: string): string {
+  const bits = [...secret].map(letter => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(letter).toString(2).padStart(5, '0')).join('')
+  const key = Buffer.from((bits.match(/.{8}/g) ?? []).map(byte => Number.parseInt(byte, 2)))
+  const step = Buffer.alloc(8)
+  step.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30_000)))
+  const digest = createHmac('sha1', key).update(step).digest()
+  const start = digest[digest.length - 1]! & 15
+  return String((digest.readUInt32BE(start) & 0x7FFFFFFF) % 1_000_000).padStart(6, '0')
+}
+
+async function passSecondStep(token: string): Promise<void> {
+  const { data } = await call<{ data: { secret: string } }>('/auth/two-factor', token, {})
+  await call('/auth/two-factor/confirm', token, { code: authenticatorCode(data.secret) })
+}
+
 async function reviewAsAdmin(verification: string, decision: object): Promise<void> {
   const email = `client-e2e-admin-${randomUUID()}@example.test`
   const password = randomUUID()
@@ -36,6 +51,7 @@ async function reviewAsAdmin(verification: string, decision: object): Promise<vo
   const failures: unknown[] = []
   try {
     artisan('superadmin:designate', email)
+    await passSecondStep(token)
     await call(`/admin/verifications/${verification}/review`, token, decision)
   } catch (error) {
     failures.push(error)
