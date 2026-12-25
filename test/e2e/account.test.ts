@@ -516,6 +516,7 @@ describe('the account session', async () => {
     }
 
     const photo = (seed: number): Blob => new File([new Uint8Array(makePhoto(seed))], `photo-${seed}.png`, { type: 'image/png' })
+    const padded = (seed: number, megabytes: number): Blob => new File([new Uint8Array(makePhoto(seed)), new Uint8Array(megabytes * 1024 * 1024)], `photo-${seed}.png`, { type: 'image/png' })
     const photosOf = async (property: string, cookie: string): Promise<OwnPhotos> =>
       await (await fetch(`/api/agent/properties/${property}/photos`, { headers: { cookie } })).json() as OwnPhotos
 
@@ -544,14 +545,25 @@ describe('the account session', async () => {
       expect((await photosOf(property, owner)).meta.current).toBe(0)
     })
 
+    it('takes files as large as the screens promise', async () => {
+      const cookie = await confirmedAgent()
+      const property = await newProperty(cookie)
+      const documents = { document_type: 'cni', document_number: `G${Date.now()}`, document_file: padded(6, 4.5), document_back_file: padded(7, 4.5), selfie_file: padded(8, 4.5) }
+
+      expect((await sendFiles(`/api/agent/properties/${property}/photos`, { 'files[]': padded(9, 19.5) }, cookie)).status).toBe(204)
+      expect((await photosOf(property, cookie)).meta.current).toBe(1)
+      expect((await sendFiles('/api/identity', documents, cookie)).status).toBe(201)
+    })
+
     it('stops an upload before Laravel when it is signed out, from elsewhere, or too large', async () => {
       const cookie = await confirmedAgent()
       const property = await newProperty(cookie)
       const path = `/api/agent/properties/${property}/photos`
       const small = { 'files[]': photo(2) }
-      const large = { 'files[]': new Blob([new Uint8Array(22 * 1024 * 1024)], { type: 'image/png' }) }
+      const large = { 'files[]': padded(2, 21.1) }
 
       expect((await sendFiles(path, small, '')).status).toBe(401)
+      expect((await sendFiles(path, { 'files[]': padded(2, 21.1) }, '')).status).toBe(401)
       expect((await sendFiles(path, small, cookie, { origin: 'https://evil.example' })).status).toBe(403)
       expect((await sendFiles(path, small, cookie, {})).status).toBe(403)
       expect((await sendFiles(path, large, cookie).catch(() => ({ status: 413 }))).status).toBe(413)
@@ -588,6 +600,7 @@ describe('the account session', async () => {
       expect((await act(`/api/agent/listings/${id}`, { price: 1 }, stranger, 'e2e', 'PUT')).status).toBe(403)
       expect((await act(`/api/agent/listings/${id}`, { price: 90000 }, owner, 'e2e', 'PUT')).status).toBe(204)
       expect((await act(`/api/agent/listings/${id}/destroy`, {}, owner)).status).toBe(404)
+      expect(upstream.seen(`/api/v1/listings/${id}/destroy`)).toHaveLength(0)
       expect((await act(`/api/agent/listings/${id}/publish`, {}, owner)).status).toBe(403)
 
       const page = await (await fetch('/api/agent/listings?status=draft&status=archived&per_page=1', { headers: { cookie: owner } })).json() as OwnListingPage

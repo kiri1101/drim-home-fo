@@ -16,6 +16,8 @@ const mapOrigin = new URL(mapStyleUrl).origin
  */
 const mediaOrigin = new URL(process.env.NUXT_MEDIA_ORIGIN ?? 'http://localhost:8000').origin
 
+const UPLOAD_CEILING = 25 * 1024 * 1024
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -84,6 +86,8 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
+    '/api/identity': { security: { requestSizeLimiter: { maxUploadFileRequestInBytes: UPLOAD_CEILING } } },
+    '/api/agent/properties/*/photos': { security: { requestSizeLimiter: { maxUploadFileRequestInBytes: UPLOAD_CEILING } } },
     '/listings': { redirect: '/agent/republier' },
     '/nouveau-mot-de-passe': { security: { headers: { referrerPolicy: 'no-referrer' } } },
   },
