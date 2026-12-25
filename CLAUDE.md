@@ -25,6 +25,7 @@ DrymHome connects home searchers with identity-verified agents in Douala. Rent a
 ## Architecture
 
 - Pages fetch only `/api/*` server routes, and those routes reach Laravel through `server/utils/laravel.ts`, the only way the Nuxt server talks to the backend. Every call forwards the visitor (`server/middleware/visitor.ts`); a server-rendered page must use `useRequestFetch()` or `useFetch()`, never a bare `$fetch`, or its calls lose the visitor.
+- **A security fix in the server code must also be made in the admin app**, which has copies of the visitor, CSRF, session and Laravel files.
 - `shared/utils/search-query.ts` is the single search model: URL, route query and Laravel query. A search therefore always means one thing.
 - `formatPrice()` decides the unit of every **listing price**, so `/mois` can never attach to a sale price (other amounts, such as the `FCFA` in `index.vue` and `labels.ts`, are written where they stand). The words "par mois" elsewhere are chosen from the market type, in `shared/utils/labels.ts` and the filter sheet. That wording is guarded today by `test/unit/labels.test.ts`, because no captured sale screen shows it yet; the sale pages in `gates.spec.ts` must contain neither `/mois` nor `par mois`, so the gate will catch it once one does.
 
