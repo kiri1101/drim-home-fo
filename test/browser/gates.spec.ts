@@ -1,7 +1,12 @@
-import type { Page } from '@playwright/test'
+import type { BrowserContext, Page } from '@playwright/test'
 import { randomUUID } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import type { UserPayload } from '../../shared/types/account'
+import { snapshotFrom } from '../../shared/utils/account'
+import { ACCOUNT_FILE } from './snapshot'
 import { ASCII_APOSTROPHE, BANNED } from '../copy-rules'
-import { collectCspViolations, EMPTY_SEARCH, expect, firstRentListing, firstSaleListing, hydrated, searchPath, test } from './support'
+import { collectCspViolations, EMPTY_SEARCH, expect, firstRentListing, firstSaleListing, hydrated, searchPath, snapshot, test } from './support'
+import { neighbourhoods } from '../../shared/utils/search-query'
 
 /** The six breakpoints Phase A was reviewed at (spec success criterion 2), keyed by Tailwind name. */
 const WIDTHS: Record<string, number> = { 'lt-sm': 375, sm: 640, md: 768, lg: 1024, xl: 1280, '2xl': 1536 }
@@ -14,6 +19,36 @@ interface Screen {
   act?: (page: Page, width: number) => Promise<void>
   /** Restricts the screen to the widths where its state exists. */
   only?: (width: number) => boolean
+  as?: UserPayload
+}
+
+const RENTER: UserPayload = { id: 'renter', first_name: 'Marie-Antoinette Clémentine', last_name: 'Mbarga', email: 'une.adresse.vraiment.tres.longue.pour.un.telephone@example.test', phone: null, email_verified_at: null, pending_email: 'une.autre.adresse.vraiment.tres.longue.pour.un.telephone@example.test', roles: ['renter'], publishing: null, profile: null }
+const AGENT: UserPayload = { ...RENTER, id: 'agent', first_name: 'Jean', phone: '+237 677 00 00 01', email_verified_at: '2026-12-01T00:00:00Z', pending_email: null, roles: ['agent'], publishing: { enabled: false, status: 'awaiting_identity' }, profile: { agency_name: 'Élégance Immobilier' }, zones: neighbourhoods(snapshot.tree).slice(0, 4).map(({ id, name }) => ({ id, name })), zone_proposals: ['Un quartier au nom vraiment très long pour un téléphone'] }
+const DEVICES = [
+  { id: 1, name: 'Chrome · Android', last_used_at: '2026-12-25T00:00:00Z', is_current: true },
+  { id: 2, name: 'Un navigateur au nom vraiment très long pour un téléphone · Windows', last_used_at: '2026-12-01T00:00:00Z', is_current: false },
+]
+
+async function signInAs(page: Page, user: UserPayload): Promise<void> {
+  const { cookies } = JSON.parse(readFileSync(ACCOUNT_FILE, 'utf8')) as { cookies: Parameters<BrowserContext['addCookies']>[0] }
+  await page.context().addCookies(cookies)
+  await page.route('**/api/auth/account', route => route.fulfill({ json: { account: snapshotFrom(user), user } }))
+  await page.route('**/api/auth/sessions', route => route.fulfill({ json: { sessions: DEVICES } }))
+}
+
+const changeEmail = async (page: Page): Promise<void> => {
+  await page.getByRole('button', { name: 'Modifier', exact: true }).click()
+  await expect(page.getByLabel('Nouvelle adresse e-mail')).toBeVisible()
+}
+
+const askToSignOut = async (page: Page): Promise<void> => {
+  await page.getByRole('button', { name: 'Se déconnecter partout' }).click()
+  await expect(page.getByRole('alertdialog', { name: 'Se déconnecter partout ?' })).toBeVisible()
+}
+
+const openAccountMenu = async (page: Page): Promise<void> => {
+  await page.locator('.whoami').click()
+  await expect(page.getByRole('menuitem', { name: 'Mon compte' })).toBeVisible()
 }
 
 /** Below lg the "Filtres" button opens the sheet; from lg the chips do (the "Type" chip here). */
@@ -64,6 +99,10 @@ const SCREENS: Record<string, Screen> = {
   filters: { path: '/recherche?type=rent', act: openFilters },
   'rent-map': { path: '/recherche?type=rent', act: showMap, only: width => width < WIDTHS.xl },
   'menu': { path: '/recherche?type=rent', act: openMenu },
+  'menu-compte': { path: '/recherche?type=rent', act: openMenu, as: RENTER },
+  'compte': { path: '/compte', act: changeEmail, as: RENTER },
+  'compte-agent': { path: '/compte', act: openAccountMenu, as: AGENT },
+  'compte-partout': { path: '/compte', act: askToSignOut, as: AGENT },
   'not-found': { path: '/nimporte-quoi' },
   'connexion': { path: '/connexion' },
   'mot-de-passe-oublie': { path: '/mot-de-passe-oublie', act: askForLink },
@@ -112,7 +151,7 @@ async function containmentFindings(page: Page): Promise<string[]> {
         findings.push(label(element, `cuts its text: ${element.scrollWidth}px in ${element.clientWidth}px`))
       }
     }
-    for (const dialog of document.querySelectorAll('[role="dialog"]')) {
+    for (const dialog of document.querySelectorAll('[role="dialog"], [role="alertdialog"]')) {
       for (const element of [dialog, ...dialog.querySelectorAll('*')]) {
         if (!element.matches('.visually-hidden') && (element === dialog || getComputedStyle(element).overflowX !== 'visible') && element.scrollWidth > element.clientWidth + 1) {
           findings.push(label(element, `holds ${element.scrollWidth}px in a ${element.clientWidth}px box`))
@@ -125,6 +164,9 @@ async function containmentFindings(page: Page): Promise<string[]> {
 
 async function open(page: Page, screen: Screen, width: number): Promise<void> {
   await page.setViewportSize({ width, height: 900 })
+  if (screen.as) {
+    await signInAs(page, screen.as)
+  }
   await page.goto(screen.path)
   await page.waitForLoadState('networkidle')
   if (screen.act) {
@@ -147,7 +189,7 @@ for (const [name, screen] of Object.entries(SCREENS)) {
       if (REVIEW) {
         await page.waitForLoadState('networkidle')
         await page.waitForTimeout(2000)
-        await page.screenshot({ path: `review-screens/${name}-${breakpoint}.png`, fullPage: !['filters', 'menu'].includes(name) })
+        await page.screenshot({ path: `review-screens/${name}-${breakpoint}.png`, fullPage: !['filters', 'menu', 'menu-compte', 'compte-partout'].includes(name) })
       }
       expect(violations, 'CSP violations').toEqual([])
     })

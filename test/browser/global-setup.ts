@@ -1,8 +1,11 @@
+import { request, type FullConfig } from '@playwright/test'
+import { randomUUID } from 'node:crypto'
+import { fileURLToPath } from 'node:url'
 import { readdirSync, statSync, writeFileSync } from 'node:fs'
 import type { AmenityCategory, Listing, ListingPage, ListingResponse, LocationNode, MapResponse, PropertyType } from '../../shared/types/api'
 import { countQuery, neighbourhoods, toApiQuery } from '../../shared/utils/search-query'
 import { countedSearches, emptySearch, emptySearchWithAmenities, type Reference } from './searches'
-import { SNAPSHOT_FILE, type ApiSnapshot } from './snapshot'
+import { ACCOUNT_FILE, SNAPSHOT_FILE, type ApiSnapshot } from './snapshot'
 
 /**
  * Asks Laravel, once per run, for everything the specs assert: the reference
@@ -60,8 +63,22 @@ function ensure(condition: boolean, what: string): void {
   }
 }
 
-export default async function globalSetup(): Promise<void> {
+async function signUpOnce(origin: string): Promise<void> {
+  const password = randomUUID()
+  const browser = await request.newContext({ baseURL: origin, extraHTTPHeaders: { origin } })
+  const response = await browser.post('/api/auth/register', {
+    data: { role: 'renter', first_name: 'Aïcha', last_name: 'Mbarga', email: `client-e2e-${randomUUID()}@example.test`, country_iso_code: 'CM', password, password_confirmation: password },
+  })
+  if (!response.ok()) {
+    throw new Error(`Signing up the browser tests’ account answered ${response.status()}: ${await response.text()}`)
+  }
+  await browser.storageState({ path: fileURLToPath(ACCOUNT_FILE) })
+  await browser.dispose()
+}
+
+export default async function globalSetup(config: FullConfig): Promise<void> {
   assertFreshBuild()
+  await signUpOnce(config.projects[0]!.use.baseURL!)
 
   const [tree, propertyTypes, amenities] = await Promise.all([
     get<{ data: LocationNode[] }>('/locations/tree').then(body => body.data),

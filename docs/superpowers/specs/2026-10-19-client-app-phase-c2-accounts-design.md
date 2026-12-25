@@ -138,7 +138,7 @@ Found while designing C2, and kept out of it:
 - **An action and the reading that follows it are separate results.** After an email change, a resend or a profile change, the server asks `auth/me` and refreshes the snapshot. If only that second call fails, the route answers 204: the change was made, and an error would invite the person to do it again.
 - **`refresh()` signs out only on a 401.** When Laravel is down, the page stays as it was. It also ignores an answer that arrives after the account changed, so a slow refresh can't undo a sign-out.
 - **A session id must be a number of at most 18 digits,** or the route answers 404 without calling Laravel. Anything else could change the path of the call.
-- **`PATCH /api/auth/profile` sends `agency_name`, `zone_coverage` and `zone_proposals` only.** Laravel can't change the names or the phone yet (drim-home#275), and would ignore them while answering 200. Add them here when it can; the account page (C8) needs it.
+- **`PATCH /api/auth/profile` sends the names, the phone and an agent's three fields, and nothing else.** Laravel accepts the names and the phone since drim-home#280.
 
 **The sign-in and sign-up pages, as built (C6).**
 - **The state comes from the answer.** `useAccount()` has `signIn()` and `signUp()`, which store the snapshot the route returns. A second call through `refresh()` could fail and show a signed-in person as signed out.
@@ -158,6 +158,18 @@ Found while designing C2, and kept out of it:
 - **"Continuer" goes back to the page left at sign-up.** The email link can't carry it, so sign-up keeps it for a day in the `drym_continue` cookie, a path and nothing else. It passes through `safeReturnPath()` when read, because a cookie can be edited.
 - **`/email-confirme` doesn't call `refresh()` itself.** An email link always loads the whole page, and `account-refresh.client.ts` already refreshes then.
 - **An unknown or repeated `status`** shows the "no longer valid" copy.
+
+**The account page, as built (C8).**
+- **The full account stays out of the rendered page.** The server draws `/compte` from the snapshot. The email, phone and the rest arrive by the browser's own call and live in `useState('account-details')`, which signing out empties.
+- **The form sends only what changed.** An agent whose name is locked can still change their phone, and an account with no last name isn't refused for it.
+- **Laravel decides whether a name is locked.** It is locked once the identity is verified and during the review (drim-home#275, #279). The page doesn't know the review's state, so the refusal shows under the field after "Enregistrer".
+- **A 401 on any account action** signs the browser out, and `/compte` then goes to sign-in and comes back after. Signing out from `/compte` ends on the same page.
+- **A failed sign-out says so** on every page: on a shared computer, nobody should walk away believing they left.
+- **The banner is hidden on `/email-confirme`,** where it would contradict "Adresse confirmée" until the refresh answers.
+- **`AccountMenu` presses the sign-out button itself on Enter.** PrimeVue 4.5.5's `Menu` only activates links from the keyboard.
+- **The class is `fieldpair`, not `row-2`:** Tailwind reads `row-2` as "grid row 2", which put the phone above the names.
+- **The name in the top bar opens the menu at every width,** beside the Drawer, as the approved mockup draws it.
+- **The browser gates reuse one real sign-up per run,** with fixed answers for the account and the sessions, so the layout checks stay clear of Laravel's rate limits.
 
 **CSRF.** The defences the C1 spec decided, landing with the first state-changing requests:
 - `SameSite=Lax` on the session cookie;

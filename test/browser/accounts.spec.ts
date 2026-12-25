@@ -31,6 +31,67 @@ test('someone who asks for a visit signs up, and is back on the listing', async 
   await expect(page).toHaveURL(LISTING)
 })
 
+test('someone closes the session left open on another device, then signs out everywhere', async ({ page, browser }) => {
+  const email = newAddress()
+  await page.goto('/inscription?retour=/compte')
+  await hydrated(page)
+  await signUp(page, email)
+  await page.getByRole('button', { name: 'Créer mon compte', exact: true }).click()
+  await expect(page).toHaveURL('/compte')
+  await expect(page.getByLabel('Prénom')).toHaveValue('Aïcha')
+  await expect(page.getByLabel('Prénom')).toBeDisabled()
+  await expect(page.locator('.banner')).toContainText(email)
+
+  const elsewhere = await browser.newContext({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:132.0) Gecko/20100101 Firefox/132.0' })
+  const other = await elsewhere.newPage()
+  await other.goto('/connexion?retour=/compte')
+  await hydrated(other)
+  await other.getByLabel('Adresse e-mail').fill(email)
+  await other.getByLabel('Mot de passe', { exact: true }).fill(PASSWORD)
+  await other.getByRole('button', { name: 'Se connecter', exact: true }).click()
+  await expect(other).toHaveURL('/compte')
+
+  await page.reload()
+  const closeOther = page.getByRole('button', { name: 'Déconnecter Firefox · Windows' })
+  await closeOther.click()
+  await expect(closeOther).toHaveCount(0)
+  await other.reload()
+  await expect(other).toHaveURL(/\/connexion\?retour=/)
+  await elsewhere.close()
+
+  await page.getByRole('button', { name: 'Se déconnecter partout' }).click()
+  await expect(page.getByRole('button', { name: 'Annuler', exact: true })).toBeFocused()
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Se déconnecter', exact: true }).click()
+  await expect(page).toHaveURL(/\/connexion\?retour=/)
+  await page.goto('/compte')
+  await expect(page).toHaveURL(/\/connexion\?retour=/)
+})
+
+test('the account menu works from the keyboard alone', async ({ page }) => {
+  await page.goto('/inscription')
+  await hydrated(page)
+  await signUp(page, newAddress())
+  await page.getByRole('button', { name: 'Créer mon compte', exact: true }).click()
+  await expect(page).toHaveURL('/')
+  await page.goto('/')
+  await hydrated(page)
+  const choose = async (name: string, downs: number): Promise<void> => {
+    await page.locator('.whoami').focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('menu', { name: 'Votre compte' })).toBeFocused()
+    for (let i = 0; i < downs; i++) {
+      await page.keyboard.press('ArrowDown')
+    }
+    await expect(page.getByRole('menuitem', { name })).toHaveAttribute('data-p-focused', 'true')
+    await page.keyboard.press('Enter')
+  }
+  await choose('Mon compte', 1)
+  await expect(page).toHaveURL('/compte')
+  await expect(page.getByLabel('Prénom')).toHaveValue('Aïcha')
+  await choose('Se déconnecter', 2)
+  await expect(page).toHaveURL(/\/connexion\?retour=/)
+})
+
 test('an alert on an empty search comes back to that search', async ({ page }) => {
   await page.goto(searchPath(EMPTY_SEARCH))
   await hydrated(page)

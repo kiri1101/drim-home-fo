@@ -6,22 +6,13 @@ const COPY = new Map([
 const INVALID = { title: 'Ce lien n’est plus valide', lede: 'Il a expiré ou a déjà été utilisé. Demandez-en un nouveau : il arrive en quelques instants.' }
 
 const route = useRoute()
-const { account, resendConfirmation } = useAccount()
-const { blocked, notice, submit } = useSubmission()
+const { account } = useAccount()
+const { blocked, notice, sent, resend } = useConfirmationLink()
 
 const status = computed(() => String(route.query.status))
 const confirmed = computed(() => COPY.get(status.value))
 const copy = computed(() => confirmed.value ?? INVALID)
 const comeBackTo = safeReturnPath(useContinuePath().value)
-const sent = ref(false)
-
-function resend(): void {
-  void submit(async () => {
-    sent.value = false
-    await resendConfirmation()
-    sent.value = true
-  })
-}
 
 useSeoMeta({ title: () => `${copy.value.title} · DrymHome` })
 </script>

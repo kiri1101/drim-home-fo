@@ -373,8 +373,8 @@ describe('the account session', async () => {
 
   it('sends only the profile fields it knows, and passes on why Laravel refused', async () => {
     const { cookie } = await signedUp()
-    const profile = { agency_name: 'Agence e2e', zone_coverage: [], zone_proposals: ['Bastos'] }
-    const response = await act('/api/auth/profile', { ...profile, first_name: 'Autre', publishing_enabled_at: '2026-01-01' }, cookie, 'e2e', 'PATCH')
+    const profile = { first_name: 'Autre', last_name: 'Nom', phone: '699000002', agency_name: 'Agence e2e', zone_coverage: [], zone_proposals: ['Bastos'] }
+    const response = await act('/api/auth/profile', { ...profile, email: 'autre@example.test', phone_verified_at: '2026-01-01', publishing_enabled_at: '2026-01-01' }, cookie, 'e2e', 'PATCH')
 
     expect(response.status).toBe(403)
     expect((await response.json() as { data: { code: string } }).data.code).toBe('EMAIL_VERIFICATION_REQUIRED')

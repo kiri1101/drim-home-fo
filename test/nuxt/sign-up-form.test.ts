@@ -1,6 +1,6 @@
 import { createError, readBody, type H3Event } from 'h3'
-import { flushPromises } from '@vue/test-utils'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { enableAutoUnmount, flushPromises } from '@vue/test-utils'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mockNuxtImport, mountSuspended, registerEndpoint } from '@nuxt/test-utils/runtime'
 import SignUp from '~/pages/inscription.vue'
 import { AICHA, errorOf, field, hasField, held, submit } from './forms'
@@ -39,8 +39,9 @@ const press = async (page: Page, label: string) => {
   await flushPromises()
 }
 
+enableAutoUnmount(afterEach)
+
 beforeEach(() => {
-  document.body.innerHTML = ''
   navigateToMock.mockReset()
   answer.mockReset().mockReturnValue({ account: AICHA, referralDropped: false })
   sent = undefined

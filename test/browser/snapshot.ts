@@ -3,6 +3,8 @@ import type { AmenityCategory, Listing, LocationNode, MapResponse, PropertyType 
 /** Written by global-setup.ts before every run, from the Laravel the build talks to. Git-ignored. */
 export const SNAPSHOT_FILE = new URL('./.api-snapshot.json', import.meta.url)
 
+export const ACCOUNT_FILE = new URL('./.account.json', import.meta.url)
+
 export interface ApiSnapshot {
   tree: LocationNode[]
   propertyTypes: PropertyType[]

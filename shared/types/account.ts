@@ -28,7 +28,7 @@ export interface UserPayload {
   /** Present when Laravel loaded the relation, as sign-in, sign-up and `auth/me` do. */
   roles?: string[]
   publishing: { enabled: boolean, status: PublishingStatus } | null
-  profile?: { country?: { iso_code: string } | null }
+  profile?: { country?: { iso_code: string } | null, agency_name?: string | null }
   /** An agent's neighbourhoods, as references (drim-home#167). Null for anyone else. */
   zones?: { id: string, name: string }[] | null
   /** Places an agent named that the neighbourhood list lacks. Null for anyone else. */
@@ -44,6 +44,20 @@ export interface SessionEntry {
 }
 
 export interface SignInForm {
+  email: string
+  password: string
+}
+
+export interface ProfileChanges {
+  first_name?: string
+  last_name?: string
+  phone?: string | null
+  agency_name?: string
+  zone_coverage?: string[]
+  zone_proposals?: string[]
+}
+
+export interface EmailChangeForm {
   email: string
   password: string
 }

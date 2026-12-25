@@ -13,6 +13,8 @@ const GATES = new Map([
   ['EMAIL_VERIFICATION_REQUIRED', 'Confirmez votre adresse e-mail pour continuer.'],
   ['ACCOUNT_SUSPENDED', 'Votre compte est suspendu. Contactez-nous si vous pensez qu’il s’agit d’une erreur.'],
   ['AGENT_NOT_APPROVED', 'Votre compte agent est en attente de vérification.'],
+  ['EMAIL_UNCHANGED', 'C’est déjà votre adresse e-mail.'],
+  ['EMAIL_CHANGE_REQUIRES_PASSWORD', 'Choisissez d’abord un mot de passe avec « Mot de passe oublié », puis changez votre adresse.'],
   ['INVALID_RESET_TOKEN', 'Ce lien de réinitialisation n’est plus valide.'],
 ])
 

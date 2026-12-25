@@ -103,7 +103,7 @@ useSeoMeta({ title: 'Créer un compte · DrymHome' })
             <span class="field__label" aria-hidden="true">Vous êtes</span>
             <SegmentedControl v-model="role" legend="Vous êtes" :options="ROLES" block />
           </div>
-          <div class="row-2">
+          <div class="fieldpair">
             <InputField v-model="firstName" label="Prénom" :error="errors.first_name" autocomplete="given-name" required />
             <InputField v-model="lastName" label="Nom" :error="errors.last_name" autocomplete="family-name" required />
           </div>
@@ -131,17 +131,7 @@ useSeoMeta({ title: 'Créer un compte · DrymHome' })
 </template>
 
 <style scoped>
-.row-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-3);
-}
 .linkline--start {
   text-align: start;
-}
-@media (max-width: 639.98px) {
-  .row-2 {
-    grid-template-columns: 1fr;
-  }
 }
 </style>

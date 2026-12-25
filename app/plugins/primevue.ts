@@ -1,4 +1,5 @@
 import PrimeVue from 'primevue/config'
+import ConfirmationService from 'primevue/confirmationservice'
 
 /**
  * PrimeVue 4.5.5 (MIT), unstyled: it supplies behaviour — focus containment,
@@ -9,4 +10,5 @@ import PrimeVue from 'primevue/config'
  */
 export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.vueApp.use(PrimeVue, { unstyled: true })
+  nuxtApp.vueApp.use(ConfirmationService)
 })

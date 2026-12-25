@@ -10,41 +10,48 @@ defineProps<{ variant: "home" | "search" | "account" }>();
 
 const route = useRoute();
 const { signInLink } = useAccountLinks();
+const { account, signOutFailed } = useAccount();
+const toConfirm = computed(() => account.value?.emailConfirmed === false && route.path !== '/email-confirme');
 </script>
 
 <template>
-  <header :class="['topnav', { 'topnav--stack': variant === 'search' }]">
-    <div class="flex justify-between w-full">
-      <div class="topnav__brand">
-        <span :class="['topnav__menu', { 'topnav__menu--always': variant !== 'home' }]">
-          <NavMenu />
-        </span>
-        <NuxtLink to="/" class="wordmark">DrymHome</NuxtLink>
-      </div>
-
-      <nav class="topnav__row gap-6">
-        <div
-          v-if="variant === 'home'"
-          class="nav-links"
-          aria-label="Navigation principale"
-        >
-          <NuxtLink to="/recherche" class="text-muted hover:text-action">
-            Explorer
-          </NuxtLink>
-          <NuxtLink to="/#agents" class="text-muted hover:text-action">
-            Pour les agents
-          </NuxtLink>
-          <NuxtLink to="/tarifs" class="text-muted hover:text-action">
-            Tarifs
-          </NuxtLink>
+  <div>
+    <header :class="['topnav', { 'topnav--stack': variant === 'search' }]">
+      <div class="flex justify-between w-full">
+        <div class="topnav__brand">
+          <span :class="['topnav__menu', { 'topnav__menu--always': variant !== 'home' }]">
+            <NavMenu />
+          </span>
+          <NuxtLink to="/" class="wordmark">DrymHome</NuxtLink>
         </div>
 
-        <BaseButton v-if="route.path !== '/connexion'" :to="signInLink">Se connecter</BaseButton>
-      </nav>
-    </div>
+        <nav class="topnav__row gap-6">
+          <div
+            v-if="variant === 'home'"
+            class="nav-links"
+            aria-label="Navigation principale"
+          >
+            <NuxtLink to="/recherche" class="text-muted hover:text-action">
+              Explorer
+            </NuxtLink>
+            <NuxtLink to="/#agents" class="text-muted hover:text-action">
+              Pour les agents
+            </NuxtLink>
+            <NuxtLink to="/tarifs" class="text-muted hover:text-action">
+              Tarifs
+            </NuxtLink>
+          </div>
 
-    <slot />
-  </header>
+          <AccountMenu v-if="account" />
+          <BaseButton v-else-if="route.path !== '/connexion'" :to="signInLink">Se connecter</BaseButton>
+        </nav>
+      </div>
+
+      <slot />
+    </header>
+    <p v-if="signOutFailed" class="notice" role="alert">La déconnexion n’a pas abouti : vous êtes toujours connecté sur cet appareil. Réessayez.</p>
+    <EmailConfirmationBanner v-if="toConfirm" />
+  </div>
 </template>
 
 <style scoped>
