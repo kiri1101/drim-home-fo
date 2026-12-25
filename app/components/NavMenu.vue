@@ -17,14 +17,14 @@ const route = useRoute()
 const open = ref(false)
 const opener = ref<ComponentPublicInstance | null>(null)
 
-const DESTINATIONS = [
+const destinations = computed(() => [
   { to: '/recherche', label: 'Explorer', icon: 'pi-search' },
-  { to: '/#agents', label: 'Pour les agents', icon: 'pi-briefcase' },
+  { ...agentLink.value, icon: 'pi-briefcase' },
   { to: '/tarifs', label: 'Tarifs', icon: 'pi-tag' },
-]
-const { signInLink, signUpLink } = useAccountLinks()
+])
+const { signInLink, signUpLink, agentLink } = useAccountLinks()
 const { account, signOut } = useAccount()
-const accountLinks = computed(() => account.value ? [{ to: '/compte', label: 'Mon compte', icon: 'pi-user' }] : [
+const accountLinks = computed(() => account.value ? [{ to: '/compte', label: 'Mon compte', icon: 'pi-user' }, { to: '/identite', label: 'Mon identité', icon: 'pi-id-card' }] : [
   { to: signInLink.value, label: 'Se connecter', icon: 'pi-sign-in' },
   { to: signUpLink.value, label: 'Créer un compte', icon: 'pi-user-plus' },
 ])
@@ -78,7 +78,7 @@ function giveFocusBack(): void {
 
     <nav aria-label="Navigation principale">
       <ul class="navmenu__list">
-        <li v-for="item in DESTINATIONS" :key="item.to">
+        <li v-for="item in destinations" :key="item.to">
           <NuxtLink :to="item.to" class="navmenu__link">
             <i :class="['pi', item.icon]" aria-hidden="true" />{{ item.label }}
           </NuxtLink>

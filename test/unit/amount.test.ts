@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_AMOUNT, parseAmount, parseCount } from '../../shared/utils/amount'
+import { MAX_AMOUNT, parseAmount, parseArea, parseCount } from '../../shared/utils/amount'
 
 describe('parseAmount', () => {
   it.each([
@@ -31,5 +31,19 @@ describe('parseCount', () => {
 
   it('reads an empty field as unknown', () => {
     expect(parseCount('', 50)).toBeNull()
+  })
+})
+
+describe('parseArea', () => {
+  it.each([['60', 60], ['60,5', 60.5], ['60.25', 60.25], [' 1 200 ', 1200], ['60 m²', 60], ['99999999,99', 99_999_999.99]])('reads %j', (typed, area) => {
+    expect(parseArea(typed)).toBe(area)
+  })
+
+  it.each(['0', '-3', '60,555', 'grand', '100000000', '1,2,3'])('refuses %j', (typed) => {
+    expect(parseArea(typed)).toBeUndefined()
+  })
+
+  it('reads an empty field as unknown', () => {
+    expect(parseArea(' ')).toBeNull()
   })
 })

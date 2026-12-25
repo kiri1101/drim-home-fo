@@ -7,10 +7,12 @@ const id = useId()
 const open = ref(false)
 const menu = useTemplateRef<InstanceType<typeof Menu>>('menu')
 
-const ITEMS = [
+const items = computed(() => [
+  ...(account.value?.publishing ? [{ label: 'Espace agent', icon: 'pi pi-briefcase', to: '/agent' }] : []),
   { label: 'Mon compte', icon: 'pi pi-user', to: '/compte' },
+  { label: 'Mon identité', icon: 'pi pi-id-card', to: '/identite' },
   { label: 'Se déconnecter', icon: 'pi pi-sign-out', command: () => void signOut().catch(() => undefined) },
-]
+])
 function pressItsButton(event: MouseEvent): void {
   if (event.target === event.currentTarget && event.target instanceof HTMLElement) {
     event.target.querySelector('button')?.click()
@@ -31,7 +33,7 @@ const PT = {
     <span class="whoami__name">{{ account.firstName }}</span>
     <i class="pi pi-chevron-down" aria-hidden="true" />
   </Button>
-  <Menu :id="id" ref="menu" popup :model="ITEMS" aria-label="Votre compte" :pt="PT" @show="open = true" @hide="open = false">
+  <Menu :id="id" ref="menu" popup :model="items" aria-label="Votre compte" :pt="PT" @show="open = true" @hide="open = false">
     <template #item="{ item, props: { action } }">
       <NuxtLink v-if="item.to" v-bind="action" :to="item.to"><i :class="item.icon" aria-hidden="true" />{{ item.label }}</NuxtLink>
       <button v-else type="button" v-bind="action"><i :class="item.icon" aria-hidden="true" />{{ item.label }}</button>

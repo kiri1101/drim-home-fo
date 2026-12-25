@@ -19,3 +19,15 @@ export function parseCount(typed: string, max: number): number | null | undefine
   }
   return PLAIN.test(text) && Number(text) <= max ? Number(text) : undefined
 }
+
+const MAX_AREA = 99_999_999.99
+const AREA = /^\d+(?:[.,]\d{1,2})?$/
+
+export function parseArea(typed: string): number | null | undefined {
+  const text = typed.replace(/m²\s*$/, '').replace(/\s/g, '')
+  if (text === '') {
+    return null
+  }
+  const area = AREA.test(text) ? Number(text.replace(',', '.')) : 0
+  return area > 0 && area <= MAX_AREA ? area : undefined
+}

@@ -1,9 +1,7 @@
-import type { BrowserContext, Page } from '@playwright/test'
+import type { Page } from '@playwright/test'
 import { randomUUID } from 'node:crypto'
-import { readFileSync } from 'node:fs'
 import type { UserPayload } from '../../shared/types/account'
-import { snapshotFrom } from '../../shared/utils/account'
-import { ACCOUNT_FILE } from './snapshot'
+import { DRAFT, LIVE, PROPERTY_ID, signInAs, stubAgentArea, type AgentWorld } from './agent-stubs'
 import { ASCII_APOSTROPHE, BANNED } from '../copy-rules'
 import { collectCspViolations, EMPTY_SEARCH, expect, firstRentListing, firstSaleListing, hydrated, searchPath, snapshot, test } from './support'
 import { neighbourhoods } from '../../shared/utils/search-query'
@@ -20,22 +18,12 @@ interface Screen {
   /** Restricts the screen to the widths where its state exists. */
   only?: (width: number) => boolean
   as?: UserPayload
+  world?: AgentWorld
 }
 
 const RENTER: UserPayload = { id: 'renter', first_name: 'Marie-Antoinette Clémentine', last_name: 'Mbarga', email: 'une.adresse.vraiment.tres.longue.pour.un.telephone@example.test', phone: null, email_verified_at: null, pending_email: 'une.autre.adresse.vraiment.tres.longue.pour.un.telephone@example.test', roles: ['renter'], publishing: null, profile: { country: null, agency_name: null } }
 const AGENT: UserPayload = { ...RENTER, id: 'agent', first_name: 'Jean', phone: '+237 677 00 00 01', email_verified_at: '2026-12-01T00:00:00Z', pending_email: null, roles: ['agent'], publishing: { enabled: false, status: 'awaiting_identity' }, profile: { country: null, agency_name: 'Élégance Immobilier' }, zones: neighbourhoods(snapshot.tree).slice(0, 4).map(({ id, name }) => ({ id, name })), zone_proposals: ['Un quartier au nom vraiment très long pour un téléphone'] }
-const DEVICES = [
-  { id: 1, name: 'Chrome · Android', last_used_at: '2026-12-25T00:00:00Z', is_current: true },
-  { id: 2, name: 'Un navigateur au nom vraiment très long pour un téléphone · Windows', last_used_at: '2026-12-01T00:00:00Z', is_current: false },
-]
-
-async function signInAs(page: Page, user: UserPayload): Promise<void> {
-  const { cookies } = JSON.parse(readFileSync(ACCOUNT_FILE, 'utf8')) as { cookies: Parameters<BrowserContext['addCookies']>[0] }
-  await page.context().addCookies(cookies)
-  await page.route('**/api/auth/account', route => route.fulfill({ json: { account: snapshotFrom(user), user } }))
-  await page.route('**/api/auth/sessions', route => route.fulfill({ json: { sessions: DEVICES } }))
-}
-
+const VERIFIED: UserPayload = { ...AGENT, publishing: { enabled: true, status: 'enabled' } }
 const changeEmail = async (page: Page): Promise<void> => {
   await page.getByRole('button', { name: 'Modifier', exact: true }).click()
   await expect(page.getByLabel('Nouvelle adresse e-mail')).toBeVisible()
@@ -105,6 +93,37 @@ const askForLink = async (page: Page): Promise<void> => {
   await expect(page.getByRole('status').filter({ hasText: 'Si un compte existe' })).toBeVisible()
 }
 
+const refuseHeavyFile = async (page: Page): Promise<void> => {
+  const picker = page.waitForEvent('filechooser')
+  await page.getByRole('button', { name: /Recto/ }).click()
+  await (await picker).setFiles({ name: 'une-photo-au-nom-vraiment-tres-long-prise-avec-un-telephone.jpg', mimeType: 'image/jpeg', buffer: Buffer.alloc(6 * 1024 * 1024) })
+  await expect(page.getByText('Ce fichier dépasse 5 Mo. Choisissez-en un plus léger.')).toBeVisible()
+}
+
+const failAnUpload = async (page: Page): Promise<void> => {
+  const picker = page.waitForEvent('filechooser')
+  await page.getByRole('button', { name: /Ajouter des photos/ }).click()
+  await (await picker).setFiles({ name: 'une-photo-au-nom-vraiment-tres-long-prise-avec-un-telephone.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('x') })
+  await expect(page.getByRole('button', { name: /^Réessayer/ })).toBeVisible()
+}
+
+const pickArea = async (page: Page): Promise<void> => {
+  await page.getByRole('combobox', { name: 'Quartier' }).click()
+  await page.getByRole('searchbox').fill('ndo')
+  await expect(page.getByRole('option', { name: 'Ndogbong', exact: true })).toBeVisible()
+}
+
+const askToArchive = async (page: Page): Promise<void> => {
+  await page.getByRole('button', { name: /^Archiver/ }).click()
+  await expect(page.getByRole('alertdialog', { name: 'Archiver cette annonce ?' })).toBeVisible()
+}
+
+const shown = (text: string | RegExp) => async (page: Page): Promise<void> => {
+  await expect(page.getByText(text).first()).toBeVisible()
+}
+
+const check = (status: 'pending' | 'approved' | 'rejected') => ({ status, rejection_reason: status === 'rejected' ? 'la photo du verso est floue.' : null, cooldown_until: status === 'rejected' ? '2026-12-26T13:05:00Z' : null, created_at: '2026-12-12T10:00:00Z' })
+
 const SCREENS: Record<string, Screen> = {
   home: { path: '/' },
   rent: { path: '/recherche?type=rent' },
@@ -121,6 +140,21 @@ const SCREENS: Record<string, Screen> = {
   'compte': { path: '/compte', act: changeEmail, as: RENTER },
   'compte-agent': { path: '/compte', act: openAccountMenu, as: AGENT },
   'compte-partout': { path: '/compte', act: askToSignOut, as: AGENT },
+  'identite': { path: '/identite', act: refuseHeavyFile, as: AGENT, world: {} },
+  'identite-en-cours': { path: '/identite', act: shown('Vérification en cours'), as: AGENT, world: { identity: check('pending') } },
+  'identite-refusee': { path: '/identite', act: shown('Motif'), as: AGENT, world: { identity: check('rejected') } },
+  'identite-approuvee': { path: '/identite', act: shown('demander des visites'), as: { ...RENTER, email_verified_at: '2026-12-01T00:00:00Z' }, world: { identity: check('approved') } },
+  'agent-email': { path: '/agent', act: shown('pour préparer vos annonces'), as: { ...AGENT, email_verified_at: null }, world: {} },
+  'agent': { path: '/agent', act: shown('À terminer'), as: AGENT, world: {} },
+  'agent-vide': { path: '/agent', act: shown('Aucune annonce'), as: VERIFIED, world: { nothing: true, limit: null } },
+  'agent-choix': { path: '/agent/annonces/nouvelle', act: shown('Un nouveau bien'), as: VERIFIED, world: {} },
+  'agent-bien-nouveau': { path: '/agent/biens/nouveau', act: pickArea, as: VERIFIED, world: {} },
+  'agent-bien': { path: `/agent/biens/${PROPERTY_ID}`, act: failAnUpload, as: VERIFIED, world: {} },
+  'agent-annonce': { path: `/agent/annonces/${DRAFT.id}`, act: shown('Identité non vérifiée'), as: AGENT, world: { limit: 1 } },
+  'agent-annonce-en-ligne': { path: `/agent/annonces/${LIVE.id}`, act: shown('Cette annonce est en ligne.'), as: VERIFIED, world: {} },
+  'agent-annonces': { path: '/agent/annonces', act: askToArchive, as: VERIFIED, world: { limit: 0 } },
+  'agent-brouillons': { path: '/agent/annonces?etat=brouillons', act: shown('Il manque 1 photo'), as: VERIFIED, world: {} },
+  'agent-republier': { path: '/agent/republier', act: shown('0 sur 1 choisie'), as: VERIFIED, world: {} },
   'not-found': { path: '/nimporte-quoi' },
   'connexion': { path: '/connexion' },
   'mot-de-passe-oublie': { path: '/mot-de-passe-oublie', act: askForLink },
@@ -185,6 +219,9 @@ async function open(page: Page, screen: Screen, width: number): Promise<void> {
   if (screen.as) {
     await signInAs(page, screen.as)
   }
+  if (screen.world) {
+    await stubAgentArea(page, screen.world)
+  }
   await page.goto(screen.path)
   await page.waitForLoadState('networkidle')
   if (screen.act) {
@@ -207,7 +244,7 @@ for (const [name, screen] of Object.entries(SCREENS)) {
       if (REVIEW) {
         await page.waitForLoadState('networkidle')
         await page.waitForTimeout(2000)
-        await page.screenshot({ path: `review-screens/${name}-${breakpoint}.png`, fullPage: !['filters', 'menu', 'menu-compte', 'compte-partout', 'visite-connecte'].includes(name) })
+        await page.screenshot({ path: `review-screens/${name}-${breakpoint}.png`, fullPage: !['filters', 'menu', 'menu-compte', 'compte-partout', 'visite-connecte', 'agent-annonces', 'agent-bien-nouveau'].includes(name) })
       }
       expect(violations, 'CSP violations').toEqual([])
     })

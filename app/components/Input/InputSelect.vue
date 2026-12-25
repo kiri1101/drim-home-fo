@@ -43,6 +43,11 @@ const PT = {
   listContainer: { class: "locationfield__scroll" },
   list: { class: "locationfield__list" },
   option: { class: "locationfield__option" },
+  header: { class: "locationfield__search" },
+  pcFilterContainer: { root: { class: "locationfield__filter" } },
+  pcFilter: { root: { class: "input" } },
+  pcFilterIconContainer: { root: { hidden: true } },
+  emptyMessage: { class: "locationfield__option" },
 };
 </script>
 
@@ -97,6 +102,10 @@ const PT = {
   color: var(--color-ink);
   font-size: var(--text-sm);
   box-shadow: var(--shadow-overlay);
+}
+.locationfield__search {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-hairline);
 }
 .locationfield__scroll {
   overflow-y: auto;

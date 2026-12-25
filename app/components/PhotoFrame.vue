@@ -8,12 +8,14 @@ import type { Media } from '#shared/types/api'
  */
 const props = withDefaults(defineProps<{
   media?: Media | null
-  sizes: string
+  src?: string
+  sizes?: string
   ratio?: string
   eager?: boolean
   decorative?: boolean
-}>(), { media: null, ratio: undefined, eager: false, decorative: false })
+}>(), { media: null, src: undefined, sizes: undefined, ratio: undefined, eager: false, decorative: false })
 
+const broken = ref(false)
 const sources = computed(() => imageSources(props.media))
 const aspect = computed(() => props.ratio
   ?? (props.media?.width && props.media.height ? `${props.media.width} / ${props.media.height}` : '4 / 3'))
@@ -22,7 +24,8 @@ const alt = computed(() => props.decorative ? '' : (props.media?.alt_text ?? 'Ph
 
 <template>
   <span class="photo" :style="{ aspectRatio: aspect }">
-    <picture v-if="sources">
+    <img v-if="src && !broken" :src="src" :alt="alt" loading="lazy" decoding="async" @error="broken = true">
+    <picture v-else-if="sources">
       <source v-if="sources.webp" type="image/webp" :srcset="sources.webp" :sizes="sizes">
       <img
         :src="sources.src ?? undefined"

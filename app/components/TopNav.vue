@@ -9,7 +9,7 @@
 defineProps<{ variant: "home" | "search" | "account" }>();
 
 const route = useRoute();
-const { signInLink } = useAccountLinks();
+const { signInLink, agentLink } = useAccountLinks();
 const { account, signOutFailed, sessionLeftOpen, suspended } = useAccount();
 const toConfirm = computed(() => account.value?.emailConfirmed === false && route.path !== '/email-confirme');
 </script>
@@ -34,8 +34,8 @@ const toConfirm = computed(() => account.value?.emailConfirmed === false && rout
             <NuxtLink to="/recherche" class="text-muted hover:text-action">
               Explorer
             </NuxtLink>
-            <NuxtLink to="/#agents" class="text-muted hover:text-action">
-              Pour les agents
+            <NuxtLink :to="agentLink.to" class="text-muted hover:text-action">
+              {{ agentLink.label }}
             </NuxtLink>
             <NuxtLink to="/tarifs" class="text-muted hover:text-action">
               Tarifs
