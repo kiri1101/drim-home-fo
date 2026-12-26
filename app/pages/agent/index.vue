@@ -15,6 +15,7 @@ const { data, failure, refresh, reload } = useOwnData(async () => {
 const { blocked, notice, submit } = useSubmission()
 const actions = useListingActions(submit, refresh)
 const places = computed(() => ({ active: data.value?.live.meta.counts.active ?? 0, limit: data.value?.live.meta.active_limit ?? null }))
+const plan = computed(() => data.value?.live.meta.plan_end ?? null)
 const empty = computed(() => data.value !== null && data.value.live.meta.total + data.value.drafts.meta.total === 0)
 </script>
 
@@ -31,6 +32,7 @@ const empty = computed(() => data.value !== null && data.value.live.meta.total +
     <AgentLoading v-if="data === null" :failure="failure" @retry="reload" />
     <template v-else>
       <p v-if="notice" class="notice" role="alert">{{ notice }}</p>
+      <AgentPlanEnd :end="plan" :last="data.live.meta.last_plan_end" :active="places.active" :limit="places.limit" />
       <section class="panel" aria-labelledby="places-titre">
         <div class="workhead">
           <h2 id="places-titre">Annonces en ligne</h2>
@@ -40,7 +42,7 @@ const empty = computed(() => data.value !== null && data.value.live.meta.total +
           <AgentPlaces :used="places.active" :limit="places.limit" :label="quotaCheck(places.active, places.limit).text" />
           <p class="fineprint">Votre formule permet {{ formatCount(places.limit, 'annonce', 'annonces') }} en ligne. Les brouillons ne comptent pas.</p>
         </template>
-        <p v-else class="fineprint">Votre formule ne limite pas le nombre d’annonces en ligne.</p>
+        <p v-else class="fineprint">{{ plan && !plan.has_ended ? planRunning(plan) : 'Votre formule ne limite pas le nombre d’annonces en ligne.' }}</p>
       </section>
 
       <AgentFirstListing v-if="empty" />

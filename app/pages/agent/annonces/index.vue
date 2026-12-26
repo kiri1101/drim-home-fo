@@ -35,6 +35,7 @@ watch(data, (now) => {
 const countOf = (statuses: ListingStatus[]) => statuses.reduce((sum, status) => sum + (counts.value?.[status] ?? 0), 0)
 const none = computed(() => counts.value !== null && Object.values(counts.value).every(count => count === 0))
 const places = computed(() => ({ active: counts.value?.active ?? 0, limit: data.value?.meta.active_limit ?? null }))
+const choosing = computed(() => planEndNotice(data.value?.meta.plan_end ?? null, places.value.active) !== null)
 const full = computed(() => slotsLeft(places.value.active, places.value.limit) === 0)
 </script>
 
@@ -49,6 +50,7 @@ const full = computed(() => slotsLeft(places.value.active, places.value.limit) =
 
     <AgentFirstListing v-if="none" />
     <template v-else>
+      <AgentPlanEnd v-if="data" :end="data.meta.plan_end" :last="data.meta.last_plan_end" :active="places.active" :limit="places.limit" />
       <nav class="statetabs" aria-label="État des annonces">
         <NuxtLink v-for="known in TABS" :key="known.name" :to="link(known.name)" :class="{ 'is-on': known === tab }" :aria-current="known === tab ? 'page' : undefined">{{ known.label }}<template v-if="counts"> ({{ formatAmount(countOf(known.statuses)) }})</template></NuxtLink>
       </nav>
@@ -58,7 +60,7 @@ const full = computed(() => slotsLeft(places.value.active, places.value.limit) =
         <p v-if="data.data.length === 0">{{ tab.none }}</p>
         <ul v-else class="rows">
           <li v-for="listing in data.data" :key="listing.id">
-            <AgentListingRow :listing="listing"><AgentListingActions :listing="listing" :places="places" :disabled="blocked" :actions="actions" /></AgentListingRow>
+            <AgentListingRow :listing="listing" :kept="listing.is_kept && choosing"><AgentListingActions :listing="listing" :places="places" :disabled="blocked" :actions="actions" /></AgentListingRow>
           </li>
         </ul>
         <nav v-if="data.meta.last_page > 1" class="workhead" aria-label="Pagination">

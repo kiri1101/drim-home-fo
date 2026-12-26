@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import Checkbox from 'primevue/checkbox'
 import type { OwnListing, OwnListingPage } from '#shared/types/agent'
 
 definePageMeta({ middleware: ['signed-in', 'agent'] })
@@ -44,8 +43,6 @@ async function publishPicked(): Promise<void> {
   await refresh()
   sending.value = false
 }
-
-const PT = { root: { class: 'pick' }, input: { class: 'pick__input' }, box: { class: 'pick__box' }, icon: { class: 'pick__icon' } }
 </script>
 
 <template>
@@ -85,14 +82,9 @@ const PT = { root: { class: 'pick' }, input: { class: 'pick__input' }, box: { cl
         </div>
         <ul class="rows">
           <li v-for="listing in drafts" :key="listing.id">
-            <component :is="goodPhotos(listing) ? 'label' : 'div'" :class="['pickrow', { 'pickrow--off': locked(listing) }]">
-              <AgentListingRow :listing="listing">
-                <template #before>
-                  <Checkbox v-model="picked" :value="listing.id" :disabled="locked(listing)" :aria-label="listing.property.title" :pt="PT" />
-                </template>
-                <template v-if="!goodPhotos(listing)" #default><BaseButton :to="{ path: `/agent/biens/${listing.property.id}`, query: { annonce: listing.id } }" :aria-label="`Voir les photos, ${listing.property.title}`">Voir les photos</BaseButton></template>
-              </AgentListingRow>
-            </component>
+            <AgentPickRow v-model="picked" :listing="listing" :disabled="locked(listing)">
+              <template v-if="!goodPhotos(listing)" #default><BaseButton :to="{ path: `/agent/biens/${listing.property.id}`, query: { annonce: listing.id } }" :aria-label="`Voir les photos, ${listing.property.title}`">Voir les photos</BaseButton></template>
+            </AgentPickRow>
           </li>
         </ul>
         <div><BaseButton variant="primary" :disabled="sending || picked.length === 0" @click="publishPicked">{{ sending ? 'Publication…' : picked.length > 1 ? `Publier ces ${picked.length} annonces` : 'Publier cette annonce' }}</BaseButton></div>
@@ -100,62 +92,3 @@ const PT = { root: { class: 'pick' }, input: { class: 'pick__input' }, box: { cl
     </template>
   </AgentShell>
 </template>
-
-<style>
-.pickrow {
-  display: block;
-}
-label.pickrow {
-  cursor: pointer;
-}
-label.pickrow--off {
-  cursor: default;
-}
-.pickrow .lrow {
-  grid-template-columns: 24px 96px minmax(0, 1fr) auto;
-}
-.pick {
-  position: relative;
-  display: grid;
-  width: 22px;
-  height: 22px;
-}
-.pick__input {
-  position: absolute;
-  inset: -11px;
-  z-index: 1;
-  width: 44px;
-  height: 44px;
-  margin: 0;
-  opacity: 0;
-  cursor: inherit;
-}
-.pick__box {
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--color-border-control);
-  border-radius: var(--radius-chip);
-  background: var(--color-surface);
-  color: var(--color-surface);
-}
-.pick[data-p-checked='true'] .pick__box {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-}
-.pick[data-p-disabled='true'] .pick__box {
-  border-style: dashed;
-}
-.pick__input:focus-visible + .pick__box {
-  outline: 2px solid var(--color-action);
-  outline-offset: 2px;
-}
-.pick__icon {
-  width: 12px;
-  height: 12px;
-}
-@media (max-width: 767.98px) {
-  .pickrow .lrow {
-    grid-template-columns: 24px 72px minmax(0, 1fr);
-  }
-}
-</style>
