@@ -27,7 +27,7 @@ const AT = '2026-12-04T10:00:00Z'
 const photo = (n: number, problem: PhotoProblem | null = null, duplicateOf: string | null = null): OwnPhoto => ({
   id: uuid(100 + n), type: 'image', url: problem === 'processing' ? 'http://localhost:8000/unprocessed.jpg' : null, mime_type: 'image/webp', size: 1000, alt_text: null, is_primary: n === 1, order: n, variants: [], width: 1000, height: 750, problem, duplicate_of: duplicateOf,
 })
-const PHOTOS = [photo(1), photo(2), photo(3, 'too_blurred'), photo(4, 'duplicate', uuid(103)), photo(5, 'processing')]
+export const PHOTOS = [photo(1), photo(2), photo(3, 'too_blurred'), photo(4, 'duplicate', uuid(103)), photo(5, 'processing')]
 
 const property = (n: number, title: string): OwnProperty => ({
   id: uuid(n), title, description: 'Deuxième étage, lumineux.', bedrooms: 2, bathrooms: 1, toilets: 2, size: '60.00', is_furnished: false,

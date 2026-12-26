@@ -32,7 +32,7 @@ useLeaveGuard(() => queue.busy.value, { title: 'Quitter cette page ?', text: 'De
 onBeforeUnmount(queue.stop)
 
 const menu = useTemplateRef<InstanceType<typeof Menu>>('menu')
-const chosen = shallowRef<OwnPhoto | null>(null)
+const chosen = ref<string | null>(null)
 const place = (photo: OwnPhoto): number => photos.value.findIndex(other => other.id === photo.id) + 1
 
 function makeMain(photo: OwnPhoto): void {
@@ -52,15 +52,15 @@ async function remove(photo: OwnPhoto): Promise<void> {
 }
 
 const choices = computed(() => {
-  const photo = chosen.value
-  return photo === null ? [] : [
+  const photo = photos.value.find(({ id }) => id === chosen.value)
+  return photo === undefined ? [] : [
     ...(photo.is_primary || photo.problem !== null ? [] : [{ label: 'Mettre en photo principale', icon: 'pi pi-star', command: () => makeMain(photo) }]),
     { label: 'Supprimer', icon: 'pi pi-trash', command: () => void remove(photo) },
   ]
 })
 
 function openMenu(event: Event, photo: OwnPhoto): void {
-  chosen.value = photo
+  chosen.value = photo.id
   menu.value?.toggle(event)
 }
 

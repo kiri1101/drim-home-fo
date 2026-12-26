@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import type { OwnListingPage, OwnPhotos } from '../../shared/types/agent'
 import { makePhoto } from '../images'
 import { approveIdentityOf } from './admin'
-import { DRAFT, END, FOUR, listing, signInAs, stubAgentArea, VERIFIED_AGENT } from './agent-stubs'
+import { DRAFT, END, FOUR, listing, PHOTOS, PROPERTY_ID, signInAs, stubAgentArea, VERIFIED_AGENT } from './agent-stubs'
 import { linkMailedTo, openMailedLink } from './mail'
 import { choose, expect, hydrated, locationId, MAKEPE, test } from './support'
 
@@ -298,6 +298,22 @@ test('leaving during an upload with unsaved text asks about both, then leaves', 
 })
 
 const PREPARING = { required: 3, current: 3, processing: 1, to_fix: 0 }
+
+test('a photo’s menu gains its choices when the photo becomes ready while it is open', async ({ page }) => {
+  await signInAs(page, VERIFIED_AGENT)
+  await stubAgentArea(page)
+  let ready = false
+  await page.route('**/api/agent/properties/*/photos', async (route) => {
+    await route.fulfill({ json: { data: PHOTOS.map(photo => ready && photo.problem === 'processing' ? { ...photo, problem: null } : photo), meta: { required: 3, current: 5, processing: ready ? 0 : 1, to_fix: 2 } } })
+  })
+  await page.goto(`/agent/biens/${PROPERTY_ID}`)
+  await hydrated(page)
+  await page.getByRole('button', { name: 'Actions sur la photo 5' }).click()
+  await expect(page.getByRole('menuitem', { name: 'Supprimer' })).toBeVisible()
+  await expect(page.getByRole('menuitem', { name: 'Mettre en photo principale' })).toHaveCount(0)
+  ready = true
+  await expect(page.getByRole('menuitem', { name: 'Mettre en photo principale' })).toBeVisible()
+})
 
 test('an offer waits for its photos by itself, asking only about them', async ({ page }) => {
   await signInAs(page, VERIFIED_AGENT)
