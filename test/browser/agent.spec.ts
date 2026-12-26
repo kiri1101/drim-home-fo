@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import type { OwnListingPage, OwnPhotos } from '../../shared/types/agent'
 import { makePhoto } from '../images'
 import { approveIdentityOf } from './admin'
-import { DRAFT, listing, signInAs, stubAgentArea, VERIFIED_AGENT } from './agent-stubs'
+import { DRAFT, END, FOUR, listing, signInAs, stubAgentArea, VERIFIED_AGENT } from './agent-stubs'
 import { linkMailedTo, openMailedLink } from './mail'
 import { choose, expect, hydrated, locationId, MAKEPE, test } from './support'
 
@@ -184,6 +184,72 @@ test('publishing several drafts stays within the limit, and says what happened t
   const results = page.getByRole('status', { name: 'Résultat par annonce' }).getByRole('listitem')
   await expect(results).toHaveText([/Studio 2 à Akwa.*trop floue/, /Studio 4 à Akwa.*En ligne/])
   expect(asked).toEqual([drafts[0]!.id, drafts[2]!.id])
+})
+
+test('an agent chooses what stays online when a promotion ends, within the limit', async ({ page }) => {
+  const world = { limit: null, listings: FOUR.map(one => ({ ...one })), end: { ...END } }
+  await signInAs(page, VERIFIED_AGENT)
+  await stubAgentArea(page, world)
+  const sent: unknown[] = []
+  await page.route('**/api/agent/kept-listings', (route) => {
+    const { listings } = route.request().postDataJSON() as { listings: string[] }
+    sent.push(listings)
+    world.end.kept_count = listings.length
+    world.listings.forEach((one) => { one.is_kept = listings.includes(one.id) })
+    return route.fulfill({ status: 204 })
+  })
+  await page.goto('/agent/annonces')
+  await hydrated(page)
+  await expect(page.getByRole('region', { name: '« Offre de lancement » se termine le 30 juin' })).toContainText('Vos 4 annonces restent en ligne jusqu’au 7 juillet.')
+  await expect(page.getByText('À garder')).toHaveCount(0)
+  await page.getByRole('link', { name: 'Choisir mes annonces' }).click()
+
+  await expect(page.getByText('Le 8 juillet, votre compte passe à la formule gratuite : 2 annonces en ligne.')).toBeVisible()
+  await expect(page.getByRole('main').getByRole('listitem')).toContainText(['14 enregistrements', '9 enregistrements · 6 visites', '9 enregistrements · 2 visites', '3 enregistrements'])
+  const box = (n: number) => page.getByRole('checkbox', { name: `Studio ${n} à Akwa` })
+  const save = page.getByRole('button', { name: 'Enregistrer mon choix' })
+  await expect(save).toBeDisabled()
+  await box(3).check()
+  await box(4).check()
+  await expect(page.getByText('2 sur 2 choisies')).toBeVisible()
+  await expect(box(2)).toBeDisabled()
+  await box(4).uncheck()
+  await expect(box(2)).toBeEnabled()
+  await box(2).check()
+  await save.click()
+
+  await expect(page).toHaveURL('/agent/annonces')
+  await expect(page.getByText('Votre choix est enregistré.')).toBeVisible()
+  expect(sent.map(ids => [...ids as string[]].sort())).toEqual([[FOUR[0]!.id, FOUR[1]!.id]])
+  await expect(page.getByText('Ensuite, vous garderez les 2 que vous avez choisies.')).toBeVisible()
+  await expect(page.getByRole('main').getByRole('listitem').filter({ hasText: 'À garder' })).toHaveCount(2)
+  await page.getByRole('link', { name: 'Changer mon choix' }).click()
+  await expect(box(3)).toBeChecked()
+  await expect(save).toBeDisabled()
+})
+
+test('a listing that went offline meanwhile leaves the choice, and the rest of it stays', async ({ page }) => {
+  const world = { limit: null, listings: FOUR.map(one => ({ ...one })), end: END }
+  await signInAs(page, VERIFIED_AGENT)
+  await stubAgentArea(page, world)
+  await page.route('**/api/agent/kept-listings', async (route) => {
+    const gone = world.listings.find(one => one.property.title.startsWith('Studio 3'))!
+    gone.status = 'archived'
+    await route.fulfill({ status: 422, json: { statusCode: 422, data: { code: 'LISTING_NOT_LIVE', message: 'English.' } } })
+  })
+  await page.goto('/agent/annonces/garder')
+  await hydrated(page)
+  await page.getByRole('checkbox', { name: 'Studio 3 à Akwa' }).check()
+  await page.getByRole('checkbox', { name: 'Studio 2 à Akwa' }).check()
+  await page.getByRole('button', { name: 'Enregistrer mon choix' }).click()
+
+  await expect(page.getByRole('alert')).toContainText('Une de ces annonces n’est plus en ligne.')
+  await expect(page.getByText('1 sur 2 choisie')).toBeVisible()
+  await expect(page.getByRole('checkbox', { name: 'Studio 2 à Akwa' })).toBeChecked()
+  await expect(page.getByRole('checkbox', { name: 'Studio 3 à Akwa' })).toHaveCount(0)
+  await page.getByRole('link', { name: 'Tableau de bord' }).click()
+  await confirm(page, 'Quitter sans enregistrer ?', 'Quitter')
+  await expect(page).toHaveURL('/agent')
 })
 
 test('leaving an offer with unsaved changes asks first', async ({ page }) => {

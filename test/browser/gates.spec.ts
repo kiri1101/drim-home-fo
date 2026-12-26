@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 import { randomUUID } from 'node:crypto'
 import type { UserPayload } from '../../shared/types/account'
-import { DRAFT, LIVE, PROPERTY_ID, signInAs, stubAgentArea, type AgentWorld } from './agent-stubs'
+import { DRAFT, END, FOUR, LAST, LIVE, PROPERTY_ID, signInAs, stubAgentArea, type AgentWorld } from './agent-stubs'
 import { ASCII_APOSTROPHE, BANNED } from '../copy-rules'
 import { collectCspViolations, EMPTY_SEARCH, expect, firstRentListing, firstSaleListing, hydrated, searchPath, snapshot, test } from './support'
 import { neighbourhoods } from '../../shared/utils/search-query'
@@ -154,6 +154,12 @@ const SCREENS: Record<string, Screen> = {
   'agent-annonce-en-ligne': { path: `/agent/annonces/${LIVE.id}`, act: shown('Cette annonce est en ligne.'), as: VERIFIED, world: {} },
   'agent-annonces': { path: '/agent/annonces', act: askToArchive, as: VERIFIED, world: { limit: 0 } },
   'agent-brouillons': { path: '/agent/annonces?etat=brouillons', act: shown('Il manque 1 photo'), as: VERIFIED, world: {} },
+  'agent-fin-proche': { path: '/agent/annonces', act: shown('Choisissez lesquelles garder'), as: VERIFIED, world: { limit: null, listings: FOUR, end: END } },
+  'agent-fin-choisie': { path: '/agent/annonces', act: shown('les 2 que vous avez choisies'), as: VERIFIED, world: { limit: null, listings: FOUR.map((one, index) => ({ ...one, is_kept: index < 2 })), end: { ...END, kept_count: 2 } } },
+  'agent-fin-passee': { path: '/agent/annonces', act: shown('est terminée'), as: VERIFIED, world: { limit: 2, listings: FOUR.slice(0, 2), last: LAST } },
+  'agent-garder': { path: '/agent/annonces/garder', act: shown('0 sur 2 choisie'), as: VERIFIED, world: { limit: null, listings: FOUR, end: END } },
+  'agent-garder-rien': { path: '/agent/annonces/garder', act: shown('rien à choisir'), as: VERIFIED, world: {} },
+  'agent-promotion': { path: '/agent', act: shown('un nombre illimité d’annonces'), as: VERIFIED, world: { limit: null, listings: FOUR, end: { ...END, is_near: false } } },
   'agent-republier': { path: '/agent/republier', act: shown('0 sur 1 choisie'), as: VERIFIED, world: {} },
   'not-found': { path: '/nimporte-quoi' },
   'connexion': { path: '/connexion' },

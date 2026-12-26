@@ -44,6 +44,8 @@ describe('dates', () => {
 
   it('reads as a day, or as a moment', () => {
     expect(dayLabel('2026-12-12T10:00:00Z')).toBe('12 décembre')
+    expect(dayLabel('2027-07-01')).toBe('1er juillet')
+    expect(dayLabel('2027-07-11')).toBe('11 juillet')
     expect(momentLabel('2026-12-26T13:05:00Z')).toBe('26 décembre à 14:05')
   })
 })

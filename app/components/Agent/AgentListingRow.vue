@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { OwnListing } from '#shared/types/agent'
 
-const props = defineProps<{ listing: OwnListing }>()
+const props = defineProps<{ listing: OwnListing, kept?: boolean }>()
 
 const cover = computed(() => coverOf(props.listing.property.media))
 const price = computed(() => formatPrice(props.listing.price, props.listing.type))
@@ -15,6 +15,8 @@ const price = computed(() => formatPrice(props.listing.price, props.listing.type
       <b>{{ listing.property.title }}</b>
       <span>{{ price.amount }} {{ price.unit }}</span>
       <span class="fineprint">{{ listingFacts(listing) }}</span>
+      <span v-if="listing.status === 'active' && listing.saves_count !== undefined" class="fineprint">{{ popularity(listing) }}</span>
+      <span v-if="kept" class="lrow__kept"><i class="pi pi-check" aria-hidden="true" /> À garder</span>
     </div>
     <div v-if="$slots.default" class="lrow__actions"><slot /></div>
   </BaseCard>
@@ -36,6 +38,10 @@ const price = computed(() => formatPrice(props.listing.price, props.listing.type
   gap: 2px;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+.lrow__kept {
+  font-size: var(--text-xs);
+  font-weight: 600;
 }
 .lrow__actions {
   display: flex;

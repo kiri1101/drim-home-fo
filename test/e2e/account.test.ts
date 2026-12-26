@@ -528,6 +528,7 @@ describe('the account session', async () => {
 
       expect((await sendFiles(path, { 'files[]': photo(1) }, stranger)).status).toBe(403)
       expect((await sendFiles(path, { 'files[]': photo(1) }, owner)).status).toBe(204)
+      await vi.waitFor(async () => expect((await photosOf(property, owner)).meta.processing).toBe(0), { timeout: 15_000, interval: 250 })
       const { data, meta } = await photosOf(property, owner)
       expect(meta).toMatchObject({ current: 1, processing: 0, to_fix: 0 })
       const preview = `/api/agent/photos/${data[0]!.id}/preview`
@@ -615,6 +616,21 @@ describe('the account session', async () => {
       expect((await act(`/api/agent/listings/${id}`, {}, owner, 'e2e', 'DELETE')).status).toBe(204)
       expect((await read(owner)).status).toBe(404)
       expect((await act(`/api/agent/listings/${NOBODY}/archive`, {}, owner)).status).toBe(404)
+    })
+
+    it('passes the choice of listings on for a signed-in agent only, and nothing else', async () => {
+      const cookie = await confirmedAgent()
+      const keep = (body: object, who: string, origin = SITE_ORIGIN) => fetch('/api/agent/kept-listings', { method: 'PUT', headers: { origin, 'content-type': 'application/json', 'cookie': who }, body: JSON.stringify(body) })
+      const path = '/api/v1/my-listings/kept'
+
+      expect((await keep({ listings: [] }, '')).status).toBe(401)
+      expect((await keep({ listings: [] }, cookie, 'https://ailleurs.example')).status).toBe(403)
+      expect(upstream.seen(path)).toHaveLength(0)
+      expect((await keep({ listings: [], agent: 'x' }, cookie)).status).toBe(204)
+      expect(JSON.parse(upstream.seen(path)[0]!.body)).toEqual({ listings: [] })
+      const refused = await keep({ listings: [NOBODY] }, cookie)
+      expect(refused.status).toBe(422)
+      expect((await refused.json() as { data: { code: string } }).data.code).toBe('LISTING_NOT_LIVE')
     })
   })
 })

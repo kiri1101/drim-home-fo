@@ -30,11 +30,36 @@ export interface OwnListing extends Omit<Listing, 'user' | 'status' | 'property'
   status: ListingStatus
   property: OwnProperty
   photos: PhotoSummary
+  is_kept: boolean
+  saves_count?: number
+  visit_requests_count?: number
+}
+
+export type PlanEndKind = 'subscription' | 'promotion' | 'offer'
+
+export interface PlanEnd {
+  kind: PlanEndKind
+  name: string
+  last_day: string
+  online_until: string
+  comes_down_on: string
+  has_ended: boolean
+  is_near: boolean
+  keep_limit: number
+  kept_count: number
+}
+
+export interface LastPlanEnd {
+  kind: PlanEndKind
+  name: string
+  came_down_on: string
+  kept_count: number
+  drafted_count: number
 }
 
 export interface OwnListingPage {
   data: OwnListing[]
-  meta: ListingPageMeta & { counts: Record<ListingStatus, number>, active_limit: number | null }
+  meta: ListingPageMeta & { counts: Record<ListingStatus, number>, active_limit: number | null, plan_end: PlanEnd | null, last_plan_end: LastPlanEnd | null }
 }
 
 export type OwnListingAnswer = DataEnvelope<OwnListing>

@@ -25,7 +25,7 @@ export function buildNameIndex(tree: LocationNode[], types: PropertyType[], cate
 
 const NUMBER_WORDS = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix']
 const NBSP = ' '
-const quoted = (text: string): string => `«${NBSP}${text}${NBSP}»`
+export const quoted = (text: string): string => `«${NBSP}${text}${NBSP}»`
 
 export function bedroomsLabel(min?: number, max?: number): string | null {
   const rooms = (n: number): string => `${n} ${plural(n, 'chambre', 'chambres')}`

@@ -8,7 +8,7 @@ const day = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', ti
 const time = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone })
 const isoDay = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone })
 
-export const dayLabel = (at: string): string => day.format(new Date(at))
+export const dayLabel = (at: string): string => day.format(new Date(at)).replace(/^1 /, '1er ')
 export const momentLabel = (at: string): string => `${dayLabel(at)} à ${time.format(new Date(at))}`
 export const today = (now: Date): string => isoDay.format(now)
 

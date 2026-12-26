@@ -32,6 +32,8 @@ const GATES = new Map([
   ['LISTING_PHOTO_DUPLICATE', 'Deux photos sont identiques. Supprimez-en une, puis publiez.'],
   ['LISTING_ALREADY_ACTIVE', 'Cette annonce est déjà en ligne.'],
   ['LISTING_ALREADY_ARCHIVED', 'Cette annonce est déjà archivée.'],
+  ['LISTING_NOT_LIVE', 'Une de ces annonces n’est plus en ligne. Vérifiez votre choix, puis enregistrez-le.'],
+  ['KEEP_LIMIT_REACHED', 'Vous avez choisi trop d’annonces. Retirez-en, puis enregistrez votre choix.'],
   ['LISTING_NOT_CONCLUDABLE', 'Seule une annonce en ligne peut être marquée louée ou vendue.'],
 ])
 

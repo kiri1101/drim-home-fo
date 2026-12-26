@@ -97,6 +97,9 @@ Run builds and tests from **Bash**, not PowerShell: PowerShell 5.1 turns stderr 
 - **`nuxt-security` refuses an upload over 8 MB by default**, before our route runs. The two upload routes raise it in `routeRules` (`UPLOAD_CEILING`), and the exact limits per file are `runtimeConfig.public.uploads`. A new upload route needs both, and an entry in `UPLOAD_ROUTES` (`server/utils/csrf.ts`). `test/e2e/account.test.ts` sends files close to the promised size.
 - **Agent pages read their own records in the browser only** (`useOwnData()`), once the email is confirmed, and number their requests. `useLeaveGuard()` asks before unsaved changes or running uploads are lost.
 - **`test/browser/agent-stubs.ts` holds the invented agent world** for the layout gates and for rare answers. The full journey in `agent.spec.ts` runs against the real backend.
+- **The end of a plan is decided by Laravel** (`plan_end` and `last_plan_end` in `/my-listings`). `app/utils/plan-end.ts` only words it. The reminder email opens `/agent/annonces/garder`: keep that address, or change it in `PlanEndingNotification` too.
+- **A fixed route beside `/api/agent/listings/[id]` breaks the types of every call that builds that address.** That is why the choice is sent to `/api/agent/kept-listings`.
+- **Laravel prepares photos in a queue, a moment after the upload.** CI does it at once, a local backend doesn't, so a test must wait until `processing` is 0.
 - **A `node_modules` folder in a parent directory hides a broken install.** Node resolves upwards, so a missing package is silently taken from there, and the error then names a path outside the project. If a stack trace does, look for one.
 
 ## References
